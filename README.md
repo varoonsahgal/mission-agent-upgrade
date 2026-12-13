@@ -1,6 +1,6 @@
-# 🚀 Mission: Agent Upgrade
+# 🚀 Beyond Agent Builder: Unlocking Copilot Studio
 
-**From AI Assistants to Intelligent Business Solutions.** This is a 4-hour, hands-on Microsoft Copilot Studio workshop, delivered as two 2-hour live sessions (Dec 15–16, 2026; AM cohort 10:00–12:00 ET, PM cohort 1:00–3:00 ET, same plan).
+**From AI Assistants to Intelligent Business Solutions.** This is a 4-hour, hands-on Microsoft Copilot Studio class built around the *Mission: Agent Upgrade* labs, delivered as two 2-hour live sessions (Dec 15–16, 2026; AM cohort 10:00–12:00 ET, PM cohort 1:00–3:00 ET, same plan).
 
 **Two tenants, never mixed.** Learners build every lab in their own organization's Copilot Studio environment (their own SharePoint list or My lists, their own Teams approvals). The instructor demos from a separate reference environment. Nothing is shared across tenants.
 
@@ -23,7 +23,7 @@ Learners take one fictional scenario, *Contoso Credit Union · Digital Services 
 | `missions/m01.html` … `m10.html` | Ten missions, each with a briefing, a screenshot-driven lab or challenge, and a debrief |
 | `resources.html` | Cheat sheet, glossary, comparison matrix, and links |
 | `facilitator.html` | Run-of-show (demo vs. lab tenant on every row), learner pre-flight, participation modes, and contingencies |
-| `slides/` | 21-slide HTML deck of the course (arrow keys or swipe; `O` overview; `F` fullscreen), built from the missions and the real Copilot Studio screenshots |
+| `slides/` | 31-slide HTML deck (arrow keys or swipe; `O` overview; `F` fullscreen): agenda, the basics (Agent Builder vs Copilot Studio vs Microsoft Foundry vs GitHub Copilot, new names as of Dec 2026), then every mission, using real Copilot Studio screenshots |
 | `lab-kit/` | Synthetic playbook, issue register CSV, rogue document, topic YAML, test scenarios, and scorecards |
 
 All data is fictional, and Contoso is a fictional company. Screenshots were captured in a real Copilot Studio environment (November 2026 UI). Copilot Studio changes often, so expect small differences.

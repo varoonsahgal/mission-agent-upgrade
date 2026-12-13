@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mission 06: Connect the Dots: Enterprise Integrations · Mission: Agent Upgrade</title>
+<title>Mission 06: Connect the Dots: Enterprise Integrations · Beyond Agent Builder: Unlocking Copilot Studio</title>
 <meta name="description" content="Connect the agent flow to the Digital Issue Register, a synthetic SharePoint list, to look up existing issues and record new ones.">
-<meta property="og:title" content="Mission 06: Connect the Dots: Enterprise Integrations · Mission: Agent Upgrade">
+<meta property="og:title" content="Mission 06: Connect the Dots: Enterprise Integrations · Beyond Agent Builder: Unlocking Copilot Studio">
 <meta property="og:description" content="Connect the agent flow to the Digital Issue Register, a synthetic SharePoint list, to look up existing issues and record new ones.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#04061a">
@@ -17,8 +17,8 @@
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="stars" aria-hidden="true"></canvas>
 <header class="topbar"><div class="wrap">
-<a class="brand" href="../index.html" aria-label="Mission: Agent Upgrade home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b2c"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="none" stroke="url(#bl)" stroke-width="2"/><ellipse cx="20" cy="20" rx="18" ry="6.5" fill="none" stroke="#22d3ee" stroke-opacity=".6" stroke-width="1.2" transform="rotate(-28 20 20)"/><path d="M20 9c3 2 4.6 5.4 4.6 8.8l-1.6 3.4h-6l-1.6-3.4C15.4 14.4 17 11 20 9z" fill="#fff"/><path d="M17.6 22.6 16 26.5l2.6-1M22.4 22.6 24 26.5l-2.6-1" stroke="#ff6b2c" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="16.4" r="1.6" fill="#8b5cf6"/></svg>
-<span>MISSION: AGENT UPGRADE<small>Copilot Studio · Contoso Digital</small></span></a>
+<a class="brand" href="../index.html" aria-label="Beyond Agent Builder: Unlocking Copilot Studio home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b2c"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="none" stroke="url(#bl)" stroke-width="2"/><ellipse cx="20" cy="20" rx="18" ry="6.5" fill="none" stroke="#22d3ee" stroke-opacity=".6" stroke-width="1.2" transform="rotate(-28 20 20)"/><path d="M20 9c3 2 4.6 5.4 4.6 8.8l-1.6 3.4h-6l-1.6-3.4C15.4 14.4 17 11 20 9z" fill="#fff"/><path d="M17.6 22.6 16 26.5l2.6-1M22.4 22.6 24 26.5l-2.6-1" stroke="#ff6b2c" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="16.4" r="1.6" fill="#8b5cf6"/></svg>
+<span>BEYOND AGENT BUILDER<small>Unlocking Copilot Studio</small></span></a>
 <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="nav" id="nav"><a href="../index.html#flight-plan">Flight Plan</a><a href="../index.html#missions" aria-current=page>Missions</a><a href="../resources.html">Resources</a><a href="../facilitator.html">Facilitator</a><a href="../slides/">Slides</a><a class="cta" href="../missions/m01.html">Launch Mission 01 →</a></nav>
 <div class="telemetry" aria-hidden="true"><span class="dot"></span><span>SYS NOMINAL</span><span>·</span><span id="met">--:--:-- ET</span></div>
@@ -27,7 +27,7 @@
 <section class="mhero"><div class="wrap">
 <div class="patch" data-patch="6" aria-hidden="true"></div>
 <div>
-<div class="crumbs"><a href="../index.html">Mission: Agent Upgrade</a><span>/</span><a href="../index.html#flight-plan">Day 2 · Connect It. Secure It. Prove It.</a><span>/</span><span>Mission 06</span></div>
+<div class="crumbs"><a href="../index.html">Beyond Agent Builder</a><span>/</span><a href="../index.html#flight-plan">Day 2 · Connect It. Secure It. Prove It.</a><span>/</span><span>Mission 06</span></div>
 <h1><span class="mnum">MISSION 06 · LAB</span>Connect the Dots: Enterprise Integrations</h1>
 <div class="facts"><span class="fact"><b>Day</b>2 of 2</span><span class="fact"><b>Duration</b>30 min</span><span class="fact"><b>AM slot</b>10:00–10:30 ET</span><span class="fact"><b>Format</b>Lab</span></div>
 <div class="objective-box"><b>MISSION OBJECTIVE</b>Connect the agent flow to the Digital Issue Register, a synthetic SharePoint list, to look up existing issues and record new ones.</div>
@@ -140,10 +140,11 @@
         </ul>
       </div>
     </div>
+    <div class="pace"><b>Time plan</b><span>Story and demo 8 min · lab 22 min · all 8 steps are core</span><span class="cut">create the register list before Session 2 starts (about 3 minutes, any time after Session 1), so step 1 is done when the lab begins. If the designer stalls, copy the expressions from the step text instead of typing them.</span></div>
     <!-- LAB-STEPS:m06:BEGIN -->
     <ol class="steps">
       <li class="step">
-        <h4>Stand up the Digital Issue Register</h4>
+        <h4>Stand up the Digital Issue Register <span class="step-min">3 min</span></h4>
         <p>On your classroom SharePoint site, select <span class="ui">New</span> → <span class="ui">List</span> → <span class="ui">From CSV</span>, and upload <a href="../lab-kit/digital-issue-register.csv" download>digital-issue-register.csv</a>. Name the list <code>Digital Issue Register</code>. Keep every column as <strong>Single line of text</strong>, except <code>FirstObserved</code> (Date and time).</p>
         <figure class="shot" data-label="SharePoint · Digital Issue Register">
           <img src="../assets/img/shots/m06-01-sharepoint-register.webp" alt="SharePoint list Digital Issue Register with DSI-1041 to DSI-1047 rows" loading="lazy">
@@ -153,7 +154,7 @@
         <div class="callout intel"><strong>Why SharePoint?</strong> It's the system of record most Digital teams already have. The pattern you build here (look up → decide → write → return the real ID) is the same for ServiceNow, Dataverse, Jira, or Azure DevOps. Only the connector changes.</div>
       </li>
       <li class="step">
-        <h4>Create the “Log Digital Issue” agent flow</h4>
+        <h4>Create the “Log Digital Issue” agent flow <span class="step-min">3 min</span></h4>
         <p>Following the Mission 03 pattern, start from the agent: in Mission Control open <span class="ui">Tools</span> → <span class="ui">Add a tool</span> → <span class="ui">Add new · Workflows</span>.</p>
         <figure class="shot" data-label="Mission Control · Add tool">
           <img src="../assets/img/shots/m06-10-add-tool-dialog.webp" alt="Add tool dialog with Add new Computer use, Workflows, Prompt and MCP tiles above Popular, Connector, Prompt, Workflows, REST API and Model Context Protocol filters" loading="lazy">
@@ -172,7 +173,7 @@
         </figure>
       </li>
       <li class="step">
-        <h4>Sign in: the connection is an identity</h4>
+        <h4>Sign in: the connection is an identity <span class="step-min">1 min</span></h4>
         <p>The first SharePoint action asks you to create a <strong>connection</strong>. That connection decides <em>whose permissions</em> the workflow runs with. Select <span class="ui">Sign in</span> (or, in the agent's Add tool dialog, <span class="ui">Create new connection</span> → <span class="ui">Connect directly (cloud-services)</span> → <span class="ui">Create</span>).</p>
         <figure class="shot" data-label="Get items · Create a new connection">
           <img src="../assets/img/shots/m06-13-get-items-signin.webp" alt="Get items card prompting Sign in to create a connection to SharePoint, with an unticked Connect via on-premises data gateway checkbox" loading="lazy">
@@ -183,7 +184,7 @@
         <div class="callout anomaly"><strong>Field note: “The browser has blocked the connection authentication popup window.”</strong> We hit this in both dry runs, most recently on December 12. The consent step opens a pop-up, and Chrome or Edge may block it. Select the blocked-pop-up icon in the address bar, choose <em>Always allow pop-ups from copilotstudio.microsoft.com</em>, and select <span class="ui">Sign in</span> again. Better still, allow pop-ups for copilotstudio.microsoft.com <strong>before class</strong> (it's on the learner pre-flight list), so this never interrupts the lab. Also make sure <em>Connect via on-premises data gateway</em> is unticked. The box shows a tick on hover, which makes it look selected when it isn't.</div>
       </li>
       <li class="step">
-        <h4>Look up open issues for the service</h4>
+        <h4>Look up open issues for the service <span class="step-min">3 min</span></h4>
         <p>In <span class="ui">Get items</span>, pick your <strong>Site Address</strong> and the <strong>Digital Issue Register</strong> list. Open <span class="ui">Advanced parameters</span>, show <span class="ui">Filter Query</span> and <span class="ui">Top Count</span>, and build the filter from typed text plus one token:</p>
         <ol class="recipe">
           <li>In <span class="ui">Filter Query</span>, type <code>Service eq '</code> (include the opening single quote).</li>
@@ -205,7 +206,7 @@
         <div class="callout warn"><strong>Spinners on Get items? Wait them out.</strong> After you save or reload, Get items can show the raw site URL and the list's ID with spinners while it looks them up. Until it finishes, <span class="ui">Save draft</span>, <span class="ui">Publish</span> and <span class="ui">Test</span> stay grey, and leaving the page says <em>“The flow is still loading.”</em> In our dry runs this cleared in 1–3 minutes. If it doesn't, clear <span class="ui">List Name</span> (×) and pick <strong>Digital Issue Register</strong> again.</div>
       </li>
       <li class="step">
-        <h4>The Duplicate Incident check</h4>
+        <h4>The Duplicate Incident check <span class="step-min">4 min</span></h4>
         <p>Add a <span class="ui">Condition</span> after Get items. Build the left value in two moves:</p>
         <ol class="recipe">
           <li>Type <kbd>/</kbd> → <span class="ui">Insert expression</span>, type <code>length()</code>, and leave the cursor between the brackets.</li>
@@ -252,7 +253,7 @@ Message = An open issue already exists for this service. Linked the report to th
         </figure>
       </li>
       <li class="step">
-        <h4>Record a genuinely new issue</h4>
+        <h4>Record a genuinely new issue <span class="step-min">4 min</span></h4>
         <p><span class="badge-false">False</span>: add <span class="ui">SharePoint · Create item</span> with the same site and list. <span class="ui">Title</span> is required; the other columns are under <span class="ui">Advanced parameters</span> → <span class="ui">Show all</span>. Map them like this:</p>
         <pre class="copy" data-lang="Create item fields"><code>Title           = Title       (dynamic content · When an agent calls the flow)
 IssueID         = concat('DSI-', formatDateTime(utcNow(), 'MMddHHmm'))   (expression)
@@ -284,7 +285,7 @@ FirstObserved   = utcNow()    (expression)</code></pre>
         <div class="callout intel"><strong>Delete didn't stick?</strong> While Get items is still loading its lookups, the designer doesn't count a deleted step as a change, so <span class="ui">Save draft</span> stays grey and the step comes back after a reload. Wait for the spinners to finish, delete it again, and save.</div>
       </li>
       <li class="step">
-        <h4>Publish, wire it to the agent, and say when to use it</h4>
+        <h4>Publish, wire it to the agent, and say when to use it <span class="step-min">2 min</span></h4>
         <p>Select <span class="ui">Save draft</span>, run <span class="ui">Flow checker</span> (expect 0 errors and 0 warnings), then <span class="ui">Publish</span>.</p>
         <figure class="shot" data-label="Log Digital Issue · published">
           <img src="../assets/img/shots/m06-24-published.webp" alt="Banner: Your agent flow was published. Flow runs consume capacity based on the number of actions used, but test runs won't consume any." loading="lazy">
@@ -307,7 +308,7 @@ FirstObserved   = utcNow()    (expression)</code></pre>
         </figure>
       </li>
       <li class="step">
-        <h4>Prove it</h4>
+        <h4>Prove it <span class="step-min">2 min</span></h4>
         <p>Run each prompt in a <span class="ui">New test session</span>. Open the <strong>Log Digital Issue</strong> node in the activity map to read its outputs, and check the list after each prompt.</p>
         <div class="prompt">Some members say Bill Pay payee search times out with BIL-408 on the web. First observed today at 8:00 AM Eastern; no money or data at risk. Please log it.</div>
         <div class="reply">Existing issue found · Issue ID: DSI-1047 · Severity: Sev 3 – Medium. Your report was linked to the existing Bill Pay issue; no duplicate was created.</div>
@@ -395,7 +396,7 @@ FirstObserved   = utcNow()    (expression)</code></pre>
 </div>
 </main>
 <footer class="footer"><div class="wrap">
-<div><div class="sig">Mission: Agent Upgrade 🚀</div><p>A live, instructor-led Microsoft Copilot Studio workshop in two 2-hour sessions. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
+<div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a></nav>
 </div></footer>
 <script src="../assets/js/main.js"></script>

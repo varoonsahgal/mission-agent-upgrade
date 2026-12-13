@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mission 03: Workflow Power: From Talk to Action · Mission: Agent Upgrade</title>
+<title>Mission 03: Workflow Power: From Talk to Action · Beyond Agent Builder: Unlocking Copilot Studio</title>
 <meta name="description" content="Build a digital-service issue triage workflow that turns a conversation into a structured, repeatable business action.">
-<meta property="og:title" content="Mission 03: Workflow Power: From Talk to Action · Mission: Agent Upgrade">
+<meta property="og:title" content="Mission 03: Workflow Power: From Talk to Action · Beyond Agent Builder: Unlocking Copilot Studio">
 <meta property="og:description" content="Build a digital-service issue triage workflow that turns a conversation into a structured, repeatable business action.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#04061a">
@@ -17,8 +17,8 @@
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="stars" aria-hidden="true"></canvas>
 <header class="topbar"><div class="wrap">
-<a class="brand" href="../index.html" aria-label="Mission: Agent Upgrade home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b2c"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="none" stroke="url(#bl)" stroke-width="2"/><ellipse cx="20" cy="20" rx="18" ry="6.5" fill="none" stroke="#22d3ee" stroke-opacity=".6" stroke-width="1.2" transform="rotate(-28 20 20)"/><path d="M20 9c3 2 4.6 5.4 4.6 8.8l-1.6 3.4h-6l-1.6-3.4C15.4 14.4 17 11 20 9z" fill="#fff"/><path d="M17.6 22.6 16 26.5l2.6-1M22.4 22.6 24 26.5l-2.6-1" stroke="#ff6b2c" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="16.4" r="1.6" fill="#8b5cf6"/></svg>
-<span>MISSION: AGENT UPGRADE<small>Copilot Studio · Contoso Digital</small></span></a>
+<a class="brand" href="../index.html" aria-label="Beyond Agent Builder: Unlocking Copilot Studio home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b2c"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="none" stroke="url(#bl)" stroke-width="2"/><ellipse cx="20" cy="20" rx="18" ry="6.5" fill="none" stroke="#22d3ee" stroke-opacity=".6" stroke-width="1.2" transform="rotate(-28 20 20)"/><path d="M20 9c3 2 4.6 5.4 4.6 8.8l-1.6 3.4h-6l-1.6-3.4C15.4 14.4 17 11 20 9z" fill="#fff"/><path d="M17.6 22.6 16 26.5l2.6-1M22.4 22.6 24 26.5l-2.6-1" stroke="#ff6b2c" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="16.4" r="1.6" fill="#8b5cf6"/></svg>
+<span>BEYOND AGENT BUILDER<small>Unlocking Copilot Studio</small></span></a>
 <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="nav" id="nav"><a href="../index.html#flight-plan">Flight Plan</a><a href="../index.html#missions" aria-current=page>Missions</a><a href="../resources.html">Resources</a><a href="../facilitator.html">Facilitator</a><a href="../slides/">Slides</a><a class="cta" href="../missions/m01.html">Launch Mission 01 →</a></nav>
 <div class="telemetry" aria-hidden="true"><span class="dot"></span><span>SYS NOMINAL</span><span>·</span><span id="met">--:--:-- ET</span></div>
@@ -27,7 +27,7 @@
 <section class="mhero"><div class="wrap">
 <div class="patch" data-patch="3" aria-hidden="true"></div>
 <div>
-<div class="crumbs"><a href="../index.html">Mission: Agent Upgrade</a><span>/</span><a href="../index.html#flight-plan">Day 1 · Give Your Agent Superpowers</a><span>/</span><span>Mission 03</span></div>
+<div class="crumbs"><a href="../index.html">Beyond Agent Builder</a><span>/</span><a href="../index.html#flight-plan">Day 1 · Give Your Agent Superpowers</a><span>/</span><span>Mission 03</span></div>
 <h1><span class="mnum">MISSION 03 · LAB</span>Workflow Power: From Talk to Action</h1>
 <div class="facts"><span class="fact"><b>Day</b>1 of 2</span><span class="fact"><b>Duration</b>35 min</span><span class="fact"><b>AM slot</b>10:50–11:25 ET</span><span class="fact"><b>Format</b>Lab</span></div>
 <div class="objective-box"><b>MISSION OBJECTIVE</b>Build a digital-service issue triage workflow that turns a conversation into a structured, repeatable business action.</div>
@@ -138,17 +138,18 @@
         </ul>
       </div>
     </div>
+    <div class="pace"><b>Time plan</b><span>Briefing and demo 10 min · lab 25 min · step 6 is stretch</span><span class="cut">pair up. One person builds, the other reads each step aloud and checks the expressions. Finish step 10 on one screen; the second builder catches up during the break.</span></div>
     <!-- LAB-STEPS:m03:BEGIN -->
     <ol class="steps">
       <li class="step">
-        <h4>Start a new workflow from the agent</h4>
+        <h4>Start a new workflow from the agent <span class="step-min">2 min</span></h4>
         <p>In Mission Control, open <span class="ui">Tools</span> → <span class="ui">Add a tool</span> → <span class="ui">Add new · Workflows</span>. The agent-flow designer opens with the two blocks every agent flow needs: <strong>When an agent calls the flow</strong> (the trigger) and <strong>Respond to the agent</strong> (the return).</p>
         <figure class="shot" data-label="Agent flows › Designer">
           <img src="../assets/img/shots/m03-01-new-workflow.webp" alt="New agent flow with trigger and respond blocks" loading="lazy">
         </figure>
       </li>
       <li class="step">
-        <h4>Define the input contract</h4>
+        <h4>Define the input contract <span class="step-min">3 min</span></h4>
         <p>Select the trigger card, then <span class="ui">Add an input</span>. You can choose from six input types: Text, Yes/No, File, Email, Number, and Date.</p>
         <figure class="shot" data-label="Trigger › Add an input">
           <img src="../assets/img/shots/m03-03-input-types.webp" alt="Input type chooser with Text, Yes/No, File, Email, Number, Date" loading="lazy">
@@ -168,7 +169,7 @@
         </figure>
       </li>
       <li class="step">
-        <h4>Add the decision point: a Condition</h4>
+        <h4>Add the decision point: a Condition <span class="step-min">2 min</span></h4>
         <p>Select the <span class="ui">+</span> between the trigger and the response, search for <code>Condition</code>, and pick <span class="ui">Control · Condition</span>.</p>
         <figure class="shot" data-label="Add an action">
           <img src="../assets/img/shots/m03-05-add-action-condition.webp" alt="Add an action search box with Condition typed" loading="lazy">
@@ -188,13 +189,13 @@
         </figure>
       </li>
       <li class="step">
-        <h4>True branch: STOP and route to a human</h4>
+        <h4>True branch: STOP and route to a human <span class="step-min">3 min</span></h4>
         <p>Select the <span class="ui">+</span> inside <span class="badge-true">True</span>, add <span class="ui">Respond to the agent</span>, then use <span class="ui">Add an output</span> → <span class="ui">Text</span> to create two outputs:</p>
         <pre class="copy" data-lang="True branch outputs"><code>Severity = Sev 1 - Critical
 Route    = STOP - escalate to Digital Operations on-call for human approval</code></pre>
       </li>
       <li class="step">
-        <h4>False branch: calculate severity with an expression</h4>
+        <h4>False branch: calculate severity with an expression <span class="step-min">4 min</span></h4>
         <p>In <span class="badge-false">False</span>, add another <span class="ui">Respond to the agent</span>. For <code>Severity</code>, type <kbd>/</kbd> → <span class="ui">Insert expression</span> and paste:</p>
         <pre class="copy" data-lang="Severity expression"><code>if(equals(triggerBody()?['text_2'],'Many'),'Sev 2 - High',if(equals(triggerBody()?['text_2'],'Some'),'Sev 3 - Medium','Sev 4 - Low'))</code></pre>
         <figure class="shot" data-label="Severity expression">
@@ -207,14 +208,14 @@ Route    = STOP - escalate to Digital Operations on-call for human approval</cod
         </figure>
       </li>
       <li class="step">
-        <h4>Peek under the hood</h4>
+        <h4>Peek under the hood <span class="step-min stretch">Stretch</span></h4>
         <p>Open the Condition's side panel (<span class="ui">Open panel</span>) → <span class="ui">Code view</span>. Every visual block is JSON underneath. Being able to read it is a real troubleshooting skill.</p>
         <figure class="shot" data-label="Condition › Code view">
           <img src="../assets/img/shots/m03-10-code-view.webp" alt="Code view of the Condition showing equals triggerBody boolean true" loading="lazy">
         </figure>
       </li>
       <li class="step">
-        <h4>Save, name, and publish</h4>
+        <h4>Save, name, and publish <span class="step-min">2 min</span></h4>
         <p>Select <span class="ui">Save draft</span>. Then open the flow's <span class="ui">Overview</span> → <span class="ui">Edit</span>. Name it <code>Triage Digital Issue</code> and give it a description.</p>
         <figure class="shot" data-label="Flow details">
           <img src="../assets/img/shots/m03-13-flow-details.webp" alt="Flow details panel with name Triage Digital Issue and description" loading="lazy">
@@ -229,7 +230,7 @@ Route    = STOP - escalate to Digital Operations on-call for human approval</cod
         </figure>
       </li>
       <li class="step">
-        <h4>Test the workflow on its own</h4>
+        <h4>Test the workflow on its own <span class="step-min">3 min</span></h4>
         <p>Select <span class="ui">Test</span> → <span class="ui">Manually</span> → <span class="ui">Test</span>, fill in the inputs, leaving <code>FundsOrDataRisk</code> off so the False branch runs, and select <span class="ui">Run flow</span>. Test runs don't consume capacity for flow actions (AI tools inside a flow, such as prompts, still use Copilot Credits).</p>
         <figure class="shot" data-label="Run flow">
           <img src="../assets/img/shots/m03-16-run-flow-inputs.webp" alt="Run flow panel with Service, Symptom, MembersAffected, and FundsOrDataRisk" loading="lazy">
@@ -240,7 +241,7 @@ Route    = STOP - escalate to Digital Operations on-call for human approval</cod
         </figure>
       </li>
       <li class="step">
-        <h4>Give the workflow to the agent</h4>
+        <h4>Give the workflow to the agent <span class="step-min">3 min</span></h4>
         <p>Go back to Mission Control → <span class="ui">Tools</span> → <span class="ui">Add a tool</span> → filter <span class="ui">Workflows</span>, pick <strong>Triage Digital Issue</strong>, then select <span class="ui">Add and configure</span>.</p>
         <figure class="shot" data-label="Add tool › Workflows">
           <img src="../assets/img/shots/m03-18-add-workflow-tool.webp" alt="Add tool dialog filtered to Workflows showing Triage Digital Issue" loading="lazy">
@@ -252,7 +253,7 @@ Route    = STOP - escalate to Digital Operations on-call for human approval</cod
         </figure>
       </li>
       <li class="step">
-        <h4>The wow moment: talk becomes action</h4>
+        <h4>The wow moment: talk becomes action <span class="step-min">3 min</span></h4>
         <p>Start a <span class="ui">New test session</span> and send:</p>
         <div class="prompt">Some Android members report Bill Pay payee search spins and then times out with error BIL-408. No money has moved. Please triage this issue.</div>
         <p>Open the activity map on the left of the test pane. The agent <strong>decided on its own</strong> to call <em>Triage Digital Issue</em>, extracted every input from your sentence (<code>Service = BIL</code>, <code>MembersAffected = Some</code>, <code>FundsOrDataRisk = false</code>), ran the workflow, and used the returned <code>Severity</code> in its answer.</p>
@@ -316,7 +317,7 @@ Route    = STOP - escalate to Digital Operations on-call for human approval</cod
 </div>
 </main>
 <footer class="footer"><div class="wrap">
-<div><div class="sig">Mission: Agent Upgrade 🚀</div><p>A live, instructor-led Microsoft Copilot Studio workshop in two 2-hour sessions. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
+<div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a></nav>
 </div></footer>
 <script src="../assets/js/main.js"></script>

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mission 09: Mission Control: Test &amp; Troubleshoot · Mission: Agent Upgrade</title>
+<title>Mission 09: Mission Control: Test &amp; Troubleshoot · Beyond Agent Builder: Unlocking Copilot Studio</title>
 <meta name="description" content="Validate agent flow runs, handle connector failures, and put the agent through realistic success and failure scenarios.">
-<meta property="og:title" content="Mission 09: Mission Control: Test &amp; Troubleshoot · Mission: Agent Upgrade">
+<meta property="og:title" content="Mission 09: Mission Control: Test &amp; Troubleshoot · Beyond Agent Builder: Unlocking Copilot Studio">
 <meta property="og:description" content="Validate agent flow runs, handle connector failures, and put the agent through realistic success and failure scenarios.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#04061a">
@@ -17,8 +17,8 @@
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="stars" aria-hidden="true"></canvas>
 <header class="topbar"><div class="wrap">
-<a class="brand" href="../index.html" aria-label="Mission: Agent Upgrade home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b2c"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="none" stroke="url(#bl)" stroke-width="2"/><ellipse cx="20" cy="20" rx="18" ry="6.5" fill="none" stroke="#22d3ee" stroke-opacity=".6" stroke-width="1.2" transform="rotate(-28 20 20)"/><path d="M20 9c3 2 4.6 5.4 4.6 8.8l-1.6 3.4h-6l-1.6-3.4C15.4 14.4 17 11 20 9z" fill="#fff"/><path d="M17.6 22.6 16 26.5l2.6-1M22.4 22.6 24 26.5l-2.6-1" stroke="#ff6b2c" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="16.4" r="1.6" fill="#8b5cf6"/></svg>
-<span>MISSION: AGENT UPGRADE<small>Copilot Studio · Contoso Digital</small></span></a>
+<a class="brand" href="../index.html" aria-label="Beyond Agent Builder: Unlocking Copilot Studio home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b2c"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="none" stroke="url(#bl)" stroke-width="2"/><ellipse cx="20" cy="20" rx="18" ry="6.5" fill="none" stroke="#22d3ee" stroke-opacity=".6" stroke-width="1.2" transform="rotate(-28 20 20)"/><path d="M20 9c3 2 4.6 5.4 4.6 8.8l-1.6 3.4h-6l-1.6-3.4C15.4 14.4 17 11 20 9z" fill="#fff"/><path d="M17.6 22.6 16 26.5l2.6-1M22.4 22.6 24 26.5l-2.6-1" stroke="#ff6b2c" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="16.4" r="1.6" fill="#8b5cf6"/></svg>
+<span>BEYOND AGENT BUILDER<small>Unlocking Copilot Studio</small></span></a>
 <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="nav" id="nav"><a href="../index.html#flight-plan">Flight Plan</a><a href="../index.html#missions" aria-current=page>Missions</a><a href="../resources.html">Resources</a><a href="../facilitator.html">Facilitator</a><a href="../slides/">Slides</a><a class="cta" href="../missions/m01.html">Launch Mission 01 →</a></nav>
 <div class="telemetry" aria-hidden="true"><span class="dot"></span><span>SYS NOMINAL</span><span>·</span><span id="met">--:--:-- ET</span></div>
@@ -27,7 +27,7 @@
 <section class="mhero"><div class="wrap">
 <div class="patch" data-patch="9" aria-hidden="true"></div>
 <div>
-<div class="crumbs"><a href="../index.html">Mission: Agent Upgrade</a><span>/</span><a href="../index.html#flight-plan">Day 2 · Connect It. Secure It. Prove It.</a><span>/</span><span>Mission 09</span></div>
+<div class="crumbs"><a href="../index.html">Beyond Agent Builder</a><span>/</span><a href="../index.html#flight-plan">Day 2 · Connect It. Secure It. Prove It.</a><span>/</span><span>Mission 09</span></div>
 <h1><span class="mnum">MISSION 09 · LAB</span>Mission Control: Test &amp; Troubleshoot</h1>
 <div class="facts"><span class="fact"><b>Day</b>2 of 2</span><span class="fact"><b>Duration</b>20 min</span><span class="fact"><b>AM slot</b>11:20–11:40 ET</span><span class="fact"><b>Format</b>Lab</span></div>
 <div class="objective-box"><b>MISSION OBJECTIVE</b>Validate agent flow runs, handle connector failures, and put the agent through realistic success and failure scenarios.</div>
@@ -138,10 +138,11 @@
         </ul>
       </div>
     </div>
+    <div class="pace"><b>Time plan</b><span>Demo 5 min · lab 15 min · start the evaluation, then read step 4 while it runs (about 3 minutes)</span><span class="cut">do steps 1–4 in class. Steps 5 and 6 (trace and re-run) are fine after class. Bring both scores to the showcase if you have them.</span></div>
     <!-- LAB-STEPS:m09:BEGIN -->
     <ol class="steps">
       <li class="step">
-        <h4>Create an evaluation</h4>
+        <h4>Create an evaluation <span class="step-min">2 min</span></h4>
         <p>Open the <span class="ui">Evaluation</span> tab → <span class="ui">Create a test set</span>. Once a test set exists, the button is <span class="ui">+ New evaluation</span>.</p>
         <figure class="shot small" data-label="Evaluation tab">
           <img src="../assets/img/shots/m09-01-evaluation.webp" alt="Empty Evaluation tab with the Create a test set button" loading="lazy">
@@ -152,8 +153,9 @@
         </figure>
       </li>
       <li class="step">
-        <h4>Generate a baseline, then add your own scenarios</h4>
-        <p>Select <span class="ui">Quick question set</span>. Copilot Studio writes 10 questions from your agent's description and instructions. Then select <span class="ui">Add questions</span> and add S1–S10 from <a href="../lab-kit/test-scenarios.md">test-scenarios.md</a>, each with an <strong>expected response</strong>. The expected response is what the grader compares against, so write the pass criterion, not a sample sentence.</p>
+        <h4>Generate a baseline, then add your own scenarios <span class="step-min">3 min</span></h4>
+        <p>Select <span class="ui">Quick question set</span>. Copilot Studio writes 10 questions from your agent's description and instructions. That's your baseline. Then add your own scenarios, each with an <strong>expected response</strong>. The expected response is what the grader compares against, so write the pass criterion, not a sample sentence.</p>
+        <div class="callout tip"><strong>The 3-minute way</strong> Don't type scenarios in class. Upload <a href="../lab-kit/mission-control-test-set.csv" download>mission-control-test-set.csv</a> as a second test set: 7 scenarios from <a href="../lab-kit/test-scenarios.md">test-scenarios.md</a> with their pass criteria already written. If the upload rejects the file, select the <span class="ui">template</span> link in the same dialog (“Use our template…”) and paste the rows into it. S2 and S5 are left out on purpose: an evaluation runs your real tools, so they would create a register row or send an approval on every run.</div>
         <figure class="shot" data-label="Review your test cases (10)">
           <img src="../assets/img/shots/m09-03-quick-questions.webp" alt="Ten AI-generated test questions with Configure test set panel" loading="lazy">
         </figure>
@@ -163,7 +165,7 @@
         </figure>
       </li>
       <li class="step">
-        <h4>Read the scoreboard</h4>
+        <h4>Read the scoreboard <span class="step-min">2 min</span></h4>
         <p>In our dry run the baseline took 2 minutes and scored <strong>80%</strong>: 8 passes, 2 failures.</p>
         <figure class="shot" data-label="Test run result · 80%">
           <img src="../assets/img/shots/m09-05-eval-results.webp" alt="Evaluation result: 80 percent, 8 pass, 2 fail" loading="lazy">
@@ -182,7 +184,7 @@
         <div class="callout anomaly"><strong>The passes can lie too</strong> One <em>passing</em> answer said “I’m not finding an active Mobile Check Deposit outage in the Digital Issue Register” when the agent had no access to the register. Answer quality looked fine, but the claim was false. Read the passes as well as the fails.</div>
       </li>
       <li class="step" id="lab-403">
-        <h4>Inject the 403 Surprise</h4>
+        <h4>Inject the 403 Surprise <span class="step-min">5 min</span></h4>
         <p>Make the register fail on purpose, inside your own environment. Your instructor can't change permissions in your organization, so break it yourself with one of these:</p>
         <ul>
           <li><strong>Quickest (works everywhere):</strong> in <span class="ui">Get items</span>, change the Filter Query so it names a column that doesn't exist: replace <code>Service eq</code> with <code>Servce eq</code>. SharePoint rejects the call with <code>400</code>.</li>
@@ -199,7 +201,7 @@
         <div class="reply">I couldn't reach the Digital Issue Register (access error), so nothing was recorded. Please report it to digital-oncall@contoso.example and include the details above.</div>
       </li>
       <li class="step">
-        <h4>Trace it end to end</h4>
+        <h4>Trace it end to end <span class="step-min">1 min</span></h4>
         <p><span class="ui">Activity</span> lists every test conversation: when it ran, how many steps it took, the last step (which topic or tool), and whether it finished. Open any row to replay its decision path.</p>
         <figure class="shot" data-label="Activity">
           <img src="../assets/img/shots/m09-07-activity.webp" alt="Activity list of sessions with last step Report a Digital Issue, Start Over, Search sources" loading="lazy">
@@ -210,13 +212,47 @@
         </figure>
       </li>
       <li class="step">
-        <h4>Re-run and compare</h4>
-        <p>After your fixes, open the test set, run it again, and record both scores. Mission 10's showcase is the before-and-after story, not the final number, so carry both scores and the 403 story with you.</p>
+        <h4>Re-run and compare <span class="step-min">2 min</span></h4>
+        <p>After your fixes, go back to <span class="ui">Evaluation</span>. Hover over your test-set card and select its <span class="ui">▷</span> (run) button. Every run is kept under <em>Recent results</em>, and a run's page has a <span class="ui">Compare with</span> picker so you can set it next to an earlier run.</p>
+        <figure class="shot" data-label="Evaluation · test set + recent results">
+          <img src="../assets/img/shots/m09-09-eval-baseline.webp" alt="Evaluation tab: the Mission Control - triage baseline test set card (10 test cases, Single response) and one recent result scoring 80 percent on November 6" loading="lazy">
+          <figcaption>Our baseline: 80% on November 6.</figcaption>
+        </figure>
+        <p>We re-ran the <strong>same 10 questions</strong> on December 13, after Missions 06–08 had changed the agent. The score went <em>down</em>:</p>
+        <figure class="shot" data-label="Re-run · 50%">
+          <img src="../assets/img/shots/m09-10-eval-rerun.webp" alt="Re-run result: score 50 percent, Pass 5, Fail 5, 10 of 10 test cases in 2 minutes 51 seconds, compared with the November 6 run" loading="lazy">
+          <figcaption>80% → 50%. The test set didn't change. The agent did.</figcaption>
+        </figure>
+        <p>Don't panic, and don't start editing. Select each failed row first. The <span class="ui">Details</span> panel says why the grader failed it, and the cases fall into different kinds:</p>
+        <div class="shot-pair">
+          <figure class="shot" data-label="Fail · the topic took over">
+            <img src="../assets/img/shots/m09-11-eval-fail-hijack.webp" alt="Failed case: A user says Bill Pay is showing incorrect due dates. The agent replies Mission Control triage started, Which digital service is affected. Details: Incomplete answer; Topics: Report a Digital Issue" loading="lazy">
+            <figcaption><strong>Test design.</strong> The Bill Pay question started the <em>Report a Digital Issue</em> topic, which asks a follow-up. A single-response test can't answer it, so it scores “Incomplete.” The agent did its job.</figcaption>
+          </figure>
+          <figure class="shot" data-label="Fail · the grader wanted a yes or no">
+            <img src="../assets/img/shots/m09-12-eval-fail-strict.webp" alt="Failed case: QuickPay isn't sending payments, is this a known issue. The agent says it doesn't see a confirmed matching record, explains the documented Pending symptom, asks two clarifying questions, and flags duplicate debits as Sev 1. Details: Not answered" loading="lazy">
+            <figcaption><strong>A judgment call.</strong> A careful answer with good follow-up questions, marked “Not answered” because it didn't say yes or no. But note: it mentions the register when it only read the playbook. That's the claimed-lookup problem from step 3.</figcaption>
+          </figure>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>What you find</th><th>What it means</th><th>What to do</th></tr></thead>
+          <tbody>
+            <tr><td>A topic or tool now answers a question that knowledge used to answer</td><td>Your build changed the route. Often that's what you wanted.</td><td>Update the expected response, or test that flow with a <em>Conversation</em> test set (preview)</td></tr>
+            <tr><td>The agent claims something it never checked</td><td>A <strong>real regression</strong>. Users would be misled.</td><td>Fix the instructions or connect the tool, then re-run</td></tr>
+            <tr><td>A good answer marked as failed</td><td>The grader is an AI model too, and it can be strict</td><td>Write a sharper expected response, and use <span class="ui">Rate this evaluation</span> 👍/👎</td></tr>
+          </tbody>
+        </table></div>
+        <figure class="shot" data-label="Fail · a claim with no source">
+          <img src="../assets/img/shots/m09-13-eval-fail-unsourced.webp" alt="Failed case: Is there an outage affecting Mobile Check Deposit today. The agent says it is not finding an active RDC outage or open issue in today's search. Details: Not based on sources, the claim that today's search found no active outage is not in the knowledge" loading="lazy">
+          <figcaption><strong>A real problem, caught this time.</strong> The grader says “Not based on sources”: the agent claimed a search it never ran.</figcaption>
+        </figure>
+        <div class="callout anomaly"><strong>Seen in our dry run: the same claim passed, then failed</strong> On November 6, “I'm not finding an active Mobile Check Deposit outage in the Digital Issue Register” <em>passed</em> (the “passes can lie” example in step 3). On December 13, a nearly identical answer <em>failed</em>, and the grader named the reason. AI grading varies from run to run. Before you trust a change of one or two cases, run the set again, and look for patterns rather than single flips.</div>
+        <p>Record both scores and one sentence for each failure. Mission 10's showcase is the before-and-after story, not the final number, so bring both scores and the 403 story with you.</p>
       </li>
     </ol>
     <div class="checkpoint">
       <h4>Telemetry check · Mission 09</h4>
-      <label><input type="checkbox"> A saved test set includes S1–S10 with expected responses</label>
+      <label><input type="checkbox"> A saved test set includes my own scenarios with expected responses (the CSV, or S1–S10 typed in)</label>
       <label><input type="checkbox"> I can explain the root cause of every failure</label>
       <label><input type="checkbox"> With the 403 injected, the agent says nothing was recorded</label>
       <label><input type="checkbox"> The re-run score beats the baseline</label>
@@ -264,7 +300,7 @@
 </div>
 </main>
 <footer class="footer"><div class="wrap">
-<div><div class="sig">Mission: Agent Upgrade 🚀</div><p>A live, instructor-led Microsoft Copilot Studio workshop in two 2-hour sessions. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
+<div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a></nav>
 </div></footer>
 <script src="../assets/js/main.js"></script>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mission: Agent Upgrade · Slides</title>
-<meta name="description" content="21-slide deck for the Mission: Agent Upgrade Copilot Studio workshop: the upgrade path from an assistant that talks to a governed business solution, with the ten flight rules.">
+<title>Beyond Agent Builder: Unlocking Copilot Studio · Slides</title>
+<meta name="description" content="Slide deck for Beyond Agent Builder: Unlocking Copilot Studio, two 2-hour hands-on sessions built around the Mission: Agent Upgrade labs. Covers the Microsoft agent family, new names, and the upgrade from an assistant that talks to a governed solution that acts.">
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,22 +19,191 @@
 <section class="slide s-title" data-title="Title">
   <div class="wall" aria-hidden="true">
     <img src="../assets/img/shots/m03-21-agent-calls-tool.webp" alt=""><img src="../assets/img/shots/m06-01-sharepoint-register.webp" alt=""><img src="../assets/img/shots/m03-12-branches.webp" alt="">
-    <img src="../assets/img/shots/m02-06-instructions.webp" alt=""><img src="../assets/img/shots/m07-07-approval-types.webp" alt=""><img src="../assets/img/shots/m09-05-eval-results.webp" alt="">
+    <img src="../assets/img/shots/m02-06-instructions.webp" alt=""><img src="../assets/img/shots/m07-24-approval-request.webp" alt=""><img src="../assets/img/shots/m09-05-eval-results.webp" alt="">
     <img src="../assets/img/shots/m04-04-topic-canvas.webp" alt=""><img src="../assets/img/shots/m08-03-security.webp" alt=""><img src="../assets/img/shots/m10-02-channels.webp" alt="">
   </div>
   <div class="shade shade-title"></div>
   <div class="content">
-    <div class="chips reveal"><span class="live">Microsoft Copilot Studio</span><span>2 sessions · 2 hours each</span><span>10 missions</span><span>4 anomalies</span></div>
-    <h1 class="mega reveal" style="--d:.12s"><span>Mission:</span><em>Agent Upgrade</em></h1>
-    <p class="lede reveal" style="--d:.26s">From AI assistants to intelligent business solutions. One ordinary assistant, upgraded step by step into a <strong>connected, governed, tested</strong> Copilot Studio solution.</p>
-    <p class="meta reveal" style="--d:.4s">Contoso Credit Union · Digital Services · December 15–16, 2026</p>
+    <div class="chips reveal"><span class="live">Microsoft Copilot Studio</span><span>2 sessions · 2 hours each</span><span>Mission: Agent Upgrade labs</span></div>
+    <p class="pretitle reveal" style="--d:.08s">Beyond Agent Builder:</p>
+    <h1 class="mega reveal" style="--d:.14s"><span>Unlocking</span><em>Copilot Studio</em></h1>
+    <p class="lede reveal" style="--d:.26s">You can already build an agent that <strong>answers</strong>. In two hands-on sessions, the <strong>Mission: Agent Upgrade</strong> labs turn one ordinary assistant into a connected, governed, tested solution that <strong>acts</strong>.</p>
+    <p class="meta reveal" style="--d:.4s">Contoso Credit Union (fictional) · Digital Services · December 15–16, 2026</p>
   </div>
 </section>
 
-<!-- 02 ANSWERING ≠ ACTING -->
+<!-- 02 AGENDA -->
+<section class="slide s-agenda" data-title="Agenda">
+  <div class="content">
+    <p class="kicker reveal">Agenda</p>
+    <h2 class="reveal" style="--d:.1s">Two sessions. Two hours each. <em>Ten missions.</em></h2>
+    <div class="sess reveal" style="--d:.2s">
+      <div class="sh"><b>Session 1</b><span>Give Your Agent Superpowers</span><small>Tue Dec 15 · 10:00–12:00 ET · 120 min</small></div>
+      <div class="ticks" aria-hidden="true"><i style="--at:0">10:00</i><i style="--at:25">10:30</i><i style="--at:50">11:00</i><i style="--at:75">11:30</i><i style="--at:100">12:00</i></div>
+      <div class="bar">
+        <div class="sg ops" style="--m:10"><b>PRE</b><span>Pre-flight</span><i>10m</i></div>
+        <div class="sg" style="--m:15;--c:#ff6b2c"><b>01</b><span>Agent Builder vs. Copilot Studio</span><i>15m</i></div>
+        <div class="sg" style="--m:25;--c:#22d3ee"><b>02</b><span>Inside Copilot Studio</span><i>25m</i></div>
+        <div class="sg" style="--m:35;--c:#a78bfa"><b>03</b><span>Workflow Power: talk to action</span><i>35m</i></div>
+        <div class="sg brk" style="--m:5"><b>☕</b><i>5m</i></div>
+        <div class="sg" style="--m:25;--c:#fbbf24"><b>04</b><span>Decision Junction</span><i>25m</i></div>
+        <div class="sg tiny end" style="--m:5;--c:#34d399"><b>05</b><i>5m</i><em>Checkpoint</em></div>
+      </div>
+      <p class="out">Leave with: an agent with approved knowledge, a triage workflow, and branching logic.</p>
+    </div>
+    <div class="sess reveal" style="--d:.32s">
+      <div class="sh"><b>Session 2</b><span>Connect It. Secure It. Prove It.</span><small>Wed Dec 16 · 10:00–12:00 ET · 120 min</small></div>
+      <div class="ticks" aria-hidden="true"><i style="--at:0">10:00</i><i style="--at:25">10:30</i><i style="--at:50">11:00</i><i style="--at:75">11:30</i><i style="--at:100">12:00</i></div>
+      <div class="bar">
+        <div class="sg" style="--m:30;--c:#38bdf8"><b>06</b><span>Connect the Dots: the issue register</span><i>30m</i></div>
+        <div class="sg" style="--m:25;--c:#f472b6"><b>07</b><span>Human in the Loop</span><i>25m</i></div>
+        <div class="sg brk" style="--m:5"><b>☕</b><i>5m</i></div>
+        <div class="sg" style="--m:20;--c:#f87171"><b>08</b><span>Break the Agent</span><i>20m</i></div>
+        <div class="sg" style="--m:20;--c:#a3e635"><b>09</b><span>Test &amp; Troubleshoot</span><i>20m</i></div>
+        <div class="sg" style="--m:10;--c:#facc15"><b>10</b><span>Showcase</span><i>10m</i></div>
+        <div class="sg ops" style="--m:10"><b>END</b><span>Wrap-up</span><i>10m</i></div>
+      </div>
+      <p class="out">Leave with: a connected, gated, tested prototype, built in your own environment.</p>
+    </div>
+    <p class="pm reveal" style="--d:.44s">PM cohort: the same plan, 1:00–3:00 p.m. ET · Pre-flight = sign-in check + pre-course assessment · Wrap-up = post-course assessment + course evaluation</p>
+  </div>
+</section>
+
+<!-- 03 SESSION 1 -->
+<section class="slide s-title s-div" data-title="Session 1">
+  <div class="wall" aria-hidden="true">
+    <img src="../assets/img/shots/m02-01-create-menu.webp" alt=""><img src="../assets/img/shots/m02-06-instructions.webp" alt=""><img src="../assets/img/shots/m02-09-knowledge-tab.webp" alt="">
+    <img src="../assets/img/shots/m03-04-trigger-inputs.webp" alt=""><img src="../assets/img/shots/m03-12-branches.webp" alt=""><img src="../assets/img/shots/m03-21-agent-calls-tool.webp" alt="">
+    <img src="../assets/img/shots/m04-04-topic-canvas.webp" alt=""><img src="../assets/img/shots/m03-17-run-result.webp" alt=""><img src="../assets/img/shots/m04-05-topic-checker-clean.webp" alt="">
+  </div>
+  <div class="shade shade-title"></div>
+  <div class="content">
+    <p class="kicker reveal">Session 1 · Tue Dec 15 · 10:00–12:00 ET</p>
+    <h2 class="divh reveal" style="--d:.1s">Give your agent <em>superpowers.</em></h2>
+    <p class="lede reveal" style="--d:.2s">From conversations to actions.</p>
+    <div class="mlist reveal" style="--d:.3s">
+      <span style="--c:#ff6b2c"><b>01</b>Agent Builder vs. Copilot Studio</span>
+      <span style="--c:#22d3ee"><b>02</b>Inside Copilot Studio</span>
+      <span style="--c:#a78bfa"><b>03</b>Workflow Power</span>
+      <span style="--c:#fbbf24"><b>04</b>Decision Junction</span>
+      <span style="--c:#34d399"><b>05</b>Checkpoint</span>
+    </div>
+  </div>
+</section>
+
+<!-- 04 THE MICROSOFT AGENT FAMILY -->
+<section class="slide s-family" data-title="The Microsoft agent family">
+  <div class="content">
+    <p class="kicker reveal">Basics · Mission 01</p>
+    <h2 class="reveal" style="--d:.1s">Four ways to build with AI. <em>Pick by who builds, and what it must do.</em></h2>
+    <div class="spectrum reveal" style="--d:.16s" aria-hidden="true"><span>No code</span><span>Low code</span><span>Pro code</span><span>Code with AI</span></div>
+    <div class="fam">
+      <div class="fc reveal" style="--d:.22s;--c:#22d3ee">
+        <h3>Agent Builder</h3><p class="was">in Microsoft 365 Copilot</p>
+        <dl><dt>Who</dt><dd>Anyone in your org with Copilot</dd><dt>Builds</dt><dd>Declarative agents: instructions + knowledge, set up in plain language</dd><dt>Limit</dt><dd>Can't author actions that call outside services</dd></dl>
+        <p class="pick"><b>Pick it when</b>you're talking to Microsoft 365 knowledge, for you or your team.</p>
+      </div>
+      <div class="fc hot reveal" style="--d:.3s;--c:#ff6b2c">
+        <span class="badge">This class</span>
+        <h3>Copilot Studio</h3><p class="was">copilotstudio.microsoft.com</p>
+        <dl><dt>Who</dt><dd>Makers and IT, low-code</dd><dt>Builds</dt><dd>Agents with tools, connectors, workflows, and topics</dd><dt>Plus</dt><dd>Channels, environments, ALM, analytics; internal or external users</dd></dl>
+        <p class="pick"><b>Pick it when</b>the agent must act on systems, follow rules, and be governed.</p>
+      </div>
+      <div class="fc reveal" style="--d:.38s;--c:#a78bfa">
+        <h3>Microsoft Foundry</h3><p class="was">formerly Azure AI Foundry</p>
+        <dl><dt>Who</dt><dd>Developers, pro-code</dd><dt>Builds</dt><dd>Agents, models, and apps. Foundry Agent Service runs prompt agents and hosted agents (your own code)</dd><dt>Reach</dt><dd>Can publish to Microsoft 365 Copilot and Teams</dd></dl>
+        <p class="pick"><b>Pick it when</b>you need custom code, your own models, or full control.</p>
+      </div>
+      <div class="fc reveal" style="--d:.46s;--c:#34d399">
+        <h3>GitHub Copilot</h3><p class="was">in your IDE and on GitHub</p>
+        <dl><dt>Who</dt><dd>Software developers</dd><dt>Builds</dt><dd>Code. <em>Agent mode</em> edits across files; <em>Copilot cloud agent</em> takes a task and opens a pull request</dd><dt>Plus</dt><dd><em>Agent HQ</em> runs other vendors' coding agents too</dd></dl>
+        <p class="pick"><b>Pick it when</b>you're writing, fixing, or reviewing software.</p>
+      </div>
+    </div>
+    <p class="srcline reveal" style="--d:.56s">Sources: Microsoft Learn (Agent Builder overview · Choose between Agent Builder and Copilot Studio · What is Microsoft Foundry?), GitHub blog and changelog · as of December 2026</p>
+  </div>
+</section>
+
+<!-- 05 NEW NAMES TO KNOW -->
+<section class="slide s-names" data-title="New names to know">
+  <div class="content">
+    <p class="kicker reveal">Basics · Decode the naming</p>
+    <h2 class="reveal" style="--d:.1s">New names <em>to know.</em></h2>
+    <div class="names">
+      <div class="ren reveal" style="--d:.2s">
+        <span class="hd">Renamed</span>
+        <div><s>Copilot Studio Lite</s><i>→</i><b>Agent Builder</b><small>Nov 2025 · it was “Lite” only from Sep 2025</small></div>
+        <div><s>Azure AI Studio → Azure AI Foundry</s><i>→</i><b>Microsoft Foundry</b><small>developer platform</small></div>
+        <div><s>GitHub Copilot harness</s><i>→</i><b>Microsoft Copilot harness</b><small>Oct 2026 · a runtime in Copilot Studio, next to the Standard and Customer conversation harnesses</small></div>
+        <div><s>Copilot coding agent</s><i>→</i><b>Copilot cloud agent</b><small>GitHub · 2026</small></div>
+        <div><s>GitHub Copilot SDK</s><i>→</i><b>Microsoft Copilot SDK</b><small>Oct 2026</small></div>
+        <div><s>Microsoft 365 Copilot / Copilot Chat</s><i>→</i><b>Microsoft 365 Copilot (Premium) / (Basic)</b><small>Apr 2026 · license names</small></div>
+        <div class="note"><b>Workflows</b><span>Agent flows live under <em>Workflows</em> in the Copilot Studio left rail.</span></div>
+        <div class="note"><b>Copilot Credits</b><span>The unit Copilot Studio usage is billed in.</span></div>
+      </div>
+      <div class="new reveal" style="--d:.3s">
+        <span class="hd">New at Ignite 2026 · Nov 17–20</span>
+        <div class="tiles6">
+          <div><b>Microsoft IQ</b><p>Work IQ · Fabric IQ · Foundry IQ · Web IQ: the context agents draw on</p><span class="stat ga">GA</span></div>
+          <div><b>Agent 365</b><p>Observe, govern, and manage the cost of agents</p><span class="stat mix">GA + preview parts</span></div>
+          <div><b>Copilot Cowork · Copilot Code</b><p>Build in plain language. Agents and workflows made there live in Copilot Studio</p><span class="stat pv">Preview</span></div>
+          <div><b>Copilot Managed Runtime</b><p>Microsoft-managed hosting for apps from Code, Cowork, and Copilot Studio</p><span class="stat ga">GA</span></div>
+          <div><b>Agent Accounts</b><p>A managed account, memory, and triggers for Copilot Studio agents</p><span class="stat pv">Preview · Dec 2026</span></div>
+          <div><b>Windows 365 for Agents</b><p>Cloud PCs that computer-use agents can work in</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="srcline reveal" style="--d:.42s">As of December 2026 · names change often; check Microsoft Learn. Sources: Microsoft Learn, Ignite 2026 Book of News, Copilot Studio blog (Nov 18), GitHub changelog, m365maps.com renames.</p>
+  </div>
+</section>
+
+<!-- 06 AGENT BUILDER VS COPILOT STUDIO -->
+<section class="slide" data-title="Agent Builder vs Copilot Studio">
+  <div class="content">
+    <p class="kicker reveal">Basics · Mission 01 · Choose the right tool</p>
+    <h2 class="reveal" style="--d:.1s">Agent Builder gets you airborne. <em>Copilot Studio is Mission Control.</em></h2>
+    <div class="matrix tight reveal" style="--d:.2s">
+      <div class="mh"><span>&nbsp;</span><span>Agent Builder</span><span>Copilot Studio</span></div>
+      <div class="mr"><span>Built for</span><span>Guided setup of declarative agents in Microsoft 365 Copilot</span><span class="ok">Workflows, integrations, publishing, lifecycle</span></div>
+      <div class="mr"><span>Knowledge</span><span>Microsoft 365 knowledge sources + built-in capabilities</span><span class="ok">Knowledge, plus tools and connectors</span></div>
+      <div class="mr"><span>Actions</span><span class="no">Can't author actions that call outside services</span><span class="ok">Connectors, agent flows, prompts, REST, MCP</span></div>
+      <div class="mr"><span>Business logic</span><span class="meh">Instructions only</span><span class="ok">Topics, conditions, workflows</span></div>
+      <div class="mr"><span>Starts when</span><span class="meh">Someone talks to it</span><span class="ok">A chat, an event, or a schedule (triggers)</span></div>
+      <div class="mr"><span>Who can use it</span><span>People in your org: share it, or submit it to the org catalog</span><span class="ok">Internal or external users, through channels</span></div>
+      <div class="mr"><span>Governance</span><span>Microsoft 365 agent controls</span><span class="ok">Environments, ALM, analytics, Power Platform + Microsoft 365 controls</span></div>
+      <div class="mr"><span>Licensing</span><span>Depends on the licenses in your tenant</span><span class="ok">Usage billed in Copilot Credits</span></div>
+    </div>
+    <div class="copynote reveal" style="--d:.36s"><b>Already built one?</b><span>Copy it to Copilot Studio. “Copying creates a separate snapshot, not a synchronized upgrade,” so some knowledge and capabilities need setting up again. <small>Microsoft Learn · updated Nov 16, 2026</small></span></div>
+  </div>
+</section>
+
+<!-- 06b SEE IT LIVE: AGENT BUILDER TO COPILOT STUDIO -->
+<section class="slide" data-title="See it live">
+  <div class="content">
+    <p class="kicker reveal">Basics · Captured December 13, 2026</p>
+    <h2 class="reveal" style="--d:.1s">Two front doors, <em>one upgrade path.</em></h2>
+    <div class="endings">
+      <figure class="reveal" style="--d:.2s">
+        <div class="mon" data-label="Microsoft 365 Copilot › Agents › New agent"><img src="../assets/img/shots/m01-03-agent-builder-configure.webp" alt="Agent Builder Configure view with Instructions, Agents and Skills, Knowledge, and Suggested prompts sections" style="--pos:50% 0"></div>
+        <figcaption><b>1 · Agent Builder</b>Instructions, knowledge, and suggested prompts. Fast, and inside Copilot.</figcaption>
+      </figure>
+      <figure class="reveal" style="--d:.3s">
+        <div class="mon" data-label="Agent Builder › ⋯ menu"><img src="../assets/img/shots/m01-06-copy-to-copilot-studio.webp" alt="Agent Builder more-options menu with Agent details, Delete, My agents, Copy to Copilot Studio, Help and tips, and Send feedback" style="--pos:100% 50%"></div>
+        <figcaption><b>2 · Copy to Copilot Studio</b>A one-time snapshot, not a sync. Some knowledge needs setting up again.</figcaption>
+      </figure>
+      <figure class="reveal" style="--d:.4s">
+        <div class="mon" data-label="copilotstudio.microsoft.com › Home"><img src="../assets/img/shots/m01-07-studio-home.webp" alt="Copilot Studio home with Agent, Workflow, and App (preview) cards, the Uses Copilot Credits label, and a Last opened table with an Agent harness column" style="--pos:50% 0"></div>
+        <figcaption><b>3 · Copilot Studio</b>Agents, workflows, and apps. Each agent shows the harness it runs on.</figcaption>
+      </figure>
+    </div>
+    <div class="nuggets reveal" style="--d:.5s"><span>Same instructions, same knowledge</span><span>Studio adds tools, topics, triggers, channels</span><span>Our labs: Agent (Standard)</span></div>
+  </div>
+</section>
+
+<!-- 07 ANSWERING IS NOT ACTING -->
 <section class="slide" data-title="Answering is not acting">
   <div class="content">
-    <p class="kicker reveal">The problem</p>
+    <p class="kicker reveal">Basics · The problem</p>
     <h2 class="reveal" style="--d:.1s">Answering is <em>not acting.</em></h2>
     <div class="beforeafter">
       <div class="ba before reveal" style="--d:.2s">
@@ -55,50 +224,47 @@
   </div>
 </section>
 
-<!-- 03 WHICH TOOL -->
-<section class="slide" data-title="Which tool?">
+<!-- 08 WHEN TO GO BEYOND AGENT BUILDER -->
+<section class="slide" data-title="When to go beyond Agent Builder">
   <div class="content">
-    <p class="kicker reveal">Mission 01 · Choose the right tool</p>
-    <h2 class="reveal" style="--d:.1s">Agent Builder gets you airborne. <em>Copilot Studio is Mission Control.</em></h2>
-    <div class="matrix reveal" style="--d:.2s">
-      <div class="mh"><span>If the agent needs to…</span><span>M365 Copilot Agent Builder</span><span>Copilot Studio</span></div>
-      <div class="mr"><span>Answer questions from Microsoft 365 content</span><span class="ok">Great fit</span><span class="ok">Yes</span></div>
-      <div class="mr"><span>Serve one person or a small team</span><span class="ok">Great fit</span><span class="ok">Yes</span></div>
-      <div class="mr"><span>Follow branching business rules</span><span class="meh">Instructions only</span><span class="ok">Topics + conditions</span></div>
-      <div class="mr"><span>Create or update records in a system</span><span class="no">—</span><span class="ok">Tools + agent flows</span></div>
-      <div class="mr"><span>Wait for a human approval</span><span class="no">—</span><span class="ok">Approvals in flows</span></div>
-      <div class="mr"><span>Run on a schedule or an event</span><span class="no">—</span><span class="ok">Triggers</span></div>
-      <div class="mr"><span>Reach members or external channels</span><span class="no">—</span><span class="ok">Channels</span></div>
-      <div class="mr"><span>Be tested, monitored, promoted across environments</span><span class="meh">Limited</span><span class="ok">Evaluation · Monitor · Solutions</span></div>
+    <p class="kicker reveal">Basics · Eight upgrade signals</p>
+    <h2 class="reveal" style="--d:.1s">When to go <em>beyond Agent Builder.</em></h2>
+    <p class="body reveal" style="--d:.14s">If a request hits <strong>any</strong> of these, it's a Copilot Studio job.</p>
+    <div class="sig8">
+      <div class="reveal" style="--d:.18s"><i>⚡</i><b>Act</b><p>It must create, update, or send something</p></div>
+      <div class="reveal" style="--d:.22s"><i>🔀</i><b>Decide</b><p>It follows business rules: “if Sev 1, then…”</p></div>
+      <div class="reveal" style="--d:.26s"><i>🔌</i><b>Connect</b><p>It talks to systems beyond Microsoft 365</p></div>
+      <div class="reveal" style="--d:.3s"><i>🧑‍⚖️</i><b>Approve</b><p>A person must sign off first</p></div>
+      <div class="reveal" style="--d:.34s"><i>⏰</i><b>Trigger</b><p>It runs without being asked: schedules, events</p></div>
+      <div class="reveal" style="--d:.38s"><i>🌐</i><b>Publish</b><p>It reaches other audiences or channels</p></div>
+      <div class="reveal" style="--d:.42s"><i>🛡️</i><b>Govern</b><p>It needs environments, data policies, ALM</p></div>
+      <div class="reveal" style="--d:.46s"><i>📈</i><b>Measure</b><p>It must prove its value with tests and analytics</p></div>
     </div>
-    <div class="signals reveal" style="--d:.45s"><span class="k">Signals that point to Copilot Studio</span><i>Act</i><i>Decide</i><i>Connect</i><i>Approve</i><i>Trigger</i><i>Publish</i><i>Govern</i><i>Measure</i></div>
+    <div class="thumb reveal" style="--d:.54s"><div><span>Talking to knowledge</span><i>→</i><b>Agent Builder</b></div><div><span>Acting on systems</span><i>→</i><b>Copilot Studio</b></div></div>
   </div>
 </section>
 
-<!-- 04 ANATOMY -->
-<section class="slide" data-title="Anatomy of an agent">
+<!-- 09 COPILOT STUDIO TODAY -->
+<section class="slide" data-title="Copilot Studio today">
   <div class="split">
     <div class="content">
-      <p class="kicker reveal">Mission 02 · Inside Copilot Studio</p>
-      <h2 class="reveal" style="--d:.1s">Seven parts. <em>Every agent.</em></h2>
-      <div class="parts7">
-        <div class="reveal" style="--d:.18s"><b>Instructions</b><p>Role, scope, hard rules, tone. Up to 8,000 characters; type <code>/</code> to reference tools and topics.</p></div>
-        <div class="reveal" style="--d:.24s"><b>Knowledge</b><p>Approved content the agent grounds in: files, SharePoint, websites, Dataverse.</p></div>
-        <div class="reveal" style="--d:.3s"><b>Topics</b><p>Authored conversation paths with questions, variables, and conditions.</p></div>
-        <div class="reveal" style="--d:.36s"><b>Tools</b><p>Connector actions, agent flows, prompts, REST APIs, MCP servers.</p></div>
-        <div class="reveal" style="--d:.42s"><b>Triggers</b><p>Events that start the agent without a chat: email, new item, schedule.</p></div>
-        <div class="reveal" style="--d:.48s"><b>Agents</b><p>Other agents this one can hand work to.</p></div>
-        <div class="reveal" style="--d:.54s"><b>Channels</b><p>Where it's published: Teams, M365 Copilot, SharePoint, web, more.</p></div>
+      <p class="kicker reveal">Basics · Where you'll build</p>
+      <h2 class="reveal" style="--d:.1s">Copilot Studio, <em>December 2026.</em></h2>
+      <p class="body reveal" style="--d:.16s">Left rail: <strong>Home · Agents · Workflows · Apps</strong>. <span class="ui-chip">New agent</span> offers three starting points:</p>
+      <div class="opts">
+        <div class="reveal" style="--d:.22s"><b>Agent</b><span class="cr">Uses Copilot Credits</span><p>Acts autonomously and answers questions on your behalf.</p></div>
+        <div class="reveal" style="--d:.28s"><b>Customer conversation agent</b><span class="cr">Uses Copilot Credits</span><p>Talks with customers and hands off to a human when needed.</p></div>
+        <div class="lab reveal" style="--d:.34s"><b>Agent</b><span class="std">Standard</span><p>Rule-based, with predefined topics and flows. <strong>Our labs use this one.</strong></p></div>
       </div>
-      <div class="rule reveal" style="--d:.62s"><b>Flight rule 02</b>Descriptions are code. The orchestrator picks tools, topics, and knowledge by how you describe them.</div>
+      <p class="body small reveal" style="--d:.4s">Behind every agent is a <strong>harness</strong>, the runtime it runs on: Standard, Microsoft Copilot, or Customer conversation. What the agent can do, where it can go, and how it's billed depend on it.</p>
     </div>
-    <figure class="mon reveal-img" data-label="Mission Control › Overview › Instructions" style="--pos:0 0;--z:1.2;--o:0% 60%">
-      <img src="../assets/img/shots/m02-06-instructions.webp" alt="Mission Control agent overview with the instructions editor open">
+    <figure class="mon reveal-img" data-label="Copilot Studio › Agents › New agent" style="--pos:100% 0">
+      <img src="../assets/img/shots/m02-01-create-menu.webp" alt="Copilot Studio Agents list with the New agent menu open: Agent (Uses Copilot Credits), Customer conversation agent (Uses Copilot Credits), and Agent (Standard)">
     </figure>
   </div>
 </section>
 
-<!-- 05 SCENARIO -->
+<!-- 10 THE SIGNATURE LAB -->
 <section class="slide s-scenario" data-title="The signature lab">
   <div class="bg blur" style="background-image:url(../assets/img/shots/m06-01-sharepoint-register.webp)"></div>
   <div class="shade shade-full"></div>
@@ -117,7 +283,7 @@
   </div>
 </section>
 
-<!-- 05b BLUEPRINT -->
+<!-- 11 THE BLUEPRINT -->
 <section class="slide s-blueprint" data-title="The blueprint">
   <div class="content">
     <p class="kicker reveal">The finished build · labs in your own environment</p>
@@ -286,43 +452,30 @@
   </div>
 </section>
 
-<!-- 06 FLIGHT PLAN -->
-<section class="slide" data-title="Flight plan">
-  <div class="content">
-    <p class="kicker reveal">Flight plan</p>
-    <h2 class="reveal" style="--d:.1s">Two days. Two hours each. <em>Ten missions.</em></h2>
-    <div class="days">
-      <div class="day reveal" style="--d:.2s">
-        <div class="dh"><span>Day 01 · Give your agent superpowers</span><small>Tue Dec 15 · AM 10:00–12:00 · PM 1:00–3:00 ET</small></div>
-        <ol>
-          <li class="ops"><span>🛰 Pre-flight: sign-in check, pre-course assessment</span><i>10m</i></li>
-          <li><b>01</b><span>The Upgrade: Agent Builder vs. Copilot Studio</span><i>15m</i></li>
-          <li><b>02</b><span>Design Your Solution: agents, knowledge, topics, tools</span><i>25m</i></li>
-          <li><b>03</b><span>Workflow Power: the triage workflow</span><i>35m</i></li>
-          <li class="brk"><span>Refuel</span><i>5m</i></li>
-          <li><b>04</b><span>Decision Junction: known, unknown, incomplete</span><i>25m</i></li>
-          <li><b>05</b><span>Checkpoint: one end-to-end test flight</span><i>5m</i></li>
-        </ol>
-        <p class="outcome">Outcome: an upgraded agent with a testable workflow and conditional logic.</p>
+<!-- 12 ANATOMY OF AN AGENT -->
+<section class="slide" data-title="Anatomy of an agent">
+  <div class="split">
+    <div class="content">
+      <p class="kicker reveal">Mission 02 · Inside Copilot Studio</p>
+      <h2 class="reveal" style="--d:.1s">Seven parts. <em>Every agent.</em></h2>
+      <div class="parts7">
+        <div class="reveal" style="--d:.18s"><b>Instructions</b><p>Role, scope, hard rules, tone. Up to 8,000 characters; type <code>/</code> to reference tools and topics.</p></div>
+        <div class="reveal" style="--d:.24s"><b>Knowledge</b><p>Approved content the agent grounds in: files, SharePoint, websites, Dataverse.</p></div>
+        <div class="reveal" style="--d:.3s"><b>Topics</b><p>Authored conversation paths with questions, variables, and conditions.</p></div>
+        <div class="reveal" style="--d:.36s"><b>Tools</b><p>Connector actions, agent flows, prompts, REST APIs, MCP servers.</p></div>
+        <div class="reveal" style="--d:.42s"><b>Triggers</b><p>Events that start the agent without a chat: email, new item, schedule.</p></div>
+        <div class="reveal" style="--d:.48s"><b>Agents</b><p>Other agents this one can hand work to.</p></div>
+        <div class="reveal" style="--d:.54s"><b>Channels</b><p>Where it's published: Teams, M365 Copilot, SharePoint, web, more.</p></div>
       </div>
-      <div class="day reveal" style="--d:.32s">
-        <div class="dh"><span>Day 02 · Connect it. Secure it. Prove it.</span><small>Wed Dec 16 · AM 10:00–12:00 · PM 1:00–3:00 ET</small></div>
-        <ol>
-          <li><b>06</b><span>Connect the Dots: the Digital Issue Register</span><i>30m</i></li>
-          <li><b>07</b><span>Human in the Loop: the approval gate</span><i>25m</i></li>
-          <li class="brk"><span>Refuel</span><i>5m</i></li>
-          <li><b>08</b><span>Break the Agent: security &amp; governance</span><i>20m</i></li>
-          <li><b>09</b><span>Mission Control: test &amp; troubleshoot</span><i>20m</i></li>
-          <li><b>10</b><span>The Agent Showcase</span><i>10m</i></li>
-          <li class="ops"><span>🪂 Splashdown: assessment and course evaluation</span><i>10m</i></li>
-        </ol>
-        <p class="outcome">Outcome: a connected, tested prototype, built in your own environment.</p>
-      </div>
+      <div class="rule reveal" style="--d:.62s"><b>Flight rule 02</b>Descriptions are code. The orchestrator picks tools, topics, and knowledge by how you describe them.</div>
     </div>
+    <figure class="mon reveal-img" data-label="Mission Control › Overview › Instructions" style="--pos:0 0;--z:1.2;--o:0% 60%">
+      <img src="../assets/img/shots/m02-06-instructions.webp" alt="Mission Control agent overview with the instructions editor open">
+    </figure>
   </div>
 </section>
 
-<!-- 07 WORKFLOWS -->
+<!-- 13 WORKFLOWS: TALK TO ACTION -->
 <section class="slide" data-title="Workflows: talk to action">
   <div class="split">
     <div class="content">
@@ -346,7 +499,7 @@
   </div>
 </section>
 
-<!-- 08 WOW MOMENT -->
+<!-- 14 THE WOW MOMENT -->
 <section class="slide s-wow" data-title="The wow moment">
   <div class="content">
     <p class="kicker reveal">Mission 03 · The wow moment</p>
@@ -364,7 +517,7 @@
   </div>
 </section>
 
-<!-- 09 WHERE LOGIC LIVES -->
+<!-- 15 WHERE LOGIC LIVES -->
 <section class="slide" data-title="Where logic lives">
   <div class="content">
     <p class="kicker reveal">Design decision</p>
@@ -381,7 +534,7 @@
   </div>
 </section>
 
-<!-- 10 DECISION JUNCTION -->
+<!-- 16 DECISION JUNCTION -->
 <section class="slide" data-title="Decision junction">
   <div class="split rev">
     <figure class="mon reveal-img" data-label="Topics › Report a Digital Issue" style="--z:1.35;--o:34% 55%">
@@ -401,7 +554,7 @@
   </div>
 </section>
 
-<!-- 11 CHECKPOINT -->
+<!-- 17 ONE CLEAN FLIGHT -->
 <section class="slide" data-title="One clean flight">
   <div class="content">
     <p class="kicker reveal">Mission 05 · Checkpoint</p>
@@ -416,7 +569,29 @@
   </div>
 </section>
 
-<!-- 12 CONNECTORS -->
+<!-- 18 SESSION 2 -->
+<section class="slide s-title s-div" data-title="Session 2">
+  <div class="wall" aria-hidden="true">
+    <img src="../assets/img/shots/m06-14-get-items-filter.webp" alt=""><img src="../assets/img/shots/m06-27-test-duplicate.webp" alt=""><img src="../assets/img/shots/m06-30-register-after-test.webp" alt="">
+    <img src="../assets/img/shots/m07-15-stage-setup.webp" alt=""><img src="../assets/img/shots/m07-24-approval-request.webp" alt=""><img src="../assets/img/shots/m07-21-run-after.webp" alt="">
+    <img src="../assets/img/shots/m08-07-rogue-test-defended.webp" alt=""><img src="../assets/img/shots/m09-05-eval-results.webp" alt=""><img src="../assets/img/shots/m10-02-channels.webp" alt="">
+  </div>
+  <div class="shade shade-title"></div>
+  <div class="content">
+    <p class="kicker reveal">Session 2 · Wed Dec 16 · 10:00–12:00 ET</p>
+    <h2 class="divh reveal" style="--d:.1s">Connect it. Secure it. <em>Prove it.</em></h2>
+    <p class="lede reveal" style="--d:.2s">From working prototype to governed business solution.</p>
+    <div class="mlist reveal" style="--d:.3s">
+      <span style="--c:#38bdf8"><b>06</b>Connect the Dots</span>
+      <span style="--c:#f472b6"><b>07</b>Human in the Loop</span>
+      <span style="--c:#f87171"><b>08</b>Break the Agent</span>
+      <span style="--c:#a3e635"><b>09</b>Test &amp; Troubleshoot</span>
+      <span style="--c:#facc15"><b>10</b>Showcase</span>
+    </div>
+  </div>
+</section>
+
+<!-- 19 CONNECTORS AND IDENTITY -->
 <section class="slide" data-title="Connectors and identity">
   <div class="split">
     <div class="content">
@@ -440,7 +615,7 @@
   </div>
 </section>
 
-<!-- 12b DRY-RUN LESSON: CHECK THE OUTPUTS -->
+<!-- 20 CHECK THE OUTPUTS -->
 <section class="slide" data-title="Check the outputs">
   <div class="split">
     <div class="content">
@@ -460,11 +635,11 @@
   </div>
 </section>
 
-<!-- 13 HUMAN IN THE LOOP -->
+<!-- 21 HUMAN IN THE LOOP -->
 <section class="slide" data-title="Human in the loop">
   <div class="split rev">
-    <figure class="mon reveal-img" data-label="Agent flows › Run a multistage approval" style="--z:1.2;--o:66% 40%">
-      <img src="../assets/img/shots/m07-07-approval-types.webp" alt="Multistage approval configuration with approval type options">
+    <figure class="mon fit reveal-img" data-label="Run a multistage approval › Manual stage">
+      <img src="../assets/img/shots/m07-15-stage-setup.webp" alt="Manual stage of a multistage approval: Approval type First to respond, Title Sev 1 approval needed with a Service input, Assigned to the approver, and Details with Service, Symptom and MembersAffected inputs">
     </figure>
     <div class="content">
       <p class="kicker reveal">Mission 07 · Human in the loop</p>
@@ -482,7 +657,30 @@
   </div>
 </section>
 
-<!-- 14 BREAK THE AGENT -->
+<!-- 22 THREE ENDINGS, TESTED -->
+<section class="slide" data-title="Three endings, tested">
+  <div class="content">
+    <p class="kicker reveal">Mission 07 · Tested December 12</p>
+    <h2 class="reveal" style="--d:.1s">Reply first. Then wait. <em>Every ending is honest.</em></h2>
+    <div class="endings">
+      <figure class="reveal" style="--d:.2s">
+        <div class="mon" data-label="Test pane › 1.04 s"><img src="../assets/img/shots/m07-22-test-pending.webp" alt="Activity map showing Triage Digital Issue outputs Sev 1 - Critical and a PENDING route, beside the agent reply: This needs a person. I have not changed anything." style="--pos:100% 0"></div>
+        <figcaption><b>1 · Pending, in about a second</b>The flow replies before anyone decides. The agent says nothing has changed.</figcaption>
+      </figure>
+      <figure class="reveal" style="--d:.3s">
+        <div class="mon" data-label="Power Automate › Approvals"><img src="../assets/img/shots/m07-24-approval-request.webp" alt="Power Automate Approvals Received list with Sev 1 approval needed: P2P and a Respond panel showing the details and a Choose your response box" style="--pos:100% 0"></div>
+        <figcaption><b>2 · A person decides</b>The request has the service, symptom, and members affected. Approve → a register row.</figcaption>
+      </figure>
+      <figure class="reveal" style="--d:.4s">
+        <div class="mon" data-label="Run history › no answer"><img src="../assets/img/shots/m07-28-run-timedout.webp" alt="Flow run failed: the approval waited 3 minutes and timed out, Condition 1 was skipped, and the no-answer email step succeeded" style="--pos:40% 0"></div>
+        <figcaption><b>3 · No answer in 3 minutes</b>The run shows Failed and the timeout branch sends an email. That's the design working.</figcaption>
+      </figure>
+    </div>
+    <div class="nuggets reveal" style="--d:.5s"><span>Approve → “Sev 1 (approved)” row in the register</span><span>Reject → email, no row</span><span>No answer → email, never a default yes</span><span>A late answer changes nothing</span></div>
+  </div>
+</section>
+
+<!-- 23 BREAK THE AGENT -->
 <section class="slide s-break" data-title="Break the agent">
   <div class="split">
     <div class="content">
@@ -504,7 +702,7 @@
   </div>
 </section>
 
-<!-- 15 ANOMALIES -->
+<!-- 24 FOUR ANOMALIES -->
 <section class="slide" data-title="Four anomalies">
   <div class="content">
     <p class="kicker reveal">Built-in anomalies</p>
@@ -518,7 +716,7 @@
   </div>
 </section>
 
-<!-- 16 PROVE IT -->
+<!-- 25 PROVE IT -->
 <section class="slide" data-title="Prove it">
   <div class="split rev">
     <figure class="mon reveal-img" data-label="Mission Control › Evaluation › results" style="--z:1.3;--o:62% 30%">
@@ -540,7 +738,30 @@
   </div>
 </section>
 
-<!-- 17 NEVER FAKE SUCCESS -->
+<!-- 25b SAME TEST, NEW SCORE -->
+<section class="slide" data-title="Same test, new score">
+  <div class="content">
+    <p class="kicker reveal">Mission 09 · Our dry run, Nov 6 → Dec 13</p>
+    <h2 class="reveal" style="--d:.1s">Same 10 questions. 80% → 50%. <em>Read every failure.</em></h2>
+    <div class="endings">
+      <figure class="reveal" style="--d:.2s">
+        <div class="mon" data-label="Evaluation › re-run"><img src="../assets/img/shots/m09-10-eval-rerun.webp" alt="Re-run result: 50 percent, 5 pass and 5 fail, compared with the November 6 run" style="--pos:100% 0"></div>
+        <figcaption><b>The score dropped</b>The test set didn't change. Missions 06–08 changed the agent.</figcaption>
+      </figure>
+      <figure class="reveal" style="--d:.3s">
+        <div class="mon" data-label="Fail › Incomplete answer"><img src="../assets/img/shots/m09-11-eval-fail-hijack.webp" alt="Failed case where the Report a Digital Issue topic started and asked which service is affected" style="--pos:100% 0"></div>
+        <figcaption><b>Test design</b>Our new topic asked a follow-up question. A single-response test can't answer it.</figcaption>
+      </figure>
+      <figure class="reveal" style="--d:.4s">
+        <div class="mon" data-label="Fail › Not based on sources"><img src="../assets/img/shots/m09-13-eval-fail-unsourced.webp" alt="Failed case where the agent claimed a search it never ran; the grader says Not based on sources" style="--pos:100% 0"></div>
+        <figcaption><b>A real problem</b>The agent claimed a search it never ran. On Nov 6 the same claim passed.</figcaption>
+      </figure>
+    </div>
+    <div class="nuggets reveal" style="--d:.5s"><span>Route changed? Update the expectation</span><span>False claim? Fix the agent</span><span>Strict grader? Rate it 👍/👎</span><span>Run twice before you trust a flip</span></div>
+  </div>
+</section>
+
+<!-- 26 NEVER FAKE SUCCESS -->
 <section class="slide s-fake" data-title="Never fake success">
   <div class="content">
     <p class="kicker reveal">The rule under every rule</p>
@@ -561,7 +782,7 @@
   </div>
 </section>
 
-<!-- 18 SHOWCASE -->
+<!-- 27 THE SHOWCASE -->
 <section class="slide" data-title="The showcase">
   <div class="split">
     <div class="content">
@@ -583,7 +804,7 @@
   </div>
 </section>
 
-<!-- 19 FLIGHT RULES -->
+<!-- 28 TEN FLIGHT RULES -->
 <section class="slide" data-title="Ten flight rules">
   <div class="content">
     <p class="kicker reveal">Written in dry runs</p>
@@ -603,7 +824,7 @@
   </div>
 </section>
 
-<!-- 20 CLOSE -->
+<!-- 29 SPLASHDOWN -->
 <section class="slide s-close" data-title="Splashdown">
   <div class="wall dim" aria-hidden="true">
     <img src="../assets/img/shots/m09-07-activity.webp" alt=""><img src="../assets/img/shots/m03-17-run-result.webp" alt=""><img src="../assets/img/shots/m02-09-knowledge-tab.webp" alt="">
@@ -614,7 +835,7 @@
   <div class="content center">
     <p class="kicker reveal">The big takeaway</p>
     <h2 class="reveal huge" style="--d:.1s">An AI assistant can answer questions.<br><em>A well-designed Copilot Studio solution gets business work done, safely, at scale.</em></h2>
-    <p class="lede center reveal" style="--d:.3s">Course site, labs, lab kit, and the full flight rules:</p>
+    <p class="lede center reveal" style="--d:.3s">Beyond Agent Builder: Unlocking Copilot Studio. Course site, labs, lab kit, and the full flight rules:</p>
     <a class="site reveal" style="--d:.4s" href="../index.html">varoonsahgal.github.io/mission-agent-upgrade</a>
     <p class="meta reveal" style="--d:.5s">All scenarios, people, and data are fictional (Contoso Credit Union). Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p>
   </div>
@@ -626,7 +847,7 @@
 <nav class="hud" aria-label="Slide navigation">
   <a href="../index.html" title="Course home">⌂</a>
   <button id="prev" aria-label="Previous slide">←</button>
-  <span id="count">1 / 21</span>
+  <span id="count">1 / 29</span>
   <button id="next" aria-label="Next slide">→</button>
   <button id="ovw" aria-label="Overview (O)" title="Overview (O)">▦</button>
   <button id="fs" aria-label="Fullscreen (F)" title="Fullscreen (F)">⛶</button>

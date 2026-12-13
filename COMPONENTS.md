@@ -1,4 +1,4 @@
-# Lab-step components — Mission: Agent Upgrade
+# Lab-step components — Beyond Agent Builder: Unlocking Copilot Studio
 
 All components are styled in `assets/css/style.css`, and their behavior is in `assets/js/main.js` (no build step). On mission pages, paths are relative to `missions/`, so images use `../assets/img/shots/NAME.png`.
 
@@ -116,3 +116,10 @@ Short, in-universe, one per mission. Facilitators read it aloud. Senders are fic
 - **Lab timer**: the `.lab-head .timer` reads its starting value from the markup (e.g. `25:00`). Click to start or pause, double-click (or press R) to reset. Turns amber in the last 20%, red at zero.
 - **Sidebar mission grid**: ten mini patches under the Mission log in the TOC; the current mission is ringed, completed ones glow green.
 - **Scroll reveal**: `.tx`, `.frule`, `.analogy`, `.diagram`, `.flow`, `.tiles`, `.challenge`, `.lab`, `.debrief`, `.observer` and `.pn` fade in as they enter the viewport (disabled under prefers-reduced-motion).
+
+## Time plan (2 × 2-hour sessions)
+
+- `<span class="step-min">3 min</span>` inside a step's `<h4>`: the core minutes for that step. Core minutes in a lab add up to its timer.
+- `<span class="step-min stretch">Stretch</span>`: optional, for fast finishers.
+- `<span class="step-min demo">Instructor demo</span>`: the instructor shows it; learners watch.
+- `<div class="pace"><b>Time plan</b><span>…</span><span class="cut">…</span></div>` sits right above `LAB-STEPS:BEGIN`; the `.cut` text is prefixed with "If you fall behind:".

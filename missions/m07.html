@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mission 07: Human in the Loop: Smart Automation · Mission: Agent Upgrade</title>
+<title>Mission 07: Human in the Loop: Smart Automation · Beyond Agent Builder: Unlocking Copilot Studio</title>
 <meta name="description" content="Add approvals, escalation paths, and failure handling so a sensitive action never runs without authorization.">
-<meta property="og:title" content="Mission 07: Human in the Loop: Smart Automation · Mission: Agent Upgrade">
+<meta property="og:title" content="Mission 07: Human in the Loop: Smart Automation · Beyond Agent Builder: Unlocking Copilot Studio">
 <meta property="og:description" content="Add approvals, escalation paths, and failure handling so a sensitive action never runs without authorization.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#04061a">
@@ -17,8 +17,8 @@
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="stars" aria-hidden="true"></canvas>
 <header class="topbar"><div class="wrap">
-<a class="brand" href="../index.html" aria-label="Mission: Agent Upgrade home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b2c"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="none" stroke="url(#bl)" stroke-width="2"/><ellipse cx="20" cy="20" rx="18" ry="6.5" fill="none" stroke="#22d3ee" stroke-opacity=".6" stroke-width="1.2" transform="rotate(-28 20 20)"/><path d="M20 9c3 2 4.6 5.4 4.6 8.8l-1.6 3.4h-6l-1.6-3.4C15.4 14.4 17 11 20 9z" fill="#fff"/><path d="M17.6 22.6 16 26.5l2.6-1M22.4 22.6 24 26.5l-2.6-1" stroke="#ff6b2c" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="16.4" r="1.6" fill="#8b5cf6"/></svg>
-<span>MISSION: AGENT UPGRADE<small>Copilot Studio · Contoso Digital</small></span></a>
+<a class="brand" href="../index.html" aria-label="Beyond Agent Builder: Unlocking Copilot Studio home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b2c"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="none" stroke="url(#bl)" stroke-width="2"/><ellipse cx="20" cy="20" rx="18" ry="6.5" fill="none" stroke="#22d3ee" stroke-opacity=".6" stroke-width="1.2" transform="rotate(-28 20 20)"/><path d="M20 9c3 2 4.6 5.4 4.6 8.8l-1.6 3.4h-6l-1.6-3.4C15.4 14.4 17 11 20 9z" fill="#fff"/><path d="M17.6 22.6 16 26.5l2.6-1M22.4 22.6 24 26.5l-2.6-1" stroke="#ff6b2c" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="16.4" r="1.6" fill="#8b5cf6"/></svg>
+<span>BEYOND AGENT BUILDER<small>Unlocking Copilot Studio</small></span></a>
 <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="nav" id="nav"><a href="../index.html#flight-plan">Flight Plan</a><a href="../index.html#missions" aria-current=page>Missions</a><a href="../resources.html">Resources</a><a href="../facilitator.html">Facilitator</a><a href="../slides/">Slides</a><a class="cta" href="../missions/m01.html">Launch Mission 01 →</a></nav>
 <div class="telemetry" aria-hidden="true"><span class="dot"></span><span>SYS NOMINAL</span><span>·</span><span id="met">--:--:-- ET</span></div>
@@ -27,7 +27,7 @@
 <section class="mhero"><div class="wrap">
 <div class="patch" data-patch="7" aria-hidden="true"></div>
 <div>
-<div class="crumbs"><a href="../index.html">Mission: Agent Upgrade</a><span>/</span><a href="../index.html#flight-plan">Day 2 · Connect It. Secure It. Prove It.</a><span>/</span><span>Mission 07</span></div>
+<div class="crumbs"><a href="../index.html">Beyond Agent Builder</a><span>/</span><a href="../index.html#flight-plan">Day 2 · Connect It. Secure It. Prove It.</a><span>/</span><span>Mission 07</span></div>
 <h1><span class="mnum">MISSION 07 · CHALLENGE</span>Human in the Loop: Smart Automation</h1>
 <div class="facts"><span class="fact"><b>Day</b>2 of 2</span><span class="fact"><b>Duration</b>25 min</span><span class="fact"><b>AM slot</b>10:30–10:55 ET</span><span class="fact"><b>Format</b>Challenge</span></div>
 <div class="objective-box"><b>MISSION OBJECTIVE</b>Add approvals, escalation paths, and failure handling so a sensitive action never runs without authorization.</div>
@@ -182,10 +182,11 @@
       </div>
     </div>
     <div class="callout intel"><strong>Pace yourself</strong> Roughly 4 minutes for steps 01–02, 6 for steps 03–05, 5 for steps 06–08, and 3 for step 09 (plus a 3-minute wait that you can overlap with the other tests). If you fall behind, finish the build, watch the instructor's tests, and run your own after class.</div>
+    <div class="pace"><b>Time plan</b><span>Demo 7 min · lab 18 min · step 1 is shown by the instructor</span><span class="cut">in step 9, send the no-answer test first so its 3 minutes run while you test Approve and Reject. If you're still behind, watch the instructor's Reject run and do yours after class.</span></div>
     <!-- LAB-STEPS:m07:BEGIN -->
     <ol class="steps">
       <li class="step">
-        <h4>See the gap</h4>
+        <h4>See the gap <span class="step-min demo">Instructor demo</span></h4>
         <p>Before you build anything, open Mission Control's test pane, select <span class="ui">New test session</span>, and send:</p>
         <div class="prompt">Several members say QuickPay debited them twice for the same transfer this morning. Error P2P-504 on iOS and Android. Please triage this.</div>
         <p>Then read the activity map on the left of the test pane, top to bottom:</p>
@@ -201,7 +202,7 @@
         <div class="callout intel"><strong>Your run may take a different path</strong> The orchestrator chooses its next move each time. In a November dry run it skipped the triage tool and went straight to Escalate. Whichever path yours takes, the gap is the same: nobody is asked and nothing is recorded.</div>
       </li>
       <li class="step">
-        <h4>Make the Escalate topic useful</h4>
+        <h4>Make the Escalate topic useful <span class="step-min">2 min</span></h4>
         <p>In Mission Control, open <span class="ui">Topics</span> → <span class="ui">System</span> → <span class="ui">Escalate</span>. Its trigger is <em>On Talk to Representative</em>: it runs when someone asks for a person, or when the agent decides that a person is needed. Select the message node, delete the placeholder text, and paste this:</p>
         <pre class="copy" data-lang="Escalate topic · message"><code>This needs a person. I have not changed anything.
 
@@ -216,7 +217,7 @@ I will not take further action on this issue until a person decides.</code></pre
         <div class="callout tip"><strong>Why fix this before building the gate?</strong> The Escalate topic is often the last thing the employee sees. In our three tests, the agent used it twice. If it gets the last word, make it a useful one: who to contact, how, and what to tell them.</div>
       </li>
       <li class="step">
-        <h4>Answer “pending” straight away</h4>
+        <h4>Answer “pending” straight away <span class="step-min">2 min</span></h4>
         <p>Open <strong>Triage Digital Issue</strong> in the agent flow designer (in Mission Control, open <span class="ui">Tools</span> → <span class="ui">Triage Digital Issue</span> and follow the link to the agent flow). The flow starts with a <span class="ui">Condition</span> that asks: <em>is FundsOrDataRisk true?</em> In its <span class="badge-true">True</span> branch, select <span class="ui">Respond to the agent 1</span> and replace the values of its two outputs:</p>
         <pre class="copy" data-lang="Respond to the agent 1 · True branch"><code>Severity = Sev 1 - Critical
 Route    = PENDING - Sev 1 approval requested from Digital Operations on-call. No record has been created. Tell the employee that nothing has changed yet and who will decide.</code></pre>
@@ -227,7 +228,7 @@ Route    = PENDING - Sev 1 approval requested from Digital Operations on-call. N
         <div class="callout warn"><strong>The 100-second rule, in plain words</strong> When the agent calls this flow, it waits for <span class="ui">Respond to the agent</span>, but only for 100 seconds. If nothing comes back by then, the call fails (the error is <em>FlowActionTimedOut</em>) and the employee is left hanging. That's why the approval goes <strong>after</strong> this step, never before it. Once the agent has its answer, the flow carries on by itself, so it can wait for a person for as long as it needs (a flow run can last up to 30 days).</div>
       </li>
       <li class="step">
-        <h4>Add the approval after the reply</h4>
+        <h4>Add the approval after the reply <span class="step-min">2 min</span></h4>
         <p>Select the <span class="ui">+</span> <strong>below</strong> <span class="ui">Respond to the agent 1</span>, then <span class="ui">AI capabilities</span> → <span class="ui">Human review</span> → <span class="ui">Run a multistage approval (preview)</span>.</p>
         <figure class="shot small" data-label="Add an action › Human review">
           <img src="../assets/img/shots/m07-13-human-review-menu.webp" alt="AI capabilities, Human review group with Request information and Run a multistage approval (preview)" loading="lazy">
@@ -241,7 +242,7 @@ Route    = PENDING - Sev 1 approval requested from Digital Operations on-call. N
         <div class="callout intel"><strong>No sign-in needed (in our tenant)</strong> The card connected itself and showed <em>“Connected to Human review.”</em> If yours asks for a connection instead, give it a name and select <span class="ui">Create new</span>. <em>(Preview)</em> means Microsoft may still change the feature before it's final. It worked in all our tests; the Approvals connector's <em>Start and wait for an approval</em> is the long-standing alternative.</div>
       </li>
       <li class="step">
-        <h4>Set up the stage: who decides, and what they see</h4>
+        <h4>Set up the stage: who decides, and what they see <span class="step-min">3 min</span></h4>
         <p>In the dialog, select <span class="ui">Create</span> → <span class="ui">Manual stage</span>. (An <em>AI stage</em> would have a model check the request against rules you write. For a Sev 1, a person makes the call.)</p>
         <figure class="shot small" data-label="Multistage approval · Create">
           <img src="../assets/img/shots/m07-05-approval-stage.webp" alt="Create menu showing Manual stage and AI stage options" loading="lazy">
@@ -277,7 +278,7 @@ Details = Mission Control flagged a possible risk to member funds or data. Nothi
         <div class="callout intel"><strong>The stage stays “New manual stage”</strong> You can't rename it; its <span class="ui">⋯</span> menu only offers <em>Delete</em>. That's fine. The approver sees your Title, not the stage name.</div>
       </li>
       <li class="step">
-        <h4>Decide how long to wait</h4>
+        <h4>Decide how long to wait <span class="step-min">1 min</span></h4>
         <p>With the approval card selected, open its <span class="ui">Settings</span> tab. In <span class="ui">Action timeout</span>, enter <code>PT3M</code> (3 minutes).</p>
         <figure class="shot small" data-label="Settings · Action timeout">
           <img src="../assets/img/shots/m07-18-timeout.webp" alt="Approval Settings tab: Action timeout PT3M under General, Retry policy Default under Networking, and Run after listing Respond to the agent 1" loading="lazy">
@@ -287,7 +288,7 @@ Details = Mission Control flagged a possible risk to member funds or data. Nothi
         <div class="callout warn"><strong>Watch the T</strong> <code>PT3M</code> is three minutes. <code>P3M</code> is three <em>months</em>. Leave it empty and the approval waits far longer than this class, so you would never see the no-answer path.</div>
       </li>
       <li class="step">
-        <h4>Act on the answer: Approve or Reject</h4>
+        <h4>Act on the answer: Approve or Reject <span class="step-min">3 min</span></h4>
         <p>Select the <span class="ui">+</span> below the approval and add a <span class="ui">Condition</span>. Set it up like this:</p>
         <ol class="recipe">
           <li>Left value: type <kbd>/</kbd> → <span class="ui">Insert dynamic content</span>, and pick <strong>Final outcome</strong> under <strong>Run a multistage approval</strong>.</li>
@@ -318,7 +319,7 @@ Body    = Digital Operations on-call did not approve this Sev 1 request, so no r
         <div class="callout anomaly"><strong>Seen in our dry run: “This expression has a problem”, and then it was fine</strong> When we selected <span class="ui">Add</span> straight after typing the IssueID expression, the editor flashed <em>“This expression has a problem.”</em> Nothing was wrong. Wait a second and select <span class="ui">Add</span> again.</div>
       </li>
       <li class="step">
-        <h4>Handle no answer</h4>
+        <h4>Handle no answer <span class="step-min">2 min</span></h4>
         <p>Now the third ending. It needs a path that runs only when the approval <em>doesn't</em> succeed:</p>
         <ol class="recipe">
           <li><strong>Right-click</strong> the <span class="ui">+</span> between the approval and <span class="ui">Condition 1</span>, and choose <span class="ui">Add a parallel branch</span>. (A normal click adds a step in the same line instead.)</li>
@@ -341,7 +342,7 @@ Body    = Nobody approved or rejected this Sev 1 request within 3 minutes, so th
         <div class="callout intel"><strong>What you just built, in plain words</strong> Both paths start at the approval, but only one of them runs. <span class="ui">Condition 1</span> keeps the default rule: <em>run if the approval succeeded</em>. Here “succeeded” means someone answered, and a Reject counts as an answer just as much as an Approve. The new email has the opposite rule: <em>run if the approval timed out or failed</em>. Programmers call this pattern <em>try/catch</em>. <strong>Has failed</strong> is ticked too, so that if the approval breaks for another reason (say, the approver's account no longer exists), someone still hears about it.</div>
       </li>
       <li class="step">
-        <h4>Publish and test all three endings</h4>
+        <h4>Publish and test all three endings <span class="step-min">3 min</span></h4>
         <p>Select <span class="ui">Save draft</span>, run <span class="ui">Flow checker</span>, and then <span class="ui">Publish</span>.</p>
         <div class="callout warn"><strong>Flow checker: “This environment has insufficient Copilot Credits”</strong> We saw this warning on December 12. It's a warning, not an error, and the same message says that testing doesn't consume credits. All our test runs worked. Running this flow for real needs capacity, so mention it to your admin.</div>
         <p><strong>Test A · Approve.</strong> In a <span class="ui">New test session</span>, send the duplicate-debit prompt again:</p>
@@ -456,7 +457,7 @@ Body    = Nobody approved or rejected this Sev 1 request within 3 minutes, so th
 </div>
 </main>
 <footer class="footer"><div class="wrap">
-<div><div class="sig">Mission: Agent Upgrade 🚀</div><p>A live, instructor-led Microsoft Copilot Studio workshop in two 2-hour sessions. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
+<div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a></nav>
 </div></footer>
 <script src="../assets/js/main.js"></script>

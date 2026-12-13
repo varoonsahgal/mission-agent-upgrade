@@ -29,7 +29,7 @@
     slides.forEach((s, k) => s.classList.toggle('current', k === cur));
     count.textContent = `${cur + 1} / ${slides.length}`;
     bar.style.width = `${((cur + 1) / slides.length) * 100}%`;
-    document.title = `${slides[cur].dataset.title} · Mission: Agent Upgrade`;
+    document.title = `${slides[cur].dataset.title} · Beyond Agent Builder`;
     if (push) history.replaceState(null, '', `#${cur + 1}`);
   }
 

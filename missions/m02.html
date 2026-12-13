@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mission 02: Inside Copilot Studio: Design Your Solution · Mission: Agent Upgrade</title>
+<title>Mission 02: Inside Copilot Studio: Design Your Solution · Beyond Agent Builder: Unlocking Copilot Studio</title>
 <meta name="description" content="Learn how an agent is built (instructions, knowledge, topics, tools), then inspect and upgrade the Mission Control starter agent.">
-<meta property="og:title" content="Mission 02: Inside Copilot Studio: Design Your Solution · Mission: Agent Upgrade">
+<meta property="og:title" content="Mission 02: Inside Copilot Studio: Design Your Solution · Beyond Agent Builder: Unlocking Copilot Studio">
 <meta property="og:description" content="Learn how an agent is built (instructions, knowledge, topics, tools), then inspect and upgrade the Mission Control starter agent.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#04061a">
@@ -17,8 +17,8 @@
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="stars" aria-hidden="true"></canvas>
 <header class="topbar"><div class="wrap">
-<a class="brand" href="../index.html" aria-label="Mission: Agent Upgrade home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b2c"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="none" stroke="url(#bl)" stroke-width="2"/><ellipse cx="20" cy="20" rx="18" ry="6.5" fill="none" stroke="#22d3ee" stroke-opacity=".6" stroke-width="1.2" transform="rotate(-28 20 20)"/><path d="M20 9c3 2 4.6 5.4 4.6 8.8l-1.6 3.4h-6l-1.6-3.4C15.4 14.4 17 11 20 9z" fill="#fff"/><path d="M17.6 22.6 16 26.5l2.6-1M22.4 22.6 24 26.5l-2.6-1" stroke="#ff6b2c" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="16.4" r="1.6" fill="#8b5cf6"/></svg>
-<span>MISSION: AGENT UPGRADE<small>Copilot Studio · Contoso Digital</small></span></a>
+<a class="brand" href="../index.html" aria-label="Beyond Agent Builder: Unlocking Copilot Studio home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b2c"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="none" stroke="url(#bl)" stroke-width="2"/><ellipse cx="20" cy="20" rx="18" ry="6.5" fill="none" stroke="#22d3ee" stroke-opacity=".6" stroke-width="1.2" transform="rotate(-28 20 20)"/><path d="M20 9c3 2 4.6 5.4 4.6 8.8l-1.6 3.4h-6l-1.6-3.4C15.4 14.4 17 11 20 9z" fill="#fff"/><path d="M17.6 22.6 16 26.5l2.6-1M22.4 22.6 24 26.5l-2.6-1" stroke="#ff6b2c" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="16.4" r="1.6" fill="#8b5cf6"/></svg>
+<span>BEYOND AGENT BUILDER<small>Unlocking Copilot Studio</small></span></a>
 <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="nav" id="nav"><a href="../index.html#flight-plan">Flight Plan</a><a href="../index.html#missions" aria-current=page>Missions</a><a href="../resources.html">Resources</a><a href="../facilitator.html">Facilitator</a><a href="../slides/">Slides</a><a class="cta" href="../missions/m01.html">Launch Mission 01 →</a></nav>
 <div class="telemetry" aria-hidden="true"><span class="dot"></span><span>SYS NOMINAL</span><span>·</span><span id="met">--:--:-- ET</span></div>
@@ -27,7 +27,7 @@
 <section class="mhero"><div class="wrap">
 <div class="patch" data-patch="2" aria-hidden="true"></div>
 <div>
-<div class="crumbs"><a href="../index.html">Mission: Agent Upgrade</a><span>/</span><a href="../index.html#flight-plan">Day 1 · Give Your Agent Superpowers</a><span>/</span><span>Mission 02</span></div>
+<div class="crumbs"><a href="../index.html">Beyond Agent Builder</a><span>/</span><a href="../index.html#flight-plan">Day 1 · Give Your Agent Superpowers</a><span>/</span><span>Mission 02</span></div>
 <h1><span class="mnum">MISSION 02 · LAB</span>Inside Copilot Studio: Design Your Solution</h1>
 <div class="facts"><span class="fact"><b>Day</b>1 of 2</span><span class="fact"><b>Duration</b>25 min</span><span class="fact"><b>AM slot</b>10:25–10:50 ET</span><span class="fact"><b>Format</b>Lab</span></div>
 <div class="objective-box"><b>MISSION OBJECTIVE</b>Learn how an agent is built (instructions, knowledge, topics, tools), then inspect and upgrade the Mission Control starter agent.</div>
@@ -149,10 +149,11 @@
         </ul>
       </div>
     </div>
+    <div class="pace"><b>Time plan</b><span>Briefing and demo 10 min · lab 15 min · all 10 steps are core</span><span class="cut">steps 4 and 9 are look-only. Watch them on the instructor's screen and go straight to step 10.</span></div>
     <!-- LAB-STEPS:m02:BEGIN -->
     <ol class="steps">
       <li class="step">
-        <h4>Launch a Standard agent</h4>
+        <h4>Launch a Standard agent <span class="step-min">1 min</span></h4>
         <p>In Copilot Studio, select <span class="ui">Agents</span> in the left rail. Open the chevron next to <span class="ui">New agent</span>. The menu offers three starting points. <strong>Agent</strong> and <strong>Customer conversation agent</strong> are both badged <em>Uses Copilot Credits</em>: the first acts autonomously and answers questions on your behalf, the second talks directly with customers, resolves issues, and transfers to a human when needed. <strong>Agent (Standard)</strong> is the rule-based conversational agent with predefined topics and flows; it is covered by a Microsoft 365 Copilot license (among other licensing options), while the two credit-badged agents are billed through Copilot Credits that must be available in the environment. Choose <span class="ui">Agent (Standard)</span>.</p>
         <figure class="shot" data-label="Agents › New agent">
           <img src="../assets/img/shots/m02-01-create-menu.webp" alt="New agent menu showing Agent (Uses Copilot Credits), Customer conversation agent, and Agent (Standard)" loading="lazy">
@@ -160,7 +161,7 @@
         </figure>
       </li>
       <li class="step">
-        <h4>Name it Mission Control</h4>
+        <h4>Name it Mission Control <span class="step-min">1 min</span></h4>
         <p>Enter <code>Mission Control</code>. Expand <span class="ui">Agent settings (Optional)</span> to see the language, solution, and schema name. In a real tenant, your admin may want agents created inside a specific <em>solution</em> so they can be moved between environments. Select <span class="ui">Create</span>.</p>
         <figure class="shot small" data-label="Name your agent">
           <img src="../assets/img/shots/m02-02-name-agent.webp" alt="Name your agent dialog with Mission Control entered" loading="lazy">
@@ -168,7 +169,7 @@
         <div class="callout intel"><strong>Provisioning</strong> The status reads “Setting up…” for about 20–40 seconds. Wait for <span class="ui">Ready</span> before you edit anything.</div>
       </li>
       <li class="step">
-        <h4>Write a description the orchestrator can use</h4>
+        <h4>Write a description the orchestrator can use <span class="step-min">1 min</span></h4>
         <p>On <span class="ui">Overview</span> → <span class="ui">Details</span>, select <span class="ui">Edit</span>, paste this description (the field allows up to 1,024 characters), and select <span class="ui">Save</span>:</p>
         <pre class="copy" data-lang="Description"><code>Mission Control helps Contoso Digital Services employees triage problems with member-facing digital services (Mobile App, Online Banking, QuickPay, Mobile Check Deposit, Bill Pay, Sign-in Verification, Alerts).</code></pre>
         <figure class="shot" data-label="Overview › Details">
@@ -176,15 +177,19 @@
         </figure>
       </li>
       <li class="step">
-        <h4>Inspect the model picker</h4>
+        <h4>Inspect the model picker <span class="step-min">1 min</span></h4>
         <p>Open <span class="ui">Select your agent's model</span>. You'll see OpenAI and Anthropic model families, and some may be disabled by your admin. Leave the default for this course.</p>
         <figure class="shot" data-label="Overview › Model">
           <img src="../assets/img/shots/m02-05-model-picker.webp" alt="Model picker listing GPT and Claude models, with xAI disabled by admin" loading="lazy">
           <figcaption>“Disabled by your admin” is governance in action. You'll come back to this in Mission 08.</figcaption>
         </figure>
+        <figure class="shot" data-label="Overview › Model · retirement notice">
+          <img src="../assets/img/shots/m02-15-model-retiring.webp" alt="Select your agent's model: a warning says this agent uses GPT Chat Latest (Oct 2026), which will retire starting on Dec 23, 2026, and will switch to a newer model if you don't change it" loading="lazy">
+          <figcaption>Seen on our reference agent, December 13. Models retire on a schedule, and the agent moves to a newer one if you don't choose. A new model can change how the agent answers, so re-run your evaluation (Mission 09) after any model change.</figcaption>
+        </figure>
       </li>
       <li class="step">
-        <h4>Upgrade the instructions</h4>
+        <h4>Upgrade the instructions <span class="step-min">3 min</span></h4>
         <p>In <span class="ui">Instructions</span>, select <span class="ui">Edit</span> and replace the placeholder with the production instructions below. They follow the six-stage mission path (Understand, Investigate, Decide, Act, Protect, Verify) and include explicit refusal rules. Select <span class="ui">Save</span>.</p>
         <pre class="copy" data-lang="Instructions · lab-kit/mission-control-instructions.txt"><code>You are Mission Control, the digital-service triage assistant for Contoso Credit Union's Digital Services team. You help employees investigate problems that members report with Contoso's digital services: Mobile App (MOB), Online Banking (OLB), QuickPay (P2P), Mobile Check Deposit (RDC), Bill Pay (BIL), Sign-in Verification (MFA), and Alerts &amp; Notifications (NTF).
 
@@ -208,7 +213,7 @@ Rules:
         </figure>
       </li>
       <li class="step">
-        <h4>Add the approved knowledge source</h4>
+        <h4>Add the approved knowledge source <span class="step-min">2 min</span></h4>
         <p>Still on <span class="ui">Overview</span>, scroll to the <span class="ui">Knowledge</span> card and select <span class="ui">+ Add knowledge</span>. The dialog opens with <span class="ui">Upload file</span> at the top (drag and drop, browse, or sync from OneDrive or SharePoint), <span class="ui">Featured</span> sources such as Public websites, SharePoint, Azure AI Search, Dataverse, and Dynamics 365, and an <span class="ui">Advanced</span> tab for the rest. Drag <a href="../lab-kit/contoso-digital-troubleshooting-playbook.md" download>contoso-digital-troubleshooting-playbook.md</a> onto <span class="ui">Upload file</span>.</p>
         <figure class="shot" data-label="Add knowledge">
           <img src="../assets/img/shots/m02-07-add-knowledge.webp" alt="Add knowledge dialog showing upload zone and featured sources" loading="lazy">
@@ -219,14 +224,14 @@ Rules:
         </figure>
       </li>
       <li class="step">
-        <h4>Wait for “Ready”</h4>
+        <h4>Wait for “Ready” <span class="step-min">1 min</span></h4>
         <p>Open the <span class="ui">Knowledge</span> tab. The playbook shows <strong>In progress</strong> while it's indexed, then changes to <strong>Ready</strong>, usually within a minute.</p>
         <figure class="shot" data-label="Knowledge tab">
           <img src="../assets/img/shots/m02-09-knowledge-tab.webp" alt="Knowledge tab listing the playbook file" loading="lazy">
         </figure>
       </li>
       <li class="step">
-        <h4>Close the public internet (guardrail #1)</h4>
+        <h4>Close the public internet (guardrail #1) <span class="step-min">1 min</span></h4>
         <p>Back on <span class="ui">Overview</span>, find <span class="ui">Web Search</span> and switch it to <strong>Disabled</strong>. Mission Control should answer only from <em>approved</em> knowledge, not whatever a search engine returns.</p>
         <figure class="shot" data-label="Overview › Web Search">
           <img src="../assets/img/shots/m02-10-web-search-off.webp" alt="Web Search toggle switched to Disabled" loading="lazy">
@@ -234,7 +239,7 @@ Rules:
         <div class="callout warn"><strong>Why it matters</strong> With web search on, a question about “QuickPay pending” can return advice from a forum about a <em>different</em> bank's app. Grounding in approved sources is your first and cheapest safeguard.</div>
       </li>
       <li class="step">
-        <h4>Tour the Topics and Tools tabs</h4>
+        <h4>Tour the Topics and Tools tabs <span class="step-min">1 min</span></h4>
         <p>Open <span class="ui">Topics</span>. A new Standard agent has four custom topics (Greeting, Goodbye, Start Over, Thank you) and nine <strong>System</strong> topics, including Escalate, Fallback, and On Error. Remember Escalate: it causes a surprise in Mission 07.</p>
         <figure class="shot" data-label="Topics">
           <img src="../assets/img/shots/m02-11-topics.webp" alt="Topics tab showing Custom (4) and System (9)" loading="lazy">
@@ -245,7 +250,7 @@ Rules:
         </figure>
       </li>
       <li class="step">
-        <h4>First test flight</h4>
+        <h4>First test flight <span class="step-min">3 min</span></h4>
         <p>In the <span class="ui">Test your agent</span> pane, send:</p>
         <div class="prompt">A member says their QuickPay transfer has been stuck in Pending for 45 minutes. Should they resend it?</div>
         <div class="reply">Do not have the member resend it. The transfer matches the known partner-network-delay symptom and completes or reverses within 1 business day. Escalate as Sev 1 if the member was debited twice. [1 reference: playbook]</div>
@@ -308,7 +313,7 @@ Rules:
 </div>
 </main>
 <footer class="footer"><div class="wrap">
-<div><div class="sig">Mission: Agent Upgrade 🚀</div><p>A live, instructor-led Microsoft Copilot Studio workshop in two 2-hour sessions. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
+<div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a></nav>
 </div></footer>
 <script src="../assets/js/main.js"></script>
