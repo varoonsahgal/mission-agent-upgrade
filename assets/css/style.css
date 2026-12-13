@@ -92,7 +92,7 @@ kbd{font-size:.82em;background:linear-gradient(#1a2150,#11163a);border:1px solid
 .brand svg{width:34px;height:34px}
 .brand small{display:block;font-family:var(--mono);font-weight:400;font-size:.62rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
 .nav{display:flex;gap:.2rem;margin-left:auto;align-items:center}
-.nav a{color:var(--text-2);font-size:.92rem;padding:.45rem .8rem;border-radius:999px;transition:.2s}
+.nav a{color:var(--text-2);font-size:.92rem;padding:.45rem .8rem;border-radius:999px;transition:.2s;white-space:nowrap}
 .nav a:hover,.nav a[aria-current=page]{color:#fff;background:rgba(255,255,255,.07)}
 .nav .cta{background:linear-gradient(135deg,var(--orange),#ff3d6e);color:#fff;font-weight:600;box-shadow:0 8px 30px -8px rgba(255,107,44,.7)}
 .nav .cta:hover{filter:brightness(1.1);color:#fff;background:linear-gradient(135deg,var(--orange),#ff3d6e)}
@@ -100,7 +100,7 @@ kbd{font-size:.82em;background:linear-gradient(#1a2150,#11163a);border:1px solid
 .telemetry .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 2s infinite}
 .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line-2);color:#fff;border-radius:10px;padding:.4rem .7rem;font:inherit;cursor:pointer}
 @media (max-width:1080px){.telemetry{display:none}}
-@media (max-width:860px){
+@media (max-width:1180px){
   .menu-btn{display:block}
   .nav{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(4,6,26,.97);border-bottom:1px solid var(--line);padding:1rem}
   .nav.open{display:flex}
