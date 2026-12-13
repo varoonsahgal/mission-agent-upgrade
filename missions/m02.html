@@ -162,11 +162,72 @@
       </li>
       <li class="step">
         <h4>Name it Mission Control <span class="step-min">1 min</span></h4>
-        <p>Enter <code>Mission Control</code>. Expand <span class="ui">Agent settings (Optional)</span> to see the language, solution, and schema name. In a real tenant, your admin may want agents created inside a specific <em>solution</em> so they can be moved between environments. Select <span class="ui">Create</span>.</p>
+        <p>Enter <code>Mission Control</code>. Expand <span class="ui">Agent settings (Optional)</span>. You'll see three fields: <strong>Language</strong>, <strong>Solution</strong>, and <strong>Schema name</strong>. <strong>For this class, leave all three as they are</strong> and select <span class="ui">Create</span>. The table below explains each one, because on a real project you choose them on purpose, and two of them can't be changed later.</p>
         <figure class="shot small" data-label="Name your agent">
-          <img src="../assets/img/shots/m02-02-name-agent.webp" alt="Name your agent dialog with Mission Control entered" loading="lazy">
+          <img src="../assets/img/shots/m02-02-name-agent.webp" alt="Name your agent dialog with Mission Control entered and Agent settings expanded: Language, Solution, Schema name" loading="lazy">
         </figure>
         <div class="callout intel"><strong>Provisioning</strong> The status reads “Setting up…” for about 20–40 seconds. Wait for <span class="ui">Ready</span> before you edit anything.</div>
+        <h4 id="solution-schema" style="margin-top:1.6rem">What are “solution” and “schema name”?</h4>
+        <div class="analogy"><span class="ic" aria-hidden="true">📦</span><div><b>Think of it like this</b><p>A <strong>solution</strong> is a <em>shipping box</em>. The agent and everything it's built from go inside, so you can move the whole box from a practice environment to the real one. The <strong>schema name</strong> is the <em>serial number</em> stamped on the agent when it's made. You can rename the agent whenever you like (that's its display name), but the serial number never changes.</p></div></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Field</th><th>What it is</th><th>In class</th><th>On a real project</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Language</strong></td><td>The agent's <em>primary</em> language. It can't be changed after the agent is created (only its region can). You can add more languages later under <span class="ui">Settings</span> → <span class="ui">Languages</span>.</td><td>Leave <em>English (United States)</em>.</td><td>Pick the language most of your users speak.</td></tr>
+            <tr><td><strong>Solution</strong></td><td>A container that holds the agent and the parts it's built from: topics, knowledge, connection references, and flows. The info tooltip calls solutions “folders within Power Apps.” A solution is how an agent moves between <em>environments</em>, such as development → test → production.</td><td>Leave the default.</td><td>Use the solution your admin or platform team set up for the project. Ask <em>before</em> you build. The two built-in default solutions can't be exported, so an agent built there must be added to a proper solution later, and parts are easy to leave behind.</td></tr>
+            <tr><td><strong>Schema name</strong></td><td>The agent's permanent internal name: the solution publisher's <em>prefix</em> plus the name you type, for example <code>cr5c1_MissionControl</code>. Systems and exports use it to tell agents apart. It's separate from the display name.</td><td>Leave what it suggests.</td><td>Choose a clear name without dates or version numbers, such as <code>ContosoMissionControl</code>. You can't edit it after the agent is created.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="shot-pair">
+          <figure class="shot" data-label="Solution (i)">
+            <img src="../assets/img/shots/m02-16-solution-tooltip.webp" alt="Solution info tooltip: Solutions are folders within Power Apps that contain your agent's contents" loading="lazy">
+            <figcaption>Select the <strong>(i)</strong> next to <span class="ui">Solution</span>: “folders within Power Apps that contain your agent's contents.”</figcaption>
+          </figure>
+          <figure class="shot" data-label="Schema name (i)">
+            <img src="../assets/img/shots/m02-17-schema-tooltip.webp" alt="Schema name info tooltip: the schema name is independent of your agent's display name" loading="lazy">
+            <figcaption>The <strong>(i)</strong> next to <span class="ui">Schema name</span> says it's “independent of your agent's display name.”</figcaption>
+          </figure>
+        </div>
+        <p><strong>The prefix comes from the solution.</strong> Every solution has a <em>publisher</em> (who “owns” the parts inside), and the publisher sets the prefix. Switch the solution and the grey prefix changes with it. In our tenant, <em>Default Solution</em> gives <code>new_</code> and <em>Common Data Services Default Solution</em> gives <code>cr5c1_</code>, a random code each environment gets. A company solution usually has a readable prefix, such as <code>contoso_</code>.</p>
+        <div class="shot-pair">
+          <figure class="shot" data-label="Solution list">
+            <img src="../assets/img/shots/m02-18-solution-choices.webp" alt="Solution dropdown listing Common Data Services Default Solution and Default Solution" loading="lazy">
+            <figcaption>A fresh tenant usually has only the two built-in solutions. A real project adds its own.</figcaption>
+          </figure>
+          <figure class="shot" data-label="Prefix changed">
+            <img src="../assets/img/shots/m02-19-prefix-follows-solution.webp" alt="After choosing Common Data Services Default Solution the schema prefix changes to cr5c1_ and a duplicate schema name error appears" loading="lazy">
+            <figcaption>Pick the other solution and the prefix flips from <code>new_</code> to <code>cr5c1_</code>. The red line appears because our tenant already has a <code>cr5c1_MissionControl</code>.</figcaption>
+          </figure>
+        </div>
+        <div class="callout warn"><strong>Seen in our dry run: red text that looks like code</strong> If the name box shows <code>…validationErrors.duplicateBotName</code>, an agent with that name already exists in this environment. If the schema box shows <code>…validationErrors.schemaName.duplicate…</code>, that schema name is taken. This is common when a class shares one environment. <strong>Fix:</strong> add your initials, such as <code>Mission Control JD</code>, and check that the schema name changed too. Also, the default solution isn't always the same: our dialog picked <em>Common Data Services Default Solution</em> in November and <em>Default Solution</em> in December. For this class, either is fine.</div>
+        <details class="reveal">
+          <summary>Go deeper: where solutions and schema names show up later</summary>
+          <div class="inner">
+            <p><strong>See your solutions.</strong> In the left rail, select <span class="ui">…</span> → <span class="ui">Solutions</span> (it opens in a new tab). The card at the top shows the <strong>preferred solution</strong>: new agents and parts go there automatically unless you choose another. If no one has set one, it's the Common Data Services Default Solution. Open a solution to see what's inside it.</p>
+            <div class="shot-pair">
+              <figure class="shot" data-label="… › Solutions">
+                <img src="../assets/img/shots/m02-20-solutions-page.webp" alt="Solutions page showing the current preferred solution card and two unmanaged solutions with their publishers" loading="lazy">
+                <figcaption>The two built-in solutions, each with its own publisher. <span class="ui">Manage</span> on the card changes the preferred solution.</figcaption>
+              </figure>
+              <figure class="shot" data-label="Solution › Objects">
+                <img src="../assets/img/shots/m02-21-solution-objects.webp" alt="Inside the Common Data Services Default Solution: agents, agent components, connection references, cloud flows, tables" loading="lazy">
+                <figcaption>Inside the box: agents, agent components (topics, knowledge, files), connection references, flows, and tables. <span class="ui">Add existing</span> moves in parts that were built elsewhere.</figcaption>
+              </figure>
+            </div>
+            <p><strong>Find an agent's schema name later.</strong> Open the agent, then <span class="ui">Settings</span> → <span class="ui">Advanced</span> → <span class="ui">Metadata</span>. The schema name sits under the IDs. You can copy it, but you can't edit it. The <span class="ui">Solutions</span> section below it shows which solution the agent lives in.</p>
+            <figure class="shot" data-label="Settings › Advanced › Metadata">
+              <img src="../assets/img/shots/m02-22-schema-metadata.webp" alt="Agent Settings, Advanced, Metadata showing the schema name cr5c1_MissionControl with a copy button and the Solutions section" loading="lazy">
+              <figcaption>Copy-only, no edit. (We blurred our environment, tenant, and agent IDs.)</figcaption>
+            </figure>
+            <p><strong>How teams use solutions</strong> (the short version of application lifecycle management, or ALM):</p>
+            <ol>
+              <li>Build in a <em>development</em> environment, inside an <strong>unmanaged</strong> solution. Unmanaged means you can still edit it.</li>
+              <li>Export it as a <strong>managed</strong> solution: a locked copy that is ready to install.</li>
+              <li>Import that copy into <em>test</em>, then <em>production</em>. Nobody edits the agent there. Changes go back through development.</li>
+            </ol>
+            <p>Two rules to remember: a managed copy can't be imported into the same environment as its unmanaged original, and removing an agent from a solution doesn't remove its parts. Mission 10 comes back to this in <a href="m10.html#debrief">“Promote with solutions, not rebuilds.”</a></p>
+            <p style="font-size:.85rem;color:var(--text-3,#8f9bc7)">Sources (Microsoft Learn, checked Dec 13, 2026): <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-solutions-overview" target="_blank" rel="noopener">Solutions in Copilot Studio</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-solutions-import-export" target="_blank" rel="noopener">Export and import agents</a> · <a href="https://learn.microsoft.com/en-us/power-platform/alm/use-solutions-for-your-customizations" target="_blank" rel="noopener">Why not the default solutions</a> · <a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/preferred-solution" target="_blank" rel="noopener">Preferred solution</a> · <a href="https://learn.microsoft.com/en-us/power-platform/alm/solution-concepts-alm" target="_blank" rel="noopener">Managed vs unmanaged</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-language-support" target="_blank" rel="noopener">Language support</a></p>
+          </div>
+        </details>
       </li>
       <li class="step">
         <h4>Write a description the orchestrator can use <span class="step-min">1 min</span></h4>
