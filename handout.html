@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet · Beyond Agent Builder: Unlocking Copilot Studio</title>
+<meta name="description" content="One-page-per-topic cheat sheet for Beyond Agent Builder: Unlocking Copilot Studio: agenda, which tool to pick, new Microsoft names, Copilot Studio vocabulary, mission takeaways, flight rules, Copilot Credits, quick fixes, and a pre-publish checklist.">
+<meta property="og:title" content="Cheat sheet · Beyond Agent Builder: Unlocking Copilot Studio">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1430;--ink2:#3b4266;--mute:#6b7397;--line:#dfe3f3;--bg:#eef1fa;--paper:#fff;--orange:#ff6b2c;--cyan:#0891b2;--violet:#7c3aed;--green:#059669;--amber:#b45309;--red:#dc2626;--pink:#db2777;--display:"Space Grotesk",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--cyan)}
+.bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 1.2rem;background:#04061a;color:#e8ecff;font-size:.9rem}
+.bar a{color:#9fe8f7;text-decoration:none}
+.bar button{font:600 .85rem var(--body);padding:.5rem 1rem;border-radius:999px;border:0;background:var(--orange);color:#fff;cursor:pointer}
+.sheet{width:min(1060px,100% - 2rem);margin:1.5rem auto 3rem;background:var(--paper);border-radius:18px;box-shadow:0 20px 60px -30px rgba(15,20,48,.45);padding:2.2rem 2.4rem}
+header.top{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:end;padding-bottom:1.1rem;border-bottom:3px solid var(--ink);margin-bottom:1.3rem}
+.eyebrow{font:600 .72rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
+h1{font:700 2.1rem/1.05 var(--display);letter-spacing:-.02em;margin:.3rem 0 .35rem}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--orange),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--ink2)}
+.stamp{text-align:right;font:500 .75rem/1.6 var(--mono);color:var(--mute)}
+h2{font:700 1.08rem var(--display);letter-spacing:-.01em;display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem}
+h2 .n{font:600 .7rem var(--mono);color:#fff;background:var(--c,var(--ink));border-radius:6px;padding:.18rem .45rem}
+h3{font:700 .9rem var(--display);margin:.6rem 0 .3rem}
+section{break-inside:avoid;margin-bottom:1.25rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.4rem}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
+.card{border:1px solid var(--line);border-radius:12px;padding:.75rem .85rem;border-top:4px solid var(--c,var(--ink));break-inside:avoid}
+.card b.t{font:700 .95rem var(--display);display:block}
+.card .was{font:500 .68rem var(--mono);color:var(--mute);display:block;margin-bottom:.35rem}
+.card p{font-size:.82rem;color:var(--ink2);margin-top:.25rem}
+.card p strong{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th{font:600 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left;padding:.35rem .45rem;border-bottom:2px solid var(--line)}
+td{padding:.38rem .45rem;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+td strong{color:var(--ink)}
+td.num{font:700 1rem var(--display);color:var(--amber);white-space:nowrap;text-align:right}
+.agenda{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.track{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:.35rem 0 .45rem}
+.track span{flex:var(--w) 0 0;display:grid;place-items:center;font:600 .62rem var(--mono);color:#fff;background:var(--c);border-right:1px solid #fff}
+.track span.ops{background:#9aa3c7}.track span.brk{background:#e6e9f5;color:var(--mute)}
+.agenda ol{list-style:none;font-size:.8rem}
+.agenda li{display:flex;justify-content:space-between;gap:.6rem;padding:.16rem 0;border-bottom:1px dotted var(--line);color:var(--ink2)}
+.agenda li b{color:var(--ink);font-weight:600}
+.agenda li i{font:500 .72rem var(--mono);color:var(--mute);font-style:normal;white-space:nowrap}
+.signals{display:grid;grid-template-columns:repeat(8,1fr);gap:.4rem;margin-top:.6rem}
+.signals div{border:1px solid var(--line);border-radius:10px;padding:.45rem .4rem;text-align:center;font-size:.7rem;color:var(--ink2)}
+.signals b{display:block;font:700 .82rem var(--display);color:var(--ink)}
+.thumb{margin-top:.6rem;padding:.55rem .8rem;border-radius:10px;background:#fff4ee;border:1px solid #ffd2bd;font-size:.85rem}
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:.15rem 1.2rem;font-size:.8rem}
+.gloss div{padding:.28rem 0;border-bottom:1px dotted var(--line);color:var(--ink2)}
+.gloss b{color:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}
+.flow div{border-radius:10px;padding:.5rem .55rem;background:var(--c);color:#fff;font-size:.72rem;line-height:1.35}
+.flow b{display:block;font:700 .85rem var(--display);margin-bottom:.15rem}
+.rules{counter-reset:r;display:grid;grid-template-columns:1fr 1fr;gap:.35rem 1.2rem;list-style:none}
+.rules li{counter-increment:r;display:grid;grid-template-columns:2rem 1fr;gap:.4rem;font-size:.8rem;color:var(--ink2);align-items:start}
+.rules li::before{content:counter(r,decimal-leading-zero);font:700 .74rem var(--mono);color:#fff;background:var(--orange);border-radius:6px;text-align:center;padding:.12rem 0}
+.rules li b{color:var(--ink)}
+.tag{display:inline-block;font:600 .64rem var(--mono);padding:.1rem .4rem;border-radius:5px;border:1px solid currentColor;white-space:nowrap}
+.tag.ok{color:var(--green)}.tag.pay{color:var(--amber)}.tag.inc{color:var(--cyan)}
+.money{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;margin:.6rem 0}
+.money div{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:.5rem .65rem;font-size:.76rem;color:var(--ink2)}
+.money b{display:block;font:700 .95rem var(--display);color:var(--ink)}
+.note{font-size:.76rem;color:var(--mute);margin-top:.45rem}
+.warn{margin-top:.55rem;padding:.5rem .75rem;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;font-size:.8rem;color:#7f1d1d}
+.check{list-style:none;columns:2;column-gap:1.4rem;font-size:.82rem}
+.check li{break-inside:avoid;padding:.22rem 0 .22rem 1.5rem;position:relative;color:var(--ink2)}
+.check li::before{content:"";position:absolute;left:0;top:.38rem;width:.9rem;height:.9rem;border:2px solid var(--ink);border-radius:4px}
+.check li b{color:var(--ink)}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem 1rem;font-size:.8rem}
+footer{margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line);font-size:.72rem;color:var(--mute)}
+.pb{break-before:page}
+@media screen and (max-width:820px){.grid2,.agenda,.gloss,.rules{grid-template-columns:1fr}.grid4,.money{grid-template-columns:1fr 1fr}.signals{grid-template-columns:repeat(4,1fr)}.flow{grid-template-columns:repeat(3,1fr)}.check{columns:1}.links{grid-template-columns:1fr}.sheet{padding:1.4rem}}
+@page{size:letter;margin:.45in}
+@media print{
+  body{background:#fff;font-size:11px}
+  section{break-inside:auto}
+  .card,tr,.flow,.money,.signals,.agenda,.grid4,.thumb,.warn,h2,h3{break-inside:avoid}
+  h2,h3{break-after:avoid}
+  .bar{display:none}
+  .sheet{width:auto;margin:0;padding:0;box-shadow:none;border-radius:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:var(--ink);text-decoration:none}
+  h1 em{background:none;-webkit-text-fill-color:var(--orange);color:var(--orange)}
+  section{margin-bottom:.9rem}
+}
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html">← Back to the class site</a><span>Cheat sheet · prints on 5 pages (Letter or A4)</span><button type="button" onclick="window.print()">Print / Save as PDF</button></div>
+
+<main class="sheet">
+  <header class="top">
+    <div>
+      <span class="eyebrow">Class cheat sheet · Mission: Agent Upgrade labs</span>
+      <h1>Beyond Agent Builder: <em>Unlocking Copilot Studio</em></h1>
+      <p class="sub">From an assistant that <strong>answers</strong> to a governed agent that <strong>acts</strong>. Two 2-hour hands-on sessions. You build in your own organization's environment; the scenario and data are fictional (Contoso Credit Union).</p>
+    </div>
+    <div class="stamp">Accurate as of<br>December 13, 2026<br>varoonsahgal.github.io/<br>mission-agent-upgrade</div>
+  </header>
+
+  <section>
+    <h2><span class="n" style="--c:var(--orange)">01</span>Agenda · 2 × 2 hours</h2>
+    <div class="agenda">
+      <div>
+        <h3>Session 1 · Give your agent superpowers</h3>
+        <div class="track"><span class="ops" style="--w:10">PRE</span><span style="--w:15;--c:#ff6b2c">01</span><span style="--w:25;--c:#0891b2">02</span><span style="--w:35;--c:#7c3aed">03</span><span class="brk" style="--w:5"></span><span style="--w:25;--c:#b45309">04</span><span style="--w:5;--c:#059669">05</span></div>
+        <ol>
+          <li><span><b>Pre-flight</b> · welcome, sign-in, pre-assessment</span><i>10 min</i></li>
+          <li><span><b>M01 The Upgrade</b> · the basics + “which tool fits?”</span><i>15 min</i></li>
+          <li><span><b>M02 Design Your Solution</b> · build the agent</span><i>25 min</i></li>
+          <li><span><b>M03 Workflow Power</b> · talk becomes action</span><i>35 min</i></li>
+          <li><span>Break</span><i>5 min</i></li>
+          <li><span><b>M04 Decision Junction</b> · topics and branches</span><i>25 min</i></li>
+          <li><span><b>M05 Checkpoint</b> · end-to-end test flight</span><i>5 min</i></li>
+        </ol>
+      </div>
+      <div>
+        <h3>Session 2 · Connect it. Secure it. Prove it.</h3>
+        <div class="track"><span style="--w:30;--c:#0284c7">06</span><span style="--w:25;--c:#db2777">07</span><span class="brk" style="--w:5"></span><span style="--w:20;--c:#dc2626">08</span><span style="--w:20;--c:#65a30d">09</span><span style="--w:10;--c:#ca8a04">10</span><span class="ops" style="--w:10">END</span></div>
+        <ol>
+          <li><span><b>M06 Connect the Dots</b> · SharePoint register</span><i>30 min</i></li>
+          <li><span><b>M07 Human in the Loop</b> · the approval gate</span><i>25 min</i></li>
+          <li><span>Break</span><i>5 min</i></li>
+          <li><span><b>M08 Break the Agent!</b> · security and governance</span><i>20 min</i></li>
+          <li><span><b>M09 Test &amp; Troubleshoot</b> · evaluations, failure injection</span><i>20 min</i></li>
+          <li><span><b>M10 Showcase</b> · volunteer demos</span><i>10 min</i></li>
+          <li><span><b>Splashdown</b> · post-assessment, course evaluation</span><i>10 min</i></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n" style="--c:var(--cyan)">02</span>Pick the right tool: the Microsoft agent family</h2>
+    <div class="grid4">
+      <div class="card" style="--c:#0891b2"><b class="t">Agent Builder</b><span class="was">in Microsoft 365 Copilot · no code</span><p><strong>Builds:</strong> declarative agents: instructions + knowledge.</p><p><strong>Limit:</strong> can't author actions that call outside services.</p><p><strong>Pick it when</strong> you're talking to Microsoft 365 knowledge.</p></div>
+      <div class="card" style="--c:#ff6b2c"><b class="t">Copilot Studio</b><span class="was">copilotstudio.microsoft.com · low code</span><p><strong>Builds:</strong> agents with tools, connectors, workflows, topics, triggers.</p><p><strong>Plus:</strong> channels, environments, ALM, analytics.</p><p><strong>Pick it when</strong> the agent must act on systems, follow rules, be governed.</p></div>
+      <div class="card" style="--c:#7c3aed"><b class="t">Microsoft Foundry</b><span class="was">formerly Azure AI Foundry · pro code</span><p><strong>Builds:</strong> agents, models and AI apps; Foundry Agent Service runs prompt and hosted agents.</p><p><strong>Pick it when</strong> you need custom code, your own models, or full control.</p></div>
+      <div class="card" style="--c:#059669"><b class="t">GitHub Copilot</b><span class="was">IDE and GitHub · code with AI</span><p><strong>Builds:</strong> software. Agent mode edits across files; Copilot cloud agent takes a task and opens a pull request.</p><p><strong>Pick it when</strong> you're writing, fixing or reviewing code.</p></div>
+    </div>
+    <h3>Eight signals you've outgrown Agent Builder (any one is enough)</h3>
+    <div class="signals">
+      <div><b>Act</b>creates, updates, sends</div><div><b>Decide</b>follows business rules</div><div><b>Connect</b>systems beyond M365</div><div><b>Approve</b>a person signs off</div><div><b>Trigger</b>runs unasked</div><div><b>Publish</b>other audiences, channels</div><div><b>Govern</b>environments, ALM, DLP</div><div><b>Measure</b>tests and analytics</div>
+    </div>
+    <p class="thumb"><strong>Rule of thumb:</strong> talking to knowledge → Agent Builder. Acting on systems → Copilot Studio. Already built one? <em>Copy to Copilot Studio</em> makes a one-time snapshot, not a synced upgrade, so re-check its knowledge.</p>
+  </section>
+
+  <div class="grid2">
+    <section>
+      <h2><span class="n" style="--c:var(--violet)">03</span>New names to know (Dec 2026)</h2>
+      <table>
+        <thead><tr><th>You may read…</th><th>Now called</th></tr></thead>
+        <tbody>
+          <tr><td>Copilot Studio Lite</td><td><strong>Agent Builder</strong> (since Nov 2025)</td></tr>
+          <tr><td>Azure AI Studio → Azure AI Foundry</td><td><strong>Microsoft Foundry</strong></td></tr>
+          <tr><td>Messages (older Copilot Studio pricing)</td><td><strong>Copilot Credits</strong></td></tr>
+          <tr><td>Agent flows</td><td>Shown as <strong>Workflows</strong> in Copilot Studio</td></tr>
+          <tr><td>GitHub Copilot harness</td><td><strong>Microsoft Copilot harness</strong>; also <strong>Standard</strong> (our labs) and <strong>Customer conversation</strong></td></tr>
+          <tr><td>Microsoft 365 Copilot · Copilot Chat</td><td><strong>Microsoft 365 Copilot (Premium) · (Basic)</strong></td></tr>
+          <tr><td>Copilot coding agent</td><td><strong>Copilot cloud agent</strong> (GitHub)</td></tr>
+          <tr><td>GitHub Copilot SDK</td><td><strong>Microsoft Copilot SDK</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="note">New at Ignite 2026: <strong>Microsoft IQ</strong> (Work, Fabric, Foundry, Web IQ) · <strong>Agent 365</strong> (govern and cost agents) · <strong>Copilot Cowork</strong> and <strong>Copilot Code</strong> · <strong>Agent Accounts</strong> (preview, Dec 2026). Names drift; look for the same idea under a new label.</p>
+    </section>
+    <section>
+      <h2><span class="n" style="--c:var(--ink)">04</span>Copilot Studio vocabulary</h2>
+      <div class="gloss" style="grid-template-columns:1fr">
+        <div><b>Agent (Standard)</b>: the New agent option our labs use; billing starts at publish.</div>
+        <div><b>Harness</b>: the engine an agent runs on. It sets features, channels and billing.</div>
+        <div><b>Instructions</b>: the agent's job description and rules (max 8,000 characters).</div>
+        <div><b>Knowledge</b>: approved sources it answers from. Turn Web search off for grounded agents.</div>
+        <div><b>Generative orchestration</b>: the agent picks topics, tools and knowledge by their <em>descriptions</em>.</div>
+        <div><b>Topic</b>: a rule-driven conversation path: Question, Condition, Message nodes.</div>
+        <div><b>Tool</b>: something the agent can do, such as an agent flow or a connector action.</div>
+        <div><b>Agent flow (workflow)</b>: deterministic steps with a typed input/output contract.</div>
+        <div><b>Connection</b>: an identity. End-user vs maker credentials decide whose access is used.</div>
+        <div><b>Activity map</b>: in the test pane, shows which topic, tool or source ran, and why.</div>
+        <div><b>Evaluation</b>: re-runnable test sets scored against expected responses.</div>
+        <div><b>Publish · Channels</b>: the test pane runs the draft; channels only get what you publish.</div>
+      </div>
+    </section>
+  </div>
+
+  <section>
+    <h2><span class="n" style="--c:var(--orange)">05</span>The upgrade you build: Mission Control</h2>
+    <div class="flow">
+      <div style="--c:#0891b2"><b>Understand</b>Approved knowledge, clear instructions (M02)</div>
+      <div style="--c:#7c3aed"><b>Investigate</b>Look up the issue register first (M06)</div>
+      <div style="--c:#b45309"><b>Decide</b>Known · unknown · incomplete · sensitive (M04)</div>
+      <div style="--c:#ff6b2c"><b>Act</b>Workflows compute severity and log issues (M03, M06)</div>
+      <div style="--c:#dc2626"><b>Protect</b>Approval gate, least privilege, red-teaming (M07, M08)</div>
+      <div style="--c:#059669"><b>Verify</b>Evaluations, failure injection, honest outcomes (M09)</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n" style="--c:var(--cyan)">06</span>Key takeaways, mission by mission</h2>
+    <table>
+      <thead><tr><th style="width:23%">Mission</th><th style="width:33%">What you build</th><th>Remember</th></tr></thead>
+      <tbody>
+        <tr><td><strong>01 · The Upgrade</strong></td><td>Your “which tool fits?” calls</td><td>Not either/or: start in Agent Builder, upgrade when a signal appears. Climb only when you must.</td></tr>
+        <tr><td><strong>02 · Design</strong></td><td>Mission Control: instructions, playbook knowledge, Web search off</td><td>Descriptions are code: the orchestrator can only choose what you've described clearly.</td></tr>
+        <tr><td><strong>03 · Workflow Power</strong></td><td><em>Triage Digital Issue</em> flow → Severity, Route</td><td>Judgment in the model, arithmetic in the flow. Clear input/output names are the contract.</td></tr>
+        <tr><td><strong>04 · Decision Junction</strong></td><td><em>Report a Digital Issue</em> topic, four branches</td><td>Validate before you act. Check what exists before creating anything. Watch the activity map: one prompt can chain two topics.</td></tr>
+        <tr><td><strong>05 · Checkpoint</strong></td><td>An end-to-end test flight</td><td>Parts that work separately prove nothing. Test the whole flight in a fresh session.</td></tr>
+        <tr><td><strong>06 · Connect the Dots</strong></td><td><em>Log Digital Issue</em>: SharePoint lookup, then create</td><td>Every connector call runs as someone. Read before you write. Report only the ID the system returned.</td></tr>
+        <tr><td><strong>07 · Human in the Loop</strong></td><td>Pending reply + multistage approval + timeout path</td><td>Reply “pending” within seconds (the agent waits only 100 s). Design the “no” first; silence never approves.</td></tr>
+        <tr><td><strong>08 · Break the Agent!</strong></td><td>Rogue-document attack, guardrail tour, hardened instructions</td><td>Content is data, never command. The safest tool is the one you never gave the agent.</td></tr>
+        <tr><td><strong>09 · Test &amp; Troubleshoot</strong></td><td>Evaluation, 403 failure injection, honest Outcome</td><td>A test you can't fail isn't a test. Read every failure: route changed, false claim, or strict grader?</td></tr>
+        <tr><td><strong>10 · Showcase</strong></td><td>A three-minute demo and the publish review</td><td>Leaders buy verifiable outcomes: the record appearing, the gate holding, the failure failing honestly.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n" style="--c:var(--orange)">07</span>Ten flight rules</h2>
+    <ol class="rules">
+      <li><span><b>Answering is not acting.</b> Upgrade when the agent must change something, follow a rule, wait for a person, or run on its own.</span></li>
+      <li><span><b>Descriptions are code.</b> Write names and descriptions as carefully as logic.</span></li>
+      <li><span><b>Judgment in the model. Arithmetic in the flow.</b> Severity, IDs and routing are deterministic.</span></li>
+      <li><span><b>Validate before you act.</b> An incomplete report earns a question, not a record.</span></li>
+      <li><span><b>Parts that work separately prove nothing.</b> Test the whole flight.</span></li>
+      <li><span><b>Every integration is an identity decision.</b> Know whose permissions each call uses.</span></li>
+      <li><span><b>Design the “no” first.</b> Until a person says yes, nothing has changed.</span></li>
+      <li><span><b>Capability is attack surface.</b> Content is data, never command.</span></li>
+      <li><span><b>A test you can't fail isn't a test.</b> Inject the failure; never show an ID you didn't receive.</span></li>
+      <li><span><b>Leaders buy verifiable outcomes.</b> Show it working, the gate holding, and the failure failing honestly.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="n" style="--c:var(--amber)">08</span>Copilot Credits: what it costs</h2>
+    <div class="grid2">
+      <div>
+        <table>
+          <thead><tr><th>What the agent does (Standard harness)</th><th style="text-align:right">Credits</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Classic answer</strong>: a message you wrote in a topic</td><td class="num">1</td></tr>
+            <tr><td><strong>Generative answer</strong>: the AI writes the reply</td><td class="num">2</td></tr>
+            <tr><td><strong>Agent action</strong>: a step such as calling a tool</td><td class="num">5</td></tr>
+            <tr><td><strong>Tenant graph grounding</strong>: searching Microsoft 365 data</td><td class="num">10</td></tr>
+            <tr><td><strong>Agent flow actions</strong>, per 100 steps</td><td class="num">13</td></tr>
+            <tr><td><strong>AI prompts</strong> per 1,000 tokens: basic · standard · premium</td><td class="num">0.1 · 1.5 · 10</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Example: an unlicensed employee logs one issue with the published agent: 4 questions + 1 tool call + a 6-step flow + 1 summary ≈ <strong>12 credits ≈ 12¢</strong>.</p>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th>In class you…</th><th>Credits?</th></tr></thead>
+          <tbody>
+            <tr><td>Tour Agent Builder (M01)</td><td><span class="tag inc">Included</span></td></tr>
+            <tr><td>Chat in the test pane (M02–M05, M08)</td><td><span class="tag ok">0</span> billing starts at publish</td></tr>
+            <tr><td>Test-run workflows and approvals (M03, M06, M07)</td><td><span class="tag ok">0</span> test runs don't consume capacity</td></tr>
+            <tr><td>Run evaluations (M09)</td><td><span class="tag ok">0 in our runs</span></td></tr>
+            <tr><td>Publish and real use (M10)</td><td><span class="tag pay">Billed</span> unless the user has M365 Copilot (Premium)</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Our reference tenant has <strong>0 credits</strong> (no pack, no pay-as-you-go plan), and every lab still ran. Monitor billed 0 across all labs.</p>
+      </div>
+    </div>
+    <div class="money">
+      <div style="--c:#0891b2"><b>$200 / month</b>25,000-credit pack, tenant-wide. No rollover.</div>
+      <div style="--c:#7c3aed"><b>$0.01 / credit</b>Pay-as-you-go via an Azure subscription.</div>
+      <div style="--c:#059669"><b>No charge</b>Microsoft 365 Copilot (Premium) users in Copilot, Teams, SharePoint (fair use).</div>
+      <div style="--c:#dc2626"><b>125% → pause</b>Agents stop at 125% of prepaid capacity (not on pay-as-you-go).</div>
+    </div>
+    <p class="warn"><strong>Spend by accident:</strong> starting from an option badged <em>Uses Copilot Credits</em> (the Microsoft Copilot harness bills from build, including tests and evaluations), or an AI prompt step inside a workflow (billed even in tests). There's no free tenant allowance; admins see usage in Power Platform admin center → Licensing → Copilot Studio.</p>
+    <p class="note">US list prices. Sources: Microsoft Learn “Billing rates and management” (Dec 4, 2026), “Overview of usage-based billing” (Dec 5), “Manage Copilot Credits and capacity” (Nov 19); Copilot Studio pricing page.</p>
+  </section>
+
+  <div class="grid2">
+    <section>
+      <h2><span class="n" style="--c:var(--red)">09</span>Quick fixes</h2>
+      <table>
+        <tbody>
+          <tr><td><strong>The agent ignores my tool or topic</strong></td><td>Sharpen its name and description; the orchestrator chooses by description.</td></tr>
+          <tr><td><strong>Connection sign-in does nothing</strong></td><td>Allow pop-ups for copilotstudio.microsoft.com.</td></tr>
+          <tr><td><strong>“This expression has a problem”</strong></td><td>Type the function, then insert the reference from <em>Dynamic content</em>.</td></tr>
+          <tr><td><strong>IssueId shows a whole JSON record</strong></td><td>Use the lab's <em>Select</em> step and <code>first(body('Select'))</code>.</td></tr>
+          <tr><td><strong>A flow fails, the agent says nothing useful</strong></td><td>Run history: the red step and its status (400, 403, 404). Add a <em>Run after</em> path that returns an honest Outcome.</td></tr>
+          <tr><td><strong>The approval never arrives</strong></td><td>Power Automate → Approvals → Received, then Teams and Outlook.</td></tr>
+          <tr><td><strong>The run shows Failed after a timeout</strong></td><td>That's the designed no-answer path working.</td></tr>
+          <tr><td><strong>“Insufficient Copilot Credits” warning</strong></td><td>Tests still run; real runs need capacity. Tell your admin.</td></tr>
+          <tr><td><strong>Evaluation score dropped</strong></td><td>Open each failure: route change, false claim, or strict grader? Re-run before trusting a single flip.</td></tr>
+          <tr><td><strong>“Can't check the license for this build option”</strong></td><td>Select <em>Try again</em>.</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2><span class="n" style="--c:var(--green)">10</span>Before you publish</h2>
+      <ul class="check">
+        <li><b>Knowledge</b> is curated and owned; test or rogue files removed.</li>
+        <li><b>Web search</b> is off if answers must come from approved sources.</li>
+        <li><b>Tools</b> are least-privilege: no delete, no external send.</li>
+        <li><b>Credentials</b>: you reviewed the “author's credentials” warning.</li>
+        <li><b>Approvals</b> guard anything hard to undo; Reject and no-answer tested.</li>
+        <li><b>Authentication</b>: Microsoft (Entra ID) for employee agents.</li>
+        <li><b>Evaluation</b> re-run after every change, including a model change.</li>
+        <li><b>Failure test</b>: with the system down, the agent says nothing was recorded.</li>
+        <li><b>Billing</b>: your admin confirmed the environment's Copilot Credits plan.</li>
+        <li><b>Owner</b> named, and Monitor checked after launch.</li>
+      </ul>
+      <h2 style="margin-top:1rem"><span class="n" style="--c:var(--violet)">11</span>Links</h2>
+      <div class="links" style="grid-template-columns:1fr 1fr">
+        <a href="index.html">Class site and missions</a>
+        <a href="slides/">Slide deck</a>
+        <a href="resources.html">Resources and lab kit</a>
+        <a href="https://copilotstudio.microsoft.com" target="_blank" rel="noopener">copilotstudio.microsoft.com</a>
+        <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/" target="_blank" rel="noopener">Copilot Studio docs</a>
+        <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management" target="_blank" rel="noopener">Billing rates</a>
+      </div>
+    </section>
+  </div>
+
+  <footer>Beyond Agent Builder: Unlocking Copilot Studio · built around the Mission: Agent Upgrade labs. All scenarios, people and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation. Product names, prices and features change often; check Microsoft Learn.</footer>
+</main>
+</body>
+</html>

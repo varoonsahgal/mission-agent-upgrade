@@ -264,6 +264,53 @@
   </div>
 </section>
 
+<!-- 09b COPILOT CREDITS: HOW THE METER WORKS -->
+<section class="slide" data-title="Copilot Credits">
+  <div class="content">
+    <p class="kicker reveal">Basics · What it costs</p>
+    <h2 class="reveal" style="--d:.1s">One pool of Copilot Credits. <em>About a cent each.</em></h2>
+    <div class="credits">
+      <div class="meter reveal" style="--d:.2s">
+        <div class="mrow"><span class="n">1</span><div><b>Classic answer</b><span>A message you wrote in a topic</span></div></div>
+        <div class="mrow"><span class="n">2</span><div><b>Generative answer</b><span>The AI writes the reply, e.g. from knowledge</span></div></div>
+        <div class="mrow"><span class="n">5</span><div><b>Agent action</b><span>The agent takes a step, such as calling a tool</span></div></div>
+        <div class="mrow"><span class="n">10</span><div><b>Microsoft 365 data grounding</b><span>Tenant graph search</span></div></div>
+        <div class="mrow"><span class="n">13<small>/100</small></span><div><b>Workflow steps</b><span>Each agent flow action, 0.13 credits</span></div></div>
+      </div>
+      <div class="wallet">
+        <div class="w reveal" style="--d:.3s;--c:var(--cyan)"><span class="k">Prepaid pack</span><b>$200 / month = 25,000</b><p>Shared across the tenant. Unused credits don't carry over.</p></div>
+        <div class="w reveal" style="--d:.36s;--c:var(--violet)"><span class="k">Pay-as-you-go</span><b>$0.01 per credit</b><p>Billed afterwards to an Azure subscription.</p></div>
+        <div class="w reveal" style="--d:.42s;--c:var(--green)"><span class="k">Included</span><b>Microsoft 365 Copilot (Premium) users</b><p>No charge in Copilot, Teams and SharePoint for Standard agents, within fair use.</p></div>
+        <div class="w reveal" style="--d:.48s;--c:var(--red)"><span class="k">Limit</span><b>125% of prepaid → agents pause</b><p>“This agent is currently unavailable. It has reached its usage limit.”</p></div>
+      </div>
+    </div>
+    <p class="example reveal" style="--d:.56s">Example: an employee <em>without</em> Microsoft 365 Copilot reports one issue to the published agent: 4 questions + 1 tool call + a 6-step flow + 1 summary ≈ <b>12 credits ≈ 12¢</b>. No free tenant allowance: credits come from packs or pay-as-you-go.</p>
+    <p class="srcline reveal" style="--d:.6s">Standard harness · US list prices, Dec 2026 · Microsoft Learn: Billing rates and management; Manage Copilot Credits and capacity · Copilot Studio pricing</p>
+  </div>
+</section>
+
+<!-- 09c DO THE LABS USE CREDITS? -->
+<section class="slide" data-title="Credits in this class">
+  <div class="split">
+    <div class="content">
+      <p class="kicker reveal">Basics · Copilot Credits in this class</p>
+      <h2 class="reveal" style="--d:.1s">Build and test freely. <em>The meter starts at publish.</em></h2>
+      <div class="labcost reveal" style="--d:.2s">
+        <div><span>Agent Builder tour (M01)</span><i>Included</i></div>
+        <div><span>Test-pane chats: knowledge, topics, tools (M02–M05, M08)</span><i>0</i></div>
+        <div><span>Workflow and approval test runs (M03, M06, M07)</span><i>0</i></div>
+        <div><span>Evaluation runs (M09)</span><i>0 for us</i></div>
+        <div><span>Publish and real use (M10)</span><i class="pay">Billed</i></div>
+      </div>
+      <p class="spendwarn reveal" style="--d:.34s"><b>Spend by accident:</b> starting from an option badged <em>Uses Copilot Credits</em> (bills build, test and evaluation) · AI prompt steps inside a workflow (billed even in tests). Our labs use <strong>Agent (Standard)</strong> and neither.</p>
+    </div>
+    <div class="stack2">
+      <figure class="mon reveal-img" data-label="Our agent › Monitor › Billing · Dec 7–13" style="--pos:0 0"><img src="../assets/img/shots/credits-01-monitor-billing.webp" alt="Monitor tab for December 7 to 13: Copilot credits 0 and a Billing panel whose daily trend is 0 every day" style="--pos:100% 0"></figure>
+      <figure class="mon reveal-img" data-label="Our tenant › Admin center › Copilot Studio"><img src="../assets/img/shots/credits-02-tenant-capacity.webp" alt="Copilot Studio licensing summary with 0 billing plans, 0 pay-as-you-go credits and 0 prepaid capacity" style="--pos:0 30%"></figure>
+    </div>
+  </div>
+</section>
+
 <!-- 10 THE SIGNATURE LAB -->
 <section class="slide s-scenario" data-title="The signature lab">
   <div class="bg blur" style="background-image:url(../assets/img/shots/m06-01-sharepoint-register.webp)"></div>
@@ -835,8 +882,9 @@
   <div class="content center">
     <p class="kicker reveal">The big takeaway</p>
     <h2 class="reveal huge" style="--d:.1s">An AI assistant can answer questions.<br><em>A well-designed Copilot Studio solution gets business work done, safely, at scale.</em></h2>
-    <p class="lede center reveal" style="--d:.3s">Beyond Agent Builder: Unlocking Copilot Studio. Course site, labs, lab kit, and the full flight rules:</p>
+    <p class="lede center reveal" style="--d:.3s">Beyond Agent Builder: Unlocking Copilot Studio. Course site, labs, lab kit, flight rules, and a printable cheat sheet:</p>
     <a class="site reveal" style="--d:.4s" href="../index.html">varoonsahgal.github.io/mission-agent-upgrade</a>
+    <a class="site reveal" style="--d:.45s;font-size:24px;margin-top:18px" href="../handout.html">Cheat sheet → /handout.html</a>
     <p class="meta reveal" style="--d:.5s">All scenarios, people, and data are fictional (Contoso Credit Union). Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p>
   </div>
 </section>

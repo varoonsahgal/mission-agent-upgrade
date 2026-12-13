@@ -442,3 +442,37 @@ body.overview .hint{display:none}
 /* whole-screenshot monitor (no crop) */
 .split .mon.fit{height:auto;align-self:center}
 .split .mon.fit img{height:auto;object-fit:contain}
+
+/* ---- Copilot Credits slides ---- */
+.credits{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;margin-top:34px}
+.meter{border:1px solid var(--line2);border-radius:20px;background:var(--panel);overflow:hidden}
+.meter .mrow{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:22px;padding:17px 28px;border-top:1px solid var(--line)}
+.meter .mrow:first-child{border-top:0}
+.meter .n{font-family:var(--display);font-size:52px;font-weight:700;color:var(--amber);text-align:right;line-height:1}
+.meter .n small{font-size:20px;color:var(--mute);font-weight:500;margin-left:4px}
+.meter b{display:block;font-size:26px;color:#fff;font-family:var(--display)}
+.meter span{font-size:19px;color:var(--mute)}
+.wallet{display:flex;flex-direction:column;gap:16px}
+.wallet .w{border:1px solid var(--line2);border-radius:18px;padding:20px 26px;background:rgba(255,255,255,.03);border-left:4px solid var(--c,var(--cyan))}
+.wallet .w b{font-family:var(--display);font-size:34px;color:#fff;display:block;line-height:1.1}
+.wallet .w p{font-size:20px;color:var(--text2);margin-top:6px;line-height:1.4}
+.wallet .w .k{font-family:var(--mono);font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--c,var(--cyan))}
+.example{margin-top:26px;font-size:22px;color:var(--text2);border:1px dashed var(--line2);border-radius:14px;padding:14px 22px}
+.example b{color:var(--amber)}
+.labcost{border:1px solid var(--line2);border-radius:18px;overflow:hidden;margin-top:26px}
+.labcost div{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:center;padding:15px 24px;border-top:1px solid var(--line);font-size:22px;color:var(--text2)}
+.labcost div:first-child{border-top:0}
+.labcost i{font-style:normal;font-family:var(--mono);font-size:17px;text-align:center;padding:7px 0;border-radius:999px;color:var(--green);border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.08)}
+.labcost i.pay{color:var(--amber);border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.08)}
+.spendwarn{margin-top:22px;font-size:20px;color:var(--text2);line-height:1.45}
+.spendwarn b{color:var(--red)}
+.credits{margin-top:26px;gap:36px}
+.meter .mrow{padding:12px 26px}
+.meter .n{font-size:44px}
+.meter b{font-size:24px}
+.meter span{font-size:18px}
+.wallet{gap:12px}
+.wallet .w{padding:13px 22px}
+.wallet .w b{font-size:27px}
+.wallet .w p{font-size:18px;margin-top:3px}
+.example{margin-top:18px;font-size:20px;padding:12px 20px}
