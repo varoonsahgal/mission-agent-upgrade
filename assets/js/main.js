@@ -197,9 +197,14 @@
       el.classList.toggle("done", d);
       var st = $(".state", el); if (st) st.textContent = d ? "● MISSION COMPLETE" : "○ AWAITING LAUNCH";
     });
-    /* resume where you left off: the nav CTA points at the first incomplete mission */
-    var cta = $(".nav .cta");
-    if (cta && p.length) {
+    /* nav CTA: on a mission page it points at the NEXT mission (never the page you're on);
+       elsewhere it resumes at the first incomplete mission */
+    var cta = $(".nav .cta"), here = +document.body.getAttribute("data-mission") || 0;
+    if (cta && here) {
+      var nh = cta.getAttribute("href");
+      if (here < 10) { var nx = here + 1, nn = (nx < 10 ? "0" : "") + nx; cta.textContent = "Next: Mission " + nn + " →"; cta.setAttribute("href", nh.replace(/m\d\d\.html$/, "m" + nn + ".html")); }
+      else { cta.textContent = "Mission Log →"; cta.setAttribute("href", nh.replace(/missions\/m\d\d\.html$/, "index.html#mission-log")); }
+    } else if (cta && p.length) {
       var href = cta.getAttribute("href"), next = 0;
       for (var k = 1; k <= 10; k++) { if (p.indexOf(k) < 0) { next = k; break; } }
       if (next) { cta.textContent = "Resume Mission " + (next < 10 ? "0" : "") + next + " →"; cta.setAttribute("href", href.replace(/m\d\d\.html$/, "m" + (next < 10 ? "0" : "") + next + ".html")); }

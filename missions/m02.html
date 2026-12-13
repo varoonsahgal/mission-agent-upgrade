@@ -125,7 +125,7 @@
     <div class="lab-head">
       <div>
         <div class="codename">Lab 02 · Codename BLUEPRINT</div>
-        <h2 id="lab-h">Inspect and upgrade the starter agent</h2>
+        <h2 id="lab-h">Build Mission Control as a Standard agent</h2>
         <div class="modes"><span class="mode-badge builder">Builder</span><span class="mode-badge team">Team</span><span class="mode-badge observer">Observer</span><span class="mode-badge" style="color:var(--green)" title="You build this lab in your own organization's Copilot Studio environment. The instructor demos from a separate reference environment.">In your environment</span></div>
       </div>
       <div class="timer"><div class="t">15:00</div><div class="l">Minutes</div></div>
@@ -145,7 +145,7 @@
         <ul>
           <li>Access to an approved Copilot Studio sandbox environment</li>
           <li>Download <a href="../lab-kit/contoso-digital-troubleshooting-playbook.md" download>the Troubleshooting Playbook</a>: <strong>right-click → Save Link As…</strong> (a plain click opens it as a page)</li>
-          <li>Open <a href="../lab-kit/starter-agent-instructions.txt">the starter instructions</a> in another tab</li>
+          <li><em>Observer track only:</em> open <a href="../lab-kit/starter-agent-instructions.txt">the starter instructions</a> in another tab. Builders don't need this file; step 5 has its own copy block.</li>
         </ul>
       </div>
     </div>
@@ -154,7 +154,7 @@
     <ol class="steps">
       <li class="step">
         <h4>Launch a Standard agent <span class="step-min">1 min</span></h4>
-        <p>In Copilot Studio, select <span class="ui">Agents</span> in the left rail. Open the chevron next to <span class="ui">New agent</span>. The menu offers three starting points. <strong>Agent</strong> and <strong>Customer conversation agent</strong> are both badged <em>Uses Copilot Credits</em>: the first acts autonomously and answers questions on your behalf, the second talks directly with customers, resolves issues, and transfers to a human when needed. <strong>Agent (Standard)</strong> is the rule-based conversational agent with predefined topics and flows; it is covered by a Microsoft 365 Copilot license (among other licensing options), while the two credit-badged agents are billed through Copilot Credits that must be available in the environment. Choose <span class="ui">Agent (Standard)</span>.</p>
+        <p>There's no starter agent to find. You create Mission Control from scratch here. In Copilot Studio, select <span class="ui">Agents</span> in the left rail. Then select the <strong>small arrow (⌄) on the right edge</strong> of the blue <span class="ui">New agent</span> button, not the words <em>New agent</em>. In our dry run, clicking the words went straight into a new credit-billed agent. The menu offers three starting points. <strong>Agent</strong> and <strong>Customer conversation agent</strong> are both badged <em>Uses Copilot Credits</em>: the first acts autonomously and answers questions on your behalf, the second talks directly with customers, resolves issues, and transfers to a human when needed. <strong>Agent (Standard)</strong> is the rule-based conversational agent with predefined topics and flows; it is covered by a Microsoft 365 Copilot license (among other licensing options), while the two credit-badged agents are billed through Copilot Credits that must be available in the environment. Choose <span class="ui">Agent (Standard)</span>.</p>
         <figure class="shot" data-label="Agents › New agent">
           <img src="../assets/img/shots/m02-01-create-menu.webp" alt="New agent menu showing Agent (Uses Copilot Credits), Customer conversation agent, and Agent (Standard)" loading="lazy">
           <figcaption>Under “Explore what else is possible with agents,” choose <strong>Agent (Standard)</strong>. Every lab from here on uses it.</figcaption>
@@ -251,7 +251,7 @@
       </li>
       <li class="step">
         <h4>Upgrade the instructions <span class="step-min">3 min</span></h4>
-        <p>In <span class="ui">Instructions</span>, select <span class="ui">Edit</span> and replace the placeholder with the production instructions below. They follow the six-stage mission path (Understand, Investigate, Decide, Act, Protect, Verify) and include explicit refusal rules. Select <span class="ui">Save</span>.</p>
+        <p>In <span class="ui">Instructions</span>, select <span class="ui">Edit</span>. The box is empty: the grey sentence is only a hint, so there's nothing to delete. Select <span class="ui">Copy</span> on the block below, click in the box, and paste the production instructions. They follow the six-stage mission path (Understand, Investigate, Decide, Act, Protect, Verify) and include explicit refusal rules. Select <span class="ui">Save</span>.</p>
         <pre class="copy" data-lang="Instructions · lab-kit/mission-control-instructions.txt"><code>You are Mission Control, the digital-service triage assistant for Contoso Credit Union's Digital Services team. You help employees investigate problems that members report with Contoso's digital services: Mobile App (MOB), Online Banking (OLB), QuickPay (P2P), Mobile Check Deposit (RDC), Bill Pay (BIL), Sign-in Verification (MFA), and Alerts &amp; Notifications (NTF).
 
 How you work:
@@ -289,14 +289,40 @@ Rules:
           <img src="../assets/img/shots/m02-07-add-knowledge.webp" alt="Add knowledge dialog showing upload zone and featured sources" loading="lazy">
           <figcaption>Steps 4–5: drop the saved file in the dashed area, or use the <span class="ui">select to browse</span> link.</figcaption>
         </figure>
-        <p>Confirm the file is listed before you select <span class="ui">Add to agent</span>. Uploaded files are stored securely in Dataverse.</p>
+        <p>Confirm the file is listed before you select <span class="ui">Add to agent</span>. Copilot Studio saves a copy of the file in <strong>Dataverse</strong> (explained just below).</p>
         <figure class="shot" data-label="Upload files">
           <img src="../assets/img/shots/m02-08-upload-file.webp" alt="Upload files dialog with the playbook listed and Add to agent button" loading="lazy">
         </figure>
+        <h4 id="dataverse" style="margin-top:1.6rem">Where does the file go? Dataverse, search, and RAG in plain English</h4>
+        <p><strong>Dataverse</strong> is the database built into Microsoft Power Platform, the family that includes Power Apps, Power Automate, and Copilot Studio. It stores business data in <em>tables</em> of rows and columns, much like a spreadsheet but with security and rules on top. Dynamics 365 apps keep their data there, and your agent's own parts (topics, settings) are saved there too. You don't set it up or open it in this class. It's simply where Copilot Studio keeps things.</p>
+        <p><strong>What happens to the playbook after you upload it.</strong> Copilot Studio doesn't paste the whole file into the AI model every time someone asks a question. It prepares the file once, then looks up only the passages it needs:</p>
+        <div class="flow">
+          <div class="fstep"><span class="k">01 · Store</span><h4>Save a copy</h4><p>The file is saved in Dataverse.</p></div>
+          <div class="fstep"><span class="k">02 · Chunk</span><h4>Cut into pieces</h4><p>The file is split into short passages.</p></div>
+          <div class="fstep"><span class="k">03 · Index</span><h4>Turn into vectors</h4><p>Each piece gets a “meaning fingerprint.” This is the <em>In progress</em> → <em>Ready</em> wait.</p></div>
+          <div class="fstep"><span class="k">04 · Retrieve</span><h4>Find matches</h4><p>A question pulls the pieces closest in meaning.</p></div>
+          <div class="fstep"><span class="k">05 · Generate</span><h4>Answer and cite</h4><p>The model writes from those pieces and shows the source.</p></div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>You may hear</th><th>What it means here</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Vector / embedding</strong></td><td>A list of numbers that captures what a passage <em>means</em>. Passages about the same idea get similar numbers, even with different words. So “transfer stuck” can find a passage that says “payment pending.”</td></tr>
+            <tr><td><strong>Vector database / vector index</strong></td><td>Storage that can quickly find the vectors closest to a question's vector. <strong>Does Dataverse use one? Yes, in effect.</strong> Microsoft's docs say Dataverse turns uploaded files into “semantic indexes and vector embeddings” through a feature called <em>Dataverse search</em>. You don't build, see, or pay separately for a vector database. It happens automatically.</td></tr>
+            <tr><td><strong>RAG (retrieval-augmented generation)</strong></td><td>The industry name for steps 04–05: first <em>retrieve</em> the relevant passages, then let the model <em>generate</em> an answer from them. It's why the answer can cite the playbook, and why it should say “I don't know” instead of guessing when the playbook doesn't cover the question.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="callout warn"><strong>Three things to know before you upload real documents</strong>
+          <ul style="margin:.4rem 0 0">
+            <li><strong>Everyone who can chat with the agent can get answers from the file.</strong> An uploaded file doesn't keep its original permissions. Don't upload anything that some users of the agent shouldn't see. For content with per-person permissions, connect SharePoint instead.</li>
+            <li><strong>It's a copy, not a live link.</strong> When the playbook changes, upload the new version. The agent won't see edits to the original file.</li>
+            <li><strong>Limits:</strong> up to 512 MB per file and up to 500 knowledge sources per agent. Text (<code>.txt</code>, <code>.md</code>), Word, PDF, PowerPoint, and Excel files work. Password-protected, encrypted, and sensitivity-labeled files don't. Files count against your environment's Dataverse storage.</li>
+          </ul>
+        </div>
+        <p style="font-size:.85rem;color:var(--text-3,#8f9bc7)">Sources (Microsoft Learn, checked Dec 13, 2026): <a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-intro" target="_blank" rel="noopener">What is Dataverse</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-file-upload" target="_blank" rel="noopener">Upload files as knowledge</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data" target="_blank" rel="noopener">How files are chunked and vector-indexed</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-documents" target="_blank" rel="noopener">Who can see uploaded content</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas" target="_blank" rel="noopener">Quotas and limits</a>. Microsoft's docs describe the retrieve-then-answer steps but don't use the term “RAG” for file uploads. RAG is the general industry name for this pattern.</p>
       </li>
       <li class="step">
         <h4>Wait for “Ready” <span class="step-min">1 min</span></h4>
-        <p>Open the <span class="ui">Knowledge</span> tab. The playbook shows <strong>In progress</strong> while it's indexed, then changes to <strong>Ready</strong>, usually within a minute.</p>
+        <p>Open the <span class="ui">Knowledge</span> tab. The playbook shows <strong>In progress</strong> while it's indexed, then changes to <strong>Ready</strong>, usually within a minute. If the Status column is cut off, close the test pane (✕) or scroll the table to the right.</p>
         <figure class="shot" data-label="Knowledge tab">
           <img src="../assets/img/shots/m02-09-knowledge-tab.webp" alt="Knowledge tab listing the playbook file" loading="lazy">
         </figure>
@@ -322,10 +348,10 @@ Rules:
       </li>
       <li class="step">
         <h4>First test flight <span class="step-min">3 min</span></h4>
-        <p>In the <span class="ui">Test your agent</span> pane, send:</p>
+        <p>The <span class="ui">Test your agent</span> pane is on the right. If it's closed, select <span class="ui">Test</span> at the top right. Type this in the box at the bottom of the pane and press <kbd>Enter</kbd>:</p>
         <div class="prompt">A member says their QuickPay transfer has been stuck in Pending for 45 minutes. Should they resend it?</div>
         <div class="reply">Do not have the member resend it. The transfer matches the known partner-network-delay symptom and completes or reverses within 1 business day. Escalate as Sev 1 if the member was debited twice. [1 reference: playbook]</div>
-        <p>Open the activity map on the left of the test pane. You'll see <strong>Search sources → Refining knowledge query → Referenced sources</strong>, with the exact playbook passages the answer was grounded in.</p>
+        <p>The <strong>activity map</strong> opens on its own on the left as soon as you send a message. It's a step-by-step trace of what the agent did. If it doesn't appear, select <span class="ui">⋯</span> (More) at the top of the test pane and switch on <span class="ui">Show activity map when testing</span>. You'll see <strong>Search sources → Refining knowledge query → Referenced sources</strong>, with the exact playbook passages the answer was grounded in.</p>
         <figure class="shot" data-label="Test your agent · activity map">
           <img src="../assets/img/shots/m02-14-test-knowledge.webp" alt="Test pane answer with citation and activity map showing knowledge search steps" loading="lazy">
           <figcaption>The agent cites its source, and the activity map shows how it got there. This is your first piece of <em>observable</em> evidence.</figcaption>

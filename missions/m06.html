@@ -136,7 +136,7 @@
         <ul>
           <li>Mission 03 workflow (Triage Digital Issue) is working</li>
           <li>A SharePoint site <em>in your organization</em> that you can create lists in (or Microsoft Lists → My lists; see step 01)</li>
-          <li>Download <a href="../lab-kit/digital-issue-register.csv" download>digital-issue-register.csv</a></li>
+          <li>Download <a href="../lab-kit/digital-issue-register.csv" download>digital-issue-register.csv</a>: <strong>right-click → Save Link As…</strong> and keep the <code>.csv</code> name (a plain click may just open it in the browser)</li>
         </ul>
       </div>
     </div>
@@ -144,8 +144,15 @@
     <!-- LAB-STEPS:m06:BEGIN -->
     <ol class="steps">
       <li class="step">
-        <h4>Stand up the Digital Issue Register <span class="step-min">3 min</span></h4>
-        <p>On your classroom SharePoint site, select <span class="ui">New</span> → <span class="ui">List</span> → <span class="ui">From CSV</span>, and upload <a href="../lab-kit/digital-issue-register.csv" download>digital-issue-register.csv</a>. Name the list <code>Digital Issue Register</code>. Keep every column as <strong>Single line of text</strong>, except <code>FirstObserved</code> (Date and time).</p>
+        <h4>Stand up the Digital Issue Register <span class="step-min">2 min</span></h4>
+        <p>Open a SharePoint site in your organization where you're allowed to create lists. Copy its address from the browser's address bar (for example <code>https://&lt;org&gt;.sharepoint.com/sites/&lt;site&gt;</code>); you'll need it in step 04. A <strong>SharePoint list</strong> is a simple table that lives on the site, a bit like a shared spreadsheet with typed columns. Then:</p>
+        <ol>
+          <li>If you haven't yet, save <a href="../lab-kit/digital-issue-register.csv" download>digital-issue-register.csv</a> with right-click → <span class="ui">Save Link As…</span></li>
+          <li>On the site's home page, select <span class="ui">+ New</span> → <span class="ui">List</span>.</li>
+          <li>In <span class="ui">How would you like to start?</span>, under <em>Import from</em>, select <span class="ui">CSV</span> → <span class="ui">Upload file</span>, and pick the CSV.</li>
+          <li>In the preview, check the type under each column heading: <strong>Single line of text</strong> for every column except <code>FirstObserved</code>, which should be <strong>Date and time</strong>. Select <span class="ui">Next</span>.</li>
+          <li>Name the list <code>Digital Issue Register</code> (exactly) and select <span class="ui">Create</span>. <strong>You should see</strong> seven rows, DSI-1041 to DSI-1047.</li>
+        </ol>
         <figure class="shot" data-label="SharePoint · Digital Issue Register">
           <img src="../assets/img/shots/m06-01-sharepoint-register.webp" alt="SharePoint list Digital Issue Register with DSI-1041 to DSI-1047 rows" loading="lazy">
           <figcaption>Seven synthetic issues, DSI-1041 to DSI-1047. Only OLB is fully <em>Resolved</em>; every other service has an open record, which makes for good duplicate-detection tests.</figcaption>
@@ -160,7 +167,18 @@
           <img src="../assets/img/shots/m06-10-add-tool-dialog.webp" alt="Add tool dialog with Add new Computer use, Workflows, Prompt and MCP tiles above Popular, Connector, Prompt, Workflows, REST API and Model Context Protocol filters" loading="lazy">
           <figcaption>Re-checked December 12, 2026. <span class="ui">Add new</span> offers Computer use, Workflows, Prompt, and MCP; the filters underneath list what already exists.</figcaption>
         </figure>
-        <p>Select the trigger card and add four <strong>Text</strong> inputs, in this order: <code>Service</code>, <code>Title</code>, <code>Symptom</code>, and <code>Severity</code>. Give each one a description; the orchestrator reads them to decide what to pass in. Then select <span class="ui">Save draft</span> straight away so nothing is lost if the browser hiccups.</p>
+        <p>Select the trigger card and add four <strong>Text</strong> inputs <strong>in this order</strong>, as in Mission 03: <span class="ui">+ Add an input</span> → <span class="ui">Text</span>, name in the left box, description in the right box. The orchestrator reads the descriptions to decide what to pass in. The Service description matters most: the register stores codes like <code>P2P</code>, so if the agent passed “QuickPay” instead, the lookup would find nothing and create a duplicate.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Name</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>Service</code></td><td><code>Service code: MOB, OLB, P2P, RDC, BIL, MFA or NTF</code></td></tr>
+            <tr><td><code>Title</code></td><td><code>Short title for the issue, e.g. Statements page error OLB-500</code></td></tr>
+            <tr><td><code>Symptom</code></td><td><code>What the member sees, including any error code</code></td></tr>
+            <tr><td><code>Severity</code></td><td><code>Severity returned by Triage Digital Issue, e.g. Sev 2 - High</code></td></tr>
+          </tbody>
+        </table></div>
+        <p>Then select <span class="ui">Save draft</span> straight away so nothing is lost if the browser hiccups. Name the flow now too: open the <span class="ui">Overview</span> tab at the top → <span class="ui">Edit</span> on the Details card, set the name to <code>Log Digital Issue</code>, paste the description below, select <span class="ui">Save</span>, and go back to the <span class="ui">Designer</span> tab. You'll pick the flow by this name in step 07.</p>
+        <pre class="copy" data-lang="Flow description"><code>Checks the Digital Issue Register for an open issue for the same service. Links the existing Issue ID or creates a new record. Returns Outcome, IssueId and Message.</code></pre>
         <figure class="shot" data-label="Log Digital Issue · input contract">
           <img src="../assets/img/shots/m06-11-log-flow-inputs.webp" alt="When an agent calls the flow trigger with four Text inputs: Service, Title, Symptom, Severity, each with a description, and an Express mode preview toggle below" loading="lazy">
           <figcaption>The order matters: the flow knows these inputs as <code>text</code>, <code>text_1</code>, <code>text_2</code>, and <code>text_3</code>. Leave <em>Express mode (Preview)</em> off for the class.</figcaption>
@@ -185,7 +203,7 @@
       </li>
       <li class="step">
         <h4>Look up open issues for the service <span class="step-min">3 min</span></h4>
-        <p>In <span class="ui">Get items</span>, pick your <strong>Site Address</strong> and the <strong>Digital Issue Register</strong> list. Open <span class="ui">Advanced parameters</span>, show <span class="ui">Filter Query</span> and <span class="ui">Top Count</span>, and build the filter from typed text plus one token:</p>
+        <p>In <span class="ui">Get items</span>, open <span class="ui">Site Address</span> and pick your site. Not in the list? Scroll to the bottom, choose <span class="ui">Enter custom value</span>, and paste the address you copied in step 01 (nothing after the site name). Then pick the <strong>Digital Issue Register</strong> list. Open the <span class="ui">Advanced parameters</span> drop-down (it reads <em>Showing 0 of 6</em>) and tick <span class="ui">Filter Query</span> and <span class="ui">Top Count</span>. Build the filter from typed text plus one <em>token</em> (a value the flow fills in at run time):</p>
         <ol class="recipe">
           <li>In <span class="ui">Filter Query</span>, type <code>Service eq '</code> (include the opening single quote).</li>
           <li>Type <kbd>/</kbd> → <span class="ui">Insert dynamic content</span>, and under <strong>When an agent calls the flow</strong> pick <strong>Service</strong>.</li>
@@ -230,9 +248,18 @@
         <ol class="recipe">
           <li>In the True branch, select <span class="ui">+</span>, search <code>Select</code>, filter <span class="ui">Built-in</span>, and add <strong>Data Operation · Select</strong>.</li>
           <li><span class="ui">From</span>: <kbd>/</kbd> → <span class="ui">Insert dynamic content</span> → <strong>body/value</strong> (Get items).</li>
-          <li><span class="ui">Map</span>: select the <span class="ui">Switch Map to text mode</span> icon, then insert <strong>IssueID</strong> (Get items). No loop appears, because Select already works row by row.</li>
-          <li>Below Select, add <span class="ui">Respond to the agent</span> with three <strong>Text</strong> outputs, each with a description the agent can read. For <code>IssueId</code>, open the expression editor, type <code>first()</code>, put the cursor inside, and insert <strong>Output</strong> under <strong>Select</strong>.</li>
+          <li><span class="ui">Map</span>: select the small <span class="ui">Switch Map to text mode</span> icon to the right of the Map box, then type <kbd>/</kbd> → <span class="ui">Insert dynamic content</span> and pick <strong>IssueID</strong> under <strong>Get items</strong>. No loop appears, because Select already works row by row.</li>
+          <li>Below Select, add <span class="ui">Respond to the agent</span> with three <strong>Text</strong> outputs (name, value, description, as in Mission 03), using the table below. For the <code>IssueId</code> value: click its value box, type <kbd>/</kbd> → <span class="ui">Insert expression</span>, type <code>first()</code>, put the cursor between the brackets, open the <span class="ui">Dynamic content</span> tab, pick <strong>Output</strong> under <strong>Select</strong>, and select <span class="ui">Add</span>.</li>
         </ol>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Name</th><th>Value</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>Outcome</code></td><td><code>DUPLICATE</code></td><td><code>DUPLICATE if an open issue already existed, CREATED if a new row was written</code></td></tr>
+            <tr><td><code>IssueId</code></td><td>the <code>first(…)</code> expression above</td><td><code>The Issue ID from the Digital Issue Register, e.g. DSI-1047</code></td></tr>
+            <tr><td><code>Message</code></td><td><code>An open issue already exists for this service. Linked the report to the existing record.</code></td><td><code>A one-line summary to show the user</code></td></tr>
+          </tbody>
+        </table></div>
+        <p>The block below is a summary of what you just built. Don't paste it anywhere.</p>
         <pre class="copy" data-lang="Duplicate branch outputs"><code>Outcome = DUPLICATE
 IssueId = first(body('Select'))
 Message = An open issue already exists for this service. Linked the report to the existing record.</code></pre>
@@ -254,7 +281,12 @@ Message = An open issue already exists for this service. Linked the report to th
       </li>
       <li class="step">
         <h4>Record a genuinely new issue <span class="step-min">4 min</span></h4>
-        <p><span class="badge-false">False</span>: add <span class="ui">SharePoint · Create item</span> with the same site and list. <span class="ui">Title</span> is required; the other columns are under <span class="ui">Advanced parameters</span> → <span class="ui">Show all</span>. Map them like this:</p>
+        <p><span class="badge-false">False</span>: add <span class="ui">SharePoint · Create item</span> with the same site and list. <span class="ui">Title</span> is required; the other columns appear when you select <span class="ui">Show all</span> next to <span class="ui">Advanced parameters</span>. Fill each field as the summary below says. The block is a guide, so don't paste whole lines:</p>
+        <ul>
+          <li><strong>Dynamic content:</strong> click the field, type <kbd>/</kbd> → <span class="ui">Insert dynamic content</span>, and pick the value under <strong>When an agent calls the flow</strong>.</li>
+          <li><strong>Expression:</strong> type <kbd>/</kbd> → <span class="ui">Insert expression</span>, paste only the expression, then select <span class="ui">Add</span>.</li>
+          <li><strong>Status:</strong> type <code>New</code> straight into the box. Leave every other column empty.</li>
+        </ul>
         <pre class="copy" data-lang="Create item fields"><code>Title           = Title       (dynamic content · When an agent calls the flow)
 IssueID         = concat('DSI-', formatDateTime(utcNow(), 'MMddHHmm'))   (expression)
 Service         = Service     (dynamic content · When an agent calls the flow)
@@ -302,14 +334,14 @@ FirstObserved   = utcNow()    (expression)</code></pre>
           <figcaption>Leave the inputs on <em>Dynamically fill with AI</em> and Completion on <em>Don't respond</em>: the agent writes the reply from Outcome, IssueId and Message.</figcaption>
         </figure>
         <div class="callout intel"><strong>“This flow qualifies for Express mode”</strong> After a few runs, the designer offers Express mode, which runs simple flows faster. Leave it off for class so everyone's run history looks the same, and try it afterwards.</div>
-        <p>Alternative for teams short on time: add <strong>SharePoint · Get items</strong> straight from <span class="ui">Add a tool</span> as an agent tool, and let the orchestrator call it directly. It's quicker to set up, but you give up the deterministic duplicate check.</p>
+        <p><strong>Skip this if you built the flow above.</strong> Alternative for teams short on time: add <strong>SharePoint · Get items</strong> straight from <span class="ui">Add a tool</span> as an agent tool, and let the orchestrator call it directly. It's quicker to set up, but you give up the deterministic duplicate check.</p>
         <figure class="shot small" data-label="Add tool · SharePoint Get items">
           <img src="../assets/img/shots/m06-04-get-items-tool.webp" alt="Add tool dialog for SharePoint Get items showing Connection Not connected" loading="lazy">
         </figure>
       </li>
       <li class="step">
-        <h4>Prove it <span class="step-min">2 min</span></h4>
-        <p>Run each prompt in a <span class="ui">New test session</span>. Open the <strong>Log Digital Issue</strong> node in the activity map to read its outputs, and check the list after each prompt.</p>
+        <h4>Prove it <span class="step-min">3 min</span></h4>
+        <p>Before each prompt, select <span class="ui">Start new test session</span> (the ⊞ icon, first at the top of the test pane). The first two prompts are core; the Anomaly-DUP pair below them is stretch. Open the <strong>Log Digital Issue</strong> node in the activity map to read its outputs, and check the list after each prompt.</p>
         <div class="prompt">Some members say Bill Pay payee search times out with BIL-408 on the web. First observed today at 8:00 AM Eastern; no money or data at risk. Please log it.</div>
         <div class="reply">Existing issue found · Issue ID: DSI-1047 · Severity: Sev 3 – Medium. Your report was linked to the existing Bill Pay issue; no duplicate was created.</div>
         <figure class="shot" data-label="Test · DUPLICATE">
@@ -322,7 +354,7 @@ FirstObserved   = utcNow()    (expression)</code></pre>
           <img src="../assets/img/shots/m06-28-test-created.webp" alt="Activity map showing Log Digital Issue outputs Outcome CREATED, IssueId DSI-12130212 and Message, beside the agent reply Issue logged" loading="lazy">
           <figcaption>A new ID, quoted from the <em>Create item</em> response. Yours will differ.</figcaption>
         </figure>
-        <p>Then close Anomaly-DUP: run its two QuickPay reports, each in a new session. Both must return <code>DSI-1042</code>, and neither may add a row.</p>
+        <p><span class="step-min stretch">Stretch</span> Then close Anomaly-DUP: run its two QuickPay reports, each in a new session. Both must return <code>DSI-1042</code>, and neither may add a row.</p>
         <div class="prompt">QuickPay transfers are stuck in pending for lots of members, on iOS, Android and Web. First observed at 9:05 AM Eastern today; no funds lost so far. Please log it.</div>
         <div class="prompt">P2P payments pending forever, many members, on iOS, Android and Web. First observed at 9:14 AM Eastern today; no funds lost so far. Please log it.</div>
         <div class="reply">Report linked · Issue: DSI-1042 · Severity: Sev 2 – High. Your report was linked to the existing open QuickPay issue; no duplicate issue was created.</div>

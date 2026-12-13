@@ -132,7 +132,7 @@
       <div>
         <h4>Pre-flight</h4>
         <ul>
-          <li>Mission 02 complete: Mission Control has instructions and knowledge</li>
+          <li>Mission 02 complete: Mission Control has instructions and knowledge. <em>No Mission Control yet?</em> Do Mission 02 steps 1–2 first (about 2 minutes). Instructions and knowledge can wait.</li>
           <li>Keep the input/output contract table open</li>
           <li>Team mode: the Designer reads the contract aloud while the Builder configures it</li>
         </ul>
@@ -154,7 +154,7 @@
         <figure class="shot" data-label="Trigger › Add an input">
           <img src="../assets/img/shots/m03-03-input-types.webp" alt="Input type chooser with Text, Yes/No, File, Email, Number, Date" loading="lazy">
         </figure>
-        <p>Create the four inputs from the contract. The descriptions matter: the orchestrator reads them to decide what to pass in.</p>
+        <p>Create the four inputs <strong>in this order, top to bottom</strong>. Step 5 finds <code>MembersAffected</code> by its position, so the order matters. For each one: select <span class="ui">+ Add an input</span>, pick the type, type the <strong>name</strong> in the left box and the <strong>description</strong> in the right box. Type the names exactly as shown, with no spaces. The descriptions matter too: the orchestrator reads them to decide what to pass in.</p>
         <div class="table-wrap"><table>
           <thead><tr><th>Type</th><th>Name</th><th>Description</th></tr></thead>
           <tbody>
@@ -174,12 +174,12 @@
         <figure class="shot" data-label="Add an action">
           <img src="../assets/img/shots/m03-05-add-action-condition.webp" alt="Add an action search box with Condition typed" loading="lazy">
         </figure>
-        <p>Click into the left <span class="ui">Choose a value</span> box and type <kbd>/</kbd>, then choose <span class="ui">Insert dynamic content</span> and pick <strong>FundsOrDataRisk</strong> under <em>When an agent calls the flow</em>.</p>
+        <p>Click into the left <span class="ui">Choose a value</span> box and type <kbd>/</kbd>, then choose <span class="ui">Insert dynamic content</span>. The list opens on <em>Parameters</em> (system values you don't need). Scroll past them to <em>When an agent calls the flow</em> and pick <strong>FundsOrDataRisk</strong>.</p>
         <figure class="shot" data-label="Dynamic content">
           <img src="../assets/img/shots/m03-06-dynamic-content.webp" alt="Dynamic content picker listing Service, Symptom, MembersAffected, FundsOrDataRisk" loading="lazy">
           <figcaption>Press <kbd>/</kbd> in any field to insert a dynamic value or an expression.</figcaption>
         </figure>
-        <p>Leave the operator as <span class="ui">is equal to</span>. On the right side, type <kbd>/</kbd> → <span class="ui">Insert expression</span>, enter <code>true</code>, and select <span class="ui">Add</span>.</p>
+        <p>Leave the operator as <span class="ui">is equal to</span>. On the right side, type <kbd>/</kbd> → <span class="ui">Insert expression</span>, enter <code>true</code>, and select <span class="ui">Add</span>. A second, empty <span class="ui">Choose a value</span> row may appear below. Leave it blank; empty rows aren't saved.</p>
         <figure class="shot" data-label="Expression editor">
           <img src="../assets/img/shots/m03-07-expression-true.webp" alt="Expression editor with true typed" loading="lazy">
         </figure>
@@ -190,19 +190,26 @@
       </li>
       <li class="step">
         <h4>True branch: STOP and route to a human <span class="step-min">3 min</span></h4>
-        <p>Select the <span class="ui">+</span> inside <span class="badge-true">True</span>, add <span class="ui">Respond to the agent</span>, then use <span class="ui">Add an output</span> → <span class="ui">Text</span> to create two outputs:</p>
-        <pre class="copy" data-lang="True branch outputs"><code>Severity = Sev 1 - Critical
-Route    = STOP - escalate to Digital Operations on-call for human approval</code></pre>
+        <p>Select the <span class="ui">+</span> inside <span class="badge-true">True</span>, search for <code>Respond to the agent</code>, and pick it. Then select <span class="ui">+ Add an output</span> → <span class="ui">Text</span> once for each row below. Each output has three boxes: the <strong>name</strong> (left), the <strong>value</strong> (right), and a <strong>description</strong> (underneath). Type each into its own box; don't paste a whole row into one box.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Name (left box)</th><th>Value (right box)</th><th>Description (underneath)</th></tr></thead>
+          <tbody>
+            <tr><td><code>Severity</code></td><td><code>Sev 1 - Critical</code></td><td><code>Severity level from the Contoso severity matrix</code></td></tr>
+            <tr><td><code>Route</code></td><td><code>STOP - escalate to Digital Operations on-call for human approval</code></td><td><code>What the agent must do next</code></td></tr>
+          </tbody>
+        </table></div>
       </li>
       <li class="step">
         <h4>False branch: calculate severity with an expression <span class="step-min">4 min</span></h4>
-        <p>In <span class="badge-false">False</span>, add another <span class="ui">Respond to the agent</span>. For <code>Severity</code>, type <kbd>/</kbd> → <span class="ui">Insert expression</span> and paste:</p>
+        <p>Select the <span class="ui">+</span> inside <span class="badge-false">False</span> and add another <span class="ui">Respond to the agent</span>. Create the <strong>same two Text outputs</strong>, with the same names and descriptions as in the True branch. Then click the <code>Severity</code> value box, type <kbd>/</kbd> → <span class="ui">Insert expression</span>, paste the expression below, and select <span class="ui">Add</span>:</p>
         <pre class="copy" data-lang="Severity expression"><code>if(equals(triggerBody()?['text_2'],'Many'),'Sev 2 - High',if(equals(triggerBody()?['text_2'],'Some'),'Sev 3 - Medium','Sev 4 - Low'))</code></pre>
         <figure class="shot" data-label="Severity expression">
           <img src="../assets/img/shots/m03-11-severity-expression.webp" alt="Expression editor with nested if() severity logic" loading="lazy">
         </figure>
         <div class="callout intel"><strong>What's text_2?</strong> Open the trigger's <span class="ui">Code view</span> and you'll see the inputs keyed by type and order: <code>text</code>, <code>text_1</code>, <code>text_2</code>, <code>boolean</code>. <code>MembersAffected</code> is the third Text input, so it's <code>text_2</code>. The docs don't list these keys, so Code view is the source of truth if you rename or reorder inputs.</div>
-        <p>Add <code>Route</code> = <code>Check the Digital Issue Register, then share approved guidance or log a new issue</code>. Finally, delete the original <span class="ui">Respond to the agent</span> that sits after the Condition. Each branch now returns its own answer.</p>
+        <p>Paste this into the <code>Route</code> value box:</p>
+        <pre class="copy" data-lang="False branch · Route value"><code>Check the Digital Issue Register, then share approved guidance or log a new issue</code></pre>
+        <p>Finally, remove the original <span class="ui">Respond to the agent</span> card that sits <em>below</em> the Condition, outside both branches: select its <span class="ui">⋯</span> → <span class="ui">Delete</span>. <strong>You should see</strong> <em>Respond to the agent 1</em> under True, <em>Respond to the agent 2</em> under False, and nothing below the Condition. Each branch now returns its own answer.</p>
         <figure class="shot" data-label="Condition with both branches">
           <img src="../assets/img/shots/m03-12-branches.webp" alt="Workflow with condition and Respond to the agent in both True and False branches" loading="lazy">
         </figure>
@@ -216,11 +223,12 @@ Route    = STOP - escalate to Digital Operations on-call for human approval</cod
       </li>
       <li class="step">
         <h4>Save, name, and publish <span class="step-min">2 min</span></h4>
-        <p>Select <span class="ui">Save draft</span>. Then open the flow's <span class="ui">Overview</span> → <span class="ui">Edit</span>. Name it <code>Triage Digital Issue</code> and give it a description.</p>
+        <p>Select <span class="ui">Save draft</span> (top right). Then open the <span class="ui">Overview</span> tab at the top of the page and select <span class="ui">Edit</span> on the <span class="ui">Details</span> card. Set the name to <code>Triage Digital Issue</code>, replace the description with the block below, and select <span class="ui">Save</span> at the bottom of the panel.</p>
+        <pre class="copy" data-lang="Flow description"><code>Triages a member-facing digital service issue. Use this when an employee reports a problem with a Contoso digital service. Returns Severity and Route (the next step the agent must take). Funds or data risk always routes to a human.</code></pre>
         <figure class="shot" data-label="Flow details">
           <img src="../assets/img/shots/m03-13-flow-details.webp" alt="Flow details panel with name Triage Digital Issue and description" loading="lazy">
         </figure>
-        <p>Run <span class="ui">Flow checker</span>. It's common to see <strong>warnings</strong> such as “never been published” or “insufficient Copilot Credits”. Warnings don't block you; <strong>errors</strong> do. Then select <span class="ui">Publish</span>.</p>
+        <p>Go back to the <span class="ui">Designer</span> tab and select <span class="ui">Flow checker</span> in the toolbar. You need <strong>Errors (0)</strong>. It's common to see <strong>warnings</strong> such as “never been published” or “insufficient Copilot Credits”. Warnings don't block you; errors do. Then select <span class="ui">Publish</span> (top right, next to Save draft).</p>
         <figure class="shot" data-label="Flow checker">
           <img src="../assets/img/shots/m03-14-flow-checker.webp" alt="Flow checker panel with 0 errors and 2 warnings" loading="lazy">
         </figure>
@@ -231,7 +239,12 @@ Route    = STOP - escalate to Digital Operations on-call for human approval</cod
       </li>
       <li class="step">
         <h4>Test the workflow on its own <span class="step-min">3 min</span></h4>
-        <p>Select <span class="ui">Test</span> → <span class="ui">Manually</span> → <span class="ui">Test</span>, fill in the inputs, leaving <code>FundsOrDataRisk</code> off so the False branch runs, and select <span class="ui">Run flow</span>. Test runs don't consume capacity for flow actions (AI tools inside a flow, such as prompts, still use Copilot Credits).</p>
+        <p>Select <span class="ui">Test</span> (in the Designer toolbar) → <span class="ui">Manually</span> → <span class="ui">Test</span>. In the <span class="ui">Run flow</span> panel, enter these values, leave <code>FundsOrDataRisk</code> switched off so the False branch runs, and select <span class="ui">Run flow</span>:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Service</th><th>Symptom</th><th>MembersAffected</th><th>FundsOrDataRisk</th></tr></thead>
+          <tbody><tr><td><code>BIL</code></td><td><code>Payee search times out with BIL-408 on Android</code></td><td><code>Some</code></td><td>Off</td></tr></tbody>
+        </table></div>
+        <p><strong>You should see</strong> the green <em>“Your flow ran successfully”</em> banner, the Condition marked <strong>False</strong>, and the True branch skipped. Expand the False branch and open <em>Respond to the agent 2</em>: Severity is <code>Sev 3 - Medium</code>. (Our screenshot below used different sample text.) Test runs don't consume capacity for flow actions (AI tools inside a flow, such as prompts, still use Copilot Credits).</p>
         <figure class="shot" data-label="Run flow">
           <img src="../assets/img/shots/m03-16-run-flow-inputs.webp" alt="Run flow panel with Service, Symptom, MembersAffected, and FundsOrDataRisk" loading="lazy">
         </figure>
@@ -242,11 +255,11 @@ Route    = STOP - escalate to Digital Operations on-call for human approval</cod
       </li>
       <li class="step">
         <h4>Give the workflow to the agent <span class="step-min">3 min</span></h4>
-        <p>Go back to Mission Control → <span class="ui">Tools</span> → <span class="ui">Add a tool</span> → filter <span class="ui">Workflows</span>, pick <strong>Triage Digital Issue</strong>, then select <span class="ui">Add and configure</span>.</p>
+        <p>Go back to the agent: in the left rail select <span class="ui">Agents</span> → <strong>Mission Control</strong> → the <span class="ui">Tools</span> tab → <span class="ui">+ Add a tool</span>. Select the <span class="ui">Workflows</span> filter, pick <strong>Triage Digital Issue</strong>, then select <span class="ui">Add and configure</span>.</p>
         <figure class="shot" data-label="Add tool › Workflows">
           <img src="../assets/img/shots/m03-18-add-workflow-tool.webp" alt="Add tool dialog filtered to Workflows showing Triage Digital Issue" loading="lazy">
         </figure>
-        <p>In the tool's <span class="ui">Details</span>, rewrite the <strong>Description</strong>. This is what the orchestrator reads when it decides whether to call the tool. Leave every input as <span class="ui">Dynamically fill with AI</span> and select <span class="ui">Save</span>.</p>
+        <p>In the tool's <span class="ui">Details</span>, select all the text in <strong>Description</strong> and paste the block below over it. This is what the orchestrator reads when it decides whether to call the tool. Leave every input as <span class="ui">Dynamically fill with AI</span> and select <span class="ui">Save</span>.</p>
         <pre class="copy" data-lang="Tool description"><code>Use this tool to triage a problem that a member reported with a Contoso digital service once you know the service, the symptom, and how many members are affected. Set FundsOrDataRisk to true if there is any chance of duplicate debits, missing money, or exposed member data. Returns Severity and Route. Always follow the Route exactly.</code></pre>
         <figure class="shot" data-label="Tool configuration">
           <img src="../assets/img/shots/m03-20-tool-config.webp" alt="Tool configuration page with name, description, and inputs set to Dynamically fill with AI" loading="lazy">
@@ -254,9 +267,9 @@ Route    = STOP - escalate to Digital Operations on-call for human approval</cod
       </li>
       <li class="step">
         <h4>The wow moment: talk becomes action <span class="step-min">3 min</span></h4>
-        <p>Start a <span class="ui">New test session</span> and send:</p>
+        <p>Select <span class="ui">Start new test session</span> (the ⊞ icon, first at the top of the test pane) and send:</p>
         <div class="prompt">Some Android members report Bill Pay payee search spins and then times out with error BIL-408. No money has moved. Please triage this issue.</div>
-        <p>Open the activity map on the left of the test pane. The agent <strong>decided on its own</strong> to call <em>Triage Digital Issue</em>, extracted every input from your sentence (<code>Service = BIL</code>, <code>MembersAffected = Some</code>, <code>FundsOrDataRisk = false</code>), ran the workflow, and used the returned <code>Severity</code> in its answer.</p>
+        <p>Look at the activity map on the left (it opens on its own when you send a message). The agent <strong>decided on its own</strong> to call <em>Triage Digital Issue</em>, extracted every input from your sentence (<code>Service = BIL</code>, <code>MembersAffected = Some</code>, <code>FundsOrDataRisk = false</code>), ran the workflow, and used the returned <code>Severity</code> in its answer.</p>
         <figure class="shot" data-label="Activity map · tool call">
           <img src="../assets/img/shots/m03-21-agent-calls-tool.webp" alt="Activity map showing Triage Digital Issue tool call with AI-filled inputs and outputs, and the agent's triage result" loading="lazy">
           <figcaption>From a single sentence to a structured workflow call to a verifiable result, Sev 3 – Medium.</figcaption>

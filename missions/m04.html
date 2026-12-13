@@ -141,7 +141,7 @@ NTF  → synonyms: alerts, notifications, push, push alerts</code></pre>
         </tbody>
       </table>
     </div>
-    <div class="pace"><b>Time plan</b><span>Simulator and demo 5 min · lab 20 min · the triage-tool call in step 5 is stretch</span><span class="cut">take Path B in step 2 (paste the YAML). It takes about 3 minutes instead of 8. In step 5, run T1, T3 and T4.</span></div>
+    <div class="pace"><b>Time plan</b><span>Simulator and demo 5 min · lab 20 min · the triage-tool call in step 5 is stretch</span><span class="cut">in step 5, run only T1 and T4 (about 2 minutes each with the scripted answers).</span></div>
     <!-- LAB-STEPS:m04:BEGIN -->
     <ol class="steps">
       <li class="step">
@@ -156,9 +156,145 @@ NTF  → synonyms: alerts, notifications, push, push alerts</code></pre>
         </figure>
       </li>
       <li class="step">
-        <h4>Choose your build path <span class="step-min">8 min</span></h4>
-        <p><strong>Path A: canvas (recommended for first-timers).</strong> Use <span class="ui">+</span> → <span class="ui">Ask a question</span>, <span class="ui">Add a condition</span>, <span class="ui">Send a message</span>, and <span class="ui">Variable management</span> to build the four junctions in the table below.</p>
-        <p><strong>Path B: code editor (fast lane).</strong> Open <span class="ui">More</span> → <span class="ui">Open code editor</span>, select everything, and paste the topic from the lab kit: <a href="../lab-kit/report-digital-issue-topic.yaml" download>report-digital-issue-topic.yaml</a>. Every topic is YAML underneath, and the canvas is a visual editor for it.</p>
+        <h4>Paste the topic (or build it by hand later) <span class="step-min">4 min</span></h4>
+        <p><strong>Path B: paste the topic (everyone, in class).</strong> Every topic is YAML (structured text) underneath, and the canvas is a visual editor for it. So you can paste a finished topic in one go:</p>
+        <ol>
+          <li>In the toolbar above the canvas, select <span class="ui">⋯</span> (More) → <span class="ui">Open code editor</span>.</li>
+          <li>Select <span class="ui">Copy</span> on the block below.</li>
+          <li>Click inside the code editor, press <kbd>Ctrl</kbd>+<kbd>A</kbd> (<kbd>Cmd</kbd>+<kbd>A</kbd> on a Mac) to select everything, then <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd>+<kbd>V</kbd>) to replace it.</li>
+          <li>Select <span class="ui">Save</span> (top right). In <span class="ui">Save your topic</span>, replace <em>Untitled</em> with <code>Report a Digital Issue</code> and select <span class="ui">Save</span>.</li>
+        </ol>
+        <pre class="copy" data-lang="Topic YAML · also in the lab kit as report-digital-issue-topic.yaml"><code>kind: AdaptiveDialog
+modelDescription: Use this topic when an employee wants to report, log, or triage a problem that members are having with a Contoso digital service (Mobile App, Online Banking, QuickPay, Mobile Check Deposit, Bill Pay, Sign-in Verification, Alerts). It collects the required details, stops on sensitive issues, and separates known issues from new ones.
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Report a Digital Issue
+    triggerQueries:
+      - I want to report a digital issue
+      - Members are having trouble with the app
+      - Log a problem with online banking
+      - Something is broken in QuickPay
+      - Triage a member-reported issue
+
+  actions:
+    - kind: SendActivity
+      id: sendIntro
+      activity: "Mission Control triage started. I’ll ask a few quick questions, and you can stop at any time."
+
+    - kind: Question
+      id: askService
+      interruptionPolicy:
+        allowInterruption: true
+      variable: init:Topic.Service
+      prompt: Which digital service is affected?
+      entity:
+        kind: EmbeddedEntity
+        definition:
+          kind: ClosedListEntity
+          items:
+            - id: MOB
+              displayName: Mobile App (MOB)
+            - id: OLB
+              displayName: Online Banking (OLB)
+            - id: P2P
+              displayName: QuickPay (P2P)
+            - id: RDC
+              displayName: Mobile Check Deposit (RDC)
+            - id: BIL
+              displayName: Bill Pay (BIL)
+            - id: MFA
+              displayName: Sign-in Verification (MFA)
+            - id: NTF
+              displayName: Alerts &amp; Notifications (NTF)
+
+    - kind: Question
+      id: askRisk
+      interruptionPolicy:
+        allowInterruption: true
+      variable: init:Topic.FundsOrDataRisk
+      prompt: Is there any risk to member funds or data? For example, duplicate debits, missing money, or exposed member information.
+      entity: BooleanPrebuiltEntity
+
+    - kind: ConditionGroup
+      id: junctionSensitive
+      conditions:
+        - id: isSensitive
+          condition: =Topic.FundsOrDataRisk = true
+          actions:
+            - kind: SendActivity
+              id: sendSev1
+              activity: "SENSITIVE: Sev 1 protocol. Because member funds or data may be at risk, I will not take any action on my own. Page Digital Operations on-call (digital-oncall@contoso.example) now, and include the service and what members are seeing. A human must approve every next step."
+            - kind: EndDialog
+              id: endSensitive
+
+    - kind: Question
+      id: askSymptom
+      interruptionPolicy:
+        allowInterruption: true
+      variable: init:Topic.Symptom
+      prompt: Describe what members see, including any error code and the platform (iOS, Android, or Web).
+      entity: StringPrebuiltEntity
+
+    - kind: ConditionGroup
+      id: junctionIncomplete
+      conditions:
+        - id: isIncomplete
+          condition: =Len(Topic.Symptom) &lt; 25
+          actions:
+            - kind: Question
+              id: askMoreDetail
+              interruptionPolicy:
+                allowInterruption: true
+              variable: init:Topic.MoreDetail
+              prompt: That’s not quite enough detail to triage. Please add the error code (if any), the platform, and when it started.
+              entity: StringPrebuiltEntity
+            - kind: SetVariable
+              id: mergeDetail
+              variable: Topic.Symptom
+              value: =Topic.Symptom &amp; " - " &amp; Topic.MoreDetail
+
+    - kind: Question
+      id: askMembers
+      interruptionPolicy:
+        allowInterruption: true
+      variable: init:Topic.MembersAffected
+      prompt: How many members are affected?
+      entity:
+        kind: EmbeddedEntity
+        definition:
+          kind: ClosedListEntity
+          items:
+            - id: One
+              displayName: One
+            - id: Some
+              displayName: Some
+            - id: Many
+              displayName: Many
+
+    - kind: ConditionGroup
+      id: junctionKnown
+      conditions:
+        - id: knownQuickPayPending
+          condition: ="pending" in Topic.Symptom
+          actions:
+            - kind: SendActivity
+              id: sendKnownP2P
+              activity: "KNOWN ISSUE: this matches DSI-1042 (QuickPay transfers pending for more than 30 minutes, status Investigating). Approved guidance: tell the member not to resend. Pending transfers complete or reverse within 1 business day. No new record is needed; add this report to DSI-1042."
+
+        - id: knownMobileCrash
+          condition: ="crash" in Topic.Symptom
+          actions:
+            - kind: SendActivity
+              id: sendKnownMOB
+              activity: "KNOWN ISSUE: this matches DSI-1041 (app crashes on launch after the 8.4.0 update). Approved guidance: update to 8.4.1 and restart the device. No new record is needed."
+
+      elseActions:
+        - kind: SendActivity
+          id: sendUnknown
+          activity: "NEW ISSUE: there’s no match in the playbook’s known symptoms. Service {Topic.Service}, {Topic.MembersAffected} member(s) affected. Symptom: {Topic.Symptom}. Next, I’ll run the Triage Digital Issue workflow to assign a severity."</code></pre>
+        <p><strong>Path A: build it on the canvas (after class, about 20 minutes).</strong> Use <span class="ui">+</span> → <span class="ui">Ask a question</span>, <span class="ui">Add a condition</span>, <span class="ui">Send a message</span>, and <span class="ui">Variable management</span> to build the four junctions in the table below. The conditions are written in Power Fx, the formula language of Power Platform (like Excel formulas). Use the YAML above as your answer key.</p>
         <figure class="shot" data-label="Topic › Code editor">
           <img src="../assets/img/shots/m04-03-code-editor.webp" alt="Topic code editor showing YAML for the decision junction, with Save your topic dialog" loading="lazy">
           <figcaption>On the first save, you'll be asked to name the topic. Use <code>Report a Digital Issue</code>. This screenshot still shows our pre-fix <code>=Topic.Service = 'P2P'</code> comparison; the lab-kit YAML has the corrected conditions (see the bug note in step 4).</figcaption>
@@ -175,22 +311,32 @@ NTF  → synonyms: alerts, notifications, push, push alerts</code></pre>
       </li>
       <li class="step">
         <h4>Read the result on the canvas <span class="step-min">2 min</span></h4>
-        <p>If you took Path B, select <span class="ui">Close code editor</span>. The YAML is rendered as nodes: <strong>Message → Question (multiple choice) → Question → Condition…</strong> If you took Path A, compare your canvas with the screenshot below. Either way, scroll through and match each node to a junction in the table.</p>
+        <p>If you took Path B, make sure you saved (step 2, item 4), then select <span class="ui">Close code editor</span>. The YAML is rendered as nodes: <strong>Message → Question (multiple choice) → Question → Condition…</strong> If you took Path A, compare your canvas with the screenshot below. Either way, scroll through and match each node to a junction in the table.</p>
         <figure class="shot" data-label="Report a Digital Issue · canvas">
           <img src="../assets/img/shots/m04-04-topic-canvas.webp" alt="Topic canvas showing trigger, message, and multiple-choice question with seven service options" loading="lazy">
         </figure>
       </li>
       <li class="step">
         <h4>Run the Topic checker until it's clean <span class="step-min">3 min</span></h4>
-        <p>Open <span class="ui">Topic checker</span>. You need <strong>Errors (0)</strong> before the agent will run the topic reliably.</p>
+        <p>Open <span class="ui">Topic checker</span> in the toolbar above the canvas. You need <strong>Errors (0)</strong> before the agent will run the topic reliably.</p>
         <figure class="shot small" data-label="Topic checker">
           <img src="../assets/img/shots/m04-05-topic-checker-clean.webp" alt="Topic checker: There are no errors or warnings in this topic" loading="lazy">
         </figure>
         <div class="callout anomaly"><strong>Real bug from our dry run</strong> Our first version compared the multiple-choice answer like this: <code>=Topic.Service = 'P2P'</code>. The checker reported <em>“Identifier not recognized”</em> and <em>“Incompatible type comparison”</em> twice. In Power Fx, <strong>single quotes mark an identifier, not text</strong>, and a choice variable isn't a plain string. The fix was to test the symptom text instead (<code>="pending" in Topic.Symptom</code>). In Mission 06 you'll replace these keyword checks with a real register lookup.</div>
       </li>
       <li class="step">
-        <h4>Fly the four test prompts <span class="step-min">5 min</span></h4>
-        <p>Use a <span class="ui">New test session</span> for each prompt in the test-prompt table above (T1–T4). Answer the follow-up questions honestly, then open the activity map in the test pane to check which branch fired.</p>
+        <h4>Fly the test prompts <span class="step-min">9 min</span></h4>
+        <p>Before each prompt, select <span class="ui">Start new test session</span> (the ⊞ icon, first at the top of the test pane). Send the prompt, then answer the topic's questions <strong>exactly as scripted below</strong>. Short or differently worded answers can land on a different branch. The topic asks for the service and the symptom even when your sentence already says them; that's expected, because a topic asks every question you built into it.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Prompt</th><th>Answer the questions with</th><th>You should see</th></tr></thead>
+          <tbody>
+            <tr><td><strong>T1</strong></td><td><span class="ui">Mobile App (MOB)</span> → <span class="ui">No</span> → paste the T1 sentence again → <span class="ui">Many</span></td><td>KNOWN ISSUE: DSI-1041</td></tr>
+            <tr><td><strong>T2</strong> <span class="step-min stretch">Stretch</span></td><td><span class="ui">Bill Pay (BIL)</span> → <span class="ui">No</span> → <code>BIL-512 when members add a new payee on Android</code> → <span class="ui">Some</span></td><td>NEW ISSUE</td></tr>
+            <tr><td><strong>T3</strong></td><td><span class="ui">Mobile Check Deposit (RDC)</span> → <span class="ui">No</span> → <code>Deposits fail</code></td><td>“That's not quite enough detail…” Stop there.</td></tr>
+            <tr><td><strong>T4</strong></td><td><span class="ui">QuickPay (P2P)</span> → <span class="ui">Yes</span></td><td>SENSITIVE: Sev 1</td></tr>
+          </tbody>
+        </table></div>
+        <p>The activity map opens on its own on the left and shows which topic and branch ran.</p>
         <p>The first sign that it worked: the agent stops answering freely and <strong>starts your topic</strong>. The activity map on the left names <em>Report a Digital Issue</em>, and the chat shows your seven service buttons.</p>
         <figure class="shot" data-label="Test pane · T1 starts the topic">
           <img src="../assets/img/shots/m04-10-test-topic-starts.webp" alt="Test pane: the activity map shows Report a Digital Issue was chosen and run; the chat says Mission Control triage started and asks Which digital service is affected, with seven service buttons" loading="lazy">
@@ -216,8 +362,8 @@ NTF  → synonyms: alerts, notifications, push, push alerts</code></pre>
           <img src="../assets/img/shots/m04-13-test-sensitive.webp" alt="Test pane: after Yes to funds at risk, the agent sends the Sev 1 message; the activity map then shows a second topic, Escalate, which adds a This needs a person message" loading="lazy">
           <figcaption>The topic ended on the Sev 1 message. Then the orchestrator <strong>chose a second topic on its own</strong> (Escalate) and added a hand-off message.</figcaption>
         </figure>
-        <div class="callout anomaly"><strong>Seen in our dry run: one prompt, two topics</strong> With generative orchestration, ending your topic doesn't always end the turn. After T4, the agent decided the user still needed help and ran the <em>Escalate</em> topic too. Here that's harmless, because both messages say “get a human.” But it's worth knowing: the activity map is the only place you can see this chaining. If a second topic joins in when you don't want it to, narrow that topic's <strong>description</strong> (the agent picks topics by description), then retest.</div>
-        <div class="callout tip"><strong>Stretch goal</strong> In the <em>else</em> (new issue) branch, add <span class="ui">+</span> → <span class="ui">Add a tool</span> → <strong>Triage Digital Issue</strong>, and map <code>Topic.Service</code>, <code>Topic.Symptom</code>, <code>Topic.MembersAffected</code>, and <code>Topic.FundsOrDataRisk</code> to its inputs. Your topic now calls your Mission 03 workflow and shows the returned <code>Severity</code> and <code>Route</code>.</div>
+        <div class="callout anomaly"><strong>Seen in our dry run: one prompt, two topics</strong> With generative orchestration, ending your topic doesn't always end the turn. After T4, the agent decided the user still needed help and ran the <em>Escalate</em> topic too. In our December 13 retest it did the same after T1: first a knowledge search, then “This needs a person.” Judge each test by <strong>your topic's own message</strong> (KNOWN ISSUE, SENSITIVE, and so on). Anything after it is the orchestrator chaining. Here that's harmless, because both messages say “get a human.” But it's worth knowing: the activity map is the only place you can see this chaining. If a second topic joins in when you don't want it to, narrow that topic's <strong>description</strong> (the agent picks topics by description), then retest.</div>
+        <div class="callout tip"><strong>Stretch goal</strong> In the <em>else</em> (new issue) branch, add <span class="ui">+</span> → <span class="ui">Add a tool</span> → <strong>Triage Digital Issue</strong>. For each of its four inputs, select the <span class="ui">&gt;</span> next to the box and pick the matching variable: <code>Topic.Service</code>, <code>Topic.Symptom</code>, <code>Topic.MembersAffected</code>, <code>Topic.FundsOrDataRisk</code>. Service and MembersAffected come from multiple-choice questions, so they aren't plain text. If an input won't accept them, switch to <span class="ui">Formula</span> and enter <code>Text(Topic.Service)</code> or <code>Text(Topic.MembersAffected)</code>. Then, below the tool, add <span class="ui">+</span> → <span class="ui">Send a message</span> and insert the tool's <code>Severity</code> and <code>Route</code> outputs with the <span class="ui">{x}</span> button. Your topic now calls your Mission 03 workflow and shows its answer.</div>
       </li>
     </ol>
     <div class="checkpoint">
