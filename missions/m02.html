@@ -144,7 +144,7 @@
         <h4>Pre-flight</h4>
         <ul>
           <li>Access to an approved Copilot Studio sandbox environment</li>
-          <li>Download <a href="../lab-kit/contoso-digital-troubleshooting-playbook.md" download>the Troubleshooting Playbook</a></li>
+          <li>Download <a href="../lab-kit/contoso-digital-troubleshooting-playbook.md" download>the Troubleshooting Playbook</a>: <strong>right-click → Save Link As…</strong> (a plain click opens it as a page)</li>
           <li>Open <a href="../lab-kit/starter-agent-instructions.txt">the starter instructions</a> in another tab</li>
         </ul>
       </div>
@@ -275,11 +275,21 @@ Rules:
       </li>
       <li class="step">
         <h4>Add the approved knowledge source <span class="step-min">2 min</span></h4>
-        <p>Still on <span class="ui">Overview</span>, scroll to the <span class="ui">Knowledge</span> card and select <span class="ui">+ Add knowledge</span>. The dialog opens with <span class="ui">Upload file</span> at the top (drag and drop, browse, or sync from OneDrive or SharePoint), <span class="ui">Featured</span> sources such as Public websites, SharePoint, Azure AI Search, Dataverse, and Dynamics 365, and an <span class="ui">Advanced</span> tab for the rest. Drag <a href="../lab-kit/contoso-digital-troubleshooting-playbook.md" download>contoso-digital-troubleshooting-playbook.md</a> onto <span class="ui">Upload file</span>.</p>
+        <p>Still on <span class="ui">Overview</span>, scroll to the <span class="ui">Knowledge</span> card and select <span class="ui">+ Add knowledge</span>. The dialog opens with <span class="ui">Upload file</span> at the top (drag and drop, browse, or sync from OneDrive or SharePoint), <span class="ui">Featured</span> sources such as Public websites, SharePoint, Azure AI Search, Dataverse, and Dynamics 365, and an <span class="ui">Advanced</span> tab for the rest.</p>
+        <div class="callout warn"><strong>Download the file first. Don't just click the link.</strong> The playbook is a Markdown text file (<code>.md</code>), so a plain click opens it as a webpage instead of saving it. Copilot Studio needs the file on your computer. Already saved it during pre-flight? Skip to step 4 below.</div>
+        <ol>
+          <li>Right-click <a href="../lab-kit/contoso-digital-troubleshooting-playbook.md" download>the Troubleshooting Playbook</a>.</li>
+          <li>Choose <span class="ui">Save Link As…</span> (Safari calls it <span class="ui">Download Linked File As…</span>).</li>
+          <li>Save it as <code>contoso-digital-troubleshooting-playbook.md</code>. Check that the name still ends in <code>.md</code>.</li>
+          <li>In Copilot Studio, select <span class="ui">+ Add knowledge</span> → <span class="ui">Upload file</span>.</li>
+          <li>Drag the saved file from Finder or your Downloads folder (File Explorer on Windows) into the upload area, or choose <span class="ui">select to browse</span> and pick it.</li>
+          <li>Select <span class="ui">Add to agent</span>.</li>
+        </ol>
         <figure class="shot" data-label="Add knowledge">
           <img src="../assets/img/shots/m02-07-add-knowledge.webp" alt="Add knowledge dialog showing upload zone and featured sources" loading="lazy">
+          <figcaption>Steps 4–5: drop the saved file in the dashed area, or use the <span class="ui">select to browse</span> link.</figcaption>
         </figure>
-        <p>Confirm the file is listed, then select <span class="ui">Add to agent</span>. Uploaded files are stored securely in Dataverse.</p>
+        <p>Confirm the file is listed before you select <span class="ui">Add to agent</span>. Uploaded files are stored securely in Dataverse.</p>
         <figure class="shot" data-label="Upload files">
           <img src="../assets/img/shots/m02-08-upload-file.webp" alt="Upload files dialog with the playbook listed and Add to agent button" loading="lazy">
         </figure>
