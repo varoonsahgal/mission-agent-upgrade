@@ -440,6 +440,26 @@
   </div>
 </section>
 
+<!-- 12b DRY-RUN LESSON: CHECK THE OUTPUTS -->
+<section class="slide" data-title="Check the outputs">
+  <div class="split">
+    <div class="content">
+      <p class="kicker reveal">Mission 06 · From our December 12 dry run</p>
+      <h2 class="reveal" style="--d:.1s">A right answer can hide a <em>wrong output.</em></h2>
+      <div class="defs">
+        <div class="reveal" style="--d:.18s"><b>What we saw</b><p>The reply said DSI-1047. The tool's IssueId held the <strong>whole SharePoint record</strong>, including a person's email.</p></div>
+        <div class="reveal" style="--d:.24s"><b>Why</b><p>The flow designer silently dropped a typed <code>?['IssueID']</code> when it saved.</p></div>
+        <div class="reveal" style="--d:.3s"><b>The fix</b><p>A <em>Select</em> step passes on only the IDs, so the output is plain <code>DSI-1047</code>.</p></div>
+      </div>
+      <div class="rule reveal" style="--d:.48s"><b>Habit</b>Open the tool node in the activity map. Check the outputs, not just the reply.</div>
+    </div>
+    <div class="stack2">
+      <figure class="mon reveal-img" data-label="Before › IssueId = the whole record"><img src="../assets/img/shots/m06-32-issueid-whole-record.webp" alt="Activity map with IssueId holding a full JSON SharePoint record while the chat reply correctly says DSI-1047"></figure>
+      <figure class="mon reveal-img" data-label="After › IssueId = DSI-1047"><img src="../assets/img/shots/m06-27-test-duplicate.webp" alt="Activity map with Outcome DUPLICATE and IssueId DSI-1047 as plain text"></figure>
+    </div>
+  </div>
+</section>
+
 <!-- 13 HUMAN IN THE LOOP -->
 <section class="slide" data-title="Human in the loop">
   <div class="split rev">

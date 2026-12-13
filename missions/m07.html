@@ -188,6 +188,7 @@ Assigned to = (your own account in the sandbox / the on-call alias in real life)
 Details     = Funds or data risk was reported for @{triggerBody()?['text']}.
               Symptom: @{triggerBody()?['text_1']}. Members affected: @{triggerBody()?['text_2']}.
               Mission Control has STOPPED and will not act until Digital Operations approves.</code></pre>
+        <div class="callout tip"><strong>Insert the <code>@{…}</code> parts as tokens</strong> Type the words, and at each <code>@{…}</code> type <kbd>/</kbd> → <span class="ui">Insert dynamic content</span> and pick the matching input under <strong>When an agent calls the flow</strong>; its description tells you which is which. In Mission 06's dry run the agent flow designer refused pasted references with <em>“This expression has a problem,”</em> so picking tokens is the reliable route.</div>
         <p>Then select the approval action and open its <span class="ui">Settings</span> tab. Set <strong>Timeout</strong> to a short ISO 8601 duration such as <code>PT2M</code> for the classroom test; the default is far longer than this mission, and the timed-out path below would never fire.</p>
         <div class="callout warn"><strong>Don't assign yourself to two stages</strong> The designer warns that assigning the same approver to more than one stage makes the flow fail. For dual control, use <em>Everyone must approve</em> with two people instead.</div>
       </li>
