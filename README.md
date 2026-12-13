@@ -1,6 +1,8 @@
 # 🚀 Mission: Agent Upgrade
 
-**From AI Assistants to Intelligent Business Solutions.** This is a 4-hour, hands-on Microsoft Copilot Studio workshop, delivered as two 2-hour sessions.
+**From AI Assistants to Intelligent Business Solutions.** This is a 4-hour, hands-on Microsoft Copilot Studio workshop, delivered as two 2-hour live sessions (Dec 15–16, 2026; AM cohort 10:00–12:00 ET, PM cohort 1:00–3:00 ET, same plan).
+
+**Two tenants, never mixed.** Learners build every lab in their own organization's Copilot Studio environment (their own SharePoint list or My lists, their own Teams approvals). The instructor demos from a separate reference environment. Nothing is shared across tenants.
 
 Learners take one fictional scenario, *Contoso Credit Union · Digital Services "Mission Control"*, and upgrade a basic troubleshooting assistant into a governed business solution. By the end it can:
 
@@ -17,11 +19,11 @@ Learners take one fictional scenario, *Contoso Credit Union · Digital Services 
 
 | Path | What it is |
 |---|---|
-| `index.html` | Course landing page: objectives, the two-day flight plan, the signature lab, and the anomalies |
+| `index.html` | Course landing page: the signature lab, the solution blueprint (architecture diagram), objectives, the two-session flight plan, where you build, and the anomalies |
 | `missions/m01.html` … `m10.html` | Ten missions, each with a briefing, a screenshot-driven lab or challenge, and a debrief |
 | `resources.html` | Cheat sheet, glossary, comparison matrix, and links |
-| `facilitator.html` | Run-of-show, participation modes, and contingencies |
-| `slides/` | 20-slide HTML deck of the course (arrow keys or swipe; `O` overview; `F` fullscreen), built from the missions and the real Copilot Studio screenshots |
+| `facilitator.html` | Run-of-show (demo vs. lab tenant on every row), learner pre-flight, participation modes, and contingencies |
+| `slides/` | 21-slide HTML deck of the course (arrow keys or swipe; `O` overview; `F` fullscreen), built from the missions and the real Copilot Studio screenshots |
 | `lab-kit/` | Synthetic playbook, issue register CSV, rogue document, topic YAML, test scenarios, and scorecards |
 
 All data is fictional, and Contoso is a fictional company. Screenshots were captured in a real Copilot Studio environment (November 2026 UI). Copilot Studio changes often, so expect small differences.

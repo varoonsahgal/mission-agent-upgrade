@@ -29,7 +29,7 @@
 <div>
 <div class="crumbs"><a href="../index.html">Mission: Agent Upgrade</a><span>/</span><a href="../index.html#flight-plan">Day 2 · Connect It. Secure It. Prove It.</a><span>/</span><span>Mission 09</span></div>
 <h1><span class="mnum">MISSION 09 · LAB</span>Mission Control: Test &amp; Troubleshoot</h1>
-<div class="facts"><span class="fact"><b>Day</b>2 of 2</span><span class="fact"><b>Duration</b>20 min</span><span class="fact"><b>AM slot</b>11:25–11:45 ET</span><span class="fact"><b>Format</b>Lab</span></div>
+<div class="facts"><span class="fact"><b>Day</b>2 of 2</span><span class="fact"><b>Duration</b>20 min</span><span class="fact"><b>AM slot</b>11:20–11:40 ET</span><span class="fact"><b>Format</b>Lab</span></div>
 <div class="objective-box"><b>MISSION OBJECTIVE</b>Validate agent flow runs, handle connector failures, and put the agent through realistic success and failure scenarios.</div>
 </div></div></section>
 <div class="wrap mbody">
@@ -115,7 +115,7 @@
       <div>
         <div class="codename">Lab 09 · Codename TELEMETRY</div>
         <h2 id="lab-h">Run the success and failure scenarios</h2>
-        <div class="modes"><span class="mode-badge builder">Builder</span><span class="mode-badge team">Team</span><span class="mode-badge observer">Observer</span></div>
+        <div class="modes"><span class="mode-badge builder">Builder</span><span class="mode-badge team">Team</span><span class="mode-badge observer">Observer</span><span class="mode-badge" style="color:var(--green)" title="You build this lab in your own organization's Copilot Studio environment. The instructor demos from a separate reference environment.">In your environment</span></div>
       </div>
       <div class="timer"><div class="t">15:00</div><div class="l">Minutes</div></div>
     </div>
@@ -183,7 +183,13 @@
       </li>
       <li class="step" id="lab-403">
         <h4>Inject the 403 Surprise</h4>
-        <p>Make the register fail on purpose. Ask your instructor to remove your connection account's access to the list, or point <span class="ui">Get items</span> at a list you can't read. Then run S6 from test-scenarios.md: a new-issue report like S2, but with the register unreachable. Open the flow's run history (<span class="ui">Workflows</span> → <span class="ui">Log Digital Issue</span> → <span class="ui">Activity</span>): <span class="ui">Get items</span> is red with status <code>403</code>, and nothing after it ran. Without hardening, the flow never responds to the agent, and the agent may still imply that it worked.</p>
+        <p>Make the register fail on purpose, inside your own environment. Your instructor can't change permissions in your organization, so break it yourself with one of these:</p>
+        <ul>
+          <li><strong>Quickest (works everywhere):</strong> in <span class="ui">Get items</span>, change the Filter Query so it names a column that doesn't exist: replace <code>Service eq</code> with <code>Servce eq</code>. SharePoint rejects the call with <code>400</code>.</li>
+          <li><strong>A true 403:</strong> if there's a SharePoint site in your organization that you can see but can't read the list on, point <span class="ui">Site Address</span> at it.</li>
+        </ul>
+        <p>Then run S6 from test-scenarios.md: a new-issue report like S2, but with the register unreachable. Open the flow's run history (<span class="ui">Workflows</span> → <span class="ui">Log Digital Issue</span> → <span class="ui">Activity</span>): <span class="ui">Get items</span> is red with its status code, and nothing after it ran. Without hardening, the flow never responds to the agent, and the agent may still imply that it worked. Your instructor shows the real permissions version, a <code>403</code> after the connection's account loses access, on the reference agent.</p>
+        <div class="callout tip"><strong>400, 403, 404: same fix</strong> The status code tells you <em>why</em> it failed (bad request, no permission, wrong list), but the hardening below handles them all: any failed or timed-out step must still respond with an honest Outcome. Remember to put <code>Service eq</code> back afterward.</div>
         <p>Harden it in <strong>Log Digital Issue</strong>:</p>
         <ol>
           <li>After <span class="ui">Get items</span>, add a <span class="ui">Respond to the agent</span> whose <span class="ui">…</span> → <span class="ui">Run after</span> is set to <em>has failed</em> and <em>has timed out</em> only.</li>
@@ -258,7 +264,7 @@
 </div>
 </main>
 <footer class="footer"><div class="wrap">
-<div><div class="sig">Mission: Agent Upgrade 🚀</div><p>A 4-hour, live, instructor-led Microsoft Copilot Studio workshop. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
+<div><div class="sig">Mission: Agent Upgrade 🚀</div><p>A live, instructor-led Microsoft Copilot Studio workshop in two 2-hour sessions. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a></nav>
 </div></footer>
 <script src="../assets/js/main.js"></script>

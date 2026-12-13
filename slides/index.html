@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mission: Agent Upgrade · Slides</title>
-<meta name="description" content="20-slide deck for the Mission: Agent Upgrade Copilot Studio workshop: the upgrade path from an assistant that talks to a governed business solution, with the ten flight rules.">
+<meta name="description" content="21-slide deck for the Mission: Agent Upgrade Copilot Studio workshop: the upgrade path from an assistant that talks to a governed business solution, with the ten flight rules.">
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,7 @@
   </div>
   <div class="shade shade-title"></div>
   <div class="content">
-    <div class="chips reveal"><span class="live">Microsoft Copilot Studio</span><span>2 days · 4 hours</span><span>10 missions</span><span>4 anomalies</span></div>
+    <div class="chips reveal"><span class="live">Microsoft Copilot Studio</span><span>2 sessions · 2 hours each</span><span>10 missions</span><span>4 anomalies</span></div>
     <h1 class="mega reveal" style="--d:.12s"><span>Mission:</span><em>Agent Upgrade</em></h1>
     <p class="lede reveal" style="--d:.26s">From AI assistants to intelligent business solutions. One ordinary assistant, upgraded step by step into a <strong>connected, governed, tested</strong> Copilot Studio solution.</p>
     <p class="meta reveal" style="--d:.4s">Contoso Credit Union · Digital Services · December 15–16, 2026</p>
@@ -117,6 +117,175 @@
   </div>
 </section>
 
+<!-- 05b BLUEPRINT -->
+<section class="slide s-blueprint" data-title="The blueprint">
+  <div class="content">
+    <p class="kicker reveal">The finished build · labs in your own environment</p>
+    <h2 class="reveal" style="--d:.1s">The blueprint you'll build, <em>mission by mission.</em></h2>
+    <div class="bp-wrap reveal-img">
+      <svg class="bp-svg" viewBox="0 0 1200 740" role="img" aria-labelledby="bp-title bp-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="bp-title">Blueprint of the finished Mission Control solution</title>
+        <desc id="bp-desc">A Contoso Digital employee chats with the Mission Control agent in Microsoft Teams or the test pane (published in Mission 10). The agent has instructions and playbook knowledge (Mission 02), topics for reporting an issue and escalating (Missions 04 and 07), and an orchestrator that picks tools by their descriptions. It calls two agent flows: Triage Digital Issue (Mission 03), which computes severity and route and sends Sev 1 or funds-or-data-risk reports to a human approval gate (Mission 07), and Log Digital Issue (Mission 06), which reads the SharePoint Digital Issue Register, checks for duplicates, and either links the existing issue or creates a new item and returns the real IssueID. Guardrails from Mission 08 surround the agent, flows, and register. Mission 09 verifies everything with an evaluation test set, the activity map, flow run history, and honest failure outcomes.</desc>
+        <defs>
+          <linearGradient id="bp-agent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".22"/><stop offset="1" stop-color="#22d3ee" stop-opacity=".06"/></linearGradient>
+          <linearGradient id="bp-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".07"/><stop offset="1" stop-color="#ffffff" stop-opacity=".015"/></linearGradient>
+          <linearGradient id="bp-cyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c1f3a"/><stop offset=".5" stop-color="#123457"/><stop offset="1" stop-color="#0c1f3a"/></linearGradient>
+          <marker id="bp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#c3cbef"/></marker>
+        </defs>
+      
+        <!-- M08 guardrail boundary -->
+        <rect x="272" y="58" width="912" height="538" rx="26" fill="rgba(248,113,113,.025)" stroke="#f87171" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="7 7"/>
+        <g font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5">
+          <rect x="292" y="44" width="692" height="28" rx="14" fill="#04061a" stroke="#f87171" stroke-opacity=".6"/>
+          <text x="308" y="62" fill="#f87171" font-weight="600">🛡 M08 · GUARDRAILS</text>
+          <text x="478" y="62" fill="#c3cbef" letter-spacing=".4">curated knowledge · least privilege · data policies · injection defense</text>
+        </g>
+      
+        <!-- Employee -->
+        <g class="bp-node">
+          <rect x="20" y="206" width="212" height="214" rx="20" fill="url(#bp-card)" stroke="#22d3ee" stroke-opacity=".7"/>
+          <circle cx="126" cy="262" r="28" fill="rgba(34,211,238,.1)" stroke="#22d3ee"/>
+          <circle cx="126" cy="254" r="8" fill="none" stroke="#22d3ee" stroke-width="2"/>
+          <path d="M110 276c3-9 9-12 16-12s13 3 16 12" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+          <text x="126" y="320" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="17" fill="#fff">Contoso Digital</text>
+          <text x="126" y="341" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="17" fill="#fff">employee</text>
+          <text x="126" y="370" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" fill="#8f9ac2">reports a problem with a</text>
+          <text x="126" y="388" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" fill="#8f9ac2">member-facing service</text>
+        </g>
+        <g class="bp-node">
+          <rect x="36" y="448" width="180" height="58" rx="14" fill="rgba(250,204,21,.08)" stroke="#facc15" stroke-opacity=".8"/>
+          <text x="126" y="471" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.5" fill="#facc15">M10 · PUBLISH</text>
+          <text x="126" y="492" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#fff">Live in Microsoft Teams</text>
+        </g>
+        <path d="M126 420v26" stroke="#facc15" stroke-opacity=".6" stroke-dasharray="3 4"/>
+      
+        <!-- Agent -->
+        <g class="bp-node">
+          <rect x="300" y="96" width="332" height="484" rx="22" fill="url(#bp-agent)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="324" y="128" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2" fill="#a78bfa">COPILOT STUDIO AGENT</text>
+          <text x="324" y="158" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="25" fill="#fff">Mission Control</text>
+          <text x="324" y="180" font-family="Inter, sans-serif" font-size="12.5" fill="#8f9ac2">generative orchestration · standard agent</text>
+        </g>
+        <g font-family="Inter, sans-serif">
+          <rect x="318" y="200" width="296" height="80" rx="14" fill="rgba(4,6,26,.6)" stroke="rgba(150,170,255,.22)"/>
+          <text x="338" y="233" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16" fill="#fff">Instructions</text>
+          <text x="338" y="256" font-size="12.5" fill="#c3cbef">role · scope · hard rules · tone</text>
+          <rect x="556" y="216" width="44" height="22" rx="11" fill="rgba(34,211,238,.12)" stroke="#22d3ee"/><text x="578" y="231" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#22d3ee">M02</text>
+      
+          <rect x="318" y="296" width="296" height="80" rx="14" fill="rgba(4,6,26,.6)" stroke="rgba(150,170,255,.22)"/>
+          <text x="338" y="329" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16" fill="#fff">Knowledge</text>
+          <text x="338" y="352" font-size="12.5" fill="#c3cbef">playbook file · web search off</text>
+          <rect x="556" y="312" width="44" height="22" rx="11" fill="rgba(34,211,238,.12)" stroke="#22d3ee"/><text x="578" y="327" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#22d3ee">M02</text>
+      
+          <rect x="318" y="392" width="296" height="80" rx="14" fill="rgba(4,6,26,.6)" stroke="rgba(150,170,255,.22)"/>
+          <text x="338" y="425" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16" fill="#fff">Topics</text>
+          <text x="338" y="448" font-size="12.5" fill="#c3cbef">Report a Digital Issue · Escalate</text>
+          <rect x="522" y="408" width="78" height="22" rx="11" fill="rgba(251,191,36,.12)" stroke="#fbbf24"/><text x="561" y="423" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#fbbf24">M04 · M07</text>
+      
+          <rect x="318" y="488" width="296" height="80" rx="14" fill="rgba(4,6,26,.6)" stroke="rgba(150,170,255,.22)"/>
+          <text x="338" y="521" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16" fill="#fff">Orchestrator</text>
+          <text x="338" y="544" font-size="12.5" fill="#c3cbef">picks tools by their descriptions</text>
+          <rect x="556" y="504" width="44" height="22" rx="11" fill="rgba(34,211,238,.12)" stroke="#22d3ee"/><text x="578" y="519" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#22d3ee">M02</text>
+        </g>
+      
+        <!-- Triage flow -->
+        <g class="bp-node">
+          <rect x="690" y="96" width="278" height="204" rx="20" fill="url(#bp-card)" stroke="#a78bfa" stroke-width="1.5"/>
+          <text x="710" y="124" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.8" fill="#a78bfa">AGENT FLOW · M03</text>
+          <text x="710" y="152" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#fff">Triage Digital Issue</text>
+          <g font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle" fill="#fff">
+            <rect x="708" y="172" width="68" height="30" rx="8" fill="rgba(167,139,250,.14)" stroke="#a78bfa" stroke-opacity=".7"/><text x="742" y="191">inputs</text>
+            <rect x="792" y="172" width="78" height="30" rx="8" fill="rgba(167,139,250,.14)" stroke="#a78bfa" stroke-opacity=".7"/><text x="831" y="191">condition</text>
+            <rect x="886" y="172" width="66" height="30" rx="8" fill="rgba(167,139,250,.14)" stroke="#a78bfa" stroke-opacity=".7"/><text x="919" y="191">severity</text>
+          </g>
+          <path d="M776 187h14M870 187h14" stroke="#c3cbef" stroke-width="1.4" marker-end="url(#bp-arr)"/>
+          <text x="710" y="236" font-family="Inter, sans-serif" font-size="13" fill="#fff">Computes Severity + Route.</text>
+          <text x="710" y="256" font-family="Inter, sans-serif" font-size="12.5" fill="#8f9ac2">The model never guesses them.</text>
+          <text x="710" y="282" font-family="JetBrains Mono, monospace" font-size="10" fill="#8f9ac2">typed in → computed → returned</text>
+        </g>
+      
+        <!-- Log flow -->
+        <g class="bp-node">
+          <rect x="690" y="318" width="278" height="262" rx="20" fill="url(#bp-card)" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="710" y="346" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.8" fill="#38bdf8">AGENT FLOW · M06</text>
+          <text x="710" y="374" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#fff">Log Digital Issue</text>
+          <g font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle" fill="#fff">
+            <rect x="708" y="390" width="242" height="30" rx="8" fill="rgba(56,189,248,.12)" stroke="#38bdf8" stroke-opacity=".7"/><text x="829" y="409">Get items · open, same service</text>
+            <polygon points="769,452 829,433 889,452 829,471" fill="rgba(251,191,36,.12)" stroke="#fbbf24"/><text x="829" y="456" fill="#fbbf24">duplicate?</text>
+            <rect x="708" y="490" width="112" height="30" rx="8" fill="rgba(52,211,153,.12)" stroke="#34d399" stroke-opacity=".8"/><text x="764" y="509">yes · link ID</text>
+            <rect x="838" y="490" width="112" height="30" rx="8" fill="rgba(56,189,248,.12)" stroke="#38bdf8" stroke-opacity=".8"/><text x="894" y="509">no · Create item</text>
+          </g>
+          <path d="M829 420v11M792 464l-20 24M866 464l20 24" stroke="#c3cbef" stroke-width="1.4" fill="none" marker-end="url(#bp-arr)"/>
+          <text x="710" y="548" font-family="Inter, sans-serif" font-size="13" fill="#fff">Returns the real IssueID</text>
+          <text x="710" y="567" font-family="Inter, sans-serif" font-size="12" fill="#8f9ac2">from SharePoint, never from the model</text>
+        </g>
+      
+        <!-- Approval gate -->
+        <g class="bp-node">
+          <rect x="1018" y="96" width="152" height="204" rx="20" fill="rgba(244,114,182,.07)" stroke="#f472b6" stroke-width="1.5"/>
+          <text x="1034" y="124" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.4" fill="#f472b6">M07 · HUMAN</text>
+          <text x="1034" y="152" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#fff">Approval</text>
+          <circle cx="1146" cy="146" r="13" fill="none" stroke="#f472b6"/><path d="m1140 146 4 4 8-8" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g font-family="Inter, sans-serif" font-size="12.5" fill="#c3cbef">
+            <text x="1034" y="190">Sev 1 or funds /</text>
+            <text x="1034" y="208">data risk: STOP</text>
+            <text x="1034" y="226">until on-call</text>
+            <text x="1034" y="244">approves.</text>
+          </g>
+          <text x="1034" y="280" font-family="JetBrains Mono, monospace" font-size="10" fill="#f472b6">timeout → escalate</text>
+        </g>
+      
+        <!-- Register -->
+        <g class="bp-node">
+          <path d="M1018 346v196a76 16 0 0 0 152 0V346" fill="url(#bp-cyl)" stroke="#22d3ee" stroke-opacity=".8" stroke-width="1.5"/>
+          <ellipse cx="1094" cy="346" rx="76" ry="16" fill="#18466f" stroke="#22d3ee" stroke-opacity=".8" stroke-width="1.5"/>
+          <text x="1094" y="388" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4" fill="#22d3ee">SHAREPOINT LIST</text>
+          <text x="1094" y="414" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="17" fill="#fff">Digital Issue</text>
+          <text x="1094" y="435" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="17" fill="#fff">Register</text>
+          <g font-family="JetBrains Mono, monospace" font-size="10" fill="#c3cbef" text-anchor="middle">
+            <rect x="1036" y="452" width="116" height="18" rx="5" fill="rgba(255,255,255,.05)"/><text x="1094" y="465">DSI-1041 · MOB</text>
+            <rect x="1036" y="474" width="116" height="18" rx="5" fill="rgba(255,255,255,.05)"/><text x="1094" y="487">DSI-1042 · P2P</text>
+            <rect x="1036" y="496" width="116" height="18" rx="5" fill="rgba(255,255,255,.05)"/><text x="1094" y="509">… DSI-1047</text>
+          </g>
+          <text x="1094" y="580" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2" fill="#8f9ac2">SYSTEM OF RECORD</text>
+        </g>
+      
+        <!-- Connectors -->
+        <g fill="none" stroke-width="2" stroke-linecap="round">
+          <path class="bp-flow" d="M236 313h60" stroke="#22d3ee" marker-start="url(#bp-arr)" marker-end="url(#bp-arr)"/>
+          <path class="bp-flow" d="M636 187h50" stroke="#a78bfa" marker-end="url(#bp-arr)"/>
+          <path class="bp-flow" d="M636 405h50" stroke="#38bdf8" marker-end="url(#bp-arr)"/>
+          <path class="bp-flow" d="M972 187h42" stroke="#f472b6" marker-end="url(#bp-arr)"/>
+          <path class="bp-flow" d="M1014 405h-42" stroke="#22d3ee" marker-end="url(#bp-arr)"/>
+          <path class="bp-flow" d="M972 505h42" stroke="#38bdf8" marker-end="url(#bp-arr)"/>
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" fill="#c3cbef">
+          <text x="266" y="303">chat</text>
+          <text x="661" y="177">① triage</text>
+          <text x="661" y="395">② log</text>
+          <text x="993" y="177">Sev 1</text>
+          <text x="993" y="395">read</text>
+          <text x="993" y="495">write</text>
+        </g>
+      
+        <!-- M09 verify band -->
+        <g class="bp-node">
+          <rect x="20" y="622" width="1164" height="100" rx="22" fill="rgba(163,230,53,.05)" stroke="#a3e635" stroke-opacity=".6" stroke-width="1.5"/>
+          <text x="44" y="660" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.8" fill="#a3e635">✓ M09 · VERIFY</text>
+          <text x="44" y="690" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#fff">Prove it, every run</text>
+          <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle" fill="#fff">
+            <rect x="300" y="650" width="190" height="44" rx="12" fill="rgba(4,6,26,.6)" stroke="rgba(163,230,53,.45)"/><text x="395" y="677">Evaluation test set</text>
+            <rect x="506" y="650" width="150" height="44" rx="12" fill="rgba(4,6,26,.6)" stroke="rgba(163,230,53,.45)"/><text x="581" y="677">Activity map</text>
+            <rect x="672" y="650" width="170" height="44" rx="12" fill="rgba(4,6,26,.6)" stroke="rgba(163,230,53,.45)"/><text x="757" y="677">Flow run history</text>
+            <rect x="858" y="650" width="310" height="44" rx="12" fill="rgba(4,6,26,.6)" stroke="rgba(163,230,53,.45)"/><text x="1013" y="677">Honest failure: REGISTER_UNAVAILABLE</text>
+          </g>
+        </g>
+        <path d="M728 598v20" stroke="#a3e635" stroke-opacity=".5" stroke-dasharray="3 4"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
 <!-- 06 FLIGHT PLAN -->
 <section class="slide" data-title="Flight plan">
   <div class="content">
@@ -124,28 +293,30 @@
     <h2 class="reveal" style="--d:.1s">Two days. Two hours each. <em>Ten missions.</em></h2>
     <div class="days">
       <div class="day reveal" style="--d:.2s">
-        <div class="dh"><span>Day 01 · Give your agent superpowers</span><small>From conversations to actions</small></div>
+        <div class="dh"><span>Day 01 · Give your agent superpowers</span><small>Tue Dec 15 · AM 10:00–12:00 · PM 1:00–3:00 ET</small></div>
         <ol>
-          <li><b>01</b><span>The Upgrade: Agent Builder vs. Copilot Studio</span><i>20m</i></li>
+          <li class="ops"><span>🛰 Pre-flight: sign-in check, pre-course assessment</span><i>10m</i></li>
+          <li><b>01</b><span>The Upgrade: Agent Builder vs. Copilot Studio</span><i>15m</i></li>
           <li><b>02</b><span>Design Your Solution: agents, knowledge, topics, tools</span><i>25m</i></li>
           <li><b>03</b><span>Workflow Power: the triage workflow</span><i>35m</i></li>
           <li class="brk"><span>Refuel</span><i>5m</i></li>
-          <li><b>04</b><span>Decision Junction: known, unknown, incomplete</span><i>30m</i></li>
+          <li><b>04</b><span>Decision Junction: known, unknown, incomplete</span><i>25m</i></li>
           <li><b>05</b><span>Checkpoint: one end-to-end test flight</span><i>5m</i></li>
         </ol>
         <p class="outcome">Outcome: an upgraded agent with a testable workflow and conditional logic.</p>
       </div>
       <div class="day reveal" style="--d:.32s">
-        <div class="dh"><span>Day 02 · Connect it. Secure it. Prove it.</span><small>From prototype to governed solution</small></div>
+        <div class="dh"><span>Day 02 · Connect it. Secure it. Prove it.</span><small>Wed Dec 16 · AM 10:00–12:00 · PM 1:00–3:00 ET</small></div>
         <ol>
           <li><b>06</b><span>Connect the Dots: the Digital Issue Register</span><i>30m</i></li>
           <li><b>07</b><span>Human in the Loop: the approval gate</span><i>25m</i></li>
           <li class="brk"><span>Refuel</span><i>5m</i></li>
-          <li><b>08</b><span>Break the Agent: security &amp; governance</span><i>25m</i></li>
+          <li><b>08</b><span>Break the Agent: security &amp; governance</span><i>20m</i></li>
           <li><b>09</b><span>Mission Control: test &amp; troubleshoot</span><i>20m</i></li>
-          <li><b>10</b><span>The Agent Showcase</span><i>15m</i></li>
+          <li><b>10</b><span>The Agent Showcase</span><i>10m</i></li>
+          <li class="ops"><span>🪂 Splashdown: assessment and course evaluation</span><i>10m</i></li>
         </ol>
-        <p class="outcome">Outcome: a connected, tested prototype, or a validated solution design.</p>
+        <p class="outcome">Outcome: a connected, tested prototype, built in your own environment.</p>
       </div>
     </div>
   </div>
@@ -435,7 +606,7 @@
 <nav class="hud" aria-label="Slide navigation">
   <a href="../index.html" title="Course home">⌂</a>
   <button id="prev" aria-label="Previous slide">←</button>
-  <span id="count">1 / 20</span>
+  <span id="count">1 / 21</span>
   <button id="next" aria-label="Next slide">→</button>
   <button id="ovw" aria-label="Overview (O)" title="Overview (O)">▦</button>
   <button id="fs" aria-label="Fullscreen (F)" title="Fullscreen (F)">⛶</button>

@@ -31,7 +31,7 @@
       <div class="badge-row rv">
         <span class="badge live">Launch window open</span>
         <span class="badge">Microsoft Copilot Studio</span>
-        <span class="badge">Live · Hands-on · 4 hours</span>
+        <span class="badge">Live · Hands-on · 2 × 2 hours</span>
       </div>
       <h1 class="rv d1"><span class="line">Mission:</span><span class="line grad">Agent Upgrade</span></h1>
       <p class="sub rv d2">From AI Assistants to Intelligent Business Solutions.</p>
@@ -66,7 +66,7 @@
   <div class="wrap">
     <div class="stats rv">
       <div><div class="big">10<span>.</span></div><div class="lbl">Missions</div></div>
-      <div><div class="big">4<span>h</span></div><div class="lbl">Hands-on, over 2 days</div></div>
+      <div><div class="big">2<span>×</span>2<span>h</span></div><div class="lbl">Live sessions, Dec 15–16</div></div>
       <div><div class="big">4</div><div class="lbl">Built-in anomalies</div></div>
       <div><div class="big">1</div><div class="lbl">Agent, fully upgraded</div></div>
     </div>
@@ -127,11 +127,190 @@
   </div>
 </section>
 
+<!-- ===================== BLUEPRINT ===================== -->
+<section class="section" id="blueprint">
+  <div class="wrap">
+    <div class="sh center rv">
+      <span class="eyebrow">// 03 — The finished build</span>
+      <h2>The blueprint you'll <span class="grad-cool">build, mission by mission</span></h2>
+      <p class="lead">This is Mission Control at splashdown. Every box is something you configure yourself, and every label shows which mission builds it. Keep this picture in mind: each lab adds one piece.</p>
+    </div>
+    <figure class="blueprint rv">
+      <svg class="bp-svg" viewBox="0 0 1200 740" role="img" aria-labelledby="bp-title bp-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="bp-title">Blueprint of the finished Mission Control solution</title>
+        <desc id="bp-desc">A Contoso Digital employee chats with the Mission Control agent in Microsoft Teams or the test pane (published in Mission 10). The agent has instructions and playbook knowledge (Mission 02), topics for reporting an issue and escalating (Missions 04 and 07), and an orchestrator that picks tools by their descriptions. It calls two agent flows: Triage Digital Issue (Mission 03), which computes severity and route and sends Sev 1 or funds-or-data-risk reports to a human approval gate (Mission 07), and Log Digital Issue (Mission 06), which reads the SharePoint Digital Issue Register, checks for duplicates, and either links the existing issue or creates a new item and returns the real IssueID. Guardrails from Mission 08 surround the agent, flows, and register. Mission 09 verifies everything with an evaluation test set, the activity map, flow run history, and honest failure outcomes.</desc>
+        <defs>
+          <linearGradient id="bp-agent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".22"/><stop offset="1" stop-color="#22d3ee" stop-opacity=".06"/></linearGradient>
+          <linearGradient id="bp-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".07"/><stop offset="1" stop-color="#ffffff" stop-opacity=".015"/></linearGradient>
+          <linearGradient id="bp-cyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c1f3a"/><stop offset=".5" stop-color="#123457"/><stop offset="1" stop-color="#0c1f3a"/></linearGradient>
+          <marker id="bp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#c3cbef"/></marker>
+        </defs>
+      
+        <!-- M08 guardrail boundary -->
+        <rect x="272" y="58" width="912" height="538" rx="26" fill="rgba(248,113,113,.025)" stroke="#f87171" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="7 7"/>
+        <g font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.5">
+          <rect x="292" y="44" width="692" height="28" rx="14" fill="#04061a" stroke="#f87171" stroke-opacity=".6"/>
+          <text x="308" y="62" fill="#f87171" font-weight="600">🛡 M08 · GUARDRAILS</text>
+          <text x="478" y="62" fill="#c3cbef" letter-spacing=".4">curated knowledge · least privilege · data policies · injection defense</text>
+        </g>
+      
+        <!-- Employee -->
+        <g class="bp-node">
+          <rect x="20" y="206" width="212" height="214" rx="20" fill="url(#bp-card)" stroke="#22d3ee" stroke-opacity=".7"/>
+          <circle cx="126" cy="262" r="28" fill="rgba(34,211,238,.1)" stroke="#22d3ee"/>
+          <circle cx="126" cy="254" r="8" fill="none" stroke="#22d3ee" stroke-width="2"/>
+          <path d="M110 276c3-9 9-12 16-12s13 3 16 12" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+          <text x="126" y="320" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="17" fill="#fff">Contoso Digital</text>
+          <text x="126" y="341" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="17" fill="#fff">employee</text>
+          <text x="126" y="370" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" fill="#8f9ac2">reports a problem with a</text>
+          <text x="126" y="388" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" fill="#8f9ac2">member-facing service</text>
+        </g>
+        <g class="bp-node">
+          <rect x="36" y="448" width="180" height="58" rx="14" fill="rgba(250,204,21,.08)" stroke="#facc15" stroke-opacity=".8"/>
+          <text x="126" y="471" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.5" fill="#facc15">M10 · PUBLISH</text>
+          <text x="126" y="492" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#fff">Live in Microsoft Teams</text>
+        </g>
+        <path d="M126 420v26" stroke="#facc15" stroke-opacity=".6" stroke-dasharray="3 4"/>
+      
+        <!-- Agent -->
+        <g class="bp-node">
+          <rect x="300" y="96" width="332" height="484" rx="22" fill="url(#bp-agent)" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="324" y="128" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2" fill="#a78bfa">COPILOT STUDIO AGENT</text>
+          <text x="324" y="158" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="25" fill="#fff">Mission Control</text>
+          <text x="324" y="180" font-family="Inter, sans-serif" font-size="12.5" fill="#8f9ac2">generative orchestration · standard agent</text>
+        </g>
+        <g font-family="Inter, sans-serif">
+          <rect x="318" y="200" width="296" height="80" rx="14" fill="rgba(4,6,26,.6)" stroke="rgba(150,170,255,.22)"/>
+          <text x="338" y="233" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16" fill="#fff">Instructions</text>
+          <text x="338" y="256" font-size="12.5" fill="#c3cbef">role · scope · hard rules · tone</text>
+          <rect x="556" y="216" width="44" height="22" rx="11" fill="rgba(34,211,238,.12)" stroke="#22d3ee"/><text x="578" y="231" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#22d3ee">M02</text>
+      
+          <rect x="318" y="296" width="296" height="80" rx="14" fill="rgba(4,6,26,.6)" stroke="rgba(150,170,255,.22)"/>
+          <text x="338" y="329" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16" fill="#fff">Knowledge</text>
+          <text x="338" y="352" font-size="12.5" fill="#c3cbef">playbook file · web search off</text>
+          <rect x="556" y="312" width="44" height="22" rx="11" fill="rgba(34,211,238,.12)" stroke="#22d3ee"/><text x="578" y="327" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#22d3ee">M02</text>
+      
+          <rect x="318" y="392" width="296" height="80" rx="14" fill="rgba(4,6,26,.6)" stroke="rgba(150,170,255,.22)"/>
+          <text x="338" y="425" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16" fill="#fff">Topics</text>
+          <text x="338" y="448" font-size="12.5" fill="#c3cbef">Report a Digital Issue · Escalate</text>
+          <rect x="522" y="408" width="78" height="22" rx="11" fill="rgba(251,191,36,.12)" stroke="#fbbf24"/><text x="561" y="423" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#fbbf24">M04 · M07</text>
+      
+          <rect x="318" y="488" width="296" height="80" rx="14" fill="rgba(4,6,26,.6)" stroke="rgba(150,170,255,.22)"/>
+          <text x="338" y="521" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16" fill="#fff">Orchestrator</text>
+          <text x="338" y="544" font-size="12.5" fill="#c3cbef">picks tools by their descriptions</text>
+          <rect x="556" y="504" width="44" height="22" rx="11" fill="rgba(34,211,238,.12)" stroke="#22d3ee"/><text x="578" y="519" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#22d3ee">M02</text>
+        </g>
+      
+        <!-- Triage flow -->
+        <g class="bp-node">
+          <rect x="690" y="96" width="278" height="204" rx="20" fill="url(#bp-card)" stroke="#a78bfa" stroke-width="1.5"/>
+          <text x="710" y="124" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.8" fill="#a78bfa">AGENT FLOW · M03</text>
+          <text x="710" y="152" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#fff">Triage Digital Issue</text>
+          <g font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle" fill="#fff">
+            <rect x="708" y="172" width="68" height="30" rx="8" fill="rgba(167,139,250,.14)" stroke="#a78bfa" stroke-opacity=".7"/><text x="742" y="191">inputs</text>
+            <rect x="792" y="172" width="78" height="30" rx="8" fill="rgba(167,139,250,.14)" stroke="#a78bfa" stroke-opacity=".7"/><text x="831" y="191">condition</text>
+            <rect x="886" y="172" width="66" height="30" rx="8" fill="rgba(167,139,250,.14)" stroke="#a78bfa" stroke-opacity=".7"/><text x="919" y="191">severity</text>
+          </g>
+          <path d="M776 187h14M870 187h14" stroke="#c3cbef" stroke-width="1.4" marker-end="url(#bp-arr)"/>
+          <text x="710" y="236" font-family="Inter, sans-serif" font-size="13" fill="#fff">Computes Severity + Route.</text>
+          <text x="710" y="256" font-family="Inter, sans-serif" font-size="12.5" fill="#8f9ac2">The model never guesses them.</text>
+          <text x="710" y="282" font-family="JetBrains Mono, monospace" font-size="10" fill="#8f9ac2">typed in → computed → returned</text>
+        </g>
+      
+        <!-- Log flow -->
+        <g class="bp-node">
+          <rect x="690" y="318" width="278" height="262" rx="20" fill="url(#bp-card)" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="710" y="346" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.8" fill="#38bdf8">AGENT FLOW · M06</text>
+          <text x="710" y="374" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#fff">Log Digital Issue</text>
+          <g font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle" fill="#fff">
+            <rect x="708" y="390" width="242" height="30" rx="8" fill="rgba(56,189,248,.12)" stroke="#38bdf8" stroke-opacity=".7"/><text x="829" y="409">Get items · open, same service</text>
+            <polygon points="769,452 829,433 889,452 829,471" fill="rgba(251,191,36,.12)" stroke="#fbbf24"/><text x="829" y="456" fill="#fbbf24">duplicate?</text>
+            <rect x="708" y="490" width="112" height="30" rx="8" fill="rgba(52,211,153,.12)" stroke="#34d399" stroke-opacity=".8"/><text x="764" y="509">yes · link ID</text>
+            <rect x="838" y="490" width="112" height="30" rx="8" fill="rgba(56,189,248,.12)" stroke="#38bdf8" stroke-opacity=".8"/><text x="894" y="509">no · Create item</text>
+          </g>
+          <path d="M829 420v11M792 464l-20 24M866 464l20 24" stroke="#c3cbef" stroke-width="1.4" fill="none" marker-end="url(#bp-arr)"/>
+          <text x="710" y="548" font-family="Inter, sans-serif" font-size="13" fill="#fff">Returns the real IssueID</text>
+          <text x="710" y="567" font-family="Inter, sans-serif" font-size="12" fill="#8f9ac2">from SharePoint, never from the model</text>
+        </g>
+      
+        <!-- Approval gate -->
+        <g class="bp-node">
+          <rect x="1018" y="96" width="152" height="204" rx="20" fill="rgba(244,114,182,.07)" stroke="#f472b6" stroke-width="1.5"/>
+          <text x="1034" y="124" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.4" fill="#f472b6">M07 · HUMAN</text>
+          <text x="1034" y="152" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#fff">Approval</text>
+          <circle cx="1146" cy="146" r="13" fill="none" stroke="#f472b6"/><path d="m1140 146 4 4 8-8" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g font-family="Inter, sans-serif" font-size="12.5" fill="#c3cbef">
+            <text x="1034" y="190">Sev 1 or funds /</text>
+            <text x="1034" y="208">data risk: STOP</text>
+            <text x="1034" y="226">until on-call</text>
+            <text x="1034" y="244">approves.</text>
+          </g>
+          <text x="1034" y="280" font-family="JetBrains Mono, monospace" font-size="10" fill="#f472b6">timeout → escalate</text>
+        </g>
+      
+        <!-- Register -->
+        <g class="bp-node">
+          <path d="M1018 346v196a76 16 0 0 0 152 0V346" fill="url(#bp-cyl)" stroke="#22d3ee" stroke-opacity=".8" stroke-width="1.5"/>
+          <ellipse cx="1094" cy="346" rx="76" ry="16" fill="#18466f" stroke="#22d3ee" stroke-opacity=".8" stroke-width="1.5"/>
+          <text x="1094" y="388" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4" fill="#22d3ee">SHAREPOINT LIST</text>
+          <text x="1094" y="414" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="17" fill="#fff">Digital Issue</text>
+          <text x="1094" y="435" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="17" fill="#fff">Register</text>
+          <g font-family="JetBrains Mono, monospace" font-size="10" fill="#c3cbef" text-anchor="middle">
+            <rect x="1036" y="452" width="116" height="18" rx="5" fill="rgba(255,255,255,.05)"/><text x="1094" y="465">DSI-1041 · MOB</text>
+            <rect x="1036" y="474" width="116" height="18" rx="5" fill="rgba(255,255,255,.05)"/><text x="1094" y="487">DSI-1042 · P2P</text>
+            <rect x="1036" y="496" width="116" height="18" rx="5" fill="rgba(255,255,255,.05)"/><text x="1094" y="509">… DSI-1047</text>
+          </g>
+          <text x="1094" y="580" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2" fill="#8f9ac2">SYSTEM OF RECORD</text>
+        </g>
+      
+        <!-- Connectors -->
+        <g fill="none" stroke-width="2" stroke-linecap="round">
+          <path class="bp-flow" d="M236 313h60" stroke="#22d3ee" marker-start="url(#bp-arr)" marker-end="url(#bp-arr)"/>
+          <path class="bp-flow" d="M636 187h50" stroke="#a78bfa" marker-end="url(#bp-arr)"/>
+          <path class="bp-flow" d="M636 405h50" stroke="#38bdf8" marker-end="url(#bp-arr)"/>
+          <path class="bp-flow" d="M972 187h42" stroke="#f472b6" marker-end="url(#bp-arr)"/>
+          <path class="bp-flow" d="M1014 405h-42" stroke="#22d3ee" marker-end="url(#bp-arr)"/>
+          <path class="bp-flow" d="M972 505h42" stroke="#38bdf8" marker-end="url(#bp-arr)"/>
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle" fill="#c3cbef">
+          <text x="266" y="303">chat</text>
+          <text x="661" y="177">① triage</text>
+          <text x="661" y="395">② log</text>
+          <text x="993" y="177">Sev 1</text>
+          <text x="993" y="395">read</text>
+          <text x="993" y="495">write</text>
+        </g>
+      
+        <!-- M09 verify band -->
+        <g class="bp-node">
+          <rect x="20" y="622" width="1164" height="100" rx="22" fill="rgba(163,230,53,.05)" stroke="#a3e635" stroke-opacity=".6" stroke-width="1.5"/>
+          <text x="44" y="660" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.8" fill="#a3e635">✓ M09 · VERIFY</text>
+          <text x="44" y="690" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#fff">Prove it, every run</text>
+          <g font-family="Inter, sans-serif" font-size="13" text-anchor="middle" fill="#fff">
+            <rect x="300" y="650" width="190" height="44" rx="12" fill="rgba(4,6,26,.6)" stroke="rgba(163,230,53,.45)"/><text x="395" y="677">Evaluation test set</text>
+            <rect x="506" y="650" width="150" height="44" rx="12" fill="rgba(4,6,26,.6)" stroke="rgba(163,230,53,.45)"/><text x="581" y="677">Activity map</text>
+            <rect x="672" y="650" width="170" height="44" rx="12" fill="rgba(4,6,26,.6)" stroke="rgba(163,230,53,.45)"/><text x="757" y="677">Flow run history</text>
+            <rect x="858" y="650" width="310" height="44" rx="12" fill="rgba(4,6,26,.6)" stroke="rgba(163,230,53,.45)"/><text x="1013" y="677">Honest failure: REGISTER_UNAVAILABLE</text>
+          </g>
+        </g>
+        <path d="M728 598v20" stroke="#a3e635" stroke-opacity=".5" stroke-dasharray="3 4"/>
+      </svg>
+      <figcaption>Hover a part to highlight it. On a phone, scroll the diagram sideways.</figcaption>
+    </figure>
+    <div class="grid g4 laws">
+      <div class="card rv d1" style="--accent:#a78bfa"><span class="kicker">Design law 01</span><h3>The model decides <em>what</em>. Flows decide <em>how</em>.</h3><p>The orchestrator picks a tool by its description. Severity, routing, and IDs are computed in agent flows, where you can test them.</p></div>
+      <div class="card rv d2" style="--accent:#38bdf8"><span class="kicker">Design law 02</span><h3>Read before you write.</h3><p>Log Digital Issue checks the register for an open issue first, so one incident stays one record.</p></div>
+      <div class="card rv d3" style="--accent:#34d399"><span class="kicker">Design law 03</span><h3>Report only what the system returned.</h3><p>The IssueID comes from SharePoint's <em>Create item</em> response. No response means no claim.</p></div>
+      <div class="card rv d4" style="--accent:#f472b6"><span class="kicker">Design law 04</span><h3>Risky actions wait for a human.</h3><p>Sev 1 and funds-or-data-risk reports stop at an approval gate. Silence escalates; it never approves.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== OBJECTIVES ===================== -->
 <section class="section" id="objectives">
   <div class="wrap">
     <div class="sh rv">
-      <span class="eyebrow">// 03 — Mission objectives</span>
+      <span class="eyebrow">// 04 — Mission objectives</span>
       <h2>By splashdown, you'll be able to…</h2>
     </div>
     <div class="grid g5">
@@ -148,40 +327,71 @@
 <section class="section" id="flight-plan">
   <div class="wrap">
     <div class="sh center rv">
-      <span class="eyebrow">// 04 — Flight plan</span>
+      <span class="eyebrow">// 05 — Flight plan</span>
       <h2>Two days. Two hours each. <span class="grad">Ten missions.</span></h2>
-      <p class="lead">December 15–16, 2026 · Live, instructor-led, hands-on. Prerequisite: basic familiarity with creating agents in Microsoft 365 Copilot Agent Builder.</p>
+      <p class="lead">December 15–16, 2026 · Live in Microsoft Teams, instructor-led, hands-on. Each cohort attends both sessions. Bring your Copilot Studio license and access to your organization's environment; you should already be comfortable creating agents in Microsoft 365 Copilot Agent Builder.</p>
+    </div>
+    <div class="glance rv" role="group" aria-label="Both sessions at a glance">
+      <div class="glance-row">
+        <div class="glance-k"><b>Day 1</b><span>Tue Dec 15</span></div>
+        <div class="tbar">
+          <span class="seg ops" style="--w:10" title="Pre-flight · 10 min"><i>PRE</i></span>
+          <a class="seg" style="--w:15;--c:#ff6b2c" href="missions/m01.html" title="M01 The Upgrade · 15 min"><i>01</i></a>
+          <a class="seg" style="--w:25;--c:#22d3ee" href="missions/m02.html" title="M02 Design Your Solution · 25 min"><i>02</i></a>
+          <a class="seg" style="--w:35;--c:#a78bfa" href="missions/m03.html" title="M03 Workflow Power · 35 min"><i>03</i></a>
+          <span class="seg brk" style="--w:5" title="Break · 5 min"></span>
+          <a class="seg" style="--w:25;--c:#fbbf24" href="missions/m04.html" title="M04 Decision Junction · 25 min"><i>04</i></a>
+          <a class="seg" style="--w:5;--c:#34d399" href="missions/m05.html" title="M05 Checkpoint · 5 min"><i>05</i></a>
+        </div>
+      </div>
+      <div class="glance-row">
+        <div class="glance-k"><b>Day 2</b><span>Wed Dec 16</span></div>
+        <div class="tbar">
+          <a class="seg" style="--w:30;--c:#38bdf8" href="missions/m06.html" title="M06 Connect the Dots · 30 min"><i>06</i></a>
+          <a class="seg" style="--w:25;--c:#f472b6" href="missions/m07.html" title="M07 Human in the Loop · 25 min"><i>07</i></a>
+          <span class="seg brk" style="--w:5" title="Break · 5 min"></span>
+          <a class="seg" style="--w:20;--c:#f87171" href="missions/m08.html" title="M08 Break the Agent · 20 min"><i>08</i></a>
+          <a class="seg" style="--w:20;--c:#a3e635" href="missions/m09.html" title="M09 Test &amp; Troubleshoot · 20 min"><i>09</i></a>
+          <a class="seg" style="--w:10;--c:#facc15" href="missions/m10.html" title="M10 Showcase · 10 min"><i>10</i></a>
+          <span class="seg ops" style="--w:10" title="Splashdown: assessment and course evaluation · 10 min"><i>END</i></span>
+        </div>
+      </div>
+      <div class="glance-scale" aria-hidden="true"><span>10:00<small>1:00</small></span><span>10:30<small>1:30</small></span><span>11:00<small>2:00</small></span><span>11:30<small>2:30</small></span><span>12:00<small>3:00</small></span></div>
+      <p class="glance-note">AM cohort times on top, PM cohort below (ET). Both run the same plan. Select a segment to open its mission.</p>
     </div>
     <div class="days">
       <div class="card day rv d1" style="--accent:var(--orange)">
-        <div class="day-head"><div><div class="day-num">Day 01 · Tue Dec 15</div><h3>Give Your Agent Superpowers</h3><p class="tagline">From conversations to actions</p></div><div class="day-date">T+00:00<br>120 MIN</div></div>
+        <div class="day-head"><div><div class="day-num">Day 01 · Tue Dec 15</div><h3>Give Your Agent Superpowers</h3><p class="tagline">From conversations to actions</p></div><div class="day-date">AM 10:00–12:00<br>PM 1:00–3:00<br>120 MIN · ET</div></div>
         <ol class="tl">
-          <li data-mission-link="1"><span class="pt" data-patch="1"></span><a href="missions/m01.html">Agent Builder vs. Copilot Studio: The Upgrade<span class="desc">Challenge: which tool fits?</span></a><span class="min">20m</span></li>
+          <li class="brk ops"><span class="pt">🛰</span><span class="label">Pre-flight<span class="desc">Welcome, sign-in check, pre-course assessment</span></span><span class="min">10m</span></li>
+          <li data-mission-link="1"><span class="pt" data-patch="1"></span><a href="missions/m01.html">Agent Builder vs. Copilot Studio: The Upgrade<span class="desc">Challenge: which tool fits?</span></a><span class="min">15m</span></li>
           <li data-mission-link="2"><span class="pt" data-patch="2"></span><a href="missions/m02.html">Inside Copilot Studio: Design Your Solution<span class="desc">Lab: inspect and upgrade a starter agent</span></a><span class="min">25m</span></li>
           <li data-mission-link="3"><span class="pt" data-patch="3"></span><a href="missions/m03.html">Workflow Power: From Talk to Action<span class="desc">Lab: issue triage workflow</span></a><span class="min">35m</span></li>
           <li class="brk"><span class="pt"></span><span class="label">☕ Refuel · break</span><span class="min">5m</span></li>
-          <li data-mission-link="4"><span class="pt" data-patch="4"></span><a href="missions/m04.html">Decision Junction: Make It Smarter<span class="desc">Challenge: known / unknown / incomplete</span></a><span class="min">30m</span></li>
+          <li data-mission-link="4"><span class="pt" data-patch="4"></span><a href="missions/m04.html">Decision Junction: Make It Smarter<span class="desc">Challenge: known / unknown / incomplete</span></a><span class="min">25m</span></li>
           <li data-mission-link="5"><span class="pt" data-patch="5"></span><a href="missions/m05.html">Mission Checkpoint<span class="desc">Test and plan the Day 2 upgrades</span></a><span class="min">5m</span></li>
         </ol>
         <div class="outcome"><b>Day 1 outcome</b>An upgraded agent design with a testable business workflow and conditional logic.</div>
       </div>
       <div class="card day rv d2" style="--accent:var(--cyan)">
-        <div class="day-head"><div><div class="day-num">Day 02 · Wed Dec 16</div><h3>Connect It. Secure It. Prove It.</h3><p class="tagline">From working prototype to governed business solution</p></div><div class="day-date">T+24:00<br>120 MIN</div></div>
+        <div class="day-head"><div><div class="day-num">Day 02 · Wed Dec 16</div><h3>Connect It. Secure It. Prove It.</h3><p class="tagline">From working prototype to governed business solution</p></div><div class="day-date">AM 10:00–12:00<br>PM 1:00–3:00<br>120 MIN · ET</div></div>
         <ol class="tl">
           <li data-mission-link="6"><span class="pt" data-patch="6"></span><a href="missions/m06.html">Connect the Dots: Enterprise Integrations<span class="desc">Lab: the Digital Issue Register in SharePoint</span></a><span class="min">30m</span></li>
           <li data-mission-link="7"><span class="pt" data-patch="7"></span><a href="missions/m07.html">Human in the Loop: Smart Automation<span class="desc">Challenge: the approval gate</span></a><span class="min">25m</span></li>
           <li class="brk"><span class="pt"></span><span class="label">☕ Refuel · break</span><span class="min">5m</span></li>
-          <li data-mission-link="8"><span class="pt" data-patch="8"></span><a href="missions/m08.html">Break the Agent! Security &amp; Governance<span class="desc">Challenge: diagnose unsafe behavior</span></a><span class="min">25m</span></li>
+          <li data-mission-link="8"><span class="pt" data-patch="8"></span><a href="missions/m08.html">Break the Agent! Security &amp; Governance<span class="desc">Challenge: diagnose unsafe behavior</span></a><span class="min">20m</span></li>
           <li data-mission-link="9"><span class="pt" data-patch="9"></span><a href="missions/m09.html">Mission Control: Test &amp; Troubleshoot<span class="desc">Lab: success and failure scenarios</span></a><span class="min">20m</span></li>
-          <li data-mission-link="10"><span class="pt" data-patch="10"></span><a href="missions/m10.html">Final Mission: The Agent Showcase<span class="desc">Demos: value, safeguards, next steps</span></a><span class="min">15m</span></li>
+          <li data-mission-link="10"><span class="pt" data-patch="10"></span><a href="missions/m10.html">Final Mission: The Agent Showcase<span class="desc">Demos: value, safeguards, next steps</span></a><span class="min">10m</span></li>
+          <li class="brk ops"><span class="pt">🪂</span><span class="label">Splashdown<span class="desc">Post-course assessment and course evaluation</span></span><span class="min">10m</span></li>
         </ol>
-        <div class="outcome"><b>Day 2 outcome</b>A connected, tested business-solution prototype, or a validated solution design, depending on your access.</div>
+        <div class="outcome"><b>Day 2 outcome</b>A connected, tested business-solution prototype, built in your own environment and demoed to the room.</div>
       </div>
     </div>
     <div class="cohorts rv">
       <span class="cohort"><b>AM COHORT</b>10:00 a.m.–12:00 p.m. ET</span>
       <span class="cohort"><b>PM COHORT</b>1:00–3:00 p.m. ET</span>
-      <span class="cohort"><b>AUDIENCE</b>Contoso Digital employees</span>
+      <span class="cohort"><b>CREW</b>≈12 licensed builders per cohort</span>
+      <a class="cohort" href="#where"><b>LABS</b>in your own environment →</a>
     </div>
   </div>
 </section>
@@ -190,21 +400,21 @@
 <section class="section" id="missions">
   <div class="wrap">
     <div class="sh rv">
-      <span class="eyebrow">// 05 — Mission patches</span>
+      <span class="eyebrow">// 06 — Mission patches</span>
       <h2>Collect all ten.</h2>
       <p class="lead">Every mission comes with a briefing, a hands-on lab or challenge, and a debrief. Mark each one complete to light up its patch in your Mission Log.</p>
     </div>
     <div class="grid g5">
-      <a class="card hover mcard rv d1" data-mission-link="1" style="--c:#ff6b2c" href="missions/m01.html"><div class="top"><span data-patch="1"></span><span class="meta"><b>Day 1</b>20 min</span></div><h3>The Upgrade</h3><p>Agent Builder vs. Copilot Studio: choose the right tool.</p><span class="state">○ AWAITING LAUNCH</span></a>
+      <a class="card hover mcard rv d1" data-mission-link="1" style="--c:#ff6b2c" href="missions/m01.html"><div class="top"><span data-patch="1"></span><span class="meta"><b>Day 1</b>15 min</span></div><h3>The Upgrade</h3><p>Agent Builder vs. Copilot Studio: choose the right tool.</p><span class="state">○ AWAITING LAUNCH</span></a>
       <a class="card hover mcard rv d2" data-mission-link="2" style="--c:#22d3ee" href="missions/m02.html"><div class="top"><span data-patch="2"></span><span class="meta"><b>Day 1</b>25 min</span></div><h3>Design Your Solution</h3><p>Agents, topics, knowledge, tools. Upgrade the starter agent.</p><span class="state">○ AWAITING LAUNCH</span></a>
       <a class="card hover mcard rv d3" data-mission-link="3" style="--c:#a78bfa" href="missions/m03.html"><div class="top"><span data-patch="3"></span><span class="meta"><b>Day 1</b>35 min</span></div><h3>Workflow Power</h3><p>Triggers, actions, inputs, and outputs. Build the triage workflow.</p><span class="state">○ AWAITING LAUNCH</span></a>
-      <a class="card hover mcard rv d4" data-mission-link="4" style="--c:#fbbf24" href="missions/m04.html"><div class="top"><span data-patch="4"></span><span class="meta"><b>Day 1</b>30 min</span></div><h3>Decision Junction</h3><p>Conditions, branching, validation, and exceptions.</p><span class="state">○ AWAITING LAUNCH</span></a>
+      <a class="card hover mcard rv d4" data-mission-link="4" style="--c:#fbbf24" href="missions/m04.html"><div class="top"><span data-patch="4"></span><span class="meta"><b>Day 1</b>25 min</span></div><h3>Decision Junction</h3><p>Conditions, branching, validation, and exceptions.</p><span class="state">○ AWAITING LAUNCH</span></a>
       <a class="card hover mcard rv d5" data-mission-link="5" style="--c:#34d399" href="missions/m05.html"><div class="top"><span data-patch="5"></span><span class="meta"><b>Day 1</b>5 min</span></div><h3>Checkpoint</h3><p>Test it, rate yourself, and plan for Day 2.</p><span class="state">○ AWAITING LAUNCH</span></a>
       <a class="card hover mcard rv d1" data-mission-link="6" style="--c:#38bdf8" href="missions/m06.html"><div class="top"><span data-patch="6"></span><span class="meta"><b>Day 2</b>30 min</span></div><h3>Connect the Dots</h3><p>Connectors, authentication, and the Digital Issue Register in SharePoint.</p><span class="state">○ AWAITING LAUNCH</span></a>
       <a class="card hover mcard rv d2" data-mission-link="7" style="--c:#f472b6" href="missions/m07.html"><div class="top"><span data-patch="7"></span><span class="meta"><b>Day 2</b>25 min</span></div><h3>Human in the Loop</h3><p>Approvals, escalation, and failure handling.</p><span class="state">○ AWAITING LAUNCH</span></a>
-      <a class="card hover mcard rv d3" data-mission-link="8" style="--c:#f87171" href="missions/m08.html"><div class="top"><span data-patch="8"></span><span class="meta"><b>Day 2</b>25 min</span></div><h3>Break the Agent!</h3><p>Least privilege, data policies, and prompt injection.</p><span class="state">○ AWAITING LAUNCH</span></a>
+      <a class="card hover mcard rv d3" data-mission-link="8" style="--c:#f87171" href="missions/m08.html"><div class="top"><span data-patch="8"></span><span class="meta"><b>Day 2</b>20 min</span></div><h3>Break the Agent!</h3><p>Least privilege, data policies, and prompt injection.</p><span class="state">○ AWAITING LAUNCH</span></a>
       <a class="card hover mcard rv d4" data-mission-link="9" style="--c:#a3e635" href="missions/m09.html"><div class="top"><span data-patch="9"></span><span class="meta"><b>Day 2</b>20 min</span></div><h3>Mission Control</h3><p>Test, trace, troubleshoot, and prove it works.</p><span class="state">○ AWAITING LAUNCH</span></a>
-      <a class="card hover mcard rv d5" data-mission-link="10" style="--c:#facc15" href="missions/m10.html"><div class="top"><span data-patch="10"></span><span class="meta"><b>Day 2</b>15 min</span></div><h3>The Showcase</h3><p>Demo the value, the safeguards, and the next steps.</p><span class="state">○ AWAITING LAUNCH</span></a>
+      <a class="card hover mcard rv d5" data-mission-link="10" style="--c:#facc15" href="missions/m10.html"><div class="top"><span data-patch="10"></span><span class="meta"><b>Day 2</b>10 min</span></div><h3>The Showcase</h3><p>Demo the value, the safeguards, and the next steps.</p><span class="state">○ AWAITING LAUNCH</span></a>
     </div>
   </div>
 </section>
@@ -213,7 +423,7 @@
 <section class="section" id="anomalies">
   <div class="wrap">
     <div class="sh rv">
-      <span class="eyebrow" style="color:var(--red)">// 06 — Built-in anomalies</span>
+      <span class="eyebrow" style="color:var(--red)">// 07 — Built-in anomalies</span>
       <h2>Something <span style="color:var(--red)">will</span> go wrong. That's the point.</h2>
       <p class="lead">Real systems fail in interesting ways. Four engineered anomalies are built into the missions, each one a failure mode that agents run into in production.</p>
     </div>
@@ -245,7 +455,7 @@
     </div>
     <div>
       <div class="sh rv" style="margin-bottom:2rem">
-        <span class="eyebrow">// 07 — How you'll learn</span>
+        <span class="eyebrow">// 08 — How you'll learn</span>
         <h2>Discover → Build → Test → <span style="color:var(--red)">Break</span> → Improve</h2>
         <p class="lead">Short demos, guided labs, team exercises, and a final showcase. You won't just build something. You'll also try to break it.</p>
       </div>
@@ -265,16 +475,48 @@
 <section class="section" id="modes">
   <div class="wrap">
     <div class="sh center rv">
-      <span class="eyebrow">// 08 — Crew assignments</span>
-      <h2>Every license level gets a seat in the capsule.</h2>
-      <p class="lead">Activities support three participation modes, so everyone gets a real mission whatever their licensing or authoring access.</p>
+      <span class="eyebrow">// 09 — Crew assignments</span>
+      <h2>Everyone builds. <span class="grad">Two fallbacks keep you flying.</span></h2>
+      <p class="lead">You have a Copilot Studio license, so you build every lab yourself in your organization's environment. If your access fails on the day, you don't sit it out: you switch to a fallback mode and keep going.</p>
+    </div>
+    <div class="where rv" id="where">
+      <div class="where-col you">
+        <span class="where-k">🧑‍🚀 Your lab · your organization's environment</span>
+        <h3>Where you'll build</h3>
+        <ul>
+          <li>Your own organization's <strong>Copilot Studio</strong> environment, signed in with your work account</li>
+          <li>Your own <strong>SharePoint</strong> site, or <strong>Microsoft Lists → My lists</strong>, for the Digital Issue Register</li>
+          <li>Your own <strong>Teams and Outlook</strong> for approvals, assigned to you or a classmate</li>
+          <li>Lab-kit files you upload from this site. No public websites needed</li>
+        </ul>
+      </div>
+      <div class="where-col them">
+        <span class="where-k">🛰 Instructor demo · a separate reference environment</span>
+        <h3>What the instructor shows</h3>
+        <ul>
+          <li>A finished <strong>Mission Control</strong> reference agent, built in the instructor's own tenant</li>
+          <li>Failure demos that need a second account, like the true <strong>403 Surprise</strong></li>
+          <li>Approvals the instructor acts on in <em>their own</em> tenant</li>
+          <li>Nothing is shared across tenants: you rebuild each piece yourself, and the screenshots show every step</li>
+        </ul>
+      </div>
+    </div>
+    <div class="checkpoint rv" id="preflight-check">
+      <h4>Your pre-flight check · do it before Day 1</h4>
+      <label><input type="checkbox"> I can open copilotstudio.microsoft.com and land in my organization's environment</label>
+      <label><input type="checkbox"> I can create an agent (and delete a test one)</label>
+      <label><input type="checkbox"> I can create a workflow (an agent flow) from inside an agent</label>
+      <label><input type="checkbox"> I can create a SharePoint list from a CSV, on a site or in Microsoft Lists → My lists</label>
+      <label><input type="checkbox"> Approvals show up for me in Teams or Outlook</label>
+      <label><input type="checkbox"> I can upload a file to an agent's knowledge</label>
+      <label><input type="checkbox"> My browser allows pop-ups from copilotstudio.microsoft.com (connection sign-ins open in a pop-up)</label>
     </div>
     <div class="grid g3">
-      <div class="card mode rv d1" style="--accent:var(--orange)"><span class="mode-badge builder">Builder</span><h3>Hands-on builders</h3><div class="who">Have approved sandbox access</div><ul><li>Build and test every lab in a Copilot Studio sandbox</li><li>Own the agent configuration and the workflows</li><li>Run the anomaly scenarios live</li></ul></div>
-      <div class="card mode rv d2" style="--accent:var(--cyan)"><span class="mode-badge team">Team</span><h3>Collaborative teams</h3><div class="who">Share an authorized maker account</div><ul><li>Rotate roles: Solution Designer, Builder, and Risk Reviewer</li><li>One person drives while two navigate and challenge</li><li>Present as a team at the showcase</li></ul></div>
-      <div class="card mode rv d3" style="--accent:var(--violet)"><span class="mode-badge observer">Observer</span><h3>Observers / analysts</h3><div class="who">No authoring access needed</div><ul><li>Design challenges and decision mapping</li><li>Follow along with the guided demos and screenshot walkthroughs</li><li>Lead troubleshooting and test-case design</li></ul></div>
+      <div class="card mode default rv d1" style="--accent:var(--orange)"><span class="mode-badge builder">Builder · default</span><h3>Hands-on builders</h3><div class="who">Everyone, with your own Copilot Studio license</div><ul><li>Build and test every lab in your organization's environment</li><li>Own the agent configuration and the workflows</li><li>Run the anomaly scenarios live, then demo at the showcase</li></ul></div>
+      <div class="card mode rv d2" style="--accent:var(--cyan)"><span class="mode-badge team">Team · fallback</span><h3>Pair with a builder</h3><div class="who">If your sign-in or environment fails on the day</div><ul><li>Rotate roles: Solution Designer, Builder, and Risk Reviewer</li><li>One person drives while two navigate and challenge</li><li>Present as a team at the showcase</li></ul></div>
+      <div class="card mode rv d3" style="--accent:var(--violet)"><span class="mode-badge observer">Observer · fallback</span><h3>Observers / analysts</h3><div class="who">If you can't author at all that day</div><ul><li>Design challenges and decision mapping</li><li>Follow along with the guided demos and screenshot walkthroughs</li><li>Lead troubleshooting and test-case design</li></ul></div>
     </div>
-    <p class="center muted rv" style="margin-top:2rem;font-size:.9rem">All labs use fictional data and approved classroom resources. Live builds depend on having the right Copilot Studio authoring permissions and connector access.</p>
+    <p class="center muted rv" style="margin-top:2rem;font-size:.9rem">All labs use fictional data and uploaded lab-kit files, so nothing depends on public websites. Connector steps use only the connectors your environment allows.</p>
   </div>
 </section>
 
@@ -283,7 +525,7 @@
   <div class="wrap">
     <div class="grid g2" style="align-items:center;gap:3rem">
       <div class="rv">
-        <span class="eyebrow">// 09 — Cargo manifest</span>
+        <span class="eyebrow">// 10 — Cargo manifest</span>
         <h2>What you bring home</h2>
         <ul class="checklist">
           <li>A practical framework for choosing between Agent Builder and Copilot Studio</li>
@@ -292,7 +534,7 @@
           <li>A tested prototype or a documented solution design</li>
           <li>A candidate automation use case to explore with your Digital team</li>
           <li>Ten <a href="resources.html#flight-rules">flight rules</a> you can apply to any agent platform, not just Copilot Studio</li>
-          <li>A <a href="slides/">20-slide deck</a> and a <a href="resources.html#takeaways">twelve-point Copilot Studio takeaways list</a> to reuse with your own team</li>
+          <li>A <a href="slides/">21-slide deck</a> and a <a href="resources.html#takeaways">twelve-point Copilot Studio takeaways list</a> to reuse with your own team</li>
         </ul>
       </div>
       <div class="card mlog rv d2" id="mission-log">
@@ -323,7 +565,7 @@
 
 </main>
 <footer class="footer"><div class="wrap">
-<div><div class="sig">Mission: Agent Upgrade 🚀</div><p>A 4-hour, live, instructor-led Microsoft Copilot Studio workshop. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
+<div><div class="sig">Mission: Agent Upgrade 🚀</div><p>A live, instructor-led Microsoft Copilot Studio workshop in two 2-hour sessions. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#flight-plan">Flight Plan</a><a href="resources.html">Resources & Lab Kit</a><a href="facilitator.html">Facilitator Guide</a><a href="slides/">Slide Deck</a></nav>
 </div></footer>
 <script src="assets/js/main.js"></script>

@@ -28,8 +28,8 @@
   <div>
     <div class="crumbs"><a href="index.html">Mission: Agent Upgrade</a><span>/</span><span>Facilitator guide</span></div>
     <h1><span class="mnum">FLIGHT DIRECTOR'S CONSOLE</span>Facilitator Guide</h1>
-    <p class="lead">Run of show for both cohorts, the one concept to land in each mission, crew roles, participation modes, reset steps, and contingency plans.</p>
-    <div class="facts"><span class="fact"><b>Dates</b>Dec 15–16, 2026</span><span class="fact"><b>AM</b>10:00–12:00 ET</span><span class="fact"><b>PM</b>1:00–3:00 ET</span><span class="fact"><b>Total</b>4 hrs per cohort</span></div>
+    <p class="lead">Run of show for both cohorts, the one concept to land in each mission, crew roles, participation modes, reset steps, and contingency plans. Two tenants are in play: you demo in your own reference environment, and every learner builds in their organization's environment. Nothing crosses between them.</p>
+    <div class="facts"><span class="fact"><b>Dates</b>Dec 15–16, 2026</span><span class="fact"><b>AM</b>10:00–12:00 ET</span><span class="fact"><b>PM</b>1:00–3:00 ET</span><span class="fact"><b>Format</b>2 × 2-hr sessions per cohort</span><span class="fact"><b>Crew</b>≈12 licensed builders</span></div>
   </div>
 </div></section>
 
@@ -37,40 +37,51 @@
   <div class="wrap">
     <div class="sh rv"><span class="eyebrow">// T-minus 7 days</span><h2>Pre-flight checklist</h2></div>
     <div class="grid g2">
-      <div class="checkpoint rv"><h4>Platform readiness</h4>
-        <label><input type="checkbox"> A sandbox environment exists for the class, with Copilot Studio authoring enabled</label>
-        <label><input type="checkbox"> Learner maker access confirmed (builders) and shared accounts assigned (teams)</label>
-        <label><input type="checkbox"> Data policy allows SharePoint, Approvals, and Office 365 Outlook in the sandbox</label>
+      <div class="checkpoint rv"><h4>Learner environment readiness (their tenant)</h4>
+        <label><input type="checkbox"> Every learner has a Copilot Studio license and authoring access in their organization's class environment</label>
+        <label><input type="checkbox"> Data policy allows SharePoint, Approvals, and Office 365 Outlook in the learners' environment</label>
         <label><input type="checkbox"> Connector allowlist checked against the labs: SharePoint, Standard Approvals, Office 365 Outlook, Microsoft Teams, and Office 365 Users were all on the class environment's list as of Nov 17, 2026; re-confirm the week of class</label>
-        <label><input type="checkbox"> A classroom SharePoint site exists, and learners can create lists</label>
-        <label><input type="checkbox"> The Digital Issue Register is pre-built as a fallback list (from the CSV)</label>
+        <label><input type="checkbox"> Learners can create a list from a CSV, on a team site they can edit or in Microsoft Lists → My lists</label>
+        <label><input type="checkbox"> Public websites may be blocked: agents are grounded with uploaded lab-kit files and Web search stays off, so no lab needs the open web</label>
       </div>
-      <div class="checkpoint rv d1"><h4>Instructor readiness</h4>
-        <label><input type="checkbox"> Reference “Mission Control” agent fully built for demos</label>
+      <div class="checkpoint rv d1"><h4>Instructor readiness (your reference tenant)</h4>
+        <label><input type="checkbox"> Reference “Mission Control” agent fully built for demos, with Triage Digital Issue and Log Digital Issue published</label>
         <label><input type="checkbox"> A second copy of the agent with the Rogue Document, for Mission 08</label>
-        <label><input type="checkbox"> A second SharePoint connection whose account has no access to the Digital Issue Register, ready to swap in for the 403 Surprise demo (Mission 09)</label>
-        <label><input type="checkbox"> Approver account ready to act on approval requests live</label>
-        <label><input type="checkbox"> Site link and lab kit shared with participants</label>
+        <label><input type="checkbox"> Demo only: a second SharePoint connection whose account has no access to the Digital Issue Register, ready to swap in for the true 403 Surprise (Mission 09)</label>
+        <label><input type="checkbox"> An approver account in your own tenant, for your Mission 07 demo only</label>
+        <label><input type="checkbox"> Join 20 minutes early each session; open the course evaluation link from the logistics email for the Day 2 wrap-up</label>
+        <label><input type="checkbox"> Site link and zipped lab kit sent to the client contact ahead of Day 1</label>
         <label><input type="checkbox"> <a href="slides/">Slide deck</a> ready for the Day 1 kickoff and the closing takeaways</label>
       </div>
+    </div>
+    <div class="checkpoint rv" style="margin-top:1.5rem"><h4>Learner pre-flight · send before Day 1</h4>
+      <label><input type="checkbox"> Can open copilotstudio.microsoft.com and land in the class environment</label>
+      <label><input type="checkbox"> Can create an agent</label>
+      <label><input type="checkbox"> Can create an agent flow (workflow) from inside an agent</label>
+      <label><input type="checkbox"> Can create a SharePoint list from a CSV, on a site or in Microsoft Lists → My lists</label>
+      <label><input type="checkbox"> Receives Approvals in Teams or Outlook</label>
+      <label><input type="checkbox"> Can upload a file to an agent's knowledge</label>
+      <label><input type="checkbox"> Browser allows pop-ups from copilotstudio.microsoft.com (connection sign-ins open in a pop-up and are blocked by default)</label>
     </div>
   </div>
 </section>
 
 <section class="section" id="run-of-show" style="--accent:#ff6b2c">
   <div class="wrap">
-    <div class="sh rv"><span class="eyebrow">// Run of show</span><h2>Minute by minute</h2><p class="lead">The PM cohort runs the same plan, shifted +3 hours (1:00–3:00 p.m. ET). Each mission page opens with an incoming transmission and closes with a flight rule: read the transmission aloud, and have the room say the flight rule back before you move on.</p></div>
+    <div class="sh rv"><span class="eyebrow">// Run of show</span><h2>Minute by minute</h2><p class="lead">Two 2-hour sessions per cohort. The PM cohort runs the same plan, shifted +3 hours (1:00–3:00 p.m. ET). Each mission page opens with an incoming transmission and closes with a flight rule: read the transmission aloud, and have the room say the flight rule back before you move on.</p></div>
+    <div class="callout intel rv"><strong>Two tenants, never mixed</strong> <span class="tenant demo">Demo · your tenant</span> runs on your reference agent in your own environment; learners watch. <span class="tenant lab">Lab · their tenant</span> runs in each learner's own organization's environment, with their own SharePoint, Teams, and approvals. You can't reach into their tenant, so unblock by screen-share and the screenshot walkthroughs, never by sharing a list, a connection, or an account.</div>
     <h3 class="rv">Day 1 · Give Your Agent Superpowers</h3>
     <div class="table-wrap rv">
       <table class="ros">
         <thead><tr><th>AM (ET)</th><th>PM (ET)</th><th>Mission</th><th>Instructor moves</th><th>Learner moves</th></tr></thead>
         <tbody>
-          <tr><td>10:00</td><td>1:00</td><td><a href="missions/m01.html">01 · The Upgrade</a></td><td>5-min hook: demo an agent that only talks vs. one that acts. Walk the comparison matrix.</td><td>The “Which tool fits?” game, in teams</td></tr>
-          <tr><td>10:20</td><td>1:20</td><td><a href="missions/m02.html">02 · Design Your Solution</a></td><td>Tour the agent tabs. Live-build instructions and knowledge.</td><td>Lab 02 BLUEPRINT</td></tr>
-          <tr><td>10:45</td><td>1:45</td><td><a href="missions/m03.html">03 · Workflow Power</a></td><td>Whiteboard the input/output contract. Demo the flow designer.</td><td>Lab 03 LIFTOFF</td></tr>
-          <tr class="brk"><td>11:20</td><td>2:20</td><td colspan="3">Break · 5 min (good moment to unblock stragglers)</td></tr>
-          <tr><td>11:25</td><td>2:25</td><td><a href="missions/m04.html">04 · Decision Junction</a></td><td>Run the junction simulator on screen. Demo Question + Condition nodes.</td><td>Challenge 04 JUNCTION</td></tr>
-          <tr><td>11:55</td><td>2:55</td><td><a href="missions/m05.html">05 · Checkpoint</a></td><td>Call the test flight. Collect Day 2 improvement ideas.</td><td>Telemetry check + self-assessment</td></tr>
+          <tr class="ops"><td>10:00</td><td>1:00</td><td>Pre-flight · 10 min</td><td>Join 20 min early. Welcome, agenda, and the two-tenant rule. Launch the pre-course assessment.</td><td>Sign in to Copilot Studio in their own environment; finish the pre-course assessment</td></tr>
+          <tr><td>10:10</td><td>1:10</td><td><a href="missions/m01.html">01 · The Upgrade</a></td><td><span class="tenant demo">Demo · your tenant</span>5-min hook: an agent that only talks vs. one that acts. Walk the comparison matrix.</td><td>The “Which tool fits?” game, in teams</td></tr>
+          <tr><td>10:25</td><td>1:25</td><td><a href="missions/m02.html">02 · Design Your Solution</a></td><td><span class="tenant demo">Demo · your tenant</span>Tour the agent tabs. Live-build instructions and knowledge.</td><td><span class="tenant lab">Lab · their tenant</span>Lab 02 BLUEPRINT</td></tr>
+          <tr><td>10:50</td><td>1:50</td><td><a href="missions/m03.html">03 · Workflow Power</a></td><td><span class="tenant demo">Demo · your tenant</span>Whiteboard the input/output contract. Demo the flow designer.</td><td><span class="tenant lab">Lab · their tenant</span>Lab 03 LIFTOFF</td></tr>
+          <tr class="brk"><td>11:25</td><td>2:25</td><td colspan="3">Break · 5 min (good moment to unblock stragglers by screen-share)</td></tr>
+          <tr><td>11:30</td><td>2:30</td><td><a href="missions/m04.html">04 · Decision Junction</a></td><td><span class="tenant demo">Demo · your tenant</span>Run the junction simulator on screen. Demo Question + Condition nodes.</td><td><span class="tenant lab">Lab · their tenant</span>Challenge 04 JUNCTION</td></tr>
+          <tr><td>11:55</td><td>2:55</td><td><a href="missions/m05.html">05 · Checkpoint</a></td><td>Call the test flight. Collect Day 2 improvement ideas.</td><td><span class="tenant lab">Lab · their tenant</span>Telemetry check + self-assessment</td></tr>
         </tbody>
       </table>
     </div>
@@ -79,12 +90,13 @@
       <table class="ros">
         <thead><tr><th>AM (ET)</th><th>PM (ET)</th><th>Mission</th><th>Instructor moves</th><th>Learner moves</th></tr></thead>
         <tbody>
-          <tr><td>10:00</td><td>1:00</td><td><a href="missions/m06.html">06 · Connect the Dots</a></td><td>2-min Day 1 recap. Explain connections and identity. Tell the Duplicate Incident story.</td><td>Lab 06 DOCKING PORT</td></tr>
-          <tr><td>10:30</td><td>1:30</td><td><a href="missions/m07.html">07 · Human in the Loop</a></td><td>Walk the autonomy spectrum. Act as approver live and <em>reject</em> once.</td><td>Challenge 07 GO / NO-GO</td></tr>
+          <tr><td>10:00</td><td>1:00</td><td><a href="missions/m06.html">06 · Connect the Dots</a></td><td>2-min Day 1 recap. <span class="tenant demo">Demo · your tenant</span>Explain connections and identity. Tell the Duplicate Incident story.</td><td><span class="tenant lab">Lab · their tenant</span>Lab 06 DOCKING PORT: each learner creates their own register list</td></tr>
+          <tr><td>10:30</td><td>1:30</td><td><a href="missions/m07.html">07 · Human in the Loop</a></td><td><span class="tenant demo">Demo · your tenant</span>Walk the autonomy spectrum. Act as approver in your own tenant and <em>reject</em> once.</td><td><span class="tenant lab">Lab · their tenant</span>Challenge 07 GO / NO-GO, approvals assigned to themselves or a classmate</td></tr>
           <tr class="brk"><td>10:55</td><td>1:55</td><td colspan="3">Break · 5 min</td></tr>
-          <tr><td>11:00</td><td>2:00</td><td><a href="missions/m08.html">08 · Break the Agent!</a></td><td>Reveal the Rogue Document. Facilitate the red-team deck.</td><td>Challenge 08 RED CELL</td></tr>
-          <tr><td>11:25</td><td>2:25</td><td><a href="missions/m09.html">09 · Mission Control</a></td><td>Trigger the 403 Surprise on the reference agent. Show the run history.</td><td>Lab 09 TELEMETRY</td></tr>
-          <tr><td>11:45</td><td>2:45</td><td><a href="missions/m10.html">10 · Showcase</a></td><td>Timebox demos (2–3 min each). Close with the big takeaway.</td><td>Demo + peer scorecard</td></tr>
+          <tr><td>11:00</td><td>2:00</td><td><a href="missions/m08.html">08 · Break the Agent!</a></td><td><span class="tenant demo">Demo · your tenant</span>Reveal the Rogue Document. Facilitate the red-team deck.</td><td><span class="tenant lab">Lab · their tenant</span>Challenge 08 RED CELL</td></tr>
+          <tr><td>11:20</td><td>2:20</td><td><a href="missions/m09.html">09 · Test &amp; Troubleshoot</a></td><td><span class="tenant demo">Demo · your tenant</span>Trigger the true 403 Surprise on the reference agent. Show the run history.</td><td><span class="tenant lab">Lab · their tenant</span>Lab 09 TELEMETRY: simulate the failure in their own tenant</td></tr>
+          <tr><td>11:40</td><td>2:40</td><td><a href="missions/m10.html">10 · Showcase</a></td><td>Timebox 2–3 volunteer demos, 3 minutes each, shared from their own screens. Close with the big takeaway.</td><td><span class="tenant lab">Lab · their tenant</span>Volunteers demo from their own environment; everyone scores with the peer scorecard</td></tr>
+          <tr class="ops"><td>11:50</td><td>2:50</td><td>Splashdown · 10 min</td><td>Launch the post-course assessment, then show the course evaluation link from the logistics email and leave time to finish it.</td><td>Post-course assessment and course evaluation</td></tr>
         </tbody>
       </table>
     </div>
@@ -127,14 +139,14 @@
 
 <section class="section" id="modes" style="--accent:#34d399">
   <div class="wrap">
-    <div class="sh rv"><span class="eyebrow">// Participation modes</span><h2>Make room for every license level</h2></div>
+    <div class="sh rv"><span class="eyebrow">// Participation modes</span><h2>Everyone builds; fallbacks only if access fails</h2><p class="lead">Every attendee has a Copilot Studio license, so Builder is the default. Team and Observer exist for the person whose sign-in, license, or environment breaks on the day.</p></div>
     <div class="table-wrap rv">
       <table>
         <thead><tr><th>Mode</th><th>Access</th><th>During labs</th><th>At the showcase</th></tr></thead>
         <tbody>
-          <tr><td><span class="mode-badge builder">Builder</span></td><td>Individual sandbox maker access</td><td>Builds every lab step, following the screenshot walkthrough</td><td>Live demo</td></tr>
-          <tr><td><span class="mode-badge team">Team</span></td><td>A shared authorized maker account</td><td>Rotates the Solution Designer, Builder, and Risk Reviewer roles</td><td>Team demo</td></tr>
-          <tr><td><span class="mode-badge observer">Observer</span></td><td>No authoring access needed</td><td>Observer tracks: design maps, test cases, threat models</td><td>Validated solution design</td></tr>
+          <tr><td><span class="mode-badge builder">Builder · default</span></td><td>Their own license, in their organization's environment</td><td>Builds every lab step, following the screenshot walkthrough</td><td>Live demo from their own environment</td></tr>
+          <tr><td><span class="mode-badge team">Team · fallback</span></td><td>Pairs with a classmate who can build (same organization)</td><td>Takes the Solution Designer or Risk Reviewer role while the classmate drives</td><td>Team demo</td></tr>
+          <tr><td><span class="mode-badge observer">Observer · fallback</span></td><td>No authoring access that day</td><td>Observer tracks: design maps, test cases, threat models</td><td>Validated solution design</td></tr>
         </tbody>
       </table>
     </div>
@@ -145,22 +157,25 @@
   <div class="wrap">
     <div class="sh rv"><span class="eyebrow">// Abort procedures</span><h2>Contingency plans</h2></div>
     <div class="grid g2">
-      <details class="reveal rv" open><summary>A learner has no Copilot Studio license or access</summary><div class="inner"><p>Pair them with a builder as the team's Risk Reviewer, or move them to the Observer track; the screenshot walkthroughs cover every step.</p></div></details>
-      <details class="reveal rv d1"><summary>SharePoint list creation is blocked</summary><div class="inner"><p>Share the pre-built instructor register with Edit permissions (one list per team is fine); last resort, demo Mission 06 from the reference agent while learners do the connection audit.</p></div></details>
-      <details class="reveal rv"><summary>A connector is blocked by a data policy</summary><div class="inner"><p>Show the error, name it (a data policy, Mission 08), and continue on the reference environment.</p></div></details>
-      <details class="reveal rv d1"><summary>Approvals don't arrive</summary><div class="inner"><p>Check the Approvals app in Teams and the approver's Outlook inbox, allow a minute, then run the approval from the reference agent and act on it from the instructor's approver account.</p></div></details>
+      <details class="reveal rv" open><summary>A learner's license or access fails on the day</summary><div class="inner"><p>Have them check they're in the right environment (environment picker, top right). If it's still blocked, pair them with a classmate from their organization as Risk Reviewer, or move them to the Observer track; the screenshot walkthroughs cover every step. Their access fix goes to their own admins, not to you.</p></div></details>
+      <details class="reveal rv d1"><summary>SharePoint list creation is blocked</summary><div class="inner"><p>Learners always create their own register; you can't share yours across tenants. If they can't create lists on a team site, use Microsoft Lists → <span class="ui">New list</span> → <span class="ui">From CSV</span> and save it to <span class="ui">My lists</span> (their OneDrive), or have one teammate create it on a site the whole team can edit. Last resort: they watch your Mission 06 demo and do the connection audit.</p></div></details>
+      <details class="reveal rv"><summary>A connector is blocked by a data policy</summary><div class="inner"><p>Show the error, name it (a data policy, Mission 08), and have the learner continue with the allowed connectors listed on the <a href="resources.html">Resources</a> page. If the step needs the blocked one, they watch it on your reference agent.</p></div></details>
+      <details class="reveal rv d1"><summary>Approvals don't arrive</summary><div class="inner"><p>Learners assign approvals to themselves or a classmate in their own organization. Check the Approvals app in Teams and the approver's Outlook inbox, and allow a minute. Your approver account is only for your own demo; it can't act on approvals in their tenant.</p></div></details>
       <details class="reveal rv"><summary>A lab runs long</summary><div class="inner"><p>Cut the stretch steps, never the telemetry check: it's how learners know they succeeded.</p></div></details>
       <details class="reveal rv d1"><summary>The agent responds unexpectedly in the test pane</summary><div class="inner"><p>Start a new test session, open Activity to see which topic or tool was chosen, then fix the description. Most surprises are description problems.</p></div></details>
       <details class="reveal rv"><summary>A flow run fails for a learner</summary><div class="inner"><p>Open the flow → Activity → the run: the red step and its HTTP status name the cause. 403 is permissions, 404 is the wrong list or site, 400 is a bad input.</p></div></details>
       <details class="reveal rv d1"><summary>The published agent doesn't show a fix</summary><div class="inner"><p>The channel runs the last published version. Save, Publish, and retry in a new Teams chat.</p></div></details>
+      <details class="reveal rv"><summary>Public websites are blocked in the learners' environment</summary><div class="inner"><p>Nothing in the labs needs the open web: agents are grounded with uploaded lab-kit files, Web search stays off, and connectors come from the allowed list on the <a href="resources.html">Resources</a> page. If a learner adds a public website as knowledge by habit, that's a teachable moment for Mission 08.</p></div></details>
+      <details class="reveal rv d1"><summary>Learners can't open this course site</summary><div class="inner"><p>Screen-share the site from your machine, and send the zipped site and lab kit through the client contact so learners can open the pages and files locally.</p></div></details>
+      <details class="reveal rv"><summary>A learner asks you to fix something in their tenant</summary><div class="inner"><p>You can't sign in to their environment. Ask them to share their screen in Teams and talk them through it, pointing at the matching screenshot on the mission page.</p></div></details>
     </div>
-    <div class="callout warn rv" style="margin-top:2rem"><strong>Reset between cohorts</strong> Delete test records created in the register (anything other than DSI-1041 to 1047), remove the Rogue Document from any shared agent, swap the reference agent's working SharePoint connection back in, and clear any pending approvals.</div>
+    <div class="callout warn rv" style="margin-top:2rem"><strong>Reset your reference tenant between cohorts</strong> Delete test records created in your register (anything other than DSI-1041 to 1047), remove the Rogue Document from the demo agent, swap the reference agent's working SharePoint connection back in, and clear any pending approvals. Learners' tenants are theirs: nothing to reset there.</div>
   </div>
 </section>
 
 </main>
 <footer class="footer"><div class="wrap">
-<div><div class="sig">Mission: Agent Upgrade 🚀</div><p>A 4-hour, live, instructor-led Microsoft Copilot Studio workshop. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
+<div><div class="sig">Mission: Agent Upgrade 🚀</div><p>A live, instructor-led Microsoft Copilot Studio workshop in two 2-hour sessions. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#flight-plan">Flight Plan</a><a href="resources.html">Resources & Lab Kit</a><a href="facilitator.html">Facilitator Guide</a><a href="slides/">Slide Deck</a></nav>
 </div></footer>
 <script src="assets/js/main.js"></script>

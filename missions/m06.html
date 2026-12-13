@@ -42,6 +42,7 @@
     <span class="tx-from">— Sam R. · Platform team · Day 2 · 07:55 ET</span>
   </div>
   <p class="lead">Yesterday Mission Control learned to act. Today it learns to <strong>act on the real world</strong>. That means reading and writing a system of record with an identity, permissions, and consequences.</p>
+  <div class="callout anomaly"><strong>Seen in our dry run (December 12): the agent claimed a check it couldn't make</strong> Before this mission, we asked Mission Control about error RDC-117. The guidance was right and cited the playbook, but the answer ended: <em>“I checked for an existing Digital Issue Register record but did not find an Issue ID.”</em> At that point the agent had <strong>no tool that can read the register</strong>. The instructions mention the register, so the model wrote a sentence that sounded like an action. That's why this mission exists: once the register is a real tool, “I checked” is backed by a call you can see in the activity map, and if there's no call, the claim is false.</div>
 
   <div class="analogy">
     <div class="ic">🔌</div>
@@ -116,7 +117,7 @@
       <div>
         <div class="codename">Lab 06 · Codename DOCKING PORT</div>
         <h2 id="lab-h">Connect to the Digital Issue Register</h2>
-        <div class="modes"><span class="mode-badge builder">Builder</span><span class="mode-badge team">Team</span><span class="mode-badge observer">Observer</span></div>
+        <div class="modes"><span class="mode-badge builder">Builder</span><span class="mode-badge team">Team</span><span class="mode-badge observer">Observer</span><span class="mode-badge" style="color:var(--green)" title="You build this lab in your own organization's Copilot Studio environment. The instructor demos from a separate reference environment.">In your environment</span></div>
       </div>
       <div class="timer"><div class="t">22:00</div><div class="l">Minutes</div></div>
     </div>
@@ -134,7 +135,7 @@
         <h4>Pre-flight</h4>
         <ul>
           <li>Mission 03 workflow (Triage Digital Issue) is working</li>
-          <li>A classroom SharePoint site you're allowed to create lists in</li>
+          <li>A SharePoint site <em>in your organization</em> that you can create lists in (or Microsoft Lists → My lists; see step 01)</li>
           <li>Download <a href="../lab-kit/digital-issue-register.csv" download>digital-issue-register.csv</a></li>
         </ul>
       </div>
@@ -148,26 +149,38 @@
           <img src="../assets/img/shots/m06-01-sharepoint-register.webp" alt="SharePoint list Digital Issue Register with DSI-1041 to DSI-1047 rows" loading="lazy">
           <figcaption>Seven synthetic issues, DSI-1041 to DSI-1047. Only OLB is fully <em>Resolved</em>; every other service has an open record, which makes for good duplicate-detection tests.</figcaption>
         </figure>
+        <div class="callout warn"><strong>Can't create a list on a team site?</strong> You build this in your own organization, so the instructor can't share theirs with you. Use one of these instead: <em>(a)</em> open <span class="ui">Microsoft Lists</span> → <span class="ui">New list</span> → <span class="ui">From CSV</span> and save it to <span class="ui">My lists</span>. It lives in your OneDrive, and in step 04 you paste its site address (<code>https://&lt;org&gt;-my.sharepoint.com/personal/&lt;you&gt;</code>) as a custom value. Or <em>(b)</em> have one teammate create the list on a site you all can edit, and share it with the team.</div>
         <div class="callout intel"><strong>Why SharePoint?</strong> It's the system of record most Digital teams already have. The pattern you build here (look up → decide → write → return the real ID) is the same for ServiceNow, Dataverse, Jira, or Azure DevOps. Only the connector changes.</div>
       </li>
       <li class="step">
         <h4>Create the “Log Digital Issue” agent flow</h4>
-        <p>Following the Mission 03 pattern, create a new agent flow with four Text inputs: <code>Service</code>, <code>Title</code>, <code>Symptom</code>, and <code>Severity</code>. Between the trigger and <span class="ui">Respond to the agent</span>, select <span class="ui">+</span> → <span class="ui">Add an action</span>, search for <code>SharePoint</code>, and choose <strong>Get items</strong>.</p>
-        <figure class="shot" data-label="SharePoint connector actions">
-          <img src="../assets/img/shots/m06-03-sharepoint-actions.webp" alt="SharePoint connector actions grid including Create item, Get items, Update item" loading="lazy">
-          <figcaption>Dozens of actions are available. <strong>Least privilege</strong> starts here: add only the ones the mission needs (Get items and Create item).</figcaption>
+        <p>Following the Mission 03 pattern, start from the agent: in Mission Control open <span class="ui">Tools</span> → <span class="ui">Add a tool</span> → <span class="ui">Add new · Workflows</span>.</p>
+        <figure class="shot" data-label="Mission Control · Add tool">
+          <img src="../assets/img/shots/m06-10-add-tool-dialog.webp" alt="Add tool dialog with Add new Computer use, Workflows, Prompt and MCP tiles above Popular, Connector, Prompt, Workflows, REST API and Model Context Protocol filters" loading="lazy">
+          <figcaption>Re-checked December 12, 2026. <span class="ui">Add new</span> offers Computer use, Workflows, Prompt, and MCP; the filters underneath list what already exists.</figcaption>
+        </figure>
+        <p>Select the trigger card and add four <strong>Text</strong> inputs, in this order: <code>Service</code>, <code>Title</code>, <code>Symptom</code>, and <code>Severity</code>. Give each one a description; the orchestrator reads them to decide what to pass in. Then select <span class="ui">Save draft</span> straight away so nothing is lost if the browser hiccups.</p>
+        <figure class="shot" data-label="Log Digital Issue · input contract">
+          <img src="../assets/img/shots/m06-11-log-flow-inputs.webp" alt="When an agent calls the flow trigger with four Text inputs: Service, Title, Symptom, Severity, each with a description, and an Express mode preview toggle below" loading="lazy">
+          <figcaption>The order matters: the flow knows these inputs as <code>text</code>, <code>text_1</code>, <code>text_2</code>, and <code>text_3</code>. Leave <em>Express mode (Preview)</em> off for the class.</figcaption>
+        </figure>
+        <div class="callout intel"><strong>After you save, the trigger card says “manual”</strong> That's the trigger's internal name, not a mistake. Your inputs are still there: open the card to see them.</div>
+        <p>Between the trigger and <span class="ui">Respond to the agent</span>, select <span class="ui">+</span>, search for <code>SharePoint get items</code>, and choose <strong>Get items</strong>.</p>
+        <figure class="shot" data-label="Add an action · SharePoint">
+          <img src="../assets/img/shots/m06-12-add-action-sharepoint.webp" alt="Add an action panel searching SharePoint get items, showing Get items, Get item, Create item and other SharePoint actions" loading="lazy">
+          <figcaption>Dozens of SharePoint actions are available. <strong>Least privilege</strong> starts here: add only the two the mission needs, Get items and Create item.</figcaption>
         </figure>
       </li>
       <li class="step">
         <h4>Sign in: the connection is an identity</h4>
         <p>The first SharePoint action asks you to create a <strong>connection</strong>. That connection decides <em>whose permissions</em> the workflow runs with. Select <span class="ui">Sign in</span> (or, in the agent's Add tool dialog, <span class="ui">Create new connection</span> → <span class="ui">Connect directly (cloud-services)</span> → <span class="ui">Create</span>).</p>
         <figure class="shot" data-label="Get items · Create a new connection">
-          <img src="../assets/img/shots/m06-02-get-items-signin.webp" alt="Get items card prompting Sign in to create a connection to SharePoint" loading="lazy">
+          <img src="../assets/img/shots/m06-13-get-items-signin.webp" alt="Get items card prompting Sign in to create a connection to SharePoint, with an unticked Connect via on-premises data gateway checkbox" loading="lazy">
         </figure>
         <figure class="shot" data-label="Connect to SharePoint">
           <img src="../assets/img/shots/m06-05-connect-sharepoint.webp" alt="Connect to SharePoint dialog with cloud-services and on-premises gateway options" loading="lazy">
         </figure>
-        <div class="callout anomaly"><strong>Field note: “The browser has blocked the connection authentication popup window.”</strong> We hit this in our dry run. The consent step opens a pop-up, and Chrome or Edge may block it. Select the blocked-pop-up icon in the address bar, choose <em>Always allow pop-ups from copilotstudio.microsoft.com</em>, and select <span class="ui">Sign in</span> again. Also check that you didn't select <em>Connect using on-premises data gateway</em> by accident.</div>
+        <div class="callout anomaly"><strong>Field note: “The browser has blocked the connection authentication popup window.”</strong> We hit this in both dry runs, most recently on December 12. The consent step opens a pop-up, and Chrome or Edge may block it. Select the blocked-pop-up icon in the address bar, choose <em>Always allow pop-ups from copilotstudio.microsoft.com</em>, and select <span class="ui">Sign in</span> again. Better still, allow pop-ups for copilotstudio.microsoft.com <strong>before class</strong> (it's on the learner pre-flight list), so this never interrupts the lab. Also make sure <em>Connect via on-premises data gateway</em> is unticked. The box shows a tick on hover, which makes it look selected when it isn't.</div>
       </li>
       <li class="step">
         <h4>Look up open issues for the service</h4>
@@ -267,7 +280,7 @@ FirstObserved   = utcNow()</code></pre>
 </div>
 </main>
 <footer class="footer"><div class="wrap">
-<div><div class="sig">Mission: Agent Upgrade 🚀</div><p>A 4-hour, live, instructor-led Microsoft Copilot Studio workshop. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
+<div><div class="sig">Mission: Agent Upgrade 🚀</div><p>A live, instructor-led Microsoft Copilot Studio workshop in two 2-hour sessions. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a></nav>
 </div></footer>
 <script src="../assets/js/main.js"></script>
