@@ -476,7 +476,7 @@
         <div><span class="lv crit">Critical</span><span>Declare a Sev 1 · close or delete an incident</span><b>Approval gate</b></div>
         <div><span class="lv never">Never</span><span>Reset or bypass a member's MFA</span><b>Hand off to a human</b></div>
       </div>
-      <div class="nuggets reveal" style="--d:.38s"><span><em>Start and wait for an approval</em> pauses the flow</span><span>Tool calls must answer within 100 s: say “pending”, approve after the response</span><span>Set a timeout; silence is a path</span><span>Escalate system topic hands off to a person</span></div>
+      <div class="nuggets reveal" style="--d:.38s"><span>Reply “pending” first: the agent waits only 100 s</span><span><em>Human review → multistage approval</em> waits for a person</span><span>Timeout <code>PT3M</code> + Run after: silence is a path</span><span>A timed-out run shows Failed, and that's correct</span></div>
       <div class="rule reveal" style="--d:.48s"><b>Flight rule 07</b>Design the “no” first. The agent says “pending” until a human says otherwise.</div>
     </div>
   </div>
