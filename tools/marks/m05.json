@@ -1,0 +1,15 @@
+{
+  "_note": "Mission 05 marks. m03-21-agent-calls-tool belongs to m03.json.",
+  "m05-02-topics-tab.webp": [
+    {"box": [552, 10, 612, 44]},
+    {"badge": [582, 76, "1"]},
+    {"box": [24, 312, 1312, 352]},
+    {"badge": [290, 332, "2"]}
+  ],
+  "m05-03-tools-tab.webp": [
+    {"box": [422, 10, 476, 44]},
+    {"badge": [449, 76, "3"]},
+    {"box": [24, 265, 1312, 305]},
+    {"badge": [250, 285, "4"]}
+  ]
+}

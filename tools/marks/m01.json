@@ -1,0 +1,167 @@
+{
+  "_note": "Mission 01 + credits screenshots. Coordinates are pixels of the original image in assets/img/shots/.",
+  "m01-01-copilot-app.webp": [
+    {
+      "box": [
+        12,
+        220,
+        94,
+        247
+      ]
+    },
+    {
+      "label": [
+        112,
+        233,
+        "Agents → New agent"
+      ],
+      "anchor": "lm"
+    },
+    {
+      "box": [
+        48,
+        619,
+        168,
+        641
+      ]
+    }
+  ],
+  "m01-07-studio-home.webp": [
+    {
+      "box": [
+        329,
+        449,
+        1063,
+        539
+      ]
+    },
+    {
+      "label": [
+        1082,
+        494,
+        "Standard agent is here"
+      ],
+      "anchor": "lm"
+    }
+  ],
+  "m01-06-copy-to-copilot-studio.webp": [
+    {
+      "ring": [
+        750,
+        24,
+        11
+      ]
+    },
+    {
+      "badge": [
+        722,
+        58,
+        "1"
+      ]
+    },
+    {
+      "box": [
+        572,
+        193,
+        760,
+        223
+      ]
+    },
+    {
+      "badge": [
+        536,
+        208,
+        "2"
+      ]
+    }
+  ],
+  "m01-10-new-agent-menu.webp": [
+    {
+      "box": [
+        444,
+        7,
+        476,
+        47
+      ]
+    },
+    {
+      "badge": [
+        460,
+        76,
+        "1"
+      ]
+    },
+    {
+      "box": [
+        36,
+        366,
+        476,
+        440
+      ]
+    },
+    {
+      "badge": [
+        20,
+        403,
+        "2"
+      ]
+    }
+  ],
+  "m01-09-standard-orchestration.webp": [
+    {
+      "box": [
+        14,
+        272,
+        746,
+        358
+      ]
+    }
+  ],
+  "m01-08-studio-harness-column.webp": [
+    {
+      "box": [
+        622,
+        50,
+        744,
+        333
+      ]
+    }
+  ],
+  "credits-01-monitor-billing.webp": [
+    {
+      "box": [
+        470,
+        203,
+        600,
+        250
+      ]
+    },
+    {
+      "box": [
+        1036,
+        345,
+        1362,
+        363
+      ],
+      "pad": 2
+    }
+  ],
+  "credits-02-tenant-capacity.webp": [
+    {
+      "box": [
+        160,
+        250,
+        520,
+        307
+      ]
+    },
+    {
+      "box": [
+        1034,
+        243,
+        1113,
+        383
+      ]
+    }
+  ]
+}

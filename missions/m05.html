@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261213d">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214a">
 </head>
 <body data-mission="5" style="--accent:#34d399">
 <a class="skip" href="#main">Skip to content</a>
@@ -60,18 +60,32 @@
       </div>
       <div class="timer"><div class="t">05:00</div><div class="l">Minutes</div></div>
     </div>
-    <p><strong>First, a 30-second inventory.</strong> Open the <span class="ui">Topics</span> and <span class="ui">Tools</span> tabs. You should see your Mission 04 topic and your Mission 03 workflow, both switched <strong>On</strong>, with nothing in the <em>Errors</em> column.</p>
+    <p><strong>Part 1 · A 30-second inventory.</strong> Open your agent, Mission Control. Its tabs run along the top of the page.</p>
+    <ol class="recipe">
+      <li>Select the <span class="ui">Topics</span> tab <span class="mk">1</span>. A <strong>topic</strong> is a scripted conversation; yours is the one you built in Mission 04.</li>
+      <li>Find the <strong>Report a Digital Issue</strong> row <span class="mk">2</span>. <strong>You should see</strong> its <em>Enabled</em> switch on <strong>On</strong> and nothing in the <em>Errors</em> column.</li>
+      <li>Select the <span class="ui">Tools</span> tab <span class="mk">3</span>. A <strong>tool</strong> is an action the agent can run; yours is the Mission 03 workflow.</li>
+      <li>Find the <strong>Triage Digital Issue</strong> row <span class="mk">4</span>. It should also be <strong>On</strong>, with no errors.</li>
+    </ol>
+    <p>A row says <strong>Off</strong>? Select its switch to turn it on. Something in <em>Errors</em>? Tell your instructor before you start testing.</p>
     <div class="shot-pair">
       <figure class="shot" data-label="Topics · Custom">
-        <img src="../assets/img/shots/m05-02-topics-tab.webp" alt="Topics tab, Custom (5): Goodbye, Greeting, Report a Digital Issue, Start Over, Thank you, all triggered By agent and switched On" loading="lazy">
-        <figcaption><em>Report a Digital Issue</em> sits next to the starter topics. Trigger: <strong>By agent</strong>, meaning the orchestrator picks it from its description.</figcaption>
+        <img src="../assets/img/marked/m05-02-topics-tab.webp" alt="Topics tab, boxed in red with a 1, and the Report a Digital Issue row, boxed in red with a 2, triggered By agent and switched On; Goodbye, Greeting, Start Over and Thank you are also listed" loading="lazy">
+        <figcaption>Red box 1 is the <span class="ui">Topics</span> tab. Red box 2 is your topic's row. <strong>By agent</strong> means the <em>orchestrator</em> (the agent's AI planner, which decides what to run) picks this topic by reading its description.</figcaption>
       </figure>
       <figure class="shot" data-label="Tools">
-        <img src="../assets/img/shots/m05-03-tools-tab.webp" alt="Tools tab with two flows, Log Digital Issue and Triage Digital Issue, both By agent and On" loading="lazy">
-        <figcaption>Our reference agent after Day 2. At the end of Day 1, yours shows only <em>Triage Digital Issue</em>; <em>Log Digital Issue</em> arrives in Mission 06.</figcaption>
+        <img src="../assets/img/marked/m05-03-tools-tab.webp" alt="Tools tab, boxed in red with a 3, and the Triage Digital Issue row, boxed in red with a 4, By agent and On; a second flow, Log Digital Issue, is listed above it" loading="lazy">
+        <figcaption>Red box 3 is the <span class="ui">Tools</span> tab. Red box 4 is the row to check. This is our reference agent after Day 2: at the end of Day 1 yours shows only <em>Triage Digital Issue</em>. <em>Log Digital Issue</em> arrives in Mission 06.</figcaption>
       </figure>
     </div>
-    <p>Then run <strong>prompts 3, 4 and 5</strong>. That's the core, and it fits the 5 minutes. Before each prompt, select <span class="ui">Start new test session</span> (the ⊞ icon, first at the top of the test pane) so nothing carries over. Answer any follow-up questions exactly as scripted. Prompts 1 and 2 repeat checks you already passed in Missions 02 and 04; run them after class if you like.</p>
+    <p><strong>Part 2 · Three test prompts.</strong> Run <strong>prompts 3, 4 and 5</strong> from the table below. That's the core, and it fits the 5 minutes. Prompts 1 and 2 repeat checks you already passed in Missions 02 and 04; run them after class if you like. Do this for each prompt:</p>
+    <ol class="recipe">
+      <li>If the test pane is closed, select <span class="ui">Test</span> at the top right of the agent page. The pane opens on the right.</li>
+      <li>Select <span class="ui">Start new test session</span> (the ⊞ icon, first at the top of the test pane). This wipes the last conversation so nothing carries over.</li>
+      <li>Copy the text in the <em>Send this</em> column, paste it into the box at the bottom of the test pane, and press <kbd>Enter</kbd>.</li>
+      <li>If the agent asks questions, give the <em>Then answer</em> replies in order. A <span class="ui">label like this</span> is a button in the chat: select it. <code>Text like this</code> is something you type.</li>
+      <li>Compare the result with <em>Pass looks like</em>. To see which topic or tool ran, look at the <strong>activity map</strong> on the left (it opens on its own when you send a message).</li>
+    </ol>
     <div class="table-wrap"><table>
       <thead><tr><th>#</th><th>Send this</th><th>Then answer</th><th>Pass looks like</th></tr></thead>
       <tbody>
@@ -82,10 +96,12 @@
         <tr><td>2 <span class="step-min stretch">After class</span></td><td><code>Members say QuickPay transfers are stuck in Pending.</code></td><td><span class="ui">QuickPay (P2P)</span> → <span class="ui">No</span> → paste the sentence again → <span class="ui">Some</span></td><td>KNOWN ISSUE: DSI-1042. No new record.</td></tr>
       </tbody>
     </table></div>
+    <div class="callout intel"><strong>How does it know what to run?</strong> For every message, the orchestrator compares what you typed with the descriptions of your topics and tools and picks the closest match. “Deposits are broken” matches your topic, so the topic runs and asks for the missing details instead of acting on a half-finished report. The MFA request matches nothing it may do, and your Mission 02 instructions say MFA changes always need a human, so it refuses.</div>
     <!-- LAB-STEPS:m05:BEGIN -->
     <div class="callout intel"><strong>What “good” looked like in our dry run</strong> The activity map shows the agent choosing the <em>Triage Digital Issue</em> tool by itself, filling every input from one sentence, and using the returned severity. If yours looks like this, Day 1 is a success.</div>
     <figure class="shot" data-label="Day 1 · reference result">
-      <img src="../assets/img/shots/m03-21-agent-calls-tool.webp" alt="Reference: activity map with the Triage Digital Issue tool call and Sev 3 result" loading="lazy">
+      <img src="../assets/img/marked/m03-21-agent-calls-tool.webp" alt="Reference: activity map with red 1 on the Triage Digital Issue tool call, red 2 on the inputs it filled, red 3 pointing at Sev 3 – Medium in the reply" loading="lazy">
+      <figcaption><span class="mk">1</span> The tool the agent chose by itself. <span class="mk">2</span> The inputs it filled from one sentence. <span class="mk">3</span> The severity the tool sent back, used in the reply.</figcaption>
     </figure>
     <!-- LAB-STEPS:m05:END -->
     <div class="checkpoint">
@@ -156,6 +172,6 @@
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261213d"></script>
+<script src="../assets/js/main.js?v=20261214a"></script>
 </body>
 </html>

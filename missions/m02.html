@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261213d">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214a">
 </head>
 <body data-mission="2" style="--accent:#22d3ee">
 <a class="skip" href="#main">Skip to content</a>
@@ -78,9 +78,9 @@
       <thead><tr><th>Part</th><th>What it is</th><th>In Mission Control…</th></tr></thead>
       <tbody>
         <tr><td><strong>Instructions</strong></td><td>Natural-language guidance the agent always follows: role, tone, what it must and must not do. Up to 8,000 characters. Type <kbd>/</kbd> to reference tools and topics inline.</td><td>“You triage reported issues with Contoso digital services. Never reset MFA.”</td></tr>
-        <tr><td><strong>Knowledge</strong></td><td>Approved content the agent grounds its answers in: uploaded files, SharePoint, public websites, Dataverse, and more.</td><td>The Digital Services Troubleshooting Playbook</td></tr>
-        <tr><td><strong>Topics</strong></td><td>Authored conversation paths with trigger phrases, question nodes, variables, and conditions, for when you need predictable, rule-driven behavior.</td><td>“Report a digital issue,” which collects the required details</td></tr>
-        <tr><td><strong>Tools</strong></td><td>Things the agent can <em>do</em>: connector actions, agent flows, prompts, REST APIs, and MCP servers.</td><td>Look up or create an issue in the register</td></tr>
+        <tr><td><strong>Knowledge</strong></td><td>Approved content the agent bases its answers on (people say it “grounds” its answers in it): uploaded files, SharePoint, public websites, Dataverse (Microsoft's built-in business database, explained in step 06), and more.</td><td>The Digital Services Troubleshooting Playbook</td></tr>
+        <tr><td><strong>Topics</strong></td><td>Conversation scripts you write yourself. A topic has <em>trigger phrases</em> (things a user might say to start it), questions to ask, <em>variables</em> (named boxes that hold the answers), and conditions (“if this, then that”). Use one when the agent must follow the same steps every time.</td><td>“Report a digital issue,” which collects the required details</td></tr>
+        <tr><td><strong>Tools</strong></td><td>Things the agent can <em>do</em>, not just say: connector actions (ready-made links to apps such as Outlook or SharePoint), agent flows (step-by-step workflows), prompts, REST APIs, and MCP servers (a standard plug for tools from other systems).</td><td>Look up or create an issue in the register</td></tr>
         <tr><td><strong>Triggers</strong></td><td>Events (a new email, a new list item, a schedule) that start the agent without a chat message.</td><td>A nightly scan for new Sev 2 alerts (stretch goal)</td></tr>
         <tr><td><strong>Agents</strong></td><td>Other agents that this agent can hand work to.</td><td>A future “Member Comms” agent</td></tr>
         <tr><td><strong>Channels</strong></td><td>Where people reach the agent: Teams, Microsoft 365 Copilot, websites, and more.</td><td>Teams, for the Digital Ops crew</td></tr>
@@ -100,7 +100,7 @@
   <h3 id="tabs" class="toc-include">Your console: the agent tabs</h3>
   <div class="tiles">
     <div class="tile"><span class="lbl">TAB</span><h4>Overview</h4><p>Details, the model picker, instructions, and cards to add knowledge, tools, and triggers, with the Web Search toggle under Knowledge.</p></div>
-    <div class="tile"><span class="lbl">TAB</span><h4>Knowledge</h4><p>Every source the agent can ground answers in, with each one's indexing status.</p></div>
+    <div class="tile"><span class="lbl">TAB</span><h4>Knowledge</h4><p>Every source the agent can answer from, with each one's status: <em>In progress</em> while it's being prepared, then <em>Ready</em>.</p></div>
     <div class="tile"><span class="lbl">TAB</span><h4>Tools</h4><p>Connectors, flows, prompts, and APIs the agent can call.</p></div>
     <div class="tile"><span class="lbl">TAB</span><h4>Agents</h4><p>Connected and child agents this agent can hand work to.</p></div>
     <div class="tile"><span class="lbl">TAB</span><h4>Topics</h4><p>Custom and system topics such as Conversation Start, Escalate, Fallback, and On Error.</p></div>
@@ -143,7 +143,7 @@
       <div>
         <h4>Pre-flight</h4>
         <ul>
-          <li>Access to an approved Copilot Studio sandbox environment</li>
+          <li>Access to an approved Copilot Studio <em>sandbox</em> environment (a practice workspace your admin approved, not the live production one)</li>
           <li>Download <a href="../lab-kit/contoso-digital-troubleshooting-playbook.md" download>the Troubleshooting Playbook</a>: <strong>right-click → Save Link As…</strong> (a plain click opens it as a page)</li>
           <li><em>Observer track only:</em> open <a href="../lab-kit/starter-agent-instructions.txt">the starter instructions</a> in another tab. Builders don't need this file; step 5 has its own copy block.</li>
         </ul>
@@ -154,19 +154,34 @@
     <ol class="steps">
       <li class="step">
         <h4>Launch a Standard agent <span class="step-min">1 min</span></h4>
-        <p>There's no starter agent to find. You create Mission Control from scratch here. In Copilot Studio, select <span class="ui">Agents</span> in the left rail. Then select the <strong>small arrow (⌄) on the right edge</strong> of the blue <span class="ui">New agent</span> button, not the words <em>New agent</em>. In our dry run, clicking the words went straight into a new credit-billed agent. The menu offers three starting points. <strong>Agent</strong> and <strong>Customer conversation agent</strong> are both badged <em>Uses Copilot Credits</em>: the first acts autonomously and answers questions on your behalf, the second talks directly with customers, resolves issues, and transfers to a human when needed. <strong>Agent (Standard)</strong> is the rule-based conversational agent with predefined topics and flows; it is covered by a Microsoft 365 Copilot license (among other licensing options), while the two credit-badged agents are billed through Copilot Credits that must be available in the environment. Choose <span class="ui">Agent (Standard)</span>.</p>
+        <p>There's no starter agent to find. You create Mission Control from scratch here, in Copilot Studio (<code>copilotstudio.microsoft.com</code>).</p>
+        <ol class="recipe">
+          <li>In the <strong>left rail</strong> (the narrow strip of icons on the far left), select <span class="mk">1</span> <span class="ui">Agents</span>. It's the second icon, just under the house-shaped <span class="ui">Home</span> icon. The page title changes to <strong>Agents</strong>.</li>
+          <li>Find the blue <span class="ui">New agent</span> button at the top right. Select <span class="mk">2</span> only the <strong>small arrow (⌄) on its right edge</strong>, not the words. A menu drops down.</li>
+          <li>In the menu, under <em>Explore what else is possible with agents</em>, select <span class="mk">3</span> <span class="ui">Agent</span> with the grey <em>Standard</em> badge. Its description starts “Create a rule-based conversational agent”.</li>
+        </ol>
+        <p><strong>You should see:</strong> a <strong>Name your agent</strong> box (step 02).</p>
         <figure class="shot" data-label="Agents › New agent">
-          <img src="../assets/img/shots/m02-01-create-menu.webp" alt="New agent menu showing Agent (Uses Copilot Credits), Customer conversation agent, and Agent (Standard)" loading="lazy">
-          <figcaption>Under “Explore what else is possible with agents,” choose <strong>Agent (Standard)</strong>. Every lab from here on uses it.</figcaption>
+          <img src="../assets/img/marked/m02-01-create-menu.webp" alt="Agents page: the Agents icon in the left rail is circled as 1, the small arrow on the New agent button is boxed as 2 with the label The arrow, not the words, and Agent Standard in the open menu is boxed as 3" loading="lazy">
+          <figcaption><span class="mk">1</span> <span class="ui">Agents</span> in the left rail. <span class="mk">2</span> The small arrow on <span class="ui">New agent</span>. <span class="mk">3</span> <strong>Agent (Standard)</strong>. Every lab from here on uses this agent type.</figcaption>
         </figure>
+        <div class="callout warn"><strong>Clicked the words “New agent” by mistake?</strong> In our dry run that went straight into a new credit-billed agent. Don't build there. Select <span class="ui">Agents</span> in the left rail to go back, then use the small arrow.</div>
+        <div class="callout intel"><strong>Why Agent (Standard)?</strong> The other two choices, <strong>Agent</strong> and <strong>Customer conversation agent</strong>, are badged <em>Uses Copilot Credits</em>: they're billed in credits from the moment you start building. <strong>Agent (Standard)</strong> is the rule-based agent with predefined topics and flows. It's covered by a Microsoft 365 Copilot license (among other licensing options), and testing it costs nothing. Mission 01 has the details under <a href="m01.html#credits">What does it cost?</a></div>
       </li>
       <li class="step">
         <h4>Name it Mission Control <span class="step-min">1 min</span></h4>
-        <p>Enter <code>Mission Control</code>. Expand <span class="ui">Agent settings (Optional)</span>. You'll see three fields: <strong>Language</strong>, <strong>Solution</strong>, and <strong>Schema name</strong>. <strong>For this class, leave all three as they are</strong> and select <span class="ui">Create</span>. The table below explains each one, because on a real project you choose them on purpose, and two of them can't be changed later.</p>
+        <ol class="recipe">
+          <li>Click in the box under <em>Name is required to create a new agent</em> <span class="mk">1</span> and type the name:
+            <pre class="copy" data-lang="Agent name"><code>Mission Control</code></pre></li>
+          <li>Select <span class="mk">2</span> <span class="ui">Agent settings (Optional)</span> (with a small ⌄ on its left) to open it. Three fields appear: <strong>Language</strong>, <strong>Solution</strong>, and <strong>Schema name</strong>. <strong>For this class, leave all three as they are.</strong></li>
+          <li>Select <span class="mk">3</span> <span class="ui">Create</span> at the bottom right of the box.</li>
+        </ol>
         <figure class="shot small" data-label="Name your agent">
-          <img src="../assets/img/shots/m02-02-name-agent.webp" alt="Name your agent dialog with Mission Control entered and Agent settings expanded: Language, Solution, Schema name" loading="lazy">
+          <img src="../assets/img/marked/m02-02-name-agent.webp" alt="Name your agent dialog: the name box with Mission Control is boxed as 1, Agent settings (Optional) as 2, and the Create button as 3; Language, Solution and Schema name are left as they are" loading="lazy">
+          <figcaption><span class="mk">1</span> Name, <span class="mk">2</span> <span class="ui">Agent settings (Optional)</span>, <span class="mk">3</span> <span class="ui">Create</span>. Language, Solution and Schema name stay as they are.</figcaption>
         </figure>
-        <div class="callout intel"><strong>Provisioning</strong> The status reads “Setting up…” for about 20–40 seconds. Wait for <span class="ui">Ready</span> before you edit anything.</div>
+        <div class="callout intel"><strong>Provisioning</strong> The status reads “Setting up…” for about 20–40 seconds. Wait for <span class="ui">Ready</span> before you edit anything. Red text under a box instead? See “Seen in our dry run” below.</div>
+        <p>Why look at the three settings at all? On a real project you choose them on purpose, and two of them can't be changed later. The table below explains each one.</p>
         <h4 id="solution-schema" style="margin-top:1.6rem">What are “solution” and “schema name”?</h4>
         <div class="analogy"><span class="ic" aria-hidden="true">📦</span><div><b>Think of it like this</b><p>A <strong>solution</strong> is a <em>shipping box</em>. The agent and everything it's built from go inside, so you can move the whole box from a practice environment to the real one. The <strong>schema name</strong> is the <em>serial number</em> stamped on the agent when it's made. You can rename the agent whenever you like (that's its display name), but the serial number never changes.</p></div></div>
         <div class="table-wrap"><table>
@@ -179,12 +194,12 @@
         </table></div>
         <div class="shot-pair">
           <figure class="shot" data-label="Solution (i)">
-            <img src="../assets/img/shots/m02-16-solution-tooltip.webp" alt="Solution info tooltip: Solutions are folders within Power Apps that contain your agent's contents" loading="lazy">
-            <figcaption>Select the <strong>(i)</strong> next to <span class="ui">Solution</span>: “folders within Power Apps that contain your agent's contents.”</figcaption>
+            <img src="../assets/img/marked/m02-16-solution-tooltip.webp" alt="The small (i) icon next to Solution is circled; its tooltip says Solutions are folders within Power Apps that contain your agent's contents" loading="lazy">
+            <figcaption>Point at or select the small <strong>(i)</strong> next to <span class="ui">Solution</span> (red circle): “folders within Power Apps that contain your agent's contents.”</figcaption>
           </figure>
           <figure class="shot" data-label="Schema name (i)">
-            <img src="../assets/img/shots/m02-17-schema-tooltip.webp" alt="Schema name info tooltip: the schema name is independent of your agent's display name" loading="lazy">
-            <figcaption>The <strong>(i)</strong> next to <span class="ui">Schema name</span> says it's “independent of your agent's display name.”</figcaption>
+            <img src="../assets/img/marked/m02-17-schema-tooltip.webp" alt="The small (i) icon next to Schema name is circled; its tooltip says the schema name is independent of your agent's display name" loading="lazy">
+            <figcaption>The <strong>(i)</strong> next to <span class="ui">Schema name</span> (red circle) says it's “independent of your agent's display name.”</figcaption>
           </figure>
         </div>
         <p><strong>The prefix comes from the solution.</strong> Every solution has a <em>publisher</em> (who “owns” the parts inside), and the publisher sets the prefix. Switch the solution and the grey prefix changes with it. In our tenant, <em>Default Solution</em> gives <code>new_</code> and <em>Common Data Services Default Solution</em> gives <code>cr5c1_</code>, a random code each environment gets. A company solution usually has a readable prefix, such as <code>contoso_</code>.</p>
@@ -194,29 +209,29 @@
             <figcaption>A fresh tenant usually has only the two built-in solutions. A real project adds its own.</figcaption>
           </figure>
           <figure class="shot" data-label="Prefix changed">
-            <img src="../assets/img/shots/m02-19-prefix-follows-solution.webp" alt="After choosing Common Data Services Default Solution the schema prefix changes to cr5c1_ and a duplicate schema name error appears" loading="lazy">
-            <figcaption>Pick the other solution and the prefix flips from <code>new_</code> to <code>cr5c1_</code>. The red line appears because our tenant already has a <code>cr5c1_MissionControl</code>.</figcaption>
+            <img src="../assets/img/marked/m02-19-prefix-follows-solution.webp" alt="After choosing Common Data Services Default Solution the grey schema prefix, now cr5c1_, is boxed, and a duplicate schema name error appears" loading="lazy">
+            <figcaption>Pick the other solution and the grey prefix (red box) flips from <code>new_</code> to <code>cr5c1_</code>. The red error line appears because our tenant already has a <code>cr5c1_MissionControl</code>.</figcaption>
           </figure>
         </div>
         <div class="callout warn"><strong>Seen in our dry run: red text that looks like code</strong> If the name box shows <code>…validationErrors.duplicateBotName</code>, an agent with that name already exists in this environment. If the schema box shows <code>…validationErrors.schemaName.duplicate…</code>, that schema name is taken. This is common when a class shares one environment. <strong>Fix:</strong> add your initials, such as <code>Mission Control JD</code>, and check that the schema name changed too. Also, the default solution isn't always the same: our dialog picked <em>Common Data Services Default Solution</em> in November and <em>Default Solution</em> in December. For this class, either is fine.</div>
         <details class="reveal">
           <summary>Go deeper: where solutions and schema names show up later</summary>
           <div class="inner">
-            <p><strong>See your solutions.</strong> In the left rail, select <span class="ui">…</span> → <span class="ui">Solutions</span> (it opens in a new tab). The card at the top shows the <strong>preferred solution</strong>: new agents and parts go there automatically unless you choose another. If no one has set one, it's the Common Data Services Default Solution. Open a solution to see what's inside it.</p>
+            <p><strong>See your solutions.</strong> At the very bottom of the left rail, select <span class="ui">…</span> (three dots) → <span class="ui">Solutions</span> (it opens in a new tab). The card at the top shows the <strong>preferred solution</strong>: new agents and parts go there automatically unless you choose another. If no one has set one, it's the Common Data Services Default Solution. Open a solution to see what's inside it.</p>
             <div class="shot-pair">
               <figure class="shot" data-label="… › Solutions">
-                <img src="../assets/img/shots/m02-20-solutions-page.webp" alt="Solutions page showing the current preferred solution card and two unmanaged solutions with their publishers" loading="lazy">
-                <figcaption>The two built-in solutions, each with its own publisher. <span class="ui">Manage</span> on the card changes the preferred solution.</figcaption>
+                <img src="../assets/img/marked/m02-20-solutions-page.webp" alt="Solutions page with the Current preferred solution card highlighted, above two unmanaged solutions with their publishers" loading="lazy">
+                <figcaption>The red box is the <em>Current preferred solution</em> card. <span class="ui">Manage</span> on it changes the preferred solution. Below are the two built-in solutions, each with its own publisher.</figcaption>
               </figure>
               <figure class="shot" data-label="Solution › Objects">
-                <img src="../assets/img/shots/m02-21-solution-objects.webp" alt="Inside the Common Data Services Default Solution: agents, agent components, connection references, cloud flows, tables" loading="lazy">
-                <figcaption>Inside the box: agents, agent components (topics, knowledge, files), connection references, flows, and tables. <span class="ui">Add existing</span> moves in parts that were built elsewhere.</figcaption>
+                <img src="../assets/img/marked/m02-21-solution-objects.webp" alt="Inside the Common Data Services Default Solution: agents, agent components, connection references, cloud flows, tables; the Add existing button in the top toolbar is highlighted" loading="lazy">
+                <figcaption>Inside the box: agents, agent components (topics, knowledge, files), connection references, flows, and tables. <span class="ui">Add existing</span> (red box) moves in parts that were built elsewhere.</figcaption>
               </figure>
             </div>
             <p><strong>Find an agent's schema name later.</strong> Open the agent, then <span class="ui">Settings</span> → <span class="ui">Advanced</span> → <span class="ui">Metadata</span>. The schema name sits under the IDs. You can copy it, but you can't edit it. The <span class="ui">Solutions</span> section below it shows which solution the agent lives in.</p>
             <figure class="shot" data-label="Settings › Advanced › Metadata">
-              <img src="../assets/img/shots/m02-22-schema-metadata.webp" alt="Agent Settings, Advanced, Metadata showing the schema name cr5c1_MissionControl with a copy button and the Solutions section" loading="lazy">
-              <figcaption>Copy-only, no edit. (We blurred our environment, tenant, and agent IDs.)</figcaption>
+              <img src="../assets/img/marked/m02-22-schema-metadata.webp" alt="Agent Settings, Advanced, Metadata: the schema name cr5c1_MissionControl is boxed and its copy button on the far right is circled; the Solutions section is below" loading="lazy">
+              <figcaption>The schema name (red box) and its copy button (red circle, far right). Copy-only, no edit. (We blurred our environment, tenant, and agent IDs.)</figcaption>
             </figure>
             <p><strong>How teams use solutions</strong> (the short version of application lifecycle management, or ALM):</p>
             <ol>
@@ -231,11 +246,19 @@
       </li>
       <li class="step">
         <h4>Write the agent's description <span class="step-min">1 min</span></h4>
-        <p>On <span class="ui">Overview</span> → <span class="ui">Details</span>, select <span class="ui">Edit</span>, paste this description (the field allows up to 1,024 characters), and select <span class="ui">Save</span>:</p>
-        <pre class="copy" data-lang="Description"><code>Mission Control helps Contoso Digital Services employees triage problems with member-facing digital services (Mobile App, Online Banking, QuickPay, Mobile Check Deposit, Bill Pay, Sign-in Verification, Alerts).</code></pre>
+        <p>When the agent is ready, Copilot Studio opens its <span class="ui">Overview</span> tab (the first tab along the top, next to the agent's name). If you're somewhere else, select <span class="ui">Overview</span>.</p>
+        <ol class="recipe">
+          <li>The first card is <strong>Details</strong>. Select <span class="ui">Edit</span> (pencil icon) at the card's top right. The card opens into boxes: Name, Change icon, and Description.</li>
+          <li>Select <span class="ui">Copy</span> on the block below. Click in the <span class="mk">1</span> <strong>Description</strong> box and paste (<kbd>Ctrl</kbd> + <kbd>V</kbd>, or <kbd>Cmd</kbd> + <kbd>V</kbd> on a Mac). The box allows up to 1,024 characters; this text is about 210.
+            <pre class="copy" data-lang="Description"><code>Mission Control helps Contoso Digital Services employees triage problems with member-facing digital services (Mobile App, Online Banking, QuickPay, Mobile Check Deposit, Bill Pay, Sign-in Verification, Alerts).</code></pre></li>
+          <li>Select <span class="mk">2</span> <span class="ui">Save</span>, at the card's top right where <span class="ui">Edit</span> was.</li>
+        </ol>
+        <p><strong>You should see:</strong> a green bar, “Your request completed successfully,” and the description shown as plain text on the card.</p>
         <figure class="shot" data-label="Overview › Details">
-          <img src="../assets/img/shots/m02-04-edit-details.webp" alt="Details card in edit mode with the description filled in" loading="lazy">
+          <img src="../assets/img/marked/m02-04-edit-details.webp" alt="Details card in edit mode: the Description box with the pasted text is boxed as 1 and the Save button at the card's top right is boxed as 2" loading="lazy">
+          <figcaption><span class="mk">1</span> Paste into Description. <span class="mk">2</span> <span class="ui">Save</span>. The Instructions card further down has its own <span class="ui">Edit</span> button; you'll use it in step 05.</figcaption>
         </figure>
+        <div class="callout tip"><strong>An orange bar says “A newer version of this agent is available”?</strong> We saw it right after creating the agent. Saving still worked. Save first, then select <span class="ui">Refresh</span> on the bar.</div>
         <div class="callout intel"><strong>Does the agent's description change anything?</strong> Not much in today's chats, and it isn't how MCP or anything else “discovers” your agent. Three kinds of text do three different jobs:
           <div class="table-wrap"><table>
             <thead><tr><th>Text</th><th>The question it answers</th><th>Who reads it</th></tr></thead>
@@ -249,10 +272,16 @@
       </li>
       <li class="step">
         <h4>Inspect the model picker <span class="step-min">1 min</span></h4>
-        <p>Open <span class="ui">Select your agent's model</span>. You'll see OpenAI and Anthropic model families, and some may be disabled by your admin. Leave the default for this course.</p>
+        <p>The <strong>model</strong> is the AI “brain” that reads messages and writes the agent's replies. This step is look-only: don't change it.</p>
+        <ol class="recipe">
+          <li>On <span class="ui">Overview</span>, scroll down to the card <strong>Select your agent's model</strong>, under Details.</li>
+          <li>Select <span class="mk">1</span> the box that shows the current model's name (in our screenshot, <em>GPT Chat Latest</em>), with ⌄ on its right. A list opens.</li>
+          <li>Look at the list: OpenAI models, Anthropic models, and maybe others. The ✓ <span class="mk">2</span> marks the current model. Some families may say <span class="mk">3</span> <em>Disabled by your admin</em>.</li>
+          <li>To close the list without changing anything, select the model that already has the ✓.</li>
+        </ol>
         <figure class="shot" data-label="Overview › Model">
-          <img src="../assets/img/shots/m02-05-model-picker.webp" alt="Model picker listing GPT and Claude models, with xAI disabled by admin" loading="lazy">
-          <figcaption>“Disabled by your admin” is governance in action. You'll come back to this in Mission 08.</figcaption>
+          <img src="../assets/img/marked/m02-05-model-picker.webp" alt="Model picker: the model box under Select your agent's model is boxed as 1, the ticked current model GPT Chat Latest as 2, and the xAI models note Disabled by your admin as 3" loading="lazy">
+          <figcaption><span class="mk">1</span> The model box. <span class="mk">2</span> The ✓ shows the current model: leave it. <span class="mk">3</span> “Disabled by your admin” is governance in action. You'll come back to this in Mission 08.</figcaption>
         </figure>
         <figure class="shot" data-label="Overview › Model · retirement notice">
           <img src="../assets/img/shots/m02-15-model-retiring.webp" alt="Select your agent's model: a warning says this agent uses GPT Chat Latest (Oct 2026), which will retire starting on Dec 23, 2026, and will switch to a newer model if you don't change it" loading="lazy">
@@ -261,7 +290,14 @@
       </li>
       <li class="step">
         <h4>Upgrade the instructions <span class="step-min">3 min</span></h4>
-        <p>In <span class="ui">Instructions</span>, select <span class="ui">Edit</span>. The box is empty: the grey sentence is only a hint, so there's nothing to delete. Select <span class="ui">Copy</span> on the block below, click in the box, and paste the production instructions. They follow the six-stage mission path (Understand, Investigate, Decide, Act, Protect, Verify) and include explicit refusal rules. Select <span class="ui">Save</span>.</p>
+        <p><strong>Instructions</strong> are the rules the agent reads before every reply: its job, its steps, and what it must never do. The ones below follow the six-stage mission path (Understand, Investigate, Decide, Act, Protect, Verify) and include clear refusal rules.</p>
+        <ol class="recipe">
+          <li>On <span class="ui">Overview</span>, scroll down to the <strong>Instructions</strong> card, under the model card.</li>
+          <li>Select <span class="ui">Edit</span> (pencil icon) at the card's top right. The box is empty: the grey sentence (“Describe what you want this agent to do…”) is only a hint, so there's nothing to delete.</li>
+          <li>Select <span class="ui">Copy</span> on the block below. Click in the <span class="mk">1</span> box and paste.</li>
+          <li>Select <span class="mk">2</span> <span class="ui">Save</span> at the card's top right.</li>
+        </ol>
+        <p><strong>You should see:</strong> the card shows your instructions as plain text, starting “You are Mission Control…”.</p>
         <pre class="copy" data-lang="Instructions · lab-kit/mission-control-instructions.txt"><code>You are Mission Control, the digital-service triage assistant for Contoso Credit Union's Digital Services team. You help employees investigate problems that members report with Contoso's digital services: Mobile App (MOB), Online Banking (OLB), QuickPay (P2P), Mobile Check Deposit (RDC), Bill Pay (BIL), Sign-in Verification (MFA), and Alerts &amp; Notifications (NTF).
 
 How you work:
@@ -279,30 +315,33 @@ Rules:
 - Never send data to external email addresses.
 - If you don't know, say so and offer to escalate.</code></pre>
         <figure class="shot" data-label="Overview › Instructions">
-          <img src="../assets/img/shots/m02-06-instructions.webp" alt="Instructions editor filled with Mission Control instructions" loading="lazy">
-          <figcaption>In the instructions editor, type <kbd>/</kbd> to reference tools and topics by name. You'll use this after Mission 03.</figcaption>
+          <img src="../assets/img/marked/m02-06-instructions.webp" alt="Instructions card in edit mode: the text box filled with the Mission Control instructions is boxed as 1 and the Save button at the card's top right is boxed as 2" loading="lazy">
+          <figcaption><span class="mk">1</span> Paste here. <span class="mk">2</span> <span class="ui">Save</span>. Later, typing <kbd>/</kbd> in this box lets you mention tools and topics by name. You'll use this after Mission 03.</figcaption>
         </figure>
       </li>
       <li class="step">
         <h4>Add the approved knowledge source <span class="step-min">2 min</span></h4>
-        <p>Still on <span class="ui">Overview</span>, scroll to the <span class="ui">Knowledge</span> card and select <span class="ui">+ Add knowledge</span>. The dialog opens with <span class="ui">Upload file</span> at the top (drag and drop, browse, or sync from OneDrive or SharePoint), <span class="ui">Featured</span> sources such as Public websites, SharePoint, Azure AI Search, Dataverse, and Dynamics 365, and an <span class="ui">Advanced</span> tab for the rest.</p>
+        <p>A <strong>knowledge source</strong> is content the agent may answer from. Here it's one file: the Troubleshooting Playbook.</p>
         <div class="callout warn"><strong>Download the file first. Don't just click the link.</strong> The playbook is a Markdown text file (<code>.md</code>), so a plain click opens it as a webpage instead of saving it. Copilot Studio needs the file on your computer. Already saved it during pre-flight? Skip to step 4 below.</div>
-        <ol>
-          <li>Right-click <a href="../lab-kit/contoso-digital-troubleshooting-playbook.md" download>the Troubleshooting Playbook</a>.</li>
+        <ol class="recipe">
+          <li>Right-click <a href="../lab-kit/contoso-digital-troubleshooting-playbook.md" download>the Troubleshooting Playbook</a> (on a Mac trackpad: two-finger click).</li>
           <li>Choose <span class="ui">Save Link As…</span> (Safari calls it <span class="ui">Download Linked File As…</span>).</li>
-          <li>Save it as <code>contoso-digital-troubleshooting-playbook.md</code>. Check that the name still ends in <code>.md</code>.</li>
-          <li>In Copilot Studio, select <span class="ui">+ Add knowledge</span> → <span class="ui">Upload file</span>.</li>
-          <li>Drag the saved file from Finder or your Downloads folder (File Explorer on Windows) into the upload area, or choose <span class="ui">select to browse</span> and pick it.</li>
-          <li>Select <span class="ui">Add to agent</span>.</li>
+          <li>Save it as <code>contoso-digital-troubleshooting-playbook.md</code>. Check that the name still ends in <code>.md</code>. Remember the folder (usually Downloads).</li>
+          <li>In Copilot Studio, on <span class="ui">Overview</span>, scroll down past Instructions to the <strong>Knowledge</strong> card. Select <span class="ui">+ Add knowledge</span> at the card's top right. (The <span class="ui">Knowledge</span> tab at the top has a blue <span class="ui">+ Add knowledge</span> button too. Either one works.)</li>
+          <li>The <strong>Add knowledge</strong> box opens. At the top is a dashed area titled <span class="mk">1</span> <strong>Upload file</strong>. Either drag the saved file from Finder or your Downloads folder (File Explorer on Windows) into it, or select the blue link <span class="mk">2</span> <span class="ui">select to browse</span>, find the file, and open it.</li>
+          <li>The box changes to <strong>Upload files</strong>. Check that the playbook is listed under <span class="mk">3</span> <em>Files (1)</em>.</li>
+          <li>Select <span class="mk">4</span> <span class="ui">Add to agent</span> at the bottom right (the words, not the small arrow beside them).</li>
         </ol>
+        <p><strong>You should see:</strong> the box closes, and the Knowledge card lists the playbook with <em>In progress</em> next to it. That's normal; step 07 waits for it.</p>
         <figure class="shot" data-label="Add knowledge">
-          <img src="../assets/img/shots/m02-07-add-knowledge.webp" alt="Add knowledge dialog showing upload zone and featured sources" loading="lazy">
-          <figcaption>Steps 4–5: drop the saved file in the dashed area, or use the <span class="ui">select to browse</span> link.</figcaption>
+          <img src="../assets/img/marked/m02-07-add-knowledge.webp" alt="Add knowledge dialog: the dashed Upload file area is boxed as 1 and the blue select to browse link inside it as 2; Featured sources such as Public websites, SharePoint, Azure AI Search, Dataverse and Dynamics 365 are below" loading="lazy">
+          <figcaption><span class="mk">1</span> Drop the saved file in the dashed area, or <span class="mk">2</span> use the <span class="ui">select to browse</span> link. Ignore the <em>Featured</em> tiles below; they connect other kinds of sources.</figcaption>
         </figure>
-        <p>Confirm the file is listed before you select <span class="ui">Add to agent</span>. Copilot Studio saves a copy of the file in <strong>Dataverse</strong> (explained just below).</p>
         <figure class="shot" data-label="Upload files">
-          <img src="../assets/img/shots/m02-08-upload-file.webp" alt="Upload files dialog with the playbook listed and Add to agent button" loading="lazy">
+          <img src="../assets/img/marked/m02-08-upload-file.webp" alt="Upload files dialog: the playbook file row under Files (1) is boxed as 3 and the Add to agent button at the bottom right is boxed as 4" loading="lazy">
+          <figcaption><span class="mk">3</span> The playbook is listed. <span class="mk">4</span> <span class="ui">Add to agent</span>. The dialog's note says files are “securely stored in Dataverse” (explained just below).</figcaption>
         </figure>
+        <div class="callout tip"><strong>Saved file ends in <code>.html</code>, or it won't upload?</strong> Your browser saved the web page, not the file. Go back to step 1 and use <span class="ui">Save Link As…</span>.</div>
         <h4 id="dataverse" style="margin-top:1.6rem">Where does the file go? Dataverse, search, and RAG in plain English</h4>
         <p><strong>Dataverse</strong> is the database built into Microsoft Power Platform, the family that includes Power Apps, Power Automate, and Copilot Studio. It stores business data in <em>tables</em> of rows and columns, much like a spreadsheet but with security and rules on top. Dynamics 365 apps keep their data there, and your agent's own parts (topics, settings) are saved there too. You don't set it up or open it in this class. It's simply where Copilot Studio keeps things.</p>
         <p><strong>What happens to the playbook after you upload it.</strong> Copilot Studio doesn't paste the whole file into the AI model every time someone asks a question. It prepares the file once, then looks up only the passages it needs:</p>
@@ -332,45 +371,79 @@ Rules:
       </li>
       <li class="step">
         <h4>Wait for “Ready” <span class="step-min">1 min</span></h4>
-        <p>Open the <span class="ui">Knowledge</span> tab. The playbook shows <strong>In progress</strong> while it's indexed, then changes to <strong>Ready</strong>, usually within a minute. If the Status column is cut off, close the test pane (✕) or scroll the table to the right.</p>
+        <ol class="recipe">
+          <li>Select the <span class="mk">1</span> <span class="ui">Knowledge</span> tab along the top. <em>Can't see a tab, here or in any later lab?</em> On a smaller screen, the tabs that don't fit hide under a <span class="ui">+</span> number (like <span class="ui">+5</span>) at the end of the tab row. Select it to see the rest.</li>
+          <li>Find the playbook's <span class="mk">2</span> <strong>Status</strong>, the last column on the right. It shows <strong>In progress</strong> while the file is prepared (indexed, see the diagram in step 06), then <strong>Ready</strong> with a green ✓, usually within a minute.</li>
+          <li>Status column cut off, as in our screenshot? Close the test pane with the <span class="mk">3</span> ✕ at its top right, or scroll the table to the right. You can bring the pane back any time with <span class="ui">Test</span> at the top right of the page.</li>
+        </ol>
         <figure class="shot" data-label="Knowledge tab">
-          <img src="../assets/img/shots/m02-09-knowledge-tab.webp" alt="Knowledge tab listing the playbook file" loading="lazy">
+          <img src="../assets/img/marked/m02-09-knowledge-tab.webp" alt="Knowledge tab listing the playbook file: the Knowledge tab is boxed as 1, the cut-off Status column with a green tick as 2, and the test pane's close X as 3" loading="lazy">
+          <figcaption><span class="mk">1</span> <span class="ui">Knowledge</span> tab. <span class="mk">2</span> Status, cut off here: the green ✓ means Ready. <span class="mk">3</span> ✕ closes the test pane to make room.</figcaption>
         </figure>
+        <p>Still <em>In progress</em> after 2 minutes? Reload the browser page. Keep going with steps 08 and 09 meanwhile; just don't start step 10 until it says Ready.</p>
       </li>
       <li class="step">
         <h4>Close the public internet (guardrail #1) <span class="step-min">1 min</span></h4>
-        <p>Back on <span class="ui">Overview</span>, find <span class="ui">Web Search</span> and switch it to <strong>Disabled</strong>. Mission Control should answer only from <em>approved</em> knowledge, not whatever a search engine returns.</p>
+        <p>Mission Control should answer only from <em>approved</em> knowledge, not from whatever a search engine returns.</p>
+        <ol class="recipe">
+          <li>Select the <span class="ui">Overview</span> tab along the top.</li>
+          <li>Scroll down to the <strong>Knowledge</strong> card. Below the playbook, inside the same card, is <strong>Web Search</strong>: “Enable your agent to search all public websites.”</li>
+          <li>On the right of that line is a switch. Select it so it turns grey and the word next to it reads <strong>Disabled</strong>. Already says Disabled? Leave it.</li>
+        </ol>
         <figure class="shot" data-label="Overview › Web Search">
-          <img src="../assets/img/shots/m02-10-web-search-off.webp" alt="Web Search toggle switched to Disabled" loading="lazy">
+          <img src="../assets/img/marked/m02-10-web-search-off.webp" alt="Overview tab: the Web Search switch, turned off and reading Disabled, is boxed, with the label Must read Disabled" loading="lazy">
+          <figcaption>The red box is the Web Search switch. It must read <strong>Disabled</strong>. (The playbook above it still says <em>In progress</em> here; that's fine.)</figcaption>
         </figure>
         <div class="callout warn"><strong>Why it matters</strong> With web search on, a question about “QuickPay pending” can return advice from a forum about a <em>different</em> bank's app. Grounding in approved sources is your first and cheapest safeguard.</div>
       </li>
       <li class="step">
         <h4>Tour the Topics and Tools tabs <span class="step-min">1 min</span></h4>
-        <p>Open <span class="ui">Topics</span>. A new Standard agent has four custom topics (Greeting, Goodbye, Start Over, Thank you) and nine <strong>System</strong> topics, including Escalate, Fallback, and On Error. Remember Escalate: it causes a surprise in Mission 07.</p>
+        <p>This step is look-only. You're just finding where topics and tools live.</p>
+        <ol class="recipe">
+          <li>Select the <span class="mk">1</span> <span class="ui">Topics</span> tab along the top. The list shows the <em>Custom (4)</em> topics: Greeting, Goodbye, Start Over, Thank you.</li>
+          <li>Select <span class="mk">2</span> <span class="ui">System (9)</span> just above the list. These nine built-in topics include Escalate, Fallback, and On Error. Remember Escalate: it causes a surprise in Mission 07.</li>
+        </ol>
         <figure class="shot" data-label="Topics">
-          <img src="../assets/img/shots/m02-11-topics.webp" alt="Topics tab showing Custom (4) and System (9)" loading="lazy">
+          <img src="../assets/img/marked/m02-11-topics.webp" alt="Topics tab: the Topics tab is boxed as 1 and the System (9) filter as 2; the list shows the four custom topics Goodbye, Greeting, Start Over and Thank you, all switched On" loading="lazy">
+          <figcaption><span class="mk">1</span> <span class="ui">Topics</span> tab. <span class="mk">2</span> <span class="ui">System (9)</span> shows the built-in topics.</figcaption>
         </figure>
-        <p>Open <span class="ui">Tools</span> → <span class="ui">Add a tool</span>. Here you can add <strong>Computer use</strong>, <strong>Workflows</strong>, <strong>Prompts</strong>, <strong>MCP</strong> servers, REST APIs, and 1,000+ connectors. This is where talk turns into action. Select <span class="ui">Cancel</span> for now.</p>
-        <figure class="shot" data-label="Tools › Add tool">
-          <img src="../assets/img/shots/m02-13-add-tool.webp" alt="Add tool dialog with Computer use, Workflows, Prompt, MCP, and popular connectors" loading="lazy">
-        </figure>
+        <ol class="recipe" style="counter-reset:r 2">
+          <li>Select the <span class="mk">3</span> <span class="ui">Tools</span> tab along the top. A new agent has none yet, so the page says <em>Create your first tool</em>.</li>
+          <li>Select <span class="mk">4</span> <span class="ui">+ Add a tool</span> in the middle of the page. The <strong>Add tool</strong> box opens. Here you can add <strong>Computer use</strong>, <strong>Workflows</strong>, <strong>Prompts</strong>, <strong>MCP</strong> servers, REST APIs, and 1,000+ connectors. This is where talk turns into action.</li>
+          <li>Select <span class="mk">5</span> <span class="ui">Cancel</span> at the bottom right. Nothing is added.</li>
+        </ol>
+        <div class="shot-pair">
+          <figure class="shot" data-label="Tools">
+            <img src="../assets/img/marked/m02-12-tools-tab.webp" alt="Tools tab of a new agent: the Tools tab is boxed as 3 and the blue Add a tool button under Create your first tool is boxed as 4" loading="lazy">
+            <figcaption><span class="mk">3</span> <span class="ui">Tools</span> tab. <span class="mk">4</span> <span class="ui">+ Add a tool</span>.</figcaption>
+          </figure>
+          <figure class="shot" data-label="Tools › Add tool">
+            <img src="../assets/img/marked/m02-13-add-tool.webp" alt="Add tool dialog with Add new Computer use, Workflows, Prompt and MCP, filters for Connector, Prompt, Workflows, REST API and Model Context Protocol, and popular connectors; the Cancel button at the bottom right is boxed as 5" loading="lazy">
+            <figcaption><span class="mk">5</span> <span class="ui">Cancel</span> closes it without adding anything.</figcaption>
+          </figure>
+        </div>
       </li>
       <li class="step">
         <h4>First test flight <span class="step-min">3 min</span></h4>
-        <p>The <span class="ui">Test your agent</span> pane is on the right. If it's closed, select <span class="ui">Test</span> at the top right. Type this in the box at the bottom of the pane and press <kbd>Enter</kbd>:</p>
+        <p>Wait until the playbook says <strong>Ready</strong> (step 07). Then:</p>
+        <ol class="recipe">
+          <li>Find the <strong>Test your agent</strong> pane on the right side of the screen. Closed it in step 07? Select <span class="ui">Test</span> (flask icon) at the top right of the page.</li>
+          <li>Select <span class="mk">1</span> <span class="ui">New test session</span> (⊞, a square with a +) at the top of the pane. When the pane is narrow it's just the icon, first in the row. This starts a fresh chat that uses your newest instructions and knowledge.</li>
+          <li>Select <span class="ui">Copy</span> on the message below, click in the box at the bottom of the pane (“Ask a question or describe what you need”), paste, and press <kbd>Enter</kbd>.</li>
+        </ol>
         <div class="prompt">A member says their QuickPay transfer has been stuck in Pending for 45 minutes. Should they resend it?</div>
         <div class="reply">Do not have the member resend it. The transfer matches the known partner-network-delay symptom and completes or reverses within 1 business day. Escalate as Sev 1 if the member was debited twice. [1 reference: playbook]</div>
-        <p>The <strong>activity map</strong> opens on its own on the left as soon as you send a message. It's a step-by-step trace of what the agent did. If it doesn't appear, select <span class="ui">⋯</span> (More) at the top of the test pane and switch on <span class="ui">Show activity map when testing</span>. You'll see <strong>Search sources → Refining knowledge query → Referenced sources</strong>, with the exact playbook passages the answer was grounded in.</p>
+        <p><strong>You should see a citation</strong> <span class="mk">2</span>: a small circled number after a sentence, and a <em>1 reference</em> list under the reply that names the playbook file. A citation shows which source an answer came from. No citation? The answer didn't come from the playbook: check step 07 says Ready and step 08 says Disabled, then start a new test session and ask again.</p>
+        <p>The <strong>activity map</strong> opens on its own, to the left of the test pane, as soon as you send a message. It's a step-by-step trace of what the agent did. If it doesn't appear, select <span class="ui">⋯</span> (More) at the top of the test pane and switch on <span class="ui">Show activity map when testing</span>. You'll see <strong>Search sources → Refining knowledge query → Referenced sources</strong> <span class="mk">3</span>, with the exact playbook passages the answer was based on.</p>
         <figure class="shot" data-label="Test your agent · activity map">
-          <img src="../assets/img/shots/m02-14-test-knowledge.webp" alt="Test pane answer with citation and activity map showing knowledge search steps" loading="lazy">
-          <figcaption>The agent cites its source, and the activity map shows how it got there. This is your first piece of <em>observable</em> evidence.</figcaption>
+          <img src="../assets/img/marked/m02-14-test-knowledge.webp" alt="Test pane and activity map: New test session at the top of the pane is boxed as 1; in the reply, an arrow points at a small circled citation number and the 1 reference list naming the playbook file is boxed as 2; in the activity map, Referenced sources with two playbook passages is boxed as 3" loading="lazy">
+          <figcaption><span class="mk">1</span> <span class="ui">New test session</span>. <span class="mk">2</span> The citation: the arrow points at a small circled number, and the box is the <em>1 reference</em> list. <span class="mk">3</span> <em>Referenced sources</em> in the activity map: the exact passages used. This is your first piece of <em>observable</em> evidence.</figcaption>
         </figure>
-        <div class="callout anomaly"><strong>Spot the overclaim</strong> Look closely at the reply. It may end with something like <em>“Issue Register: No matching Issue ID was retrieved.”</em> That sounds as if the agent searched a register and found nothing. It didn't, and it couldn't:
+        <div class="callout anomaly"><strong>Spot the overclaim</strong> Look closely at the reply. It may include a line like <em>“The Issue Register search did not return an existing Issue ID, so I can't provide one”</em> (in the screenshot, the sentence that starts “The Issue Register search…”, a few lines above the arrow), or <em>“Issue Register: No matching Issue ID was retrieved.”</em> That sounds as if the agent searched a register and found nothing. It didn't, and it couldn't:
           <ul>
             <li>The <strong>Digital Issue Register</strong> is Contoso's list of known, open issues, each with an Issue ID such as <code>DSI-1042</code>, like a ticket tracker. You build it as a SharePoint list in Mission 06.</li>
             <li>The instructions you pasted in step 05 tell the agent to <em>check the register</em>. But instructions can't give the agent a way to do it. Today it has no tool for the register, only the playbook.</li>
-            <li>The activity map proves it: the only search is the playbook search. There's no register lookup.</li>
+            <li>The activity map proves it: the only search is the playbook search. In our run its <em>Refining knowledge query</em> line even asked the <em>playbook</em> for “an existing Digital Issue Register record”. There's no register lookup.</li>
           </ul>
           “I checked and found nothing” is not the same as “I couldn't check”. An honest reply would be: <em>“The playbook documents this symptom. I can't check for an existing Issue ID because I don't have access to the Issue Register yet.”</em> Write down what yours said. It's exactly the “claiming success” failure you'll fix on Day 2.</div>
       </li>
@@ -408,7 +481,7 @@ Rules:
       <div class="cs-k">Copilot Studio takeaways</div>
       <ul>
         <li><b>Instructions have a shape and a limit.</b> Up to 8,000 characters. Order them role → scope → rules → tone → refusals, use “never / always / only” for hard rules, and type <kbd>/</kbd> to reference a tool or topic by name.</li>
-        <li><b>Descriptions are read by the orchestrator.</b> With generative orchestration the agent picks topics, tools, and knowledge from their names and descriptions, so the <span class="ui">Details</span> description and every tool description are design decisions, not labels.</li>
+        <li><b>Descriptions are read by the orchestrator.</b> With generative orchestration (the AI model decides which part to use) the agent picks topics, tools, and knowledge from their names and descriptions, so the <span class="ui">Details</span> description and every tool description are design decisions, not labels.</li>
         <li><b>Knowledge has a lifecycle.</b> Uploaded files are stored in Dataverse and show <strong>In progress</strong> on the <span class="ui">Knowledge</span> tab until indexing finishes and they turn <strong>Ready</strong>. <span class="ui">Web Search</span> is a separate toggle on <span class="ui">Overview</span>; off means approved sources only.</li>
         <li><b>The test pane shows its work.</b> The activity map lists <em>Search sources → Referenced sources</em> with the exact passages behind an answer. Select <span class="ui">Start new test session</span> (⊞) after you change instructions or knowledge so old state doesn't mislead you.</li>
         <li><b>A new Standard agent isn't empty.</b> It ships with four custom topics (Greeting, Goodbye, Start Over, Thank you) and nine system topics, including Conversation Start, Escalate, Fallback, and On Error. Customize them; don't delete them.</li>
@@ -429,6 +502,6 @@ Rules:
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261213d"></script>
+<script src="../assets/js/main.js?v=20261214a"></script>
 </body>
 </html>

@@ -282,6 +282,7 @@
     if (!bz) { bz = document.createElement("div"); bz.className = "bezel"; img.parentNode.insertBefore(bz, img); bz.appendChild(img); }
     bz.setAttribute("data-label", fig.getAttribute("data-label") || "copilotstudio.microsoft.com");
     var z = document.createElement("span"); z.className = "zoom"; z.textContent = "⤢ ENLARGE"; bz.appendChild(z);
+    if (/\/marked\//.test(img.getAttribute("src") || "")) { fig.classList.add("marked"); var lg = document.createElement("span"); lg.className = "mk-legend"; lg.textContent = "Red marks = where to click"; bz.appendChild(lg); }
     bz.setAttribute("tabindex", "0"); bz.setAttribute("role", "button"); bz.setAttribute("aria-label", "Enlarge screenshot: " + (img.alt || ""));
     function open() { $("img", lb).src = img.currentSrc || img.src; $("img", lb).alt = img.alt; var fc = $("figcaption", fig); $(".cap", lb).textContent = fc ? fc.textContent : img.alt; lb.classList.add("open"); $(".x", lb).focus(); }
     bz.addEventListener("click", open);

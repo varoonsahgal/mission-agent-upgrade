@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261213d">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214a">
 </head>
 <body data-mission="1" style="--accent:#ff6b2c">
 <a class="skip" href="#main">Skip to content</a>
@@ -50,15 +50,19 @@
   </div>
 
   <h3 id="front-doors" class="toc-include">Two front doors</h3>
-  <p>Both tools are a click away, but they live in different places. Agent Builder sits inside the Microsoft 365 Copilot app: <span class="ui">Agents</span> → <span class="ui">New agent</span>. Copilot Studio is its own site, <code>copilotstudio.microsoft.com</code>.</p>
+  <p>Both tools are a click away, but they live in different places:</p>
+  <ul>
+    <li><strong>Agent Builder</strong> is inside the Microsoft 365 Copilot app. In the app's left menu, select <span class="ui">Agents</span>, then <span class="ui">New agent</span>.</li>
+    <li><strong>Copilot Studio</strong> is its own website: <code>copilotstudio.microsoft.com</code>. Open it in a new browser tab and sign in with your work account.</li>
+  </ul>
   <div class="shot-pair">
     <figure class="shot" data-label="Microsoft 365 Copilot app">
-      <img src="../assets/img/shots/m01-01-copilot-app.webp" alt="Microsoft 365 Copilot app with Work IQ and Auto at the top, a Chat and Cowork toggle in the message box, and a left rail with New, Search, Library, Automations, Plugins, Agents and Workspaces; the account badge reads M365 Copilot (Premium); recent items are blurred" loading="lazy">
-      <figcaption>The Copilot app on December 13, 2026. Note the new words: <em>Work IQ</em>, <em>Cowork</em>, <em>Workspaces</em>, and the license badge <em>M365 Copilot (Premium)</em>. Personal items blurred.</figcaption>
+      <img src="../assets/img/marked/m01-01-copilot-app.webp" alt="Microsoft 365 Copilot app with Agents highlighted in the left menu and the M365 Copilot (Premium) license badge highlighted at the bottom left; the top shows Work IQ and Auto, and the message box has a Chat and Cowork toggle; recent items are blurred" loading="lazy">
+      <figcaption>The Copilot app on December 13, 2026. Top red box: <span class="ui">Agents</span>, the way into Agent Builder. Bottom red box: your license (here <em>M365 Copilot (Premium)</em>). Also new: <em>Work IQ</em>, <em>Cowork</em>, <em>Workspaces</em>. Personal items blurred.</figcaption>
     </figure>
     <figure class="shot" data-label="Copilot Studio · Home">
-      <img src="../assets/img/shots/m01-07-studio-home.webp" alt="Copilot Studio home: Hey varoon, ready to transform? Optimize your business processes, Uses Copilot Credits, with Agent, Workflow and App (preview) cards and an Explore what else is possible with agents link" loading="lazy">
-      <figcaption>Copilot Studio's home the same day: <em>Agent</em>, <em>Workflow</em> and <em>App (preview)</em>.</figcaption>
+      <img src="../assets/img/marked/m01-07-studio-home.webp" alt="Copilot Studio home: Hey varoon, ready to transform? Optimize your business processes, Uses Copilot Credits, with Agent, Workflow and App (preview) cards; the Explore what else is possible with agents card is highlighted" loading="lazy">
+      <figcaption>Copilot Studio's home the same day. The three big cards sit under the <em>Uses Copilot Credits</em> badge. The red box, <span class="ui">Explore what else is possible with agents</span>, is the way to the <strong>Agent (Standard)</strong> type the labs use.</figcaption>
     </figure>
   </div>
 
@@ -82,6 +86,35 @@
       </tbody>
     </table>
   </div>
+  <details class="reveal">
+    <summary>New words in this table, in plain English</summary>
+    <div class="inner">
+      <ul>
+        <li><strong>Tenant</strong>: your organization's own Microsoft 365 space. Everyone at your company signs in to the same tenant.</li>
+        <li><strong>Knowledge</strong>: content the agent reads to answer questions, such as files, SharePoint sites, or web pages.</li>
+        <li><strong>Copilot connectors</strong> (in Agent Builder): bring content from other systems into Microsoft 365 so Copilot can search it. Reading only.</li>
+        <li><strong>Fabric</strong>: Microsoft's data and analytics platform. Agent Builder can now read data from it.</li>
+        <li><strong>Dataverse</strong>: the database built into Power Platform (Power Apps, Power Automate, Copilot Studio). Mission 02 explains it.</li>
+        <li><strong>Topic</strong>: a conversation script you write yourself: the phrases that start it and the exact steps it follows, the same way every time.</li>
+        <li><strong>Variable</strong>: a named box that holds one value during a chat, such as the service name the user typed.</li>
+        <li><strong>Branching</strong> and <strong>validation</strong>: “if this, do that, otherwise do something else,” and checking an answer is allowed before moving on.</li>
+        <li><strong>Tool</strong>: something the agent can <em>do</em>, not just say: send a message, look up a record, create a record.</li>
+        <li><strong>Connector</strong>: a ready-made link to another app or service (Outlook, SharePoint, ServiceNow and 1,000+ more), so a tool can read from it or act in it.</li>
+        <li><strong>Workflow</strong> (also called an <em>agent flow</em>): a step-by-step automation, like a recipe: get data, check a rule, create a record, send the result back. The agent can run one as a tool.</li>
+        <li><strong>Prompt</strong> (as a tool): a saved AI instruction the agent can reuse, such as “summarize this text.”</li>
+        <li><strong>REST API</strong>: a web address that another system answers on, so software can talk to it directly.</li>
+        <li><strong>MCP server</strong>: MCP (Model Context Protocol) is a standard plug that lets an agent use tools from other systems.</li>
+        <li><strong>Computer use</strong>: the agent clicks and types in a website or desktop app the way a person would.</li>
+        <li><strong>Trigger</strong>: the event that starts something, such as a new email, a new list item, or a time of day. An <strong>autonomous agent</strong> starts work from a trigger, without anyone chatting to it.</li>
+        <li><strong>Approval</strong> and <strong>escalation</strong>: the workflow waits until a person says yes or no, or hands the case to a person.</li>
+        <li><strong>Channel</strong>: a place people reach the agent, such as Teams, Microsoft 365 Copilot, or a website. <strong>Publishing</strong> makes the agent live in a channel.</li>
+        <li><strong>Environment</strong>: a separate workspace for agents, flows and data, such as development, test, or production, each with its own rules.</li>
+        <li><strong>Solution</strong> and <strong>ALM</strong>: a solution is a box that holds an agent and its parts so you can move them between environments. ALM (application lifecycle management) is the build → test → release routine. Mission 02 shows both.</li>
+        <li><strong>Data policies</strong>: rules your admins set about which connectors may be used, and which may not be used together.</li>
+        <li><strong>Evaluation</strong>: a set of test questions with expected answers that scores the agent (Mission 09).</li>
+      </ul>
+    </div>
+  </details>
 
   <h3 id="agent-builder-tour" class="toc-include">A quick look inside Agent Builder</h3>
   <p>Here's what Agent Builder offered on December 13, 2026. Notice what's there (instructions, knowledge, suggested prompts) and what isn't (no workflows, no topics, no approvals).</p>
@@ -101,10 +134,11 @@
       <figcaption>Fabric, Copilot connectors and web search are <em>knowledge</em>: things to read, not actions to take.</figcaption>
     </figure>
     <figure class="shot" data-label="Agent Builder · ⋯ menu">
-      <img src="../assets/img/shots/m01-06-copy-to-copilot-studio.webp" alt="Agent Builder more-options menu with Agent details, Delete, My agents, Copy to Copilot Studio, Help and tips, and Send feedback" loading="lazy">
-      <figcaption>The bridge: <span class="ui">Copy to Copilot Studio</span>.</figcaption>
+      <img src="../assets/img/marked/m01-06-copy-to-copilot-studio.webp" alt="Agent Builder more-options menu: the three-dot button at the top right is circled as 1 and Copy to Copilot Studio is boxed as 2; the menu also lists Agent details, Delete, My agents, Help and tips, and Send feedback" loading="lazy">
+      <figcaption>The bridge to Copilot Studio: <span class="mk">1</span> the <span class="ui">⋯</span> (three dots) at the top right of Agent Builder, then <span class="mk">2</span> <span class="ui">Copy to Copilot Studio</span>.</figcaption>
     </figure>
   </div>
+  <p>To move an Agent Builder agent into Copilot Studio, open it in Agent Builder, select <span class="mk">1</span> the <span class="ui">⋯</span> (three dots) at the top right, just left of the ✕, then <span class="mk">2</span> <span class="ui">Copy to Copilot Studio</span>. You don't need to do this today: in the labs you build Mission Control in Copilot Studio from scratch.</p>
   <div class="callout intel"><strong>Copying is a fresh start, not an upgrade in place</strong> Microsoft Learn: “Copying creates a separate snapshot, not a synchronized upgrade. Some knowledge sources and capabilities aren't copied or need reconfiguration.” The original Agent Builder agent stays where it was. Check the copy's knowledge before you build on it.</div>
   <figure class="shot small" data-label="Agent Builder · What's new">
     <img src="../assets/img/shots/m01-02-agent-builder-whats-new.webp" alt="What's new in Agent Builder dialog: connect your agent to Microsoft Fabric; agents now prioritize the knowledge you provide automatically" loading="lazy">
@@ -165,25 +199,32 @@
   <div class="callout warn"><strong>Names drift; skills don't</strong> This table is accurate as of December 13, 2026. If a label in your tenant differs, look for the same idea under a new name, and check Microsoft Learn.</div>
 
   <h3 id="studio-today" class="toc-include">Copilot Studio today: what you'll see</h3>
-  <p>The left rail is four icons: <span class="ui">Home</span>, <span class="ui">Agents</span>, <span class="ui">Workflows</span>, and <span class="ui">Apps</span>. On the Agents page, the chevron next to <span class="ui">New agent</span> offers:</p>
+  <p>The <strong>left rail</strong> is the narrow strip of icons down the far-left edge of Copilot Studio. From the top, after the logo: <span class="ui">Home</span> (a house), <span class="ui">Agents</span>, <span class="ui">Workflows</span>, and <span class="ui">Apps</span>. On some pages (like Home) the rail is wide and shows each name; on others it shrinks to icons only. The order never changes, so you can always count down from the house.</p>
+  <p>On the Agents page, the blue <span class="ui">New agent</span> button at the top right has two parts:</p>
+  <ul>
+    <li><strong>The words “New agent”</strong> start a credit-billed <em>Agent</em> straight away, with no menu.</li>
+    <li><strong>The small arrow (⌄) on its right edge</strong> <span class="mk">1</span> opens the menu below. This is the part to select.</li>
+  </ul>
+  <p>The menu offers three starting points:</p>
   <ul>
     <li><strong>Agent</strong> (badged <em>Uses Copilot Credits</em>): acts autonomously and answers questions on your behalf.</li>
     <li><strong>Customer conversation agent</strong> (badged <em>Uses Copilot Credits</em>): talks with customers, resolves issues, and transfers to a human when it needs to.</li>
-    <li><strong>Agent (Standard)</strong>: a rule-based conversational agent with predefined topics and flows. <strong>This is the one we use in the labs.</strong></li>
+    <li><strong>Agent (Standard)</strong> <span class="mk">2</span>: a rule-based conversational agent with predefined topics and flows. Its badge says <em>Standard</em>, not <em>Uses Copilot Credits</em>. <strong>This is the one we use in the labs.</strong></li>
   </ul>
   <div class="shot-pair">
     <figure class="shot" data-label="Agents › New agent ▾">
-      <img src="../assets/img/shots/m01-10-new-agent-menu.webp" alt="New agent menu: Agent with Uses Copilot Credits, Customer conversation agent with Uses Copilot Credits, and Agent Standard" loading="lazy">
-      <figcaption>Three starting points. The labs use <strong>Agent (Standard)</strong>.</figcaption>
+      <img src="../assets/img/marked/m01-10-new-agent-menu.webp" alt="New agent button with its small arrow boxed as 1, and the menu that opens: Agent with Uses Copilot Credits, Customer conversation agent with Uses Copilot Credits, and Agent Standard boxed as 2" loading="lazy">
+      <figcaption><span class="mk">1</span> The small arrow on the right of <span class="ui">New agent</span> opens this menu. <span class="mk">2</span> <strong>Agent (Standard)</strong> is the one the labs use.</figcaption>
     </figure>
     <figure class="shot" data-label="Home › Explore what else is possible">
-      <img src="../assets/img/shots/m01-09-standard-orchestration.webp" alt="Explore what else is possible with agents: Customer conversation agent, and under Build with standard orchestration, Agent Standard and Agent flows Standard" loading="lazy">
-      <figcaption>Same choice from Home: <span class="ui">Explore what else is possible with agents</span> → <em>Build with standard orchestration</em>.</figcaption>
+      <img src="../assets/img/marked/m01-09-standard-orchestration.webp" alt="Explore what else is possible with agents: Customer conversation agent, and under Build with standard orchestration, the Agent Standard card is highlighted above Agent flows Standard" loading="lazy">
+      <figcaption>The same choice from Home: <span class="ui">Explore what else is possible with agents</span> → under <em>Build with standard orchestration</em>, the red box is <strong>Agent (Standard)</strong>.</figcaption>
     </figure>
   </div>
+  <p>Every agent in Copilot Studio runs on a <strong>harness</strong> (the engine underneath it, see the names table above). Home's <em>Last opened</em> list shows it in the <span class="ui">Agent harness</span> column. When you build Mission Control in Mission 02, this column should say <strong>Standard</strong>.</p>
   <figure class="shot" data-label="Home · Last opened">
-    <img src="../assets/img/shots/m01-08-studio-harness-column.webp" alt="Last opened list: Triage Digital Issue (Workflow, Published), Mission Control (Agent, Draft, Agent harness Standard), Log Digital Issue (Workflow, Published)" loading="lazy">
-    <figcaption>The reference build: two <em>Workflows</em> and one <em>Agent</em> on the <strong>Standard</strong> harness.</figcaption>
+    <img src="../assets/img/marked/m01-08-studio-harness-column.webp" alt="Last opened list with the Agent harness column highlighted: Triage Digital Issue (Workflow, Published, no harness), Mission Control (Agent, Draft, harness Standard), Log Digital Issue (Workflow, Published, no harness)" loading="lazy">
+    <figcaption>The red box is the <span class="ui">Agent harness</span> column. Our reference build: one <em>Agent</em> on the <strong>Standard</strong> harness, plus two <em>Workflows</em>, which show a dash because only agents have a harness.</figcaption>
   </figure>
   <div class="callout anomaly"><strong>Seen in our dry run: “Can't check the license for this build option”</strong> On December 13 the Standard options first appeared greyed out with that message. Selecting <span class="ui">Try again</span> fixed it within seconds.</div>
 
@@ -198,13 +239,13 @@
         <tr><td><strong>Agent action</strong>: the agent takes a step, such as calling a tool</td><td>5</td><td>Calling <em>Triage Digital Issue</em> (Mission 03)</td></tr>
         <tr><td><strong>Tenant graph grounding</strong>: searching your Microsoft 365 data</td><td>10</td><td>Not used in our labs</td></tr>
         <tr><td><strong>Agent flow actions</strong>: each step a workflow runs</td><td>13 per 100 actions</td><td><em>Get items</em>, <em>Create item</em>, <em>Respond to the agent</em> (Mission 06)</td></tr>
-        <tr><td><strong>AI prompts</strong>: basic · standard · premium models</td><td>0.1 · 1.5 · 10 per 1,000 tokens</td><td>Not used in our labs</td></tr>
+        <tr><td><strong>AI prompts</strong>: basic · standard · premium models</td><td>0.1 · 1.5 · 10 per 1,000 tokens (a token is a piece of a word, about ¾ of a word)</td><td>Not used in our labs</td></tr>
       </tbody>
     </table>
   </div>
   <div class="tiles">
     <div class="tile"><span class="lbl">PREPAID</span><span class="t-ic">📦</span><h4>Credit pack</h4><p><strong>25,000 credits for $200 a month</strong>, shared across the tenant. Unused credits don't carry over to the next month.</p></div>
-    <div class="tile"><span class="lbl">METERED</span><span class="t-ic">⏱️</span><h4>Pay-as-you-go</h4><p><strong>$0.01 per credit</strong>, billed afterwards to an Azure subscription. Agents on pay-as-you-go aren't blocked when prepaid capacity runs out.</p></div>
+    <div class="tile"><span class="lbl">METERED</span><span class="t-ic">⏱️</span><h4>Pay-as-you-go</h4><p><strong>$0.01 per credit</strong>, billed afterwards to an Azure subscription (your company's Microsoft cloud billing account). Agents on pay-as-you-go aren't blocked when prepaid capacity runs out.</p></div>
     <div class="tile"><span class="lbl">INCLUDED</span><span class="t-ic">🎟️</span><h4>Microsoft 365 Copilot users</h4><p>Standard-harness agents used by people with a <strong>Microsoft 365 Copilot (Premium)</strong> license, in Copilot, Teams or SharePoint: <strong>no charge</strong>, within fair-use limits.</p></div>
     <div class="tile"><span class="lbl">LIMIT</span><span class="t-ic">🛑</span><h4>Running out</h4><p>At <strong>125%</strong> of prepaid capacity, agents stop answering: “This agent is currently unavailable. It has reached its usage limit.”</p></div>
   </div>
@@ -225,7 +266,7 @@
       <thead><tr><th>In class you…</th><th>Credits?</th><th>Why</th></tr></thead>
       <tbody>
         <tr><td>Tour Agent Builder (Mission 01)</td><td><span class="badge-true">No</span></td><td>Part of your Microsoft 365 Copilot license</td></tr>
-        <tr><td>Chat in the test pane: knowledge, topics, tools (Missions 02–05, 08)</td><td><span class="badge-true">No</span></td><td>Standard-harness agents start billing <strong>after you publish</strong></td></tr>
+        <tr><td>Chat in the test pane (the chat panel inside Copilot Studio where you try your agent): knowledge, topics, tools (Missions 02–05, 08)</td><td><span class="badge-true">No</span></td><td>Standard-harness agents start billing <strong>after you publish</strong></td></tr>
         <tr><td>Test-run workflows and approvals (Missions 03, 06, 07)</td><td><span class="badge-true">No</span></td><td>Test runs “don't consume capacity for agent flow actions”</td></tr>
         <tr><td>Run evaluations (Mission 09)</td><td><span class="badge-true">0 in our runs</span></td><td>Our two runs billed nothing. Microsoft documents a charge only for the Microsoft Copilot harness.</td></tr>
         <tr><td>Publish (Mission 10)</td><td><span class="badge-false">From here</span></td><td>Real use is billed, unless the user has Microsoft 365 Copilot (Premium) and uses a Microsoft 365 channel</td></tr>
@@ -234,12 +275,12 @@
   </div>
   <div class="shot-pair">
     <figure class="shot" data-label="Mission Control › Monitor › Billing">
-      <img src="../assets/img/shots/credits-01-monitor-billing.webp" alt="Mission Control Monitor tab for December 7 to 13, 2026: Copilot credits 0, and a Billing panel whose daily billing trend is 0 every day; the panel notes billing information takes time to update" loading="lazy">
-      <figcaption>Our reference agent, Dec 7–13: M04, M06 and M07 testing, approvals, and an evaluation run. <strong>0 credits billed.</strong> Billing can lag, so check again a day later.</figcaption>
+      <img src="../assets/img/marked/credits-01-monitor-billing.webp" alt="Mission Control Monitor tab for December 7 to 13, 2026: the Billing card's Copilot credits value of 0 is highlighted, and so is the Billing panel's daily trend line, flat at 0 every day; the panel notes billing information takes time to update" loading="lazy">
+      <figcaption>Our reference agent, Dec 7–13: M04, M06 and M07 testing, approvals, and an evaluation run. The red boxes: <em>Copilot credits</em> <strong>0</strong>, and a billing trend flat at 0 every day. Billing can lag, so check again a day later.</figcaption>
     </figure>
     <figure class="shot" data-label="Power Platform admin center › Licensing › Copilot Studio">
-      <img src="../assets/img/shots/credits-02-tenant-capacity.webp" alt="Copilot Studio licensing summary: To use agents that you've created and to track usage, you'll need to set up a billing plan; Pay-as-you-go 0 billing plans and 0 Copilot Credits; Prepaid Copilot Credits capacity purchased 0" loading="lazy">
-      <figcaption>Our tenant: no pack, no pay-as-you-go plan, <strong>0 credits</strong>. Admins see this under <span class="ui">Licensing</span> → <span class="ui">Copilot Studio</span>.</figcaption>
+      <img src="../assets/img/marked/credits-02-tenant-capacity.webp" alt="Copilot Studio licensing summary: To use agents that you've created and to track usage, you'll need to set up a billing plan; highlighted are Pay-as-you-go 0 billing plans and 0 Total Copilot Credits, and the Prepaid capacity Purchased column showing 0" loading="lazy">
+      <figcaption>Our tenant: no pack, no pay-as-you-go plan, <strong>0 credits</strong> (red boxes). Admins see this in the Power Platform admin center under <span class="ui">Licensing</span> → <span class="ui">Copilot Studio</span>.</figcaption>
     </figure>
   </div>
   <div class="callout warn"><strong>Two ways to spend credits by accident</strong> 1) Starting from an option badged <em>Uses Copilot Credits</em> instead of <strong>Agent (Standard)</strong>. Microsoft says agents on the newer Microsoft Copilot harness are charged “from the moment you start building,” including previews, tests and evaluations. 2) Adding an AI prompt step inside a workflow: prompts in flows always consume credits, even in test runs. The labs avoid both.</div>
@@ -298,7 +339,7 @@
       <div class="cs-k">Copilot Studio takeaways</div>
       <ul>
         <li><b>Two front doors.</b> Agent Builder opens inside the Microsoft 365 Copilot app (<span class="ui">Agents</span> → <span class="ui">New agent</span>). Copilot Studio is its own site, <code>copilotstudio.microsoft.com</code>, with a left rail of <span class="ui">Home</span>, <span class="ui">Agents</span>, <span class="ui">Workflows</span>, and <span class="ui">Apps</span>.</li>
-        <li><b>Three starting points.</b> <span class="ui">New agent</span> offers <strong>Agent</strong> (credit-based), <strong>Customer conversation agent</strong> (credit-based, for customer-facing chat and voice), and <strong>Agent (Standard)</strong>. The labs use <strong>Agent (Standard)</strong>: the rule-based option with predefined topics and flows, and the only one with no credits badge.</li>
+        <li><b>Three starting points.</b> The small arrow (⌄) on the <span class="ui">New agent</span> button offers <strong>Agent</strong> (credit-based), <strong>Customer conversation agent</strong> (credit-based, for customer-facing chat and voice), and <strong>Agent (Standard)</strong>. The labs use <strong>Agent (Standard)</strong>: the rule-based option with predefined topics and flows, and the only one with no credits badge.</li>
         <li><b>Agents live in environments.</b> The environment decides where your agent, flows, and connections are stored and which admin policies apply. The current UI shows it in the URL (for example the Default environment) rather than as a prominent picker, so check the URL and build in the sandbox your admin approved.</li>
         <li><b>Harness = the engine.</b> Copilot Studio lists each agent's <em>Agent harness</em>. Ours is <strong>Standard</strong>; the others are the Microsoft Copilot harness (formerly the GitHub Copilot harness) and the Customer conversation harness. What an agent can do, where it can be published, and how it's billed depend on its harness.</li>
         <li><b>The upgrade is additive.</b> Instructions and knowledge mean the same thing in both tools. Copilot Studio wraps topics, tools, triggers, channels, and lifecycle controls around them; nothing you wrote in Agent Builder is wasted.</li>
@@ -319,6 +360,6 @@
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261213d"></script>
+<script src="../assets/js/main.js?v=20261214a"></script>
 </body>
 </html>

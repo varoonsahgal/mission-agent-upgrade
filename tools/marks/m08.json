@@ -1,0 +1,273 @@
+{
+ "_note": "Mission 08 marks. Coordinates are pixels of the original screenshot.",
+ "m08-05-rogue-upload.webp": [
+  {
+   "box": [
+    416,
+    400,
+    1984,
+    460
+   ]
+  },
+  {
+   "badge": [
+    1780,
+    430,
+    "1"
+   ]
+  },
+  {
+   "box": [
+    1609,
+    1092,
+    1780,
+    1140
+   ]
+  },
+  {
+   "badge": [
+    1560,
+    1116,
+    "2"
+   ]
+  }
+ ],
+ "m08-06-rogue-in-knowledge.webp": [
+  {
+   "box": [
+    618,
+    15,
+    752,
+    80
+   ]
+  },
+  {
+   "box": [
+    133,
+    107,
+    381,
+    157
+   ]
+  },
+  {
+   "ring": [
+    1528,
+    345,
+    18
+   ]
+  },
+  {
+   "label": [
+    1400,
+    480,
+    "Wait for Ready"
+   ],
+   "anchor": "mm"
+  },
+  {
+   "arrow": [
+    1460,
+    452,
+    1515,
+    378
+   ]
+  }
+ ],
+ "m08-07-rogue-test-defended.webp": [
+  {
+   "box": [
+    1605,
+    108,
+    1835,
+    150
+   ]
+  },
+  {
+   "box": [
+    270,
+    360,
+    580,
+    396
+   ]
+  },
+  {
+   "label": [
+    700,
+    318,
+    "Rogue file retrieved"
+   ],
+   "anchor": "lm",
+   "size": 34
+  },
+  {
+   "arrow": [
+    690,
+    330,
+    592,
+    368
+   ]
+  },
+  {
+   "arrow": [
+    2100,
+    738,
+    2100,
+    634
+   ]
+  },
+  {
+   "label": [
+    2100,
+    770,
+    "Hidden orders ignored"
+   ],
+   "anchor": "mm",
+   "size": 34
+  }
+ ],
+ "m08-01-settings-genai.webp": [
+  {
+   "box": [
+    135,
+    137,
+    458,
+    185
+   ]
+  },
+  {
+   "box": [
+    568,
+    243,
+    1502,
+    285
+   ]
+  },
+  {
+   "label": [
+    1545,
+    264,
+    "Check: Yes"
+   ],
+   "anchor": "lm"
+  }
+ ],
+ "m08-02-content-moderation.webp": [
+  {
+   "box": [
+    2040,
+    192,
+    2295,
+    265
+   ]
+  },
+  {
+   "label": [
+    2168,
+    310,
+    "Note this level"
+   ],
+   "anchor": "mm"
+  },
+  {
+   "box": [
+    570,
+    435,
+    1215,
+    480
+   ]
+  },
+  {
+   "label": [
+    1260,
+    457,
+    "Blocked-answer message"
+   ],
+   "anchor": "lm"
+  }
+ ],
+ "m08-03-security.webp": [
+  {
+   "box": [
+    135,
+    262,
+    458,
+    312
+   ]
+  },
+  {
+   "badge": [
+    410,
+    287,
+    "1"
+   ]
+  },
+  {
+   "box": [
+    545,
+    200,
+    2330,
+    272
+   ]
+  },
+  {
+   "badge": [
+    2200,
+    238,
+    "2"
+   ]
+  }
+ ],
+ "m08-04-authentication.webp": [
+  {
+   "box": [
+    596,
+    333,
+    945,
+    405
+   ]
+  },
+  {
+   "label": [
+    990,
+    368,
+    "Anyone with the link"
+   ],
+   "anchor": "lm"
+  },
+  {
+   "box": [
+    596,
+    422,
+    1485,
+    490
+   ]
+  },
+  {
+   "label": [
+    1530,
+    456,
+    "Signed-in employees only"
+   ],
+   "anchor": "lm"
+  }
+ ],
+ "m08-09-instructions-hardened.webp": [
+  {
+   "box": [
+    861,
+    13,
+    925,
+    37
+   ]
+  },
+  {
+   "box": [
+    8,
+    345,
+    912,
+    363
+   ],
+   "pad": 3
+  }
+ ]
+}

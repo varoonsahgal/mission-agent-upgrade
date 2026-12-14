@@ -1,0 +1,22 @@
+{
+  "_note": "Mission 10 marks. m10-01 and m10-03 are also shown in M08, so they use plain boxes (no numbers). m10-02 badges match <span class=\"mk\"> numbers in missions/m10.html.",
+  "m10-01-publish-dialog.webp": [
+    {"box": [1880, 15, 2030, 65]},
+    {"box": [815, 450, 1636, 578]},
+    {"box": [787, 622, 1055, 656]},
+    {"box": [1485, 843, 1636, 893]},
+    {"label": [1560, 975, "In class: Cancel"], "anchor": "mm"}
+  ],
+  "m10-02-channels.webp": [
+    {"box": [1355, 18, 1484, 76]},
+    {"badge": [1418, 150, "1"]},
+    {"box": [165, 700, 920, 818]},
+    {"badge": [968, 759, "2"]},
+    {"box": [170, 425, 445, 532]},
+    {"badge": [492, 480, "3"]}
+  ],
+  "m10-03-channels-author-creds.webp": [
+    {"box": [86, 150, 860, 199]},
+    {"box": [1221, 153, 1318, 177]}
+  ]
+}

@@ -123,3 +123,18 @@ Short, in-universe, one per mission. Facilitators read it aloud. Senders are fic
 - `<span class="step-min stretch">Stretch</span>`: optional, for fast finishers.
 - `<span class="step-min demo">Instructor demo</span>`: the instructor shows it; learners watch.
 - `<div class="pace"><b>Time plan</b><span>…</span><span class="cut">…</span></div>` sits right above `LAB-STEPS:BEGIN`; the `.cut` text is prefixed with "If you fall behind:".
+
+## Red "click here" marks on screenshots
+
+Originals stay in `assets/img/shots/`. `tools/annotate.py` draws red boxes, rings, arrows, numbered badges and labels onto a copy in `assets/img/marked/` (same file name), driven by `tools/marks/mXX.json`. Point the `<img>` at `../assets/img/marked/NAME.webp`; the JS then adds a "Red marks = where to click" tag to the bezel.
+
+```
+python3 tools/annotate.py grid NAME            # coordinate grid to find pixel positions
+python3 tools/annotate.py zoom NAME x0 y0 x1 y1  # fine grid on a crop
+python3 tools/annotate.py render tools/marks/m03.json
+python3 tools/annotate.py preview NAME          # look at the result before using it
+```
+
+In text, `<span class="mk">1</span>` draws the same red numbered dot, so a step can say "select <span class="mk">1</span> the + then <span class="mk">2</span> Condition".
+
+`python3 tools/check.py` checks tag balance, links and anchors, chip sums and leak words.
