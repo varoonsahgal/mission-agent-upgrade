@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261214f">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214g">
 </head>
 <body data-mission="2" style="--accent:#22d3ee">
 <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +41,13 @@
     <p>“The old assistant knows the playbook cold. Don't lose that. Just make it know what it can and can't do, and stop it from making things up.”</p>
     <span class="tx-from">— Dana O. · Digital analyst</span>
   </div>
-  <p class="lead">Before you upgrade an agent, you need a blueprint. Every Copilot Studio agent is built from the same seven parts; this briefing names each one and shows where it lives in the console.</p>
+  <p class="lead">Before you upgrade an agent, you need a blueprint. Every Copilot Studio agent is built from the same seven parts (Fig. 02-A). Today Mission Control gets its first two, instructions and knowledge, and you find where the others will go.</p>
+
+  <div class="overview">
+    <span class="ov-k">Overview</span>
+    <p>You'll create Mission Control, give it a description and a rulebook, add one approved file for it to answer from, and switch off answers from the public internet. Then you'll prove it works: a test answer that cites that file, and the activity map showing how the agent got there.</p>
+    <p class="ov-learn"><b>New ideas, each explained in the step where you first use it:</b><a href="#solution-schema">Solution and schema name</a><a href="#c-console">The agent's tabs</a><a href="#c-instructions">Instructions</a><a href="#c-knowledge">Knowledge and RAG</a><a href="#c-topics-tools">Topics and tools</a><a href="#c-orchestrator">The orchestrator</a></p>
+  </div>
 
   <div class="diagram" role="img" aria-label="Anatomy of a Copilot Studio agent: an orchestrator at the center, surrounded by instructions, knowledge, topics, tools, triggers, connected agents and channels.">
     <svg viewBox="0 0 900 430" xmlns="http://www.w3.org/2000/svg">
@@ -72,46 +78,7 @@
     <div class="cap">Fig. 02-A · Anatomy of a Copilot Studio agent</div>
   </div>
 
-  <h3 id="parts" class="toc-include">The parts, in mission terms</h3>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Part</th><th>What it is</th><th>In Mission Control…</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Instructions</strong></td><td>Natural-language guidance the agent always follows: role, tone, what it must and must not do. Up to 8,000 characters. Type <kbd>/</kbd> to reference tools and topics inline.</td><td>The rules you paste in step 05, such as “MFA changes always require a human”</td></tr>
-        <tr><td><strong>Knowledge</strong></td><td>Approved content the agent bases its answers on (people say it “grounds” its answers in it): uploaded files, SharePoint, public websites, Dataverse (Microsoft's built-in business database, explained in step 06), and more.</td><td>The Digital Services Troubleshooting Playbook</td></tr>
-        <tr><td><strong>Topics</strong></td><td>Conversation scripts you write yourself. A topic has <em>trigger phrases</em> (things a user might say to start it), questions to ask, <em>variables</em> (named boxes that hold the answers), and conditions (“if this, then that”). Use one when the agent must follow the same steps every time.</td><td><em>Report a Digital Issue</em>, which collects the required details (Mission 04)</td></tr>
-        <tr><td><strong>Tools</strong></td><td>Things the agent can <em>do</em>, not just say: connector actions (ready-made links to apps such as Outlook or SharePoint), agent flows (step-by-step workflows), prompts, REST APIs, and MCP servers (a standard plug for tools from other systems).</td><td><em>Triage Digital Issue</em> (Mission 03) and <em>Log Digital Issue</em> (Mission 06), which looks up or creates a record in the register</td></tr>
-        <tr><td><strong>Triggers</strong></td><td>Events (a new email, a new list item, a schedule) that start the agent without a chat message.</td><td>A morning scan for new Sev 2 alerts (an idea; not built in this class)</td></tr>
-        <tr><td><strong>Agents</strong></td><td>Other agents that this agent can hand work to.</td><td>A future “Member Comms” agent</td></tr>
-        <tr><td><strong>Channels</strong></td><td>Where people reach the agent: Teams, Microsoft 365 Copilot, websites, and more.</td><td>Teams, for the Digital Ops crew</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3 id="orchestration" class="toc-include">How the orchestrator decides</h3>
-  <p>The <strong>orchestrator</strong> is the agent's planner: the AI model that reads each message and decides what to do next (answer from knowledge, run a topic, call a tool, or ask a question). When a message arrives, it reads the user's intent, your <strong>instructions</strong>, and the <strong>names and descriptions</strong> of your topics, tools, and knowledge. Then it picks what to use. Microsoft's guidance says the same: the orchestrator “uses the names and descriptions of tools, topics, agents, and knowledge sources to determine which ones to call and when.” That's why <em>descriptions are part of your design</em>: a vague tool description is like an unlabeled switch in the cockpit.</p>
-  <div class="flow">
-    <div class="fstep"><span class="k">01 · Input</span><h4>User message</h4><p>“QuickPay is stuck on Pending.”</p></div>
-    <div class="fstep"><span class="k">02 · Plan</span><h4>Match intent</h4><p>Instructions + descriptions</p></div>
-    <div class="fstep"><span class="k">03 · Use</span><h4>Knowledge / topic / tool</h4><p>Playbook §3.3</p></div>
-    <div class="fstep"><span class="k">04 · Respond</span><h4>Grounded answer</h4><p>With citations</p></div>
-  </div>
-
-  <h3 id="tabs" class="toc-include">Your console: the agent tabs</h3>
-  <div class="tiles">
-    <div class="tile"><span class="lbl">TAB</span><h4>Overview</h4><p>Details, the model picker, instructions, and further down, cards for knowledge (with the Web Search switch), tools, and more.</p></div>
-    <div class="tile"><span class="lbl">TAB</span><h4>Knowledge</h4><p>Every source the agent can answer from, with each one's status: <em>In progress</em> while it's being prepared, then <em>Ready</em>.</p></div>
-    <div class="tile"><span class="lbl">TAB</span><h4>Tools</h4><p>Connectors, flows, prompts, and APIs the agent can call.</p></div>
-    <div class="tile"><span class="lbl">TAB</span><h4>Agents</h4><p>Connected and child agents this agent can hand work to.</p></div>
-    <div class="tile"><span class="lbl">TAB</span><h4>Topics</h4><p>Custom and system topics such as Conversation Start, Escalate, Fallback, and On Error.</p></div>
-    <div class="tile"><span class="lbl">TAB</span><h4>Activity</h4><p>A per-conversation timeline of what the agent decided and why.</p></div>
-    <div class="tile"><span class="lbl">TAB</span><h4>Evaluation</h4><p>Test sets that score responses against expected answers.</p></div>
-    <div class="tile"><span class="lbl">TAB</span><h4>Monitor</h4><p>Usage, outcomes, user feedback, and billed credits once the agent is live.</p></div>
-    <div class="tile"><span class="lbl">TAB</span><h4>Channels</h4><p>Where the agent is published: Teams, Microsoft 365 Copilot, websites, and more.</p></div>
-    <div class="tile"><span class="lbl">PANE</span><h4>Test your agent</h4><p>The live chat panel on the right. Use it constantly.</p></div>
-  </div>
-  <div class="callout tip"><strong>In a real upgrade, extend; don't rebuild</strong> At work you'd often start from an Agent Builder agent that already answers well, and copy it to Copilot Studio (Mission 01). Its instructions and knowledge come with it, and you add structure (topics) and capability (tools) around them. Today you start from scratch instead, so everyone in the room has the same Mission Control.</div>
-  <p>In the lab you build Mission Control from these parts: a description, production instructions, one approved knowledge source, and a first test that shows its sources. Topics and tools come in Missions 03–07.</p>
+  <p>Topics and tools come in Missions 03–07. The debrief's <em>Go deeper</em> panel sums up all seven parts in Mission Control terms.</p>
   <aside class="frule" data-n="02" aria-label="Flight rule 02">
     <span class="frule-k">Flight rule 02</span>
     <p>Descriptions are code.</p>
@@ -271,13 +238,27 @@
           <figcaption><span class="mk">1</span> Paste into Description. <span class="mk">2</span> <span class="ui">Save</span>. The Instructions card further down has its own <span class="ui">Edit</span> button; you'll use it in step 05.</figcaption>
         </figure>
         <div class="callout tip"><strong>An orange bar says “A newer version of this agent is available”?</strong> We saw it right after creating the agent. Saving still worked. Save first, then select <span class="ui">Refresh</span> on the bar.</div>
+        <div class="concept" id="c-console"><b class="ck">New idea · The agent's tabs</b>
+          <p>The tabs along the top of the agent page are your console. What you'll find on each in this class:</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Tab</th><th>In Mission Control</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Overview</strong></td><td>Your description (this step), the model (step 04), the rulebook that starts “You are Mission Control…” (step 05), and the Knowledge card with the Web Search switch (step 08)</td></tr>
+              <tr><td><strong>Knowledge</strong></td><td>The playbook file: <em>In progress</em>, then <em>Ready</em> (step 07)</td></tr>
+              <tr><td><strong>Topics</strong></td><td>Greeting, Goodbye, Start Over, and Thank you, plus 9 system topics such as Escalate (step 09). Your <em>Report a Digital Issue</em> topic joins them in Mission 04.</td></tr>
+              <tr><td><strong>Tools</strong></td><td>Empty today (“Create your first tool”). <em>Triage Digital Issue</em> arrives in Mission 03.</td></tr>
+              <tr><td><strong>Agents</strong>, <strong>Activity</strong>, <strong>Evaluation</strong>, <strong>Monitor</strong>, <strong>Channels</strong></td><td>Other agents it can hand work to, what it decided and why, test scores and live usage (Mission 09), and where it's published (Mission 10)</td></tr>
+            </tbody>
+          </table></div>
+          <p>The <strong>Test your agent</strong> pane on the right is a live chat with your agent. You'll use it in step 10 and in every mission after.</p>
+        </div>
         <div class="callout intel"><strong>Does the agent's description change anything?</strong> Not much in today's chats. Three kinds of text do three different jobs:
           <div class="table-wrap"><table>
-            <thead><tr><th>Text</th><th>The question it answers</th><th>Who reads it</th></tr></thead>
+            <thead><tr><th>Text</th><th>Ours starts…</th><th>The question it answers</th><th>Who reads it</th></tr></thead>
             <tbody>
-              <tr><td><strong>Agent description</strong> (this step)</td><td>“Should this agent be picked for the job?”</td><td>Another agent deciding whether to hand work to Mission Control (a <em>connected agent</em> setup), and people browsing agents</td></tr>
-              <tr><td><strong>Instructions</strong> (step 05)</td><td>“Once picked, how should I behave?”</td><td>Mission Control's orchestrator, on every message</td></tr>
-              <tr><td><strong>Topic, tool and knowledge descriptions</strong> (Missions 03–06)</td><td>“Which of my parts should I use for this message?”</td><td>Mission Control's orchestrator, on every message</td></tr>
+              <tr><td><strong>Agent description</strong> (this step)</td><td>“Mission Control helps Contoso Digital Services employees triage problems…”</td><td>“Should this agent be picked for the job?”</td><td>Another agent deciding whether to hand work to Mission Control (a <em>connected agent</em> setup), and people browsing agents</td></tr>
+              <tr><td><strong>Instructions</strong> (step 05)</td><td>“You are Mission Control, the digital-service triage assistant…”</td><td>“Once picked, how should I behave?”</td><td>Mission Control's orchestrator, on every message</td></tr>
+              <tr><td><strong>Topic, tool and knowledge descriptions</strong> (Missions 03–06)</td><td>The Mission 03 tool: “Use this tool to triage a problem that a member reported…”</td><td>“Which of my parts should I use for this message?”</td><td>Mission Control's orchestrator, on every message</td></tr>
             </tbody>
           </table></div>
           Write it anyway. It matters as soon as another agent has to choose Mission Control: Microsoft says a parent agent “uses subagent descriptions to decide routing” (<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/multi-agent-patterns" target="_blank" rel="noopener">multi-agent orchestration patterns</a>). In Mission 09, the <em>Quick question set</em> also writes test questions from your description and instructions.</div>
@@ -314,7 +295,17 @@
       <li class="step">
         <h4>Upgrade the instructions <span class="step-min">3 min</span></h4>
         <p class="why"><b>Why this step</b> This is the rulebook half of the <a class="jn" href="#bigpic">Understand</a> box. Later missions lean on its lines: Mission 03, for example, counts on its rule to ask follow-up questions when a report is incomplete.</p>
-        <p><strong>Instructions</strong> are the rules the agent reads before every reply: its job, its steps, and what it must never do. The ones below follow six stages (Understand, Investigate, Decide, Act, Protect, Verify) and end with clear refusal rules. Later missions point back to lines in this text, so paste it exactly as it is.</p>
+        <div class="concept" id="c-instructions"><b class="ck">New idea · Instructions</b>
+          <p><strong>Instructions</strong> are plain-language rules the agent reads before every reply: its role, its tone, its steps, and what it must never do (up to 8,000 characters). The ones below follow six stages (Understand, Investigate, Decide, Act, Protect, Verify) and end with clear refusal rules. Two of their lines, and where you'll see them at work:</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Line in the instructions</th><th>Where you'll see it</th></tr></thead>
+            <tbody>
+              <tr><td>“Incomplete report: ask focused follow-up questions, one or two at a time.”</td><td>Mission 03: after its triage tool ran, our agent asked when the issue was first seen.</td></tr>
+              <tr><td>“…check the Digital Issue Register for an existing record…”</td><td>Step 10, today: Mission Control has no register yet, so watch whether its reply claims it checked one.</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <p>Later missions point back to lines in this text, so paste it exactly as it is.</p>
         <ol class="recipe">
           <li>On <span class="ui">Overview</span>, scroll down to the <strong>Instructions</strong> card, under the model card.</li>
           <li>Select <span class="ui">Edit</span> (pencil icon) at the card's top right. Is <span class="ui">Edit</span> grey? Wait a few seconds for the card to finish loading. The box opens empty. Any grey text in it is only a hint, so there's nothing to delete.</li>
@@ -379,32 +370,19 @@ Rules:
         </figure>
         <p><strong>You should see:</strong> the box closes, and the Knowledge card lists the playbook with <em>In progress</em> next to it. That's normal; step 07 waits for it.</p>
         <div class="callout tip"><strong>Saved file ends in <code>.html</code>, or it won't upload?</strong> Your browser saved the web page, not the file. Go back to item 1 and use <span class="ui">Save Link As…</span>.</div>
-        <h4 id="dataverse" style="margin-top:1.6rem">Where does the file go? Dataverse, search, and RAG in plain English</h4>
-        <p><strong>Dataverse</strong> is the database built into Microsoft Power Platform, the family that includes Power Apps, Power Automate, and Copilot Studio. It stores business data in <em>tables</em> of rows and columns, much like a spreadsheet but with security and rules on top. Dynamics 365 apps keep their data there, and your agent's own parts (topics, settings) are saved there too. You don't set it up or open it in this class. It's simply where Copilot Studio keeps things.</p>
-        <p><strong>What happens to the playbook after you upload it.</strong> Copilot Studio doesn't paste the whole file into the AI model every time someone asks a question. It prepares the file once, then looks up only the passages it needs:</p>
-        <div class="flow">
-          <div class="fstep"><span class="k">01 · Store</span><h4>Save a copy</h4><p>The file is saved in Dataverse.</p></div>
-          <div class="fstep"><span class="k">02 · Chunk</span><h4>Cut into pieces</h4><p>The file is split into short passages.</p></div>
-          <div class="fstep"><span class="k">03 · Index</span><h4>Turn into vectors</h4><p>Each piece gets a “meaning fingerprint.” This is the <em>In progress</em> → <em>Ready</em> wait.</p></div>
-          <div class="fstep"><span class="k">04 · Retrieve</span><h4>Find matches</h4><p>A question pulls the pieces closest in meaning.</p></div>
-          <div class="fstep"><span class="k">05 · Generate</span><h4>Answer and cite</h4><p>The model writes from those pieces and shows the source.</p></div>
+        <div class="concept" id="c-knowledge"><b class="ck">New idea · Knowledge, Dataverse, and RAG</b>
+          <p><strong>Knowledge</strong> is approved content the agent bases its answers on (people say it “grounds” its answers in it): uploaded files like this one, SharePoint, public websites, and more. Your file is stored in <strong>Dataverse</strong>, the database built into Microsoft Power Platform (the family that includes Power Apps, Power Automate, and Copilot Studio). It keeps data in tables of rows and columns, like a spreadsheet with security and rules on top. You don't set it up or open it in this class.</p>
+          <p>Copilot Studio doesn't paste the whole file into the AI model for every question. It prepares the file once, then looks up only the passages it needs:</p>
+          <div class="flow">
+            <div class="fstep"><span class="k">01 · Store</span><h4>Save a copy</h4><p>The file is saved in Dataverse.</p></div>
+            <div class="fstep"><span class="k">02 · Chunk</span><h4>Cut into pieces</h4><p>The file is split into short passages.</p></div>
+            <div class="fstep"><span class="k">03 · Index</span><h4>Turn into vectors</h4><p>Each piece gets a “meaning fingerprint.” This is the <em>In progress</em> → <em>Ready</em> wait.</p></div>
+            <div class="fstep"><span class="k">04 · Retrieve</span><h4>Find matches</h4><p>A question pulls the pieces closest in meaning.</p></div>
+            <div class="fstep"><span class="k">05 · Generate</span><h4>Answer and cite</h4><p>The model writes from those pieces and shows the source.</p></div>
+          </div>
+          <p>The “meaning fingerprint” is a <strong>vector</strong> (or <em>embedding</em>): numbers that capture what a passage means, so “transfer stuck” can find a passage that says “payment pending.” Steps 04–05 are what the industry calls <strong>RAG</strong> (retrieval-augmented generation): first retrieve the relevant passages, then generate an answer from them. It's why the answer can cite the playbook, and why the agent should say “I don't know” instead of guessing when the playbook doesn't cover a question.</p>
+          <p><strong>On your step 10 question:</strong> “…QuickPay transfer has been stuck in Pending for 45 minutes. Should they resend it?” matches the playbook's passage on transfers stuck in “Pending” (04 · Retrieve). The reply, “Do not have the member resend it…”, comes from that passage, with a citation naming the playbook (05 · Generate). The activity map lists the passages it used under <em>Referenced sources</em>.</p>
         </div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>You may hear</th><th>What it means here</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Vector / embedding</strong></td><td>A list of numbers that captures what a passage <em>means</em>. Passages about the same idea get similar numbers, even with different words. So “transfer stuck” can find a passage that says “payment pending.”</td></tr>
-            <tr><td><strong>Vector database / vector index</strong></td><td>Storage that can quickly find the vectors closest to a question's vector. <strong>Does Dataverse use one? Yes, in effect.</strong> Microsoft's docs say Dataverse turns uploaded files into “semantic indexes and vector embeddings” through a feature called <em>Dataverse search</em>. You don't build, see, or pay separately for a vector database. It happens automatically.</td></tr>
-            <tr><td><strong>RAG (retrieval-augmented generation)</strong></td><td>The industry name for steps 04–05: first <em>retrieve</em> the relevant passages, then let the model <em>generate</em> an answer from them. It's why the answer can cite the playbook, and why it should say “I don't know” instead of guessing when the playbook doesn't cover the question.</td></tr>
-          </tbody>
-        </table></div>
-        <div class="callout warn"><strong>Three things to know before you upload real documents</strong>
-          <ul style="margin:.4rem 0 0">
-            <li><strong>Everyone who can chat with the agent can get answers from the file.</strong> An uploaded file doesn't keep its original permissions. Don't upload anything that some users of the agent shouldn't see. For content with per-person permissions, connect SharePoint instead.</li>
-            <li><strong>It's a copy, not a live link.</strong> When the playbook changes, upload the new version. The agent won't see edits to the original file.</li>
-            <li><strong>Limits:</strong> up to 512 MB per file and up to 500 knowledge sources per agent. Text (<code>.txt</code>, <code>.md</code>), Word, PDF, PowerPoint, Excel, HTML, CSV and more work. Images, audio and video don't, and neither do password-protected or sensitivity-labeled files. Files count against your environment's Dataverse storage.</li>
-          </ul>
-        </div>
-        <p style="font-size:.85rem;color:var(--text-3,#8f9bc7)">Sources (Microsoft Learn, checked Dec 13–14, 2026): <a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-intro" target="_blank" rel="noopener">What is Dataverse</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-file-upload" target="_blank" rel="noopener">Upload files as knowledge</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data" target="_blank" rel="noopener">How files are chunked and vector-indexed</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-documents" target="_blank" rel="noopener">Who can see uploaded content</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas" target="_blank" rel="noopener">Quotas and limits</a>. Microsoft's docs describe the retrieve-then-answer steps but don't use the term “RAG” for file uploads. RAG is the general industry name for this pattern.</p>
       </li>
       <li class="step">
         <h4>Wait for “Ready” <span class="step-min">1 min</span></h4>
@@ -450,6 +428,17 @@ Rules:
         <h4>Tour the Topics and Tools tabs <span class="step-min">1 min</span></h4>
         <p class="why"><b>Why this step</b> These two tabs are where the rest of the map gets built: <a class="jn" href="#bigpic">Ask</a> is a topic (Mission 04), and <a class="jn" href="#bigpic">Triage</a> is a tool (Mission 03). Knowing where they live now saves hunting later.</p>
         <p>This step is look-only. You're just finding where topics and tools live. Later you'll add your own topic here (Mission 04) and your first tools (Missions 03 and 06).</p>
+        <div class="concept" id="c-topics-tools"><b class="ck">New idea · Topics and tools</b>
+          <p>A <strong>topic</strong> is a conversation script you write yourself: trigger phrases (things a user might say to start it), questions, variables (named boxes that hold the answers), and conditions (“if this, then that”). A <strong>tool</strong> is something the agent can <em>do</em>, not just say: a connector action (a ready-made link to an app such as Outlook or SharePoint), an agent flow (a step-by-step workflow), a prompt, a REST API, or an MCP server (a standard plug for tools from other systems). The two you'll build:</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Kind</th><th>Mission Control's</th><th>What it does with a report</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Topic</strong></td><td><em>Report a Digital Issue</em> (Mission 04)</td><td>Asks “Which digital service is affected?” and saves the answer. If member funds or data may be at risk, it sends the Sev 1 message and stops.</td></tr>
+              <tr><td><strong>Tool</strong></td><td><em>Triage Digital Issue</em> (Mission 03)</td><td>Receives Service = <code>BIL</code> and MembersAffected = <code>Some</code> for a Bill Pay error, and returns <code>Sev 3 - Medium</code>.</td></tr>
+            </tbody>
+          </table></div>
+          <p>Rule of thumb: a topic when the conversation must follow the same steps every time; a tool when the agent must do a job and get a result back.</p>
+        </div>
         <ol class="recipe">
           <li>Select the <span class="mk">1</span> <span class="ui">Topics</span> tab along the top. The list shows the <em>Custom (4)</em> topics: Greeting, Goodbye, Start Over, Thank you.</li>
           <li>Select <span class="mk">2</span> <span class="ui">System (9)</span> just above the list. These nine built-in topics include Escalate, Fallback, and On Error. Remember Escalate: it causes a surprise in Mission 07.</li>
@@ -491,6 +480,18 @@ Rules:
           <img src="../assets/img/marked/m02-14-test-knowledge.webp" alt="Test pane and activity map: New test session at the top of the pane is boxed as 1; in the reply, an arrow points at a small circled citation number and the 1 reference list naming the playbook file is boxed as 2; in the activity map, Referenced sources with two playbook passages is boxed as 3" loading="lazy">
           <figcaption><span class="mk">1</span> <span class="ui">New test session</span> (the ⊞ icon in a wide pane). <span class="mk">2</span> The citation: the arrow points at a small circled number, and the box is the <em>1 reference</em> list. <span class="mk">3</span> <em>Referenced sources</em> in the activity map: the exact passages used. This is your first piece of <em>observable</em> evidence.</figcaption>
         </figure>
+        <div class="concept" id="c-orchestrator"><b class="ck">New idea · The orchestrator</b>
+          <p>The <strong>orchestrator</strong> is the agent's planner: the AI model that reads each message and decides what to do next, such as answer from knowledge, run a topic, call a tool, or ask a question. It weighs the message, your instructions, and the <strong>names and descriptions</strong> of your topics, tools, and knowledge. The activity map is its plan, written out. Three real runs from this class:</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Message</th><th>What the agent did</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>“…QuickPay transfer has been stuck in Pending for 45 minutes. Should they resend it?” (today)</td><td>Searched its sources and answered from the playbook, with a citation</td><td>Knowledge is the only part it has so far</td></tr>
+              <tr><td>“Some Android members report Bill Pay payee search spins… error BIL-408…” (Mission 03)</td><td>Called the <em>Triage Digital Issue</em> tool and got back <code>Sev 3 - Medium</code></td><td>The tool's description, “Use this tool to triage a problem…”, fit the message</td></tr>
+              <tr><td>“A member says QuickPay debited them twice for the same transfer.” (Mission 04)</td><td>Ran your <em>Report a Digital Issue</em> topic, then the built-in <em>Escalate</em> topic as well</td><td>The orchestrator can run several topics in a row for one message</td></tr>
+            </tbody>
+          </table></div>
+          <p>That's why descriptions are part of your design (flight rule 02): a vague tool description is like an unlabeled switch in the cockpit.</p>
+        </div>
         <div class="callout anomaly"><strong>Spot the overclaim</strong> Look closely at the reply. It may include a line like <em>“The Issue Register search did not return an existing Issue ID, so I can't provide one”</em> (in the screenshot, the sentence that starts “The Issue Register search…”, a few lines above the arrow), or <em>“Issue Register: No matching Issue ID was retrieved.”</em> That sounds as if the agent searched a register and found nothing. It didn't, and it couldn't:
           <ul>
             <li>The <strong>Digital Issue Register</strong> is Contoso's list of known, open issues, each with an Issue ID such as <code>DSI-1042</code>, like a ticket tracker. You build it as a SharePoint list in Mission 06.</li>
@@ -540,6 +541,38 @@ Rules:
         <li><b>Model choice is a setting, and a policy.</b> The agent's model is picked on <span class="ui">Overview</span>, and admins can disable model families for the tenant, so “Disabled by your admin” is normal in a governed environment.</li>
       </ul>
     </div>
+    <details class="deeper">
+      <summary>Go deeper after class: the seven parts, in mission terms</summary>
+      <div class="inner">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Part</th><th>What it is</th><th>In Mission Control…</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Instructions</strong></td><td>Rules the agent always follows: role, tone, steps, and limits. Up to 8,000 characters. Type <kbd>/</kbd> to reference tools and topics inline.</td><td>The rulebook you pasted in step 05</td></tr>
+              <tr><td><strong>Knowledge</strong></td><td>Approved content it answers from: uploaded files, SharePoint, public websites, Dataverse, and more.</td><td>The Digital Services Troubleshooting Playbook</td></tr>
+              <tr><td><strong>Topics</strong></td><td>Conversation scripts you write: trigger phrases, questions, variables, and conditions.</td><td><em>Report a Digital Issue</em>, which collects the required details (Mission 04)</td></tr>
+              <tr><td><strong>Tools</strong></td><td>Things it can do: connector actions, agent flows, prompts, REST APIs, and MCP servers.</td><td><em>Triage Digital Issue</em> (Mission 03) and <em>Log Digital Issue</em> (Mission 06)</td></tr>
+              <tr><td><strong>Triggers</strong></td><td>Events (a new email, a new list item, a schedule) that start the agent without a chat message.</td><td>A morning scan for new Sev 2 alerts (an idea; not built in this class)</td></tr>
+              <tr><td><strong>Agents</strong></td><td>Other agents that this agent can hand work to.</td><td>A future “Member Comms” agent</td></tr>
+              <tr><td><strong>Channels</strong></td><td>Where people reach the agent: Teams, Microsoft 365 Copilot, websites, and more.</td><td>Teams, for the Digital Ops crew</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>In a real upgrade, extend; don't rebuild.</strong> At work you'd often start from an Agent Builder agent that already answers well, and copy it to Copilot Studio (Mission 01). Its instructions and knowledge come with it, and you add structure (topics) and capability (tools) around them. In class you start from scratch, so everyone in the room has the same Mission Control.</p>
+      </div>
+    </details>
+    <details class="deeper">
+      <summary>Go deeper after class: before you upload real documents</summary>
+      <div class="inner">
+        <ul>
+          <li><strong>Everyone who can chat with the agent can get answers from the file.</strong> An uploaded file doesn't keep its original permissions. Don't upload anything that some users of the agent shouldn't see. For content with per-person permissions, connect SharePoint instead.</li>
+          <li><strong>It's a copy, not a live link.</strong> When the playbook changes, upload the new version. The agent won't see edits to the original file.</li>
+          <li><strong>Limits:</strong> up to 512 MB per file and up to 500 knowledge sources per agent. Text (<code>.txt</code>, <code>.md</code>), Word, PDF, PowerPoint, Excel, HTML, CSV and more work. Images, audio and video don't, and neither do password-protected or sensitivity-labeled files. Files count against your environment's Dataverse storage.</li>
+          <li><strong>Is there a vector database?</strong> Yes, in effect. Microsoft's docs say Dataverse turns uploaded files into “semantic indexes and vector embeddings” through a feature called <em>Dataverse search</em>. You don't build, see, or pay separately for one.</li>
+        </ul>
+        <p style="font-size:.85rem;color:var(--text-3,#8f9bc7)">Sources (Microsoft Learn, checked Dec 13–14, 2026): <a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-intro" target="_blank" rel="noopener">What is Dataverse</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-file-upload" target="_blank" rel="noopener">Upload files as knowledge</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data" target="_blank" rel="noopener">How files are chunked and vector-indexed</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-documents" target="_blank" rel="noopener">Who can see uploaded content</a> · <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas" target="_blank" rel="noopener">Quotas and limits</a>. Microsoft's docs describe the retrieve-then-answer steps but don't use the term “RAG” for file uploads. RAG is the general industry name for this pattern.</p>
+      </div>
+    </details>
     <div class="complete-row"><button class="complete-btn" type="button">🚀 Mark mission complete</button><span class="status">MISSION LOG</span></div>
   </div>
 </section>
@@ -554,6 +587,6 @@ Rules:
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261214f"></script>
+<script src="../assets/js/main.js?v=20261214g"></script>
 </body>
 </html>

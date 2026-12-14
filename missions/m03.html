@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261214f">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214g">
 </head>
 <body data-mission="3" style="--accent:#a78bfa">
 <a class="skip" href="#main">Skip to content</a>
@@ -43,59 +43,10 @@
   </div>
   <p class="lead">Conversation gets you understanding. A <strong>workflow</strong> gets you action. This is the mission where Mission Control stops saying “please open a ticket” and starts triaging the issue itself.</p>
 
-  <div class="analogy">
-    <div class="ic">🚀</div>
-    <div><b>Analogy</b><p>The agent is the flight crew: it talks, reasons, and decides. The workflow is the launch sequence: a fixed, checkable series of steps that runs the same way every time. Crews improvise. Launch sequences don't.</p></div>
-  </div>
-
-  <h3 id="anatomy" class="toc-include">Anatomy of a workflow</h3>
-  <div class="flow">
-    <div class="fstep"><span class="k">Trigger</span><h4>What starts it</h4><p>The agent calls it, a schedule fires, or a record changes</p></div>
-    <div class="fstep"><span class="k">Inputs</span><h4>What it receives</h4><p>Typed values: service, symptom, error code…</p></div>
-    <div class="fstep"><span class="k">Actions</span><h4>What it does</h4><p>Connector steps (ready-made links to other apps), AI steps, data operations</p></div>
-    <div class="fstep"><span class="k">Logic</span><h4>How it decides</h4><p>Conditions, switches, loops, expressions</p></div>
-    <div class="fstep"><span class="k">Outputs</span><h4>What it returns</h4><p>Issue ID, severity, next step</p></div>
-  </div>
-  <p>In Copilot Studio, workflows live under <span class="ui">Workflows</span> in the left rail. These <strong>agent flows</strong> are built on the same engine as Power Automate. An agent can call a flow as a <strong>tool</strong>: it fills in the flow's inputs from the conversation, waits for the flow to respond, and then uses the outputs in its reply.</p>
-
-  <h3 id="contract" class="toc-include">The contract: inputs and outputs</h3>
-  <p>Think of the inputs and outputs as a contract between the agent and the workflow. If the contract is clear, the agent can call the workflow reliably. If it's vague, the agent will guess. The <strong>orchestrator</strong> named in the table is the agent's decision-maker: the AI part that picks which tool to use and what to send it. Here is the contract for our triage workflow:</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Direction</th><th>Name</th><th>Type</th><th>Description (the orchestrator reads this!)</th></tr></thead>
-      <tbody>
-        <tr><td>Input</td><td><code>Service</code></td><td>Text</td><td>Service code: MOB, OLB, P2P, RDC, BIL, MFA or NTF</td></tr>
-        <tr><td>Input</td><td><code>Symptom</code></td><td>Text</td><td>What the member sees, including any error code</td></tr>
-        <tr><td>Input</td><td><code>MembersAffected</code></td><td>Text</td><td>How many members are affected: One, Some, or Many</td></tr>
-        <tr><td>Input</td><td><code>FundsOrDataRisk</code></td><td>Yes/No</td><td>Is there any risk to member funds or data?</td></tr>
-        <tr><td>Output</td><td><code>Severity</code></td><td>Text</td><td>Severity level from the Contoso severity matrix <em>(e.g. Sev 3 - Medium)</em></td></tr>
-        <tr><td>Output</td><td><code>Route</code></td><td>Text</td><td>What the agent must do next <em>(e.g. STOP - escalate to Digital Operations on-call for human approval)</em></td></tr>
-        <tr><td>Output <span class="sev s3">Day 2</span></td><td><code>IssueId</code></td><td>Text</td><td>Not in this workflow. In Mission 06 a second workflow, <em>Log Digital Issue</em>, writes to the Digital Issue Register in SharePoint and returns the IssueId</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3 id="how-it-works" class="toc-include">How the agent and the workflow work together</h3>
-  <div class="callout intel"><strong>Workflow, agent flow, tool: one thing, three names</strong> A <strong>workflow</strong> (Copilot Studio also calls it an <strong>agent flow</strong>) is a fixed series of steps that runs the same way every time. Once you add it to an agent, the agent sees it as a <strong>tool</strong>: one of the things it can use. So a workflow is a tool with steps. Other kinds of tool do a single job instead, such as one connector action or an MCP server (a standard way to plug in tools from outside).</div>
-  <p>Here is one real request, start to finish, from our dry run. You'll send the same message in step 10:</p>
-  <div class="flow">
-    <div class="fstep"><span class="k">01 · The user asks</span><h4>A message arrives</h4><p>“Some Android members report Bill Pay payee search spins and then times out with error BIL-408. No money has moved. Please triage this issue.”</p></div>
-    <div class="fstep"><span class="k">02 · Pick the tool</span><h4>Description match</h4><p>The orchestrator compares the message with each tool's <strong>description</strong>. Triage Digital Issue's starts “Use this tool to triage a problem…”, so it's chosen.</p></div>
-    <div class="fstep"><span class="k">03 · Fill the inputs</span><h4>From the conversation</h4><p>Service = <code>BIL</code>, Symptom = “On Android, Bill Pay payee search spins and then times out with error BIL-408…”, MembersAffected = <code>Some</code>, FundsOrDataRisk = <code>false</code>.</p></div>
-    <div class="fstep"><span class="k">04 · The flow runs</span><h4>Trigger fires</h4><p><em>When an agent calls the flow</em> receives the four values. The Condition and the formula work out Sev 3.</p></div>
-    <div class="fstep"><span class="k">05 · Answer back</span><h4>Outputs → reply</h4><p>Severity = <code>Sev 3 - Medium</code> and the Route come back. The agent writes its reply from them.</p></div>
-  </div>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Your question</th><th>The answer</th><th>Where you set it</th></tr></thead>
-      <tbody>
-        <tr><td>How does the agent know <strong>when</strong> to call the flow?</td><td>It reads the tool's description and decides. There's no keyword trigger; the AI makes the call.</td><td>Tool description (step 09)</td></tr>
-        <tr><td>Where do the four input values <strong>come from</strong>?</td><td>The agent pulls them out of what the user said. The input descriptions tell it the format, e.g. send Bill Pay as <code>BIL</code>.</td><td>Input names and descriptions (step 02); <em>Dynamically fill with AI</em> (step 09)</td></tr>
-        <tr><td>What if the user left something out?</td><td>The Text inputs are marked required (a red *), so the agent knows what's missing. Your Mission 02 instructions tell it to ask: <em>“Incomplete report: ask focused follow-up questions, one or two at a time.”</em> It's AI behavior, so you still test that it asks rather than guesses.</td><td>Required inputs (step 02) + instructions (Mission 02)</td></tr>
-        <tr><td>Does creating the inputs start anything?</td><td>No. You're designing a blank form. The flow runs only when the agent calls it; that moment is the <strong>trigger</strong>.</td><td>The trigger card (step 01)</td></tr>
-        <tr><td>What does the agent do with the outputs?</td><td>It reads them and writes the reply. The <code>Route</code> output is effectively an instruction: what to do next.</td><td>Output names, values, descriptions (steps 04–05)</td></tr>
-      </tbody>
-    </table>
+  <div class="overview">
+    <span class="ov-k">Overview</span>
+    <p>You'll build one workflow, <strong>Triage Digital Issue</strong>, that works out an issue's severity with fixed rules instead of the model's best guess. You'll test it on its own, then give it to Mission Control and watch one chat message turn into a workflow run you can check.</p>
+    <p class="ov-learn"><b>New ideas, each explained in the step where you first use it:</b><a href="#c-workflow">Workflow, agent flow, tool</a><a href="#c-contract">Inputs and outputs</a><a href="#c-condition">Conditions and branches</a><a href="#c-roundtrip">The round trip</a></p>
   </div>
 
   <div class="diagram" id="fig-03a" style="scroll-margin-top:90px" role="img" aria-label="Triage workflow: the agent calls the flow, a condition checks for funds or data risk, an expression sets severity, and Severity and Route are returned to the agent. Lab steps 01 to 02 build the trigger, 03 to 04 the condition and its True branch, 05 the expression, and 04 to 05 the outputs. Step 07 publishes the flow, step 08 tests it on its own, and steps 09 to 10 give it to Mission Control as a tool.">
@@ -119,18 +70,7 @@
     <div class="cap">Fig. 03-A · The digital-service issue triage workflow. The pills show which lab step builds each part.</div>
   </div>
 
-  <h3 id="where-logic" class="toc-include">Where should the logic live?</h3>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Put it in…</th><th>When…</th><th>Example</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Instructions</strong></td><td>It's judgment, tone, or a soft rule</td><td>“Be concise. Use the member's language.”</td></tr>
-        <tr><td><strong>A topic</strong></td><td>The conversation itself must follow a path</td><td>Ask for the error code before continuing</td></tr>
-        <tr><td><strong>A workflow</strong></td><td>It must happen the same way every time, and be auditable</td><td>Calculate severity, create the record, notify on-call</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>In the lab you build exactly the flow in Fig. 03-A, test it on its own, then hand it to the agent as a tool.</p>
+  <p>Fig. 03-A is exactly what you'll build. Step 01 starts it.</p>
   <aside class="frule" data-n="03" aria-label="Flight rule 03">
     <span class="frule-k">Flight rule 03</span>
     <p>Judgment in the model. Arithmetic in the flow.</p>
@@ -154,7 +94,7 @@
         <h4>What you'll build</h4>
         <ul>
           <li>An agent flow, <strong>Triage Digital Issue</strong>, that the agent calls as a tool</li>
-          <li>Typed inputs that match the contract above</li>
+          <li>Typed inputs: the contract the agent fills in (step 02)</li>
           <li>A risk <strong>Condition</strong> with two branches and a severity <strong>expression</strong></li>
           <li>Outputs returned to the agent, and a first end-to-end test</li>
         </ul>
@@ -163,8 +103,7 @@
         <h4>Pre-flight</h4>
         <ul>
           <li>Mission 02 complete: Mission Control has instructions and knowledge. <em>No Mission Control yet?</em> Do Mission 02 steps 1–2 first (about 2 minutes). Instructions and knowledge can wait.</li>
-          <li>Keep the input/output contract table open</li>
-          <li>Team mode: the Designer reads the contract aloud while the Builder types it in</li>
+          <li>Team mode: the Designer reads each step's table aloud while the Builder types it in</li>
         </ul>
       </div>
     </div>
@@ -188,10 +127,24 @@
           <img src="../assets/img/marked/m03-01-new-workflow.webp" alt="New agent flow with trigger and respond cards; red marks on the + between the cards, Zoom view to fit in the left toolbar, and Save draft and Publish at top right" loading="lazy">
           <figcaption>The red marks are the controls you'll use most. The small circled <strong>+</strong> on the line between two cards adds a step. <strong>Zoom view to fit</strong> (left toolbar) brings the whole flow back into view. <strong>Save draft</strong> and <strong>Publish</strong> are top right. Our screenshots still show a <em>Copilot</em> button in the toolbar. Microsoft removed it on November 30, 2026, so yours won't have it.</figcaption>
         </figure>
+        <div class="concept" id="c-workflow"><b class="ck">New idea · Workflow, agent flow, tool</b>
+          <p>A <strong>workflow</strong> (Copilot Studio also calls it an <strong>agent flow</strong>) is a fixed series of steps that runs the same way every time. Agent flows run on the same engine as Power Automate, and every one has the same parts. Here they are in the flow you're building:</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Part</th><th>In Triage Digital Issue</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Trigger</strong>: what starts it</td><td><em>When an agent calls the flow</em>, the top card</td></tr>
+              <tr><td><strong>Inputs</strong>: what it receives</td><td>Service, Symptom, MembersAffected, FundsOrDataRisk (step 02)</td></tr>
+              <tr><td><strong>Logic</strong>: how it decides</td><td>“Is FundsOrDataRisk true?”, then a formula: Many → Sev 2, Some → Sev 3, anything else → Sev 4 (steps 03–05)</td></tr>
+              <tr><td><strong>Outputs</strong>: what it returns</td><td>Severity, such as <code>Sev 3 - Medium</code>, and Route, the next step (steps 04–05)</td></tr>
+            </tbody>
+          </table></div>
+          <p><strong>Same input, same answer.</strong> If the agent is the flight crew, which talks, reasons, and decides, the workflow is the launch sequence: crews improvise, launch sequences don't. In our dry run, the Bill Pay report with MembersAffected = <code>Some</code> came back <code>Sev 3 - Medium</code> both when we typed the values ourselves (step 08) and when the agent filled them in (step 10).</p>
+          <p>Once you add the workflow to the agent (step 09), the agent sees it as a <strong>tool</strong>: one of the things it can use. Your flows are also listed under <span class="ui">Workflows</span> in the left rail.</p>
+        </div>
       </li>
       <li class="step">
         <h4>Define the input contract <span class="step-min">3 min</span></h4>
-        <p class="why"><b>Why this step</b> This is the <a class="jn" href="#bigpic">Triage</a> box's front door: the agent can only call the workflow if it knows what to send. These four blanks are the briefing's contract, made real.</p>
+        <p class="why"><b>Why this step</b> This is the <a class="jn" href="#bigpic">Triage</a> box's front door: the agent can only call the workflow if it knows what to send. These four blanks are the agent's half of the contract: what it must send.</p>
         <p>An <strong>input</strong> is a blank on a form that the agent fills in when it calls the flow. Creating the inputs doesn't run anything. You'll make four, <strong>in the order of the table below, top to bottom</strong>.</p>
         <div class="callout warn"><strong>Why the order matters</strong> Behind the scenes, the designer gives each input a hidden key by type and position: the first Text input is <code>text</code>, the second <code>text_1</code>, the third <code>text_2</code>. Your name is only its label; formulas use the key. The severity formula in step 05 asks for <code>text_2</code>, meaning “the third Text input”, which must be <code>MembersAffected</code>. Put the inputs in a different order and the formula reads the wrong blank.</div>
         <div class="table-wrap"><table>
@@ -221,7 +174,18 @@
             <figcaption>The two boxed types are the only ones you need: Text (×3) and Yes/No (×1).</figcaption>
           </figure>
         </div>
-        <p>The descriptions matter as much as the names. The orchestrator reads each description to decide what to put in that blank. “Service code: MOB, OLB…” is why the agent sends <code>BIL</code> rather than “Bill Pay”.</p>
+        <div class="concept" id="c-contract"><b class="ck">New idea · The contract: inputs and outputs</b>
+          <p>The inputs (what the agent sends) and the outputs (what the flow sends back, steps 04–05) are a <strong>contract</strong> between the agent and the workflow. The <strong>orchestrator</strong>, the AI part of the agent that picks which tool to use and what to send it, reads each input's description to decide what to put in that blank. Here's what it sent in our step 10 run, for <em>“Some Android members report Bill Pay payee search spins and then times out with error BIL-408. No money has moved.”</em>:</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Input</th><th>Your description says</th><th>The agent sent</th></tr></thead>
+            <tbody>
+              <tr><td><code>Service</code></td><td>Service code: MOB, OLB, P2P, RDC, BIL, MFA or NTF</td><td><code>BIL</code>, not “Bill Pay”</td></tr>
+              <tr><td><code>MembersAffected</code></td><td>How many members are affected: One, Some, or Many</td><td><code>Some</code></td></tr>
+              <tr><td><code>FundsOrDataRisk</code></td><td>Is there any risk to member funds or data?</td><td><code>false</code> (“No money has moved”)</td></tr>
+            </tbody>
+          </table></div>
+          <p>Clear descriptions mean the agent fills every blank the way the flow expects. Vague ones mean it guesses.</p>
+        </div>
         <figure class="shot" data-label="Trigger · 4 typed inputs">
           <img src="../assets/img/marked/m03-04-trigger-inputs.webp" alt="Trigger card showing the four inputs, numbered 1 to 4 in red, with + Add an input boxed" loading="lazy">
           <figcaption>Done. The red numbers show the order, top to bottom: Service, Symptom, MembersAffected, FundsOrDataRisk. Long names look cut off in their boxes (<em>MembersAff…</em>, <em>FundsOrDat…</em>). That's only the display; the full name is saved.</figcaption>
@@ -241,7 +205,16 @@
       <li class="step">
         <h4>Add the decision point: a Condition <span class="step-min">2 min</span></h4>
         <p class="why"><b>Why this step</b> This Condition is the map's <strong>Sev 1?</strong> diamond, built for real: the one yes/no question that decides whether a person must step in.</p>
-        <p>A <strong>Condition</strong> is a yes/no question the flow asks. Ours asks: “Is FundsOrDataRisk true?” Under it are two <strong>branches</strong> (paths): <span class="badge-true">True</span> runs when the answer is yes, <span class="badge-false">False</span> when it's no.</p>
+        <div class="concept" id="c-condition"><b class="ck">New idea · Conditions and branches</b>
+          <p>A <strong>Condition</strong> is a yes/no question the flow asks. Ours asks: “Is FundsOrDataRisk true?” Under it are two <strong>branches</strong> (paths): <span class="badge-true">True</span> runs when the answer is yes, <span class="badge-false">False</span> when it's no. Each branch sends back its own answer:</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Report</th><th>FundsOrDataRisk</th><th>Branch</th><th>Severity sent back</th></tr></thead>
+            <tbody>
+              <tr><td>Bill Pay payee search times out with BIL-408; no money has moved (steps 08 and 10)</td><td><code>false</code></td><td><span class="badge-false">False</span></td><td><code>Sev 3 - Medium</code>, worked out by a formula (step 05)</td></tr>
+              <tr><td>A member says QuickPay debited them twice for the same transfer</td><td><code>true</code></td><td><span class="badge-true">True</span></td><td><code>Sev 1 - Critical</code> and a STOP route, every time (step 04)</td></tr>
+            </tbody>
+          </table></div>
+        </div>
         <p><strong>Part A · Add the Condition</strong></p>
         <ol class="recipe">
           <li>Find the small <span class="ui">+</span> in a circle on the line <strong>between</strong> the two cards (the red circle in the step 01 screenshot). Can't see it? Hover over the line. Select it.</li>
@@ -472,7 +445,7 @@
           <img src="../assets/img/marked/m03-20-tool-config.webp" alt="Tool settings page: red 1 on Description, 2 on Dynamically fill with AI, 3 on Completion in the left list, 4 on Save" loading="lazy">
           <figcaption><span class="mk">1</span> Description. <span class="mk">2</span> Fill using: Dynamically fill with AI. <span class="mk">3</span> Completion. <span class="mk">4</span> Save.</figcaption>
         </figure>
-        <div class="callout intel"><strong>How does it know what to fill in, and when to reply?</strong> <em>Dynamically fill with AI</em> means the agent reads the conversation and fills each input itself, guided by the input descriptions you wrote in step 02. <em>Don't respond</em> is a misleading name: it only means the tool doesn't send a message of its own. The agent still reads the outputs and writes the reply, as you'll see in step 10.</div>
+        <div class="callout intel"><strong>How does it know what to fill in, and when to reply?</strong> <em>Dynamically fill with AI</em> means the agent reads the conversation and fills each input itself, guided by the input descriptions you wrote in step 02. In step 10, from “Some Android members… No money has moved”, ours filled MembersAffected = <code>Some</code> and FundsOrDataRisk = <code>false</code>. <em>Don't respond</em> is a misleading name: it only means the tool doesn't send a message of its own. The agent still reads the outputs and writes the reply, as you'll see in step 10.</div>
       </li>
       <li class="step">
         <h4>The wow moment: talk becomes action <span class="step-min">3 min</span></h4>
@@ -494,6 +467,19 @@
           <figcaption>From a single sentence to a structured workflow call to a verifiable result. <span class="mk">1</span> The tool it chose. <span class="mk">2</span> The inputs it filled. <span class="mk">3</span> Sev 3 – Medium in the reply.</figcaption>
         </figure>
         <p>The agent may also ask a follow-up question (ours asked when the issue was first seen, because the playbook needs that before a new issue is logged). That comes from your Mission 02 instructions and knowledge; the tool call already happened. Logging the issue for real comes in Mission 06. <strong>No Triage Digital Issue in the activity map?</strong> Check that the tool was saved in step 09, start a new test session, and send the message again.</p>
+        <div class="concept" id="c-roundtrip"><b class="ck">New idea · The round trip</b>
+          <p>What just happened, start to finish, in our dry run:</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Stage</th><th>What happened</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>1 · Pick the tool</td><td>The agent called <em>Triage Digital Issue</em></td><td>Its description, “Use this tool to triage a problem…” (step 09), fit the message. There's no keyword trigger: the AI makes the call.</td></tr>
+              <tr><td>2 · Fill the inputs</td><td>Service = <code>BIL</code>, MembersAffected = <code>Some</code>, FundsOrDataRisk = <code>false</code></td><td>The input descriptions (step 02) told it the format</td></tr>
+              <tr><td>3 · Run the flow</td><td>The Condition went False, and the formula turned <code>Some</code> into <code>Sev 3 - Medium</code></td><td>Fixed rules: the same result as your step 08 test</td></tr>
+              <tr><td>4 · Answer back</td><td>The reply showed Sev 3 – Medium</td><td>The agent writes its reply from the outputs. <code>Route</code> is effectively an instruction: what to do next.</td></tr>
+            </tbody>
+          </table></div>
+          <p>Left something out? The Text inputs are required (a red *), and your Mission 02 instructions tell the agent to ask follow-up questions, one or two at a time. That's AI behavior, so you still test that it asks rather than guesses.</p>
+        </div>
       </li>
     </ol>
     <details class="reveal"><summary>Stuck in the designer? Quick fixes</summary><div class="inner">
@@ -550,6 +536,22 @@
         <li><b>Tool descriptions drive the call.</b> When you add the flow as a tool, its <strong>Description</strong> is what the orchestrator reads to decide whether to call it. Inputs set to <span class="ui">Dynamically fill with AI</span> are extracted from the conversation, and the activity map shows exactly what was passed in and returned.</li>
       </ul>
     </div>
+    <details class="deeper">
+      <summary>Go deeper after class: where should the logic live?</summary>
+      <div class="inner">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Put it in…</th><th>When…</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Instructions</strong></td><td>It's judgment, tone, or a soft rule</td><td>“Be concise. Use the member's language.”</td></tr>
+              <tr><td><strong>A topic</strong></td><td>The conversation itself must follow a path</td><td>Ask for the error code before continuing</td></tr>
+              <tr><td><strong>A workflow</strong></td><td>It must happen the same way every time, and be auditable</td><td>Calculate severity, create the record, notify on-call</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>That's flight rule 03: judgment in the model, arithmetic in the flow. The contract grows on Day 2: in Mission 06 a second workflow, <em>Log Digital Issue</em>, writes to the Digital Issue Register in SharePoint and returns an <code>IssueId</code>.</p>
+      </div>
+    </details>
     <div class="complete-row"><button class="complete-btn" type="button">🚀 Mark mission complete</button><span class="status">MISSION LOG</span></div>
   </div>
 </section>
@@ -564,6 +566,6 @@
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261214f"></script>
+<script src="../assets/js/main.js?v=20261214g"></script>
 </body>
 </html>

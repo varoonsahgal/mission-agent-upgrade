@@ -161,3 +161,29 @@ In text, `<span class="mk">1</span>` draws the same red numbered dot, so a step 
 - **Finish-line demo box** (Mission 01): `<div class="finish"><span class="finish-k">…</span>…</div>`.
 
 Preview tip: headless Chrome needs `--force-prefers-reduced-motion` (or the scroll-reveal leaves lower sections blank), and windows taller than about 16,000px capture blank, so hide the top of the page with injected CSS to see the bottom.
+
+## Learn as you go (Dec 14b)
+
+Briefings are short: the transmission, the lead (the map follows it), an **Overview**, at most one picture of what the learners build, and the flight rule. Each concept is explained in the step where learners first use it, and reference material sits in a collapsed **Go deeper** panel in the debrief.
+
+- **Overview** (in the briefing, after the lead):
+
+```html
+<div class="overview">
+  <span class="ov-k">Overview</span>
+  <p>One to three sentences: what you'll build and how you'll prove it.</p>
+  <p class="ov-learn"><b>New ideas, each explained in the step where you first use it:</b><a href="#c-topic">Topic and trigger</a><a href="#c-nodes">Nodes</a></p>
+</div>
+```
+
+- **New idea** (inside a step, right where the concept first shows up on screen; 120 words at most):
+
+```html
+<div class="concept" id="c-nodes"><b class="ck">New idea · Nodes</b><p>…</p></div>
+```
+
+- **Go deeper** (in the debrief, just before `.complete-row`; for tables, patterns and extras nobody needs during the lab):
+
+```html
+<details class="deeper"><summary>Go deeper after class: reusable entities</summary><div class="inner">…</div></details>
+```

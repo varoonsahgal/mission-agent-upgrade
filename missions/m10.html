@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261214f">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214g">
 </head>
 <body data-mission="10" style="--accent:#facc15">
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +42,15 @@
     <span class="tx-from">— Priya N. · Digital Ops lead</span>
   </div>
   <p class="lead">Final mission. You started with an assistant that could only talk. Now show the room an agent that <strong>investigates, decides, acts, protects, and proves</strong>, and explain why it matters to Contoso Digital.</p>
-  <h3 id="format" class="toc-include">Showcase format</h3>
+
+  <div class="overview">
+    <span class="ov-k">Overview</span>
+    <p>Your instructor shows how publishing and channels work. Then two volunteer teams each show the room the whole agent in three minutes, using the format below, and everyone maps the same pattern onto their own job.</p>
+    <p><b>What a demo looks like:</b> a team sends the OLB-500 error report, and the room watches a new row, with its real ID, appear in the register. Then a duplicate-debit report stops for approval, and the demo closes on the <em>“Sev 1 approved and logged”</em> email in Outlook.</p>
+    <p class="ov-learn"><b>New ideas, each explained in the step where you first use it:</b><a href="#c-publish">Publishing and channels</a><a href="#c-credits">Copilot Credits</a><a href="#step-04">The six-beat pattern</a></p>
+  </div>
+
+  <h3 id="format" class="toc-include">Your three minutes</h3>
   <div class="flow">
     <div class="fstep"><span class="k">0:00 · 30s</span><h4>The problem</h4><p>Who hurts today, and how much?</p></div>
     <div class="fstep"><span class="k">0:30 · 90s</span><h4>The wow demo</h4><p>A live request becomes a verifiable result</p></div>
@@ -50,9 +58,7 @@
     <div class="fstep"><span class="k">2:30 · 30s</span><h4>The proof</h4><p>Scenario pass rate, plus the failure you tested in Mission 09</p></div>
     <div class="fstep"><span class="k">3:00 · Q&amp;A</span><h4>Next steps</h4><p>What it would take to pilot</p></div>
   </div>
-  <div class="callout tip"><strong>Demo like Mission Control</strong> Don't just tell the room it works. Show the new record <em>appearing</em> in the Digital Issue Register while they watch. That's the moment that makes leaders lean in. The lab's pre-flight list tells you which tabs to open first.</div>
-  <div class="callout intel"><strong>No live access?</strong> Observer and analyst teams present a <em>validated solution design</em> from their observer-track notes: the decision logic (Missions 03–04), the safeguards (connection audit, Go/No-Go board and threat model, Missions 06–08), and the test scoreboard (Mission 09). It's an equally valid showcase.</div>
-  <p>Build your outline below, see how publishing and channels work, and rehearse once against the clock.</p>
+  <p>Build your outline in the pitch builder below, then rehearse once against the clock.</p>
   <aside class="frule" data-n="10" aria-label="Flight rule 10">
     <span class="frule-k">Flight rule 10</span>
     <p>Leaders don't buy agents. They buy verifiable outcomes.</p>
@@ -125,7 +131,17 @@
         <h4>Run the pre-flight review <span class="step-min demo">Instructor demo · 1 min</span></h4>
         <p class="why"><b>Why this step</b> This is the doorway to the <a class="jn" href="#bigpic">Go live</a> box. Before real people can use any of the boxes you built, the agent has to be published, and the dialog lists what to fix first.</p>
         <p><em>Your instructor shows this one on the reference agent. In class, look but don't confirm: select <span class="ui">Cancel</span>. Publish your own agent after class, when you're ready.</em></p>
-        <p><strong>Publishing</strong> copies your latest saved draft to the live agent. The test pane always runs your draft. <strong>Channels</strong> (the places people chat with the agent, such as Teams) only get what you publish.</p>
+        <div class="concept" id="c-publish"><b class="ck">New idea · Publishing and channels</b>
+          <p><strong>Publishing</strong> copies your latest saved draft to the live agent. <strong>Channels</strong> are the places people chat with the agent, such as Teams.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Where you chat</th><th>Which version runs</th><th>When it sees your change</th></tr></thead>
+            <tbody>
+              <tr><td>The test pane</td><td>Your latest saved draft, always</td><td>Right away</td></tr>
+              <tr><td>A channel (Teams, SharePoint)</td><td>Only what you published</td><td>After you publish. Open Teams chats can take up to an hour.</td></tr>
+            </tbody>
+          </table></div>
+          <p><b>Example:</b> our reference agent's <span class="ui">Published agent status</span> read <span class="ui">Not published</span>, so no channel had anything to serve. That's fine for today: the showcase demos run in a test session, on your draft.</p>
+        </div>
         <ol class="recipe">
           <li>Select <span class="ui">Publish</span> at the top right of the agent page, next to <span class="ui">Settings</span>. The <span class="ui">Publish this agent</span> dialog opens.</li>
           <li>Read the list under <em>Review the following before publishing</em>. In our dry run it flagged <strong>Your agent runs tools that use the author's credentials</strong>: <em>“Anyone you share with can use the original author's credentials to access information or complete a task.”</em> In plain words, the tools sign in as you, the builder, so everyone who chats would borrow your access to the register. The <span class="ui">View</span> button beside it lists those tools (<em>View 1 tool</em> in this screenshot; once Mission 06 added a second flow, ours said <em>View 2 tools</em>). Fix each item, or be ready to explain it in your showcase.</li>
@@ -137,7 +153,17 @@
           <figcaption>Red boxes, top to bottom: <span class="ui">Publish</span> at the top right of the agent page, the review item, the <span class="ui">Force newest version</span> tick box, and <span class="ui">Cancel</span>, which is what you select in class.</figcaption>
         </figure>
         <div class="callout intel"><strong>What does Force newest version do?</strong> The dialog explains it: it pushes the newest version into chats already open in persistent channels like Teams, right away, but <em>“may disrupt any active conversations currently in progress.”</em> Without it, Microsoft Learn says Teams can take up to an hour to switch to the new version. To see it sooner in your own Teams chat, type <code>start over</code>.</div>
-        <div class="callout intel"><strong>Publishing is where Copilot Credits start</strong> Mission Control is an <em>Agent (Standard)</em>, so nothing you did in the test pane was billed. After you publish, real use draws on your organization's credits: about 1–5 credits per answer or action, roughly a cent each at list price. Use by colleagues with Microsoft 365 Copilot (Premium) in Teams, SharePoint or Copilot is no charge, within fair use. Before you publish, ask your admin which billing plan the environment uses. <a href="m01.html#credits">How the meter works →</a></div>
+        <div class="concept" id="c-credits"><b class="ck">New idea · Copilot Credits start at publishing</b>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Who chats, where</th><th>Credits used</th></tr></thead>
+            <tbody>
+              <tr><td>You, in the test pane</td><td>None. Mission Control is an <em>Agent (Standard)</em>, so nothing you did there was billed.</td></tr>
+              <tr><td>Real use of the published agent</td><td>Your organization's credits: about 1–5 per answer or action, roughly a cent each at list price</td></tr>
+              <tr><td>Colleagues with Microsoft 365 Copilot (Premium), in Teams, SharePoint or Copilot</td><td>No charge, within fair use</td></tr>
+            </tbody>
+          </table></div>
+          <p>Before you publish, ask your admin which billing plan the environment uses. <a href="m01.html#credits">How the meter works →</a></p>
+        </div>
       </li>
       <li class="step">
         <h4>Choose where Mission Control lives <span class="step-min demo">Instructor demo · 1 min</span></h4>
@@ -171,7 +197,8 @@
           <li><strong>2:30 · Proof and next step.</strong> Baseline vs. re-run evaluation score, the failure you tested in Mission 09 and how the agent handled it, and a pilot proposal. Close on your Outlook tab: the <em>“Sev 1 approved and logged”</em> email from your approval, with the new Issue ID. That's the moment people remember: the agent got real work done, and a person stayed in charge.</li>
         </ol>
         <p>There's time for 2 teams. Volunteers fill in the pitch builder above during the 5-minute break after Mission 07, then demo from their own screens. Everyone else scores each demo with the <a href="#scorecard">peer scorecard below</a>. For a paper copy with columns for four teams, save <a href="../lab-kit/showcase-scorecard.md" download>showcase-scorecard.md</a> (right-click → <span class="ui">Save Link As…</span>).</p>
-        <div class="callout tip"><strong>Demo insurance</strong> Live demos fail. Record a backup run of each prompt (screen recording or screenshots) before your slot, and keep the activity map (the step-by-step panel on the left of the test pane) open so you can show the <em>why</em>, not just the answer.</div>
+        <div class="callout intel"><strong>No live access?</strong> Observer and analyst teams present a <em>validated solution design</em> from their observer-track notes: the decision logic (Missions 03–04), the safeguards (connection audit, Go/No-Go board and threat model, Missions 06–08), and the test scoreboard (Mission 09). It's an equally valid showcase.</div>
+        <div class="callout tip"><strong>Show it, then back it up</strong> Don't just tell the room it works. Show the new record <em>appearing</em> in the Digital Issue Register while they watch: that's the moment that makes leaders lean in. Live demos fail, so record a backup run of each prompt (screen recording or screenshots) before your slot, and keep the activity map (the step-by-step panel on the left of the test pane) open so you can show the <em>why</em>, not just the answer.</div>
       </li>
       <li class="step">
         <h4>Take the pattern to your job <span class="step-min">2 min</span></h4>
@@ -266,6 +293,6 @@
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261214f"></script>
+<script src="../assets/js/main.js?v=20261214g"></script>
 </body>
 </html>

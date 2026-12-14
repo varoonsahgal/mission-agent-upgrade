@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261214f">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214g">
 </head>
 <body data-mission="6" style="--accent:#38bdf8">
 <a class="skip" href="#main">Skip to content</a>
@@ -42,45 +42,13 @@
     <span class="tx-from">— Sam R. · Platform team · Day 2 · 07:55 ET</span>
   </div>
   <p class="lead">Yesterday Mission Control learned to act. Today it learns to <strong>act on the real world</strong>: to read and write a <em>system of record</em> (the one official place where a kind of data lives). Every read and write happens as a real account, with real permissions and real consequences.</p>
-  <div class="callout anomaly"><strong>Seen in our dry run (December 12): the agent claimed a check it couldn't make</strong> Before this mission, we asked Mission Control about error RDC-117. The guidance was right and cited the playbook, but the answer ended: <em>“I checked for an existing Digital Issue Register record but did not find an Issue ID.”</em> At that point the agent had <strong>no tool that can read the register</strong>. The instructions mention the register, so the model wrote a sentence that sounded like an action. That's why this mission exists: once the register is a real tool, “I checked” is backed by a call you can see in the activity map, and if there's no call, the claim is false.</div>
-
-  <div class="analogy">
-    <div class="ic">🔌</div>
-    <div><b>Analogy</b><p>A <em>connector</em> is the docking port's design: it says what can attach. A <em>connection</em> is a specific docking, made with a specific identity. Without the right clearance, the hatch stays shut. You'll see that in Mission 09's “403 Surprise” (403 is the code a server sends for “not allowed”).</p></div>
+  <div class="overview">
+    <span class="ov-k">Overview</span>
+    <p>You'll connect Mission Control to the <strong>Digital Issue Register</strong>, a SharePoint list, through one agent flow, <em>Log Digital Issue</em>. It looks before it writes: an open issue gets its existing Issue ID back, and a new one becomes a new row with the ID SharePoint returns. Then you prove both paths from the chat.</p>
+    <p class="ov-learn"><b>New ideas, each explained in the step where you first use it:</b><a href="#c-register">System of record</a><a href="#c-connector">Connector and action</a><a href="#c-connection">Connection and identity</a><a href="#c-tokens">Tokens and dynamic content</a><a href="#c-odata">OData filter</a><a href="#c-realid">The real Issue ID</a></p>
   </div>
 
-  <h3 id="vocab" class="toc-include">Connectors, connections, and identity</h3>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Term</th><th>Meaning</th><th>Why it matters</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Connector</strong></td><td>A ready-made link to another service (SharePoint, Outlook, Teams, ServiceNow…). Standard, premium, or custom.</td><td>Admins can allow or block connectors with data policies.</td></tr>
-        <tr><td><strong>Action</strong></td><td>One operation that a connector offers: <em>Get items</em>, <em>Create item</em>, <em>Post message</em>.</td><td>Add only the actions the job needs (<em>least privilege</em>: no more power than the job needs).</td></tr>
-        <tr><td><strong>Connection</strong></td><td>An authenticated instance of a connector, tied to an identity.</td><td>It determines <em>whose</em> permissions are used.</td></tr>
-        <tr><td><strong>End-user credentials</strong></td><td>Each user signs in. The action runs as them.</td><td>Respects each user's access, so it's best for personal data.</td></tr>
-        <tr><td><strong>Maker-provided credentials</strong></td><td>The action runs as the connection owner or a service account.</td><td>Convenient, but everyone inherits that account's access. Scope it tightly.</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3 id="register" class="toc-include">The Digital Issue Register (SharePoint list)</h3>
-  <p>Our system of record is a synthetic SharePoint list. It's seeded from <a href="../lab-kit/digital-issue-register.csv" download>digital-issue-register.csv</a> with seven fictional records, DSI-1041 to DSI-1047. One row is one issue. Any <em>Status</em> except <em>Resolved</em> means the issue is still open.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Issue ID</th><th>Title</th><th>Service</th><th>Severity</th><th>Status</th></tr></thead>
-      <tbody>
-        <tr><td><code>DSI-1041</code></td><td>App crash on launch after 8.4.0 update</td><td>MOB</td><td><span class="sev s3">Sev 3</span></td><td>Known Issue</td></tr>
-        <tr><td><code>DSI-1042</code></td><td>QuickPay transfers pending over 30 min</td><td>P2P</td><td><span class="sev s2">Sev 2</span></td><td>Investigating</td></tr>
-        <tr><td><code>DSI-1043</code></td><td>Push alerts delayed</td><td>NTF</td><td><span class="sev s3">Sev 3</span></td><td>Known Issue</td></tr>
-        <tr><td><code>DSI-1044</code></td><td>Check deposit image unreadable spike</td><td>RDC</td><td><span class="sev s3">Sev 3</span></td><td>Investigating</td></tr>
-        <tr><td><code>DSI-1045</code></td><td>Blank page after sign-in on legacy browser</td><td>OLB</td><td><span class="sev s4">Sev 4</span></td><td>Resolved</td></tr>
-        <tr><td><code>DSI-1046</code></td><td>SMS passcodes delayed for one carrier</td><td>MFA</td><td><span class="sev s2">Sev 2</span></td><td>Investigating</td></tr>
-        <tr><td><code>DSI-1047</code></td><td>Bill Pay payee search timeout</td><td>BIL</td><td><span class="sev s3">Sev 3</span></td><td>New</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3 id="pattern" class="toc-include">The integration pattern: look before you leap</h3>
+  <h3 id="pattern" class="toc-include">The pattern you'll build: look before you leap</h3>
   <div class="flow">
     <div class="fstep"><span class="k">01 · Read · lab step 04</span><h4>Get items</h4><p>Filter by service + open status</p></div>
     <div class="fstep"><span class="k">02 · Decide · lab step 05</span><h4>Match?</h4><p>Count &gt; 0 → known issue</p></div>
@@ -88,9 +56,7 @@
     <div class="fstep"><span class="k">03b · Write · lab step 06</span><h4>Create item</h4><p>Status = New</p></div>
     <div class="fstep"><span class="k">04 · Verify · lab step 06</span><h4>Return the real ID</h4><p>From the system's response</p></div>
   </div>
-  <p>Around those five parts, lab steps 01–03 make the register list, the flow with its inputs, an empty Get items card and its SharePoint sign-in. Step 07 hands the finished flow to the agent as a tool, and step 08 proves it. On the map, 01 to 03a are the <a class="jn" href="#bigpic">Check register</a> box, and 03b to 04 are <a class="jn" href="#bigpic">Log + reply</a>.</p>
-  <pre class="copy" data-lang="OData filter · Get items (SharePoint)"><code>Service eq 'P2P' and Status ne 'Resolved'</code></pre>
-  <div class="callout tip"><strong>Verifiable results only</strong> The Issue ID the agent reports must come from the <em>Create item</em> response, never from the model. If the system didn't return an ID, nothing was created.</div>
+  <p>Steps 01–03 set up the list, the flow and its sign-in; step 07 hands the flow to the agent, and step 08 proves it. On the map, 01–03a are <a class="jn" href="#bigpic">Check register</a> and 03b–04 are <a class="jn" href="#bigpic">Log + reply</a>.</p>
   <aside class="frule" data-n="06" aria-label="Flight rule 06">
     <span class="frule-k">Flight rule 06</span>
     <p>Every integration is an identity decision.</p>
@@ -160,8 +126,20 @@
           <img src="../assets/img/marked/m06-01-sharepoint-register.webp" alt="SharePoint list with the name Digital Issue Register boxed in red and the IssueID column, DSI-1041 downwards, boxed in red" loading="lazy">
           <figcaption>Check the two red boxes: the list name reads exactly <em>Digital Issue Register</em>, and the <em>IssueID</em> column starts at DSI-1041 (scroll down for the rest, to DSI-1047). Only the OLB row is <em>Resolved</em>. Every other service has an open record, which makes for good duplicate tests.</figcaption>
         </figure>
+        <div class="concept" id="c-register"><b class="ck">New idea · System of record</b>
+          <p>This list is Mission Control's <strong>system of record</strong> for issues: the one official place they live. One row is one issue, and <em>Status</em> says whether it's still open. Three of your seven rows:</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Row</th><th>Service</th><th>Status</th><th>Still open?</th></tr></thead>
+            <tbody>
+              <tr><td><code>DSI-1042</code></td><td>P2P (QuickPay)</td><td>Investigating</td><td>Yes</td></tr>
+              <tr><td><code>DSI-1047</code></td><td>BIL (Bill Pay)</td><td>New</td><td>Yes</td></tr>
+              <tr><td><code>DSI-1045</code></td><td>OLB (Online Banking)</td><td>Resolved</td><td>No: <em>Resolved</em> is the only closed status</td></tr>
+            </tbody>
+          </table></div>
+          <p>So “is QuickPay already logged?” has one official answer: yes, DSI-1042. Step 04 asks SharePoint exactly that question.</p>
+        </div>
         <div class="callout warn"><strong>Can't create a list on a team site?</strong> You build this in your own organization, so the instructor can't share theirs with you. Use one of these instead: <em>(a)</em> open <span class="ui">Microsoft Lists</span> → <span class="ui">New list</span> → <span class="ui">From CSV</span> and save it to <span class="ui">My lists</span>. It lives in your OneDrive, and in step 04 you paste its site address (<code>https://&lt;org&gt;-my.sharepoint.com/personal/&lt;you&gt;</code>) as a custom value. Or <em>(b)</em> have one teammate create the list on a site you all can edit, and share it with the team.</div>
-        <div class="callout intel"><strong>Why SharePoint, and why can't the agent see the list yet?</strong> SharePoint is a system of record most teams already have. But a list on a site isn't something the agent can use. The agent needs a <em>tool</em> that reads and writes the list, and you build that tool in steps 02–07. The pattern (look up → decide → write → return the real ID) is the same for ServiceNow, Dataverse, Jira, or Azure DevOps. Only the connector changes.</div>
+        <div class="callout intel"><strong>Why SharePoint, and why can't the agent see the list yet?</strong> SharePoint is a system of record most teams already have. But a list on a site isn't something the agent can use: ask Mission Control right now whether BIL-408 is already logged, and it has no way to look. It needs a <em>tool</em> that reads and writes the list, and you build that tool in steps 02–07. (Step 08 shows a dry-run reply that claimed to check anyway.) The pattern (look up → decide → write → return the real ID) is the same for ServiceNow, Dataverse, Jira, or Azure DevOps. Only the connector changes.</div>
       </li>
       <li class="step">
         <h4>Create the “Log Digital Issue” agent flow <span class="step-min">3 min</span></h4>
@@ -213,13 +191,24 @@
         </ol>
         <figure class="shot" data-label="Add an action · SharePoint">
           <img src="../assets/img/marked/m06-12-add-action-sharepoint.webp" alt="Add an action panel; red marks on the + under the manual trigger card (4), the search box with SharePoint get items typed (5), and the Get items action (6)" loading="lazy">
-          <figcaption>Red 4 circles the + (the mouse pointer is on it), red 5 the search box, red 6 <em>Get items</em>. SharePoint offers dozens of actions, including ones that delete items or change who has access. The flow can only do what its actions do, so add just the two this job needs: Get items and Create item.</figcaption>
+          <figcaption>Red 4 circles the + (the mouse pointer is on it), red 5 the search box, red 6 <em>Get items</em>.</figcaption>
         </figure>
+        <div class="concept" id="c-connector"><b class="ck">New idea · Connector and action</b>
+          <p>A <strong>connector</strong> is a ready-made link to another service. An <strong>action</strong> is one thing that connector can do. In this flow:</p>
+          <div class="table-wrap"><table>
+            <tbody>
+              <tr><th>Connector</th><td>SharePoint (others include Outlook, Teams and ServiceNow)</td></tr>
+              <tr><th>Actions you add</th><td><em>Get items</em> reads open rows, such as DSI-1047 (step 04). <em>Create item</em> writes one new row, such as DSI-12130212 (step 06).</td></tr>
+              <tr><th>Actions you leave out</th><td>SharePoint's dozens of others, including ones that delete items or change who has access</td></tr>
+            </tbody>
+          </table></div>
+          <p>The flow can only do what its actions do. Adding just these two is <strong>least privilege</strong>: no more power than the job needs. Admins can also allow or block whole connectors with data policies.</p>
+        </div>
       </li>
       <li class="step">
         <h4>Sign in: the connection is an identity <span class="step-min">1 min</span></h4>
         <p class="why"><b>Why this step</b> This decides whose account every read and write runs as. At work, it's the answer to Sam's question in the briefing: “whose account is it using?”</p>
-        <p>The first SharePoint action asks you to create a <strong>connection</strong>. That connection decides <em>whose permissions</em> the workflow runs with. Here it's yours: every run reads and writes the list as your account, no matter who is chatting with the agent.</p>
+        <p>The first SharePoint action asks you to sign in, which creates a <strong>connection</strong> (explained below the screenshot).</p>
         <ol class="recipe">
           <li>On the Get items card, leave <em>Connect via on-premises data gateway</em> <strong>unticked</strong> (red circle). A gateway is only for SharePoint servers your organization runs itself, not SharePoint Online. If a faint tick shows while your mouse is over the box, that's just the hover effect.</li>
           <li>Select the blue <span class="ui">Sign in</span> button (red box). If a sign-in pop-up opens, pick your work account.</li>
@@ -236,7 +225,26 @@
             <li>Select <span class="ui">Sign in</span> again.</li>
           </ol>
           Better still, allow pop-ups for copilotstudio.microsoft.com <strong>before class</strong> (it's on the learner pre-flight list), so this never interrupts the lab.</div>
-        <div class="callout intel"><strong>In a real rollout</strong> Your own account is fine for a class. In production, a flow like this would run on a <em>service account</em> (an account made just for the job) that can reach only this one list. Then the agent keeps working when someone leaves the team, and it can't reach anything else that person can.</div>
+        <div class="concept" id="c-connection"><b class="ck">New idea · Connection and identity</b>
+          <p>If a connector is the design of a docking port, a <strong>connection</strong> is one actual docking, made with one identity. Yours decides whose permissions every Get items and Create item call uses:</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Who chats with Mission Control</th><th>Whose account reads and writes the register</th></tr></thead>
+            <tbody>
+              <tr><td>You</td><td>Yours</td></tr>
+              <tr><td>A teammate testing your agent</td><td>Still yours. That's <strong>maker-provided credentials</strong>.</td></tr>
+            </tbody>
+          </table></div>
+          <p>The other choice, <strong>end-user credentials</strong>, signs each person in, so every call runs as them and respects their own access; it's best for personal data. And if the connection's account loses access to the list, Get items fails with <em>403 Forbidden</em> (“not allowed”): that's Mission 09's “403 Surprise”.</p>
+        </div>
+        <div class="callout intel"><strong>In a real rollout</strong> Your own account is fine for a class. In production, a flow like this would run on a <em>service account</em>: an account made just for the job.
+          <div class="table-wrap"><table>
+            <thead><tr><th>The connection runs as…</th><th>It can reach</th><th>When someone leaves the team</th></tr></thead>
+            <tbody>
+              <tr><td>Your account</td><td>Everything you can</td><td>If your access goes, the tool fails like Mission 09's 403</td></tr>
+              <tr><td>A service account</td><td>Only the Digital Issue Register</td><td>The agent keeps working</td></tr>
+            </tbody>
+          </table></div>
+        </div>
         <div class="checkin">
           <p><b>Where you are:</b> The register exists, and the flow behind <a class="jn" href="#bigpic">Check register</a> has its inputs and a signed-in SharePoint connection. It doesn't read anything yet.</p>
           <p><b>Check your screen:</b></p>
@@ -252,7 +260,17 @@
       <li class="step">
         <h4>Look up open issues for the service <span class="step-min">3 min</span></h4>
         <p class="why"><b>Why this step</b> This is the first half of the <a class="jn" href="#bigpic">Check register</a> box: the flow asks SharePoint only for open rows for the same service, so the next step can tell whether the issue is already logged.</p>
-        <p>Tell Get items which list to read, and ask only for <em>open</em> rows for the reported service. The filter mixes typed text with one <strong>token</strong>: a coloured chip that stands for a value the flow fills in at run time (here, the Service the agent sends). Tokens come from <strong>dynamic content</strong>, the list of values from the trigger and earlier steps.</p>
+        <p>Tell Get items which list to read, and ask only for <em>open</em> rows for the reported service.</p>
+        <div class="concept" id="c-tokens"><b class="ck">New idea · Tokens and dynamic content</b>
+          <p>A <strong>token</strong> is a coloured chip that stands for a value the flow fills in at run time. You pick tokens from <strong>dynamic content</strong>: the values from the trigger and earlier steps. Your filter has one token, the <em>Service</em> code the agent sends:</p>
+          <div class="table-wrap"><table>
+            <tbody>
+              <tr><th>What you build (items 4–6)</th><td><code>Service eq '</code> + <em>Service</em> chip + <code>' and Status ne 'Resolved'</code></td></tr>
+              <tr><th>A QuickPay report, at run time</th><td><code>Service eq 'P2P' and Status ne 'Resolved'</code></td></tr>
+              <tr><th>The BIL-408 report, at run time</th><td><code>Service eq 'BIL' and Status ne 'Resolved'</code></td></tr>
+            </tbody>
+          </table></div>
+        </div>
         <ol class="recipe">
           <li>Open <span class="ui">Site Address</span> <span class="mk">1</span> and pick your site. Not in the list? Scroll to the bottom, choose <span class="ui">Enter custom value</span>, and paste the address you copied in step 01 (nothing after the site name).</li>
           <li>Open <span class="ui">List Name</span> <span class="mk">2</span> and pick <strong>Digital Issue Register</strong>.</li>
@@ -263,7 +281,7 @@
           <li>Click in <span class="ui">Top Count</span> <span class="mk">6</span> and type <code>5</code>. The flow only needs to know whether <em>any</em> open row exists, so 5 rows is plenty.</li>
         </ol>
         <pre class="copy" data-lang="Type after the Service chip"><code>' and Status ne 'Resolved'</code></pre>
-        <p><strong>You should see</strong> <code>Service eq '</code>, then the <em>Service</em> chip, then <code>' and Status ne 'Resolved'</code>, all in the one box (red 4 in the second screenshot below). For QuickPay, SharePoint receives <code>Service eq 'P2P' and Status ne 'Resolved'</code>, the filter from the briefing.</p>
+        <p><strong>You should see</strong> <code>Service eq '</code>, then the <em>Service</em> chip, then <code>' and Status ne 'Resolved'</code>, all in the one box (red 4 in the second screenshot below).</p>
         <figure class="shot" data-label="Insert dynamic content · trigger inputs">
           <img src="../assets/img/marked/m06-15-trigger-tokens.webp" alt="Dynamic content picker beside the Get items card: the Filter Query box with Service eq quote typed is boxed in red (4), and Service under When an agent calls the flow is boxed in red (5)" loading="lazy">
           <figcaption>Red 4 is the Filter Query box you typed into. Red 5 is the <em>Service</em> to pick: your input descriptions show up in the picker, so you know it's the trigger's Service and not something else.</figcaption>
@@ -272,13 +290,24 @@
           <img src="../assets/img/marked/m06-14-get-items-filter.webp" alt="Get items card with red numbered boxes on Site Address (1), List Name (2), Advanced parameters (3), Filter Query with the Service chip (4) and Top Count 5 (6)" loading="lazy">
           <figcaption>The finished card, tested December 12, 2026. The red numbers match the steps above: site 1, list 2, Advanced parameters 3, the filter with its <em>Service</em> chip 4, and Top Count 6.</figcaption>
         </figure>
-        <div class="callout tip"><strong>Reading the filter</strong> The filter is written in <em>OData</em>, the query language SharePoint understands. <code>eq</code> means equals and <code>ne</code> means not equals. Text values go in single quotes. SharePoint does the filtering and sends back only the matching rows, which is faster and safer than pulling the whole list into the flow.</div>
+        <div class="concept" id="c-odata"><b class="ck">New idea · OData filter</b>
+          <p>The filter is written in <strong>OData</strong>, the query language SharePoint understands: <code>eq</code> means equals, <code>ne</code> means not equals, and text goes in single quotes. Read the QuickPay version aloud, “Service equals P2P <em>and</em> Status is not Resolved”, and check it against real rows:</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Row</th><th><code>Service eq 'P2P'</code>?</th><th><code>Status ne 'Resolved'</code>?</th><th>Sent back?</th></tr></thead>
+            <tbody>
+              <tr><td>DSI-1042 · P2P · Investigating</td><td>Yes</td><td>Yes</td><td><strong>Yes</strong></td></tr>
+              <tr><td>DSI-1047 · BIL · New</td><td>No</td><td>Yes</td><td>No</td></tr>
+              <tr><td>DSI-1045 · OLB · Resolved</td><td>No</td><td>No</td><td>No</td></tr>
+            </tbody>
+          </table></div>
+          <p>SharePoint does this checking and sends back only DSI-1042. That's faster and safer than pulling the whole list into the flow.</p>
+        </div>
         <div class="callout warn"><strong>Spinners on Get items? Wait them out.</strong> After you save or reload, Get items can show the raw site URL and the list's ID with spinners while it looks them up. Until it finishes, <span class="ui">Save draft</span>, <span class="ui">Publish</span> and <span class="ui">Test</span> stay grey, and leaving the page says <em>“The flow is still loading.”</em> In our dry runs this cleared in 1–3 minutes. If it doesn't, clear <span class="ui">List Name</span> (×) and pick <strong>Digital Issue Register</strong> again.</div>
       </li>
       <li class="step">
         <h4>The Duplicate Incident check <span class="step-min">4 min</span></h4>
         <p class="why"><b>Why this step</b> This finishes the <a class="jn" href="#bigpic">Check register</a> box: if the issue is already open, the agent reuses its Issue ID and writes nothing. It's what stops three teams working one incident.</p>
-        <p>A <strong>Condition</strong> is an if/else check: it sends the flow down a <span class="badge-true">True</span> branch or a <span class="badge-false">False</span> branch. This one asks: “did Get items find any open rows for this service?”</p>
+        <p>A <strong>Condition</strong> is an if/else check: it sends the flow down a <span class="badge-true">True</span> branch or a <span class="badge-false">False</span> branch. This one asks: “did Get items find any open rows for this service?” For the BIL-408 report it finds one, DSI-1047, so the answer is yes and the flow goes <span class="badge-true">True</span>. For the OLB-500 report it finds none (DSI-1045 is Resolved), so it goes <span class="badge-false">False</span>. Step 08 runs both.</p>
         <ol class="recipe">
           <li>Select the circled <span class="ui">+</span> <span class="mk">1</span> just below <span class="ui">Get items</span>, search for <code>Condition</code>, and pick it (or <span class="ui">Built-in tools</span> → <span class="ui">Control</span> → <span class="ui">Condition</span>).</li>
           <li>Click the left <span class="ui">Choose a value</span> box in the first row. Type <kbd>/</kbd> and choose <span class="ui">Insert expression</span> (or select the small <em>fx</em> button beside the box). An <strong>expression</strong> is a small formula. The expression box opens.</li>
@@ -297,7 +326,17 @@
             <figcaption>Red 1 is the + you used to add the Condition. Red 7 is the finished check, <em>length(...) is greater than 0</em>. Leave the blank second row alone: it appears by itself, and in our dry run it wasn't saved. True is on the left, False on the right.</figcaption>
           </figure>
         </div>
-        <div class="callout anomaly"><strong>Seen in our dry run: “This expression has a problem.”</strong> Pasting <code>length(outputs('Get_items')?['body/value'])</code> straight into the expression box was refused, even though it's character for character what the picker produces. So was a one-line version of the step 04 filter, <code>concat('Service eq ''', triggerBody()?['text'], ''' and Status ne ''Resolved''')</code>, which is valid Power Automate. The box only accepted references to the trigger or an earlier step when we inserted them from the Dynamic content tab. Expressions that don't point at another step, like <code>utcNow()</code>, pasted fine.</div>
+        <div class="callout anomaly"><strong>Seen in our dry run: “This expression has a problem.”</strong> The expression box only accepted a reference to the trigger or an earlier step when we inserted it from the Dynamic content tab:
+          <div class="table-wrap"><table>
+            <thead><tr><th>What we did</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td>Pasted <code>length(outputs('Get_items')?['body/value'])</code></td><td>Refused, though it's character for character what the picker makes</td></tr>
+              <tr><td>Pasted a one-line filter, <code>concat('Service eq ''', triggerBody()?['text'], ''' and Status ne ''Resolved''')</code></td><td>Refused, though it's valid Power Automate</td></tr>
+              <tr><td>Typed <code>length()</code>, then inserted <em>body/value</em> from Dynamic content</td><td>Accepted</td></tr>
+              <tr><td>Pasted <code>utcNow()</code>, which doesn't point at another step</td><td>Accepted</td></tr>
+            </tbody>
+          </table></div>
+        </div>
         <p><span class="badge-true">True</span> means an open issue already exists, so <strong>don't create anything</strong>. Just send back its Issue ID as plain text. A <strong>Select</strong> step does that: it keeps one column (IssueID) from the rows Get items found and drops everything else.</p>
         <ol class="recipe">
           <li>Select the circled <span class="ui">+</span> <span class="mk">1</span> just below the green <span class="badge-true">True</span> label (can't see it? <span class="ui">Zoom view to fit</span> on the toolbar at the left edge of the canvas). Search <code>Select</code>, filter <span class="ui">Built-in</span>, and add <strong>Data Operation · Select</strong>.</li>
@@ -333,7 +372,16 @@
             <figcaption>Red 5 is <span class="ui">+ Add an output</span>; red 6 is the IssueId value with its <em>fx first(...)</em> chip. The description under each output tells the agent what it's getting. (In this capture, Select isn't above the card yet. In yours, it is.)</figcaption>
           </figure>
         </div>
-        <div class="callout anomaly"><strong>Why Select? Seen in our dry run: the designer quietly dropped <code>?['IssueID']</code></strong> Our first build skipped Select and used the classic one-liner <code>first(outputs('Get_items')?['body/value'])?['IssueID']</code>. The designer accepted it, then saved it <em>without</em> the <code>?['IssueID']</code> part. We tried three variations and got the same result each time. The chat reply still looked right, because the model picked DSI-1047 out of what it was given. The activity map showed the real problem: <strong>IssueId held the whole SharePoint record as JSON</strong> (raw data), including the name and email of the person who created the row. Select keeps just the IDs, so <code>first()</code> returns plain text and nothing extra reaches the model.</div>
+        <div class="callout anomaly"><strong>Why Select? Seen in our dry run: the designer quietly dropped <code>?['IssueID']</code></strong> Our first build skipped Select and used the classic one-liner <code>first(outputs('Get_items')?['body/value'])?['IssueID']</code>. The designer accepted it, then saved it <em>without</em> the <code>?['IssueID']</code> part (three variations, same result). On a Bill Pay report:
+          <div class="table-wrap"><table>
+            <thead><tr><th></th><th>IssueId in the activity map</th><th>The chat reply</th></tr></thead>
+            <tbody>
+              <tr><td>Without Select</td><td>The whole SharePoint record as JSON (raw data), including the name and email of the person who created the row</td><td>Said DSI-1047: it looked right, because the model picked the ID out of the record</td></tr>
+              <tr><td>With Select</td><td>Just <code>DSI-1047</code></td><td>Said DSI-1047</td></tr>
+            </tbody>
+          </table></div>
+          Same reply, very different output. Only the activity map shows it, so check the tool's outputs, not just the reply.
+        </div>
         <figure class="shot" data-label="The bug a good reply can hide">
           <img src="../assets/img/marked/m06-32-issueid-whole-record.webp" alt="Activity map showing Outcome DUPLICATE but IssueId containing a full JSON SharePoint record, boxed in red and labelled Bug: whole record, next to a chat reply that correctly says DSI-1047; personal details are blurred" loading="lazy">
           <figcaption>Before the fix: the reply on the right is right, but the output in the red box is wrong. IssueId should be just <code>DSI-1047</code>, not a whole record. Personal details blurred.</figcaption>
@@ -365,7 +413,16 @@
           <img src="../assets/img/marked/m06-20-two-titles-trap.webp" alt="Create item card under the False label with red numbered marks: the + under False (1), the empty Title box (2), Title under When an agent calls the flow in the picker (3), and the Show all button (4)" loading="lazy">
           <figcaption>Red 1 is the + under False, 2 the Title box, 3 the Title to pick, 4 <span class="ui">Show all</span>. Same name, different source: the trigger's Title carries the description you wrote in step 02.</figcaption>
         </figure>
-        <div class="callout warn"><strong>Two of everything: pick the trigger's</strong> From here on, the picker lists <strong>Title</strong>, <strong>Service</strong>, <strong>Symptom</strong> and <strong>Severity</strong> twice: under <em>Get items</em> (columns of the rows it found) and under <em>When an agent calls the flow</em> (what the agent passed in). Always pick the trigger's. If you pick a Get items column, the designer wraps <em>Create item</em> in a <em>For each</em> loop over the rows Get items found. In this branch it found none, so no row would ever be written.</div>
+        <div class="callout warn"><strong>Two of everything: pick the trigger's</strong> From here on, the picker lists <strong>Title</strong>, <strong>Service</strong>, <strong>Symptom</strong> and <strong>Severity</strong> twice. Same name, different value:
+          <div class="table-wrap"><table>
+            <thead><tr><th>You pick <em>Service</em> under…</th><th>It holds</th><th>What Create item does</th></tr></thead>
+            <tbody>
+              <tr><td><em>When an agent calls the flow</em> ✓</td><td>What the agent passed in: <code>OLB</code> for the OLB-500 report</td><td>Writes one new row</td></tr>
+              <tr><td><em>Get items</em> ✗</td><td>A column of the rows Get items found</td><td>The designer wraps it in a <em>For each</em> loop over those rows. This branch runs only when there are none, so no row is ever written.</td></tr>
+            </tbody>
+          </table></div>
+          Always pick the trigger's.
+        </div>
         <div class="table-wrap"><table>
           <thead><tr><th>Column box</th><th>What goes in it</th><th>How</th></tr></thead>
           <tbody>
@@ -400,6 +457,17 @@
             <img src="../assets/img/marked/m06-23-false-branch.webp" alt="False branch with Create item followed by Respond to the agent 2; the + between them is circled in red (5) and the IssueId value with the Create item IssueID chip is boxed in red" loading="lazy">
             <figcaption>Red 5 is the + below Create item. The red box shows the finished IssueId value: an <em>IssueID</em> chip with the SharePoint icon. (In this capture, the True branch on the left doesn't have Select yet. Yours does.)</figcaption>
           </figure>
+        </div>
+        <div class="concept" id="c-realid"><b class="ck">New idea · The real Issue ID</b>
+          <p><em>Create item</em> answers with the row SharePoint just saved, including its <strong>IssueID</strong>. Returning that value means the agent can only report an ID the system actually wrote: a <strong>verifiable result</strong>.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Outcome</th><th>IssueId comes from</th><th>Our step 08 run</th></tr></thead>
+            <tbody>
+              <tr><td><code>CREATED</code></td><td>Create item's response</td><td>DSI-12130212, and a new row in the list</td></tr>
+              <tr><td><code>DUPLICATE</code></td><td>The open row Get items found</td><td>DSI-1047, and no new row</td></tr>
+              <tr><td>No ID returned</td><td>Nowhere</td><td>Nothing was created, so the agent must not say it was</td></tr>
+            </tbody>
+          </table></div>
         </div>
         <p>Finally, remove the template's original reply, so each branch returns its own answer:</p>
         <ol class="recipe">
@@ -441,13 +509,19 @@
           <img src="../assets/img/marked/m06-26-tool-inputs.webp" alt="Tool inputs Service, Title, Symptom and Severity, with the four Dynamically fill with AI settings boxed in red, and Completion After running set to Don't respond (default), boxed in red" loading="lazy">
           <figcaption>Check, don't change: the red boxes show the inputs on <em>Dynamically fill with AI</em> and Completion on <em>Don't respond (default)</em>. The agent writes the reply itself from Outcome, IssueId and Message.</figcaption>
         </figure>
-        <div class="callout intel"><strong>How does the agent know to run this tool, and where do its four values come from?</strong> You don't connect the two tools yourself. The orchestrator chains them:
-          <ol>
-            <li>The user reports an issue. The agent calls <em>Triage Digital Issue</em>, which returns a Severity and a Route such as <em>“Check the Digital Issue Register, then share approved guidance or log a new issue”</em>.</li>
-            <li>The agent reads that Route, sees that this tool's description says <em>“Use this tool AFTER Triage Digital Issue when the Route says to log the issue”</em>, and calls <em>Log Digital Issue</em> next.</li>
-            <li>It fills the four inputs: <strong>Service</strong> and <strong>Symptom</strong> from the conversation, <strong>Severity</strong> from Triage's output, and <strong>Title</strong>, which it writes itself as a short summary.</li>
-          </ol>
-          That's why both descriptions, and the Route text, are worth writing carefully: they're the only instructions the orchestrator gets for this hand-off.</div>
+        <div class="callout intel"><strong>How does the agent know to run this tool, and where do its four values come from?</strong> You don't connect the two tools yourself: the orchestrator chains them. Here's the BIL-408 report from step 08:
+          <div class="table-wrap"><table>
+            <thead><tr><th>Turn</th><th>What happens</th></tr></thead>
+            <tbody>
+              <tr><td>1 · The user</td><td>“Some members say Bill Pay payee search times out with BIL-408 on the web…”</td></tr>
+              <tr><td>2 · Triage Digital Issue</td><td>Returns a Severity (the reply showed <em>Sev 3 – Medium</em>) and a Route such as <em>“Check the Digital Issue Register, then share approved guidance or log a new issue”</em>.</td></tr>
+              <tr><td>3 · The agent reads the Route</td><td>This tool's description says <em>“Use this tool AFTER Triage Digital Issue when the Route says to log the issue”</em>, so it calls <em>Log Digital Issue</em> next.</td></tr>
+              <tr><td>4 · It fills the inputs</td><td><strong>Service</strong> and <strong>Symptom</strong> from what the user wrote (Bill Pay → <code>BIL</code>), <strong>Severity</strong> from Triage, and a <strong>Title</strong> it writes itself.</td></tr>
+              <tr><td>5 · The result</td><td><code>DUPLICATE</code> and <code>DSI-1047</code>, quoted in the reply.</td></tr>
+            </tbody>
+          </table></div>
+          Both descriptions and the Route text are the only instructions the orchestrator gets for this hand-off, so write them carefully.
+        </div>
         <details class="reveal"><summary>Short on time? A quicker but weaker shortcut (skip it if you built the flow)</summary><div class="inner">
           <p>Instead of building the flow, a team can add SharePoint's <em>Get items</em> action straight to the agent as a tool, and let the orchestrator call it. It's quicker to set up, but you lose the duplicate check that runs the same way every time, and the agent can't create rows.</p>
           <ol class="recipe">
@@ -491,6 +565,7 @@
           <li>Switch to your SharePoint list's browser tab and refresh it (<kbd>F5</kbd>) to see whether a row was added.</li>
         </ol>
         <p>No <em>Log Digital Issue</em> step in the activity map? Then the agent never called the tool, and any “logged” claim is false. Check that the tool is <strong>On</strong> in the <span class="ui">Tools</span> tab and that its description from step 07 was saved, then try again in a new session.</p>
+        <div class="callout anomaly"><strong>Seen in our dry run (December 12): a check with no call behind it</strong> Before this mission, we asked Mission Control about error RDC-117. The guidance was right and cited the playbook, but the answer ended: <em>“I checked for an existing Digital Issue Register record but did not find an Issue ID.”</em> At that point the agent had <strong>no tool that could read the register</strong>. The instructions mention the register, so the model wrote a sentence that sounded like an action. That's why this mission exists: now “I checked” has to be backed by a <em>Log Digital Issue</em> call you can see in the activity map.</div>
         <div class="callout anomaly"><strong>Seen in our dry run: the agent asked questions before it logged</strong> With shorter prompts, Mission Control asked <em>“What date and time was BIL-408 first observed?”</em> and, for QuickPay, which platform. That's your Mission 02 instructions doing their job: the agent won't log an incomplete report. Answer and it carries on. The prompts below include the time, platform and risk up front to save you the extra turn.</div>
         <div class="prompt">Some members say Bill Pay payee search times out with BIL-408 on the web. First observed today at 8:00 AM Eastern; no money or data at risk. Please log it.</div>
         <div class="reply">Existing issue found · Issue ID: DSI-1047 · Severity: Sev 3 – Medium. Your report was linked to the existing Bill Pay issue; no duplicate was created.</div>
@@ -512,18 +587,30 @@
           <img src="../assets/img/marked/m06-29-test-quickpay.webp" alt="Activity map with Outcome DUPLICATE and IssueId DSI-1042 boxed in red for a QuickPay report; a red arrow points to DSI-1042 in the agent reply" loading="lazy">
           <figcaption>One of our two QuickPay runs: <em>DUPLICATE</em> and <code>DSI-1042</code> in the tool's outputs (red box), and the same ID in the reply (arrow). The other wording landed on DSI-1042 too: two analysts, two wordings, one incident.</figcaption>
         </figure>
-        <div class="callout warn"><strong>DSI-1042 for the right reason</strong> A QuickPay report can also start your Mission 04 <strong>Report a Digital Issue</strong> topic, which has DSI-1042 typed into its “pending” check. In our dry run one wording did that, asked the topic's questions, and still ended at DSI-1042. So check the activity map: the test only proves the register lookup if <em>Log Digital Issue</em> ran and returned <code>DUPLICATE</code>. If you see only the topic's <em>KNOWN ISSUE</em> message, the register wasn't checked: start a new session and send the prompt again.</div>
+        <div class="callout warn"><strong>DSI-1042 for the right reason</strong> A QuickPay report can also start your Mission 04 <strong>Report a Digital Issue</strong> topic, which has DSI-1042 typed into its “pending” check. In our dry run one wording did that: it asked the topic's questions and still ended at DSI-1042. Both paths end at the same ID, so read the activity map:
+          <div class="table-wrap"><table>
+            <thead><tr><th>The activity map shows</th><th>What it proves</th></tr></thead>
+            <tbody>
+              <tr><td><em>Log Digital Issue</em> ran, with Outcome <code>DUPLICATE</code> and IssueId <code>DSI-1042</code></td><td>The register lookup found the open row ✓</td></tr>
+              <tr><td>Only the topic's <em>KNOWN ISSUE</em> message</td><td>Nothing was checked: the ID came from text typed into the topic. Start a new session and send the prompt again ✗</td></tr>
+            </tbody>
+          </table></div>
+        </div>
         <figure class="shot" data-label="Digital Issue Register · after the tests">
           <img src="../assets/img/marked/m06-30-register-after-test.webp" alt="SharePoint list with seeded rows DSI-1045 to DSI-1047 and one new row, DSI-12130212 for the OLB-500 error, boxed in red and labelled Your new row" loading="lazy">
           <figcaption>After all four prompts: one new row (red box), and the seeded rows untouched. Its <em>ErrorCode</em> and <em>Platform</em> are empty; the note below explains why.</figcaption>
         </figure>
-        <div class="callout intel"><strong>Read the new row closely</strong>
-          <ul>
-            <li>The ID is built from UTC time (<code>MMddHHmm</code>), so an evening test in Eastern time already shows tomorrow's date.</li>
-            <li><em>FirstObserved</em> holds the time the row was written (<code>utcNow()</code>), not the time members first saw the problem. The agent tucked that time into <em>Symptom</em>.</li>
-            <li><em>ErrorCode</em> and <em>Platform</em> stay empty because the flow has no inputs for them. Stretch goal: add <code>ErrorCode</code>, <code>Platform</code> and <code>FirstObserved</code> inputs to the trigger, and fill those columns from them in Create item.</li>
-            <li>In production you'd fix two more things. Two reports in the same minute would get the same ID, so let the system number the rows (SharePoint gives every item its own ID). And the new row says <em>Sev 2 - High</em> where the seeded rows say <em>Sev 2</em>: a Choice column (a fixed list of allowed values) keeps every row consistent.</li>
-          </ul>
+        <div class="callout intel"><strong>Read the new row closely</strong> Our new row, DSI-12130212, from the OLB-500 report:
+          <div class="table-wrap"><table>
+            <thead><tr><th>What you see</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>The ID ends <code>12130212</code>: December 13, 02:12</td><td>It's built from UTC time (<code>MMddHHmm</code>). 02:12 UTC on December 13 is 9:12 PM Eastern on December 12, so an evening test in Eastern time already shows tomorrow's date.</td></tr>
+              <tr><td><em>FirstObserved</em> isn't the 7:45 AM in the prompt</td><td>It holds <code>utcNow()</code>, the time the row was written. The agent tucked the reported time into <em>Symptom</em>.</td></tr>
+              <tr><td><em>ErrorCode</em> and <em>Platform</em> are empty, though the prompt said OLB-500 and the web</td><td>The flow has no inputs for them. Stretch goal: add <code>ErrorCode</code>, <code>Platform</code> and <code>FirstObserved</code> inputs to the trigger, and fill those columns from them in Create item.</td></tr>
+              <tr><td>Severity reads <em>Sev 2 - High</em>; the seeded rows say <em>Sev 2</em></td><td>The column is plain text. In production, a Choice column (a fixed list of allowed values) keeps every row consistent.</td></tr>
+            </tbody>
+          </table></div>
+          One more production fix: two reports in the same minute would get the same ID, so let the system number the rows (SharePoint gives every item its own ID).
         </div>
         <p>Every tool call is also a <strong>run</strong> of the flow, kept on the flow's <em>Activity</em> tab. This is where you go when a reply and the register disagree. To get there:</p>
         <ol class="recipe">
@@ -594,6 +681,6 @@
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261214f"></script>
+<script src="../assets/js/main.js?v=20261214g"></script>
 </body>
 </html>

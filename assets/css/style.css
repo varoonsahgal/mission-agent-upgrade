@@ -967,3 +967,31 @@ ol.steps > li.step{scroll-margin-top:90px}
 /* a tile with a corner label and no icon: keep the title clear of the label */
 .tile > .lbl:first-child + h4{margin-top:1.15rem}
 .step-anchor{position:absolute;top:0;scroll-margin-top:90px}
+
+/* ---------- learn as you go (Dec 14b): overview, in-step concepts, go-deeper ---------- */
+.overview{margin:1.4rem 0 1.6rem;padding:1.05rem 1.3rem 1.1rem;border-radius:16px;border:1px solid var(--line-2);border-left:3px solid var(--accent);background:rgba(4,6,26,.5)}
+.overview .ov-k{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem;font-weight:600}
+.overview p{margin:.3rem 0;color:var(--text-2)}
+.overview p:last-child{margin-bottom:0}
+.overview .ov-learn{margin-top:.6rem}
+.overview .ov-learn > b{display:block;color:#fff;font-weight:600;margin-bottom:.3rem;font-size:.92rem}
+.overview .ov-learn a{display:inline-block;margin:.15rem .2rem .15rem 0;padding:.08rem .6rem;border-radius:999px;border:1px solid rgba(139,92,246,.55);background:rgba(139,92,246,.13);color:#ddd6fe;font-size:.86rem;text-decoration:none;white-space:nowrap}
+.overview .ov-learn a:hover{background:rgba(139,92,246,.28);color:#fff}
+.overview .ov-learn a::before{content:"◆ ";color:#a78bfa;font-size:.75em}
+.concept{margin:1.1rem 0;padding:.85rem 1.15rem .95rem;border-radius:12px;border:1px solid rgba(139,92,246,.35);border-left:3px solid var(--violet);background:linear-gradient(90deg,rgba(139,92,246,.11),rgba(255,255,255,.012));font-size:.95rem;color:var(--text-2);line-height:1.55;scroll-margin-top:90px}
+.concept > .ck{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#c4b5fd;margin-bottom:.3rem;font-weight:600}
+.concept > .ck::before{content:"◆ ";color:#a78bfa}
+.concept p{margin:.3rem 0}
+.concept > :last-child{margin-bottom:0}
+.concept ul,.concept ol{margin:.35rem 0 .2rem;padding-left:1.2rem}
+.concept li{margin:.18rem 0}
+.concept strong{color:#fff}
+.concept .table-wrap{margin:.5rem 0 .2rem}
+details.deeper{margin:0 0 1.6rem;border:1px solid var(--line-2);border-radius:14px;background:rgba(4,6,26,.45)}
+details.deeper > summary{cursor:pointer;padding:.85rem 1.2rem;font-family:var(--display);color:#fff;font-weight:600;list-style:none}
+details.deeper > summary::-webkit-details-marker{display:none}
+details.deeper > summary::before{content:"▸ ";color:var(--accent)}
+details.deeper[open] > summary::before{content:"▾ "}
+details.deeper > .inner{padding:0 1.2rem 1.1rem;color:var(--text-2)}
+details.deeper > .inner > :last-child{margin-bottom:0}
+.callout .table-wrap:last-child,.concept .table-wrap:last-child{margin-bottom:0}

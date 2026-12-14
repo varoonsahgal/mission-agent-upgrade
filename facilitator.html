@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261214f">
+<link rel="stylesheet" href="assets/css/style.css?v=20261214g">
 </head>
 <body style="--accent:#a78bfa">
 <a class="skip" href="#main">Skip to content</a>
@@ -74,6 +74,7 @@
     <div class="sh rv"><span class="eyebrow">// Run of show</span><h2>Minute by minute</h2><p class="lead">Two 2-hour sessions per cohort. The PM cohort runs the same plan, shifted +3 hours (1:00–3:00 p.m. ET). Each mission page opens with an incoming transmission and closes with a flight rule: read the transmission aloud, and have the room say the flight rule back before you move on.</p></div>
     <div class="callout intel rv"><strong>Two tenants, never mixed</strong> <span class="tenant demo">Demo · your tenant</span> runs on your reference agent in your own environment; learners watch. <span class="tenant lab">Lab · their tenant</span> runs in each learner's own organization's environment, with their own SharePoint, Teams, and approvals. You can't reach into their tenant, so unblock by screen-share and the screenshot walkthroughs, never by sharing a list, a connection, or an account.</div>
     <div class="callout tip rv"><strong>Use the map and the check-ins to keep the room together</strong> Every mission page now opens with a map of the finished agent, with this mission's boxes marked <em>you are here</em>. Point at it for ten seconds before each lab: “today we build this box, and here's what it plugs into.” Each lab also has a route strip at the top and ✋ <em>check-ins</em> every two or three steps, each with a short “check your screen” list. Ask learners to type ✅ in the meeting chat when they reach one, or ✋ if they're stuck. Move on when most of the room has posted ✅; help the ✋s by screen-share while the others read the next step's “Why this step” line.</div>
+    <div class="callout tip rv"><strong>Keep the briefing to a minute, then teach inside the lab</strong> Each mission's briefing is now just the story, an <em>Overview</em> box, and one picture of what learners will build. The concepts sit inside the lab steps as purple <em>New idea</em> boxes, right where learners first meet them on screen. So don't lecture up front: read the overview, point at the map, start the timer, and when the room reaches a New idea box, take 30 seconds to say it in your own words. Reference tables and production patterns are in each debrief's collapsed <em>Go deeper after class</em> panel.</div>
     <h3 class="rv">Day 1 · Give Your Agent Superpowers</h3>
     <div class="table-wrap rv">
       <table class="ros">
@@ -95,7 +96,7 @@
         <thead><tr><th>AM (ET)</th><th>PM (ET)</th><th>Mission</th><th>Instructor moves</th><th>Learner moves</th></tr></thead>
         <tbody>
           <tr><td>10:00</td><td>1:00</td><td><a href="missions/m06.html">06 · Connect the Dots</a></td><td>2-min Day 1 recap. <span class="tenant demo">Demo · your tenant</span>Explain connections and identity. Tell the Duplicate Incident story.</td><td><span class="tenant lab">Lab · their tenant</span>Lab 06 DOCKING PORT: each learner creates their own register list</td></tr>
-          <tr><td>10:30</td><td>1:30</td><td><a href="missions/m07.html">07 · Human in the Loop</a></td><td><span class="tenant demo">Demo · your tenant</span>Walk the autonomy spectrum and the “How the gate works” strip. In your own tenant, send the no-answer (RDC) prompt <em>first</em> so its 3 minutes pass while you talk, then approve one request (show the “Sev 1 approved and logged” email arrive, and click its link to the row) and <em>reject</em> another. Finish on the Failed run and explain why it is correct.</td><td><span class="tenant lab">Lab · their tenant</span>Challenge 07 GO / NO-GO, approvals assigned to themselves or a classmate</td></tr>
+          <tr><td>10:30</td><td>1:30</td><td><a href="missions/m07.html">07 · Human in the Loop</a></td><td><span class="tenant demo">Demo · your tenant</span>Walk the “How the gate works” strip in the briefing: each box names the lab steps that build it. Keep the oversight table (debrief, <em>Go deeper</em>) for questions. In your own tenant, send the no-answer (RDC) prompt <em>first</em> so its 3 minutes pass while you talk, then approve one request (show the “Sev 1 approved and logged” email arrive, and click its link to the row) and <em>reject</em> another. Finish on the Failed run and explain why it is correct.</td><td><span class="tenant lab">Lab · their tenant</span>Challenge 07 GO / NO-GO, approvals assigned to themselves or a classmate</td></tr>
           <tr class="brk"><td>10:55</td><td>1:55</td><td colspan="3">Break · 5 min</td></tr>
           <tr><td>11:00</td><td>2:00</td><td><a href="missions/m08.html">08 · Break the Agent!</a></td><td><span class="tenant demo">Demo · your tenant</span>Reveal the Rogue Document. Facilitate the red-team deck.</td><td><span class="tenant lab">Lab · their tenant</span>Challenge 08 RED CELL</td></tr>
           <tr><td>11:20</td><td>2:20</td><td><a href="missions/m09.html">09 · Test &amp; Troubleshoot</a></td><td><span class="tenant demo">Demo · your tenant</span>Trigger the true 403 Surprise on the reference agent. Show the run history.</td><td><span class="tenant lab">Lab · their tenant</span>Lab 09 TELEMETRY: simulate the failure in their own tenant</td></tr>
@@ -211,6 +212,6 @@
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#flight-plan">Flight Plan</a><a href="resources.html">Resources & Lab Kit</a><a href="facilitator.html">Facilitator Guide</a><a href="slides/">Slide Deck</a><a href="handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="assets/js/main.js?v=20261214f"></script>
+<script src="assets/js/main.js?v=20261214g"></script>
 </body>
 </html>
