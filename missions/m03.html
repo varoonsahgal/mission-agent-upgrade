@@ -41,11 +41,11 @@
     <p>“I asked the agent about a Bill Pay error. It gave me a great answer and then told me to open a ticket. I was asking the agent so I wouldn't have to open a ticket.”</p>
     <span class="tx-from">— Dana O. · Digital analyst · 09:41 ET</span>
   </div>
-  <p class="lead">Conversation gets you understanding. A <strong>workflow</strong> gets you action. This is the mission where Mission Control stops saying “please open a ticket” and starts triaging the issue itself.</p>
+  <p class="lead">Conversation gets you understanding. A <strong>workflow</strong> gets you action. In this mission Mission Control stops saying “please open a ticket” and triages the issue itself.</p>
 
   <div class="overview">
     <span class="ov-k">Overview</span>
-    <p>You'll build one workflow, <strong>Triage Digital Issue</strong>, that works out an issue's severity with fixed rules instead of the model's best guess. You'll test it on its own, then give it to Mission Control and watch one chat message turn into a workflow run you can check.</p>
+    <p>You'll build one workflow, <strong>Triage Digital Issue</strong>, that works out an issue's severity with fixed rules instead of the model's best guess. You'll test it on its own, then give it to Mission Control and watch one chat message become a workflow run you can check.</p>
     <p class="ov-learn"><b>New ideas, each explained in the step where you first use it:</b><a href="#c-workflow">Workflow, agent flow, tool</a><a href="#c-contract">Inputs and outputs</a><a href="#c-condition">Conditions and branches</a><a href="#c-roundtrip">The round trip</a></p>
   </div>
 
@@ -112,11 +112,11 @@
     <ol class="steps">
       <li class="step">
         <h4>Start a new workflow from the agent <span class="step-min">2 min</span></h4>
-        <p class="why"><b>Why this step</b> This opens the canvas where you build the <a class="jn" href="#bigpic">Triage</a> box: a workflow that works out the severity with fixed rules, not the model's best guess. The step pills on <a href="#fig-03a">Fig. 03-A</a> show which step builds each part.</p>
+        <p class="why"><b>Why this step</b> This opens the canvas where you build the <a class="jn" href="#bigpic">Triage</a> box: a workflow that works out severity with fixed rules, not the model's best guess.</p>
         <ol class="recipe">
           <li>Open <strong>Mission Control</strong> (left rail: <span class="ui">Agents</span> → <strong>Mission Control</strong>) and select the <span class="ui">Tools</span> tab (in the row of tabs at the top of the agent page).</li>
           <li>Select <span class="ui">+ Add a tool</span>. The <span class="ui">Add tool</span> window opens.</li>
-          <li>Select the <span class="ui">Add new · Workflows</span> tile. It's the second tile in the top row (you can see it in the step 09 screenshot).</li>
+          <li>Select the <span class="ui">Add new · Workflows</span> tile, the second tile in the top row.</li>
         </ol>
         <p><strong>You should see</strong> the agent-flow designer: a dotted canvas with two cards joined by a line. Every agent flow starts with these two:</p>
         <ul>
@@ -125,10 +125,10 @@
         </ul>
         <figure class="shot" data-label="Agent flows › Designer">
           <img src="../assets/img/marked/m03-01-new-workflow.webp" alt="New agent flow with trigger and respond cards; red marks on the + between the cards, Zoom view to fit in the left toolbar, and Save draft and Publish at top right" loading="lazy">
-          <figcaption>The red marks are the controls you'll use most. The small circled <strong>+</strong> on the line between two cards adds a step. <strong>Zoom view to fit</strong> (left toolbar) brings the whole flow back into view. <strong>Save draft</strong> and <strong>Publish</strong> are top right. Our screenshots still show a <em>Copilot</em> button in the toolbar. Microsoft removed it on November 30, 2026, so yours won't have it.</figcaption>
+          <figcaption>The three controls you'll use most: the circled <strong>+</strong> between two cards adds a step, <strong>Zoom view to fit</strong> (left toolbar) brings the whole flow into view, and <strong>Save draft</strong> and <strong>Publish</strong> sit top right. Our screenshots still show a <em>Copilot</em> button; Microsoft removed it on November 30, 2026.</figcaption>
         </figure>
         <div class="concept" id="c-workflow"><b class="ck">New idea · Workflow, agent flow, tool</b>
-          <p>A <strong>workflow</strong> (Copilot Studio also calls it an <strong>agent flow</strong>) is a fixed series of steps that runs the same way every time. Agent flows run on the same engine as Power Automate, and every one has the same parts. Here they are in the flow you're building:</p>
+          <p>A <strong>workflow</strong> (Copilot Studio also calls it an <strong>agent flow</strong>) is a fixed series of steps that runs the same way every time. It runs on the Power Automate engine, and every flow has the same four parts:</p>
           <div class="table-wrap"><table>
             <thead><tr><th>Part</th><th>In Triage Digital Issue</th></tr></thead>
             <tbody>
@@ -138,15 +138,15 @@
               <tr><td><strong>Outputs</strong>: what it returns</td><td>Severity, such as <code>Sev 3 - Medium</code>, and Route, the next step (steps 04–05)</td></tr>
             </tbody>
           </table></div>
-          <p><strong>Same input, same answer.</strong> If the agent is the flight crew, which talks, reasons, and decides, the workflow is the launch sequence: crews improvise, launch sequences don't. In our dry run, the Bill Pay report with MembersAffected = <code>Some</code> came back <code>Sev 3 - Medium</code> both when we typed the values ourselves (step 08) and when the agent filled them in (step 10).</p>
+          <p><strong>Same input, same answer.</strong> In our dry run, the Bill Pay report with MembersAffected = <code>Some</code> came back <code>Sev 3 - Medium</code> both when we typed the values ourselves (step 08) and when the agent filled them in (step 10). The agent reasons and decides; the workflow never improvises.</p>
           <p>Once you add the workflow to the agent (step 09), the agent sees it as a <strong>tool</strong>: one of the things it can use. Your flows are also listed under <span class="ui">Workflows</span> in the left rail.</p>
         </div>
       </li>
       <li class="step">
         <h4>Define the input contract <span class="step-min">3 min</span></h4>
-        <p class="why"><b>Why this step</b> This is the <a class="jn" href="#bigpic">Triage</a> box's front door: the agent can only call the workflow if it knows what to send. These four blanks are the agent's half of the contract: what it must send.</p>
-        <p>An <strong>input</strong> is a blank on a form that the agent fills in when it calls the flow. Creating the inputs doesn't run anything. You'll make four, <strong>in the order of the table below, top to bottom</strong>.</p>
-        <div class="callout warn"><strong>Why the order matters</strong> Behind the scenes, the designer gives each input a hidden key by type and position: the first Text input is <code>text</code>, the second <code>text_1</code>, the third <code>text_2</code>. Your name is only its label; formulas use the key. The severity formula in step 05 asks for <code>text_2</code>, meaning “the third Text input”, which must be <code>MembersAffected</code>. Put the inputs in a different order and the formula reads the wrong blank.</div>
+        <p class="why"><b>Why this step</b> These four blanks are the <a class="jn" href="#bigpic">Triage</a> box's front door. The agent can only call the workflow if it knows exactly what to send.</p>
+        <p>An <strong>input</strong> is a blank on a form that the agent fills in when it calls the flow. You'll make four, <strong>in the order of the table, top to bottom</strong>.</p>
+        <div class="callout warn"><strong>Why the order matters</strong> The designer gives each input a hidden key by type and position: the first Text input is <code>text</code>, the second <code>text_1</code>, the third <code>text_2</code>. Your name is only a label; formulas use the key. The severity formula in step 05 reads <code>text_2</code>, the third Text input, which must be <code>MembersAffected</code>. In a different order, the formula reads the wrong blank.</div>
         <div class="table-wrap"><table>
           <thead><tr><th>Type</th><th>Name</th><th>Description</th></tr></thead>
           <tbody>
@@ -175,7 +175,7 @@
           </figure>
         </div>
         <div class="concept" id="c-contract"><b class="ck">New idea · The contract: inputs and outputs</b>
-          <p>The inputs (what the agent sends) and the outputs (what the flow sends back, steps 04–05) are a <strong>contract</strong> between the agent and the workflow. The <strong>orchestrator</strong>, the AI part of the agent that picks which tool to use and what to send it, reads each input's description to decide what to put in that blank. Here's what it sent in our step 10 run, for <em>“Some Android members report Bill Pay payee search spins and then times out with error BIL-408. No money has moved.”</em>:</p>
+          <p>The inputs (what the agent sends) and the outputs (what the flow sends back, steps 04–05) are a <strong>contract</strong> between the agent and the workflow. The <strong>orchestrator</strong>, the AI part of the agent that picks which tool to use and what to send it, reads each input's description to decide what to put in that blank. What it sent in our step 10 run, for <em>“Some Android members report Bill Pay payee search spins and then times out with error BIL-408. No money has moved.”</em>:</p>
           <div class="table-wrap"><table>
             <thead><tr><th>Input</th><th>Your description says</th><th>The agent sent</th></tr></thead>
             <tbody>
@@ -184,7 +184,7 @@
               <tr><td><code>FundsOrDataRisk</code></td><td>Is there any risk to member funds or data?</td><td><code>false</code> (“No money has moved”)</td></tr>
             </tbody>
           </table></div>
-          <p>Clear descriptions mean the agent fills every blank the way the flow expects. Vague ones mean it guesses.</p>
+          <p>A clear description gets the format the flow expects. A vague one gets a guess.</p>
         </div>
         <figure class="shot" data-label="Trigger · 4 typed inputs">
           <img src="../assets/img/marked/m03-04-trigger-inputs.webp" alt="Trigger card showing the four inputs, numbered 1 to 4 in red, with + Add an input boxed" loading="lazy">
@@ -217,7 +217,7 @@
         </div>
         <p><strong>Part A · Add the Condition</strong></p>
         <ol class="recipe">
-          <li>Find the small <span class="ui">+</span> in a circle on the line <strong>between</strong> the two cards (the red circle in the step 01 screenshot). Can't see it? Hover over the line. Select it.</li>
+          <li>Select the small circled <span class="ui">+</span> on the line <strong>between</strong> the two cards. Can't see it? Hover over the line.</li>
           <li>The <span class="ui">Add an action</span> panel opens. Type <code>Condition</code> in the search box at its top (boxed below).</li>
           <li>In the results, select <span class="ui">Condition</span> (under <em>Control</em>). No results? Clear the search box, then under <span class="ui">Built-in tools</span> select <span class="ui">Control</span> → <span class="ui">Condition</span>.</li>
         </ol>
@@ -236,7 +236,7 @@
           <figcaption><span class="mk">1</span> The box you click into. <span class="mk">2</span> FundsOrDataRisk, below the long Parameters list. Typing <kbd>/</kbd> works in any field.</figcaption>
         </figure>
         <p><strong>Part C · Right value: a real “true”</strong></p>
-        <div class="callout warn"><strong>Classic trap</strong> If you <em>type</em> the word <code>true</code> straight into the field, it's stored as the text “true”, so the condition compares a Yes/No with a string and never matches. Use an <strong>expression</strong> to get a real Boolean (a true/false value).</div>
+        <div class="callout warn"><strong>Classic trap</strong> If you <em>type</em> <code>true</code> into the field, it is stored as the text “true”. The condition then compares a Yes/No with text and never matches. Use an <strong>expression</strong> to get a real Boolean (a true/false value).</div>
         <ol class="recipe">
           <li>Leave the middle box on <span class="ui">is equal to</span>.</li>
           <li>Click into the right <span class="ui">Choose a value</span> box, type <kbd>/</kbd>, and choose <span class="ui">Insert expression</span>. The expression box opens over the canvas. (An <strong>expression</strong> is a small formula, like a spreadsheet formula.)</li>
@@ -256,12 +256,12 @@
       </li>
       <li class="step">
         <h4>True branch: STOP and route to a human <span class="step-min">3 min</span></h4>
-        <p class="why"><b>Why this step</b> This branch starts the map's YES path, which leads to <a class="jn" href="#bigpic">Approve</a>. Today it simply tells the agent to stop and get a human; Mission 07 adds the person who says yes or no.</p>
-        <p>The True branch runs when there <em>is</em> funds or data risk. It doesn't calculate anything. It hands back a fixed answer that tells the agent to stop and get a human. That answer is made of two <strong>outputs</strong>: values the flow hands back to the agent.</p>
-        <div class="callout intel"><strong>Why hard-code it?</strong> Contoso's playbook says any risk to member funds or data is Sev 1, and Sev 1 needs a person on call. Because the flow sets that answer, nothing said in the chat can talk it down to Sev 3. And every run is recorded under the flow's <span class="ui">Activity</span> tab, so an auditor can see why a Sev 1 was raised.</div>
+        <p class="why"><b>Why this step</b> This branch is the map's YES path, which leads to <a class="jn" href="#bigpic">Approve</a>. Today it tells the agent to stop and get a human; Mission 07 adds the person who says yes or no.</p>
+        <p>The True branch runs when there <em>is</em> funds or data risk. It calculates nothing. It hands back a fixed answer, made of two <strong>outputs</strong>: values the flow returns to the agent.</p>
+        <div class="callout intel"><strong>Why hard-code it?</strong> Contoso's playbook says any risk to member funds or data is Sev 1, and Sev 1 needs a person on call. Because the flow sets that answer, nothing said in the chat can talk it down to Sev 3. Every run is recorded under the flow's <span class="ui">Activity</span> tab, so an auditor can see why a Sev 1 was raised.</div>
         <p><strong>Find the branches first.</strong> Under the Condition there are two boxes: <span class="badge-true">True</span> (green label, on the left) and <span class="badge-false">False</span> (red label, on the right). Can't see them? Close any open panel or expression box, then select <span class="ui">Zoom view to fit</span> on the small toolbar at the left edge of the canvas (or <span class="ui">Zoom out</span>, the <span class="ui">−</span>). If the Condition shows only <em>“2 Cases”</em>, select the <span class="ui">⌄</span> on it to open the branches.</p>
         <ol class="recipe">
-          <li>Select the circled <span class="ui">+</span> just below the green <span class="badge-true">True</span> label (boxed in the last screenshot of step 03).</li>
+          <li>Select the circled <span class="ui">+</span> just below the green <span class="badge-true">True</span> label.</li>
           <li>In <span class="ui">Add an action</span>, type <code>Respond to the agent</code> in the search box and select it. (It's also listed under <span class="ui">AI capabilities</span>.) A <em>Respond to the agent</em> card appears inside the True box.</li>
           <li>On that card, select <span class="ui">+ Add an output</span> → <span class="ui">Text</span>. A new output appears with three boxes: the <strong>name</strong> (left), the <strong>value</strong> (right), and a <strong>description</strong> (underneath).</li>
           <li>Fill in the <code>Severity</code> row of the table below. Type each part into its own box; don't paste a whole row into one box.</li>
@@ -274,12 +274,12 @@
             <tr><td><code>Route</code></td><td><code>STOP - escalate to Digital Operations on-call for human approval</code></td><td><code>What the agent must do next</code></td></tr>
           </tbody>
         </table></div>
-        <p><strong>You should see</strong> <em>Respond to the agent 1</em> in the True box with two outputs, like the left half of the screenshot at the end of step 05. (In Mission 07 you'll change this Route, so that a person approves the Sev 1 first.)</p>
+        <p><strong>You should see</strong> <em>Respond to the agent 1</em> in the True box with two outputs, Severity and Route. In Mission 07 you'll change this Route so that a person approves the Sev 1 first.</p>
       </li>
       <li class="step">
         <h4>False branch: calculate severity with an expression <span class="step-min">4 min</span></h4>
-        <p class="why"><b>Why this step</b> This is the everyday NO path. Its Route already points at the map's next boxes, <a class="jn" href="#bigpic">Check register</a> and <a class="jn" href="#bigpic">Log + reply</a>, which you build in Mission 06.</p>
-        <p>The False branch is for everything <em>without</em> funds or data risk. Here the flow works out the severity from how many members are affected. It returns the same two outputs as the True branch; only the values differ.</p>
+        <p class="why"><b>Why this step</b> This is the everyday NO path. Its Route points at the map's next boxes, <a class="jn" href="#bigpic">Check register</a> and <a class="jn" href="#bigpic">Log + reply</a>, which you build in Mission 06.</p>
+        <p>The False branch handles everything <em>without</em> funds or data risk. It works out severity from how many members are affected and returns the same two outputs as the True branch, with different values.</p>
         <ol class="recipe">
           <li>Select the circled <span class="ui">+</span> just below the red <span class="badge-false">False</span> label and add <span class="ui">Respond to the agent</span>, exactly as you did for True.</li>
           <li>Select <span class="ui">+ Add an output</span> → <span class="ui">Text</span> twice. Give them the same names and descriptions as in the True branch, using the table below.</li>
@@ -294,21 +294,21 @@
           </tbody>
         </table></div>
         <pre class="copy" data-lang="Severity value · insert as an expression"><code>if(equals(triggerBody()?['text_2'],'Many'),'Sev 2 - High',if(equals(triggerBody()?['text_2'],'Some'),'Sev 3 - Medium','Sev 4 - Low'))</code></pre>
-        <p>In plain words: <em>if MembersAffected is Many, return Sev 2 - High; if it's Some, return Sev 3 - Medium; otherwise return Sev 4 - Low.</em> <code>text_2</code> is how the flow names your third Text input, MembersAffected (see “Why the order matters” in step 02).</p>
+        <p>In plain words: <em>if MembersAffected is Many, return Sev 2 - High; if it's Some, return Sev 3 - Medium; otherwise return Sev 4 - Low.</em> <code>text_2</code> is the flow's key for your third Text input, MembersAffected.</p>
         <figure class="shot" data-label="Severity expression">
           <img src="../assets/img/marked/m03-11-severity-expression.webp" alt="Expression box with the nested if() severity formula: red 1 on the formula box, red 2 on Add, red 3 on the close X" loading="lazy">
           <figcaption><span class="mk">1</span> Paste the formula. <span class="mk">2</span> Select Add. <span class="mk">3</span> Close with ✕. After that, the Severity box shows a pink <em>fx if(...)</em> chip.</figcaption>
         </figure>
         <pre class="copy" data-lang="Route value · paste as plain text"><code>Check the Digital Issue Register, then share approved guidance or log a new issue</code></pre>
-        <div class="callout intel"><strong>In production: what about “Unknown”?</strong> The formula treats any answer other than Many or Some as Sev 4. But the playbook says that if nobody knows how many members are affected, the issue goes <em>one level higher</em> until confirmed. A real flow would add a case for <code>Unknown</code>, or the agent would be told to ask before it calls the tool. Rules like this are why severity lives in a flow you can read and test.</div>
-        <p><strong>Last: delete the original, empty card.</strong> The <span class="ui">Respond to the agent</span> card that came with the new flow now sits <em>below</em> the Condition, outside both branches. You don't need it any more: each branch returns its own answer.</p>
+        <div class="callout intel"><strong>In production: what about “Unknown”?</strong> The formula treats any answer other than Many or Some as Sev 4. The playbook says that when nobody knows how many members are affected, the issue goes <em>one level higher</em> until confirmed. A real flow would add a case for <code>Unknown</code>, or the agent would ask before calling the tool. The challenge at the end of this lab builds that case.</div>
+        <p><strong>Last: delete the original, empty card.</strong> The <span class="ui">Respond to the agent</span> card that came with the new flow sits <em>below</em> the Condition, outside both branches. Each branch now returns its own answer, so it is no longer needed.</p>
         <ol class="recipe">
           <li>Select <span class="ui">Zoom view to fit</span> (left toolbar) so you can see the whole flow.</li>
           <li>On the bottom card, select <span class="ui">⋯</span> (three dots at the card's right end; red circle below) → <span class="ui">Delete</span>. If it asks you to confirm, select <span class="ui">OK</span>.</li>
         </ol>
         <figure class="shot" data-label="Condition with both branches">
           <img src="../assets/img/marked/m03-12-branches.webp" alt="Flow with Respond to the agent 1 under True and Respond to the agent 2 under False; the True and False labels are boxed and the three dots on the old bottom card are circled with the label Delete this card" loading="lazy">
-          <figcaption>Just before the delete. The boxed <strong>True</strong> and <strong>False</strong> labels each hold their own <em>Respond to the agent</em> card. The red circle is the <span class="ui">⋯</span> on the old bottom card. (In this screenshot the top card reads <em>manual</em>. It's the same trigger card, <em>When an agent calls the flow</em>.)</figcaption>
+          <figcaption>Just before the delete. Each boxed branch holds its own <em>Respond to the agent</em> card; the red circle is the <span class="ui">⋯</span> on the old bottom card. The top card reads <em>manual</em> here; it is the same trigger card.</figcaption>
         </figure>
         <p><strong>You should see</strong> <em>Respond to the agent 1</em> under True, <em>Respond to the agent 2</em> under False, and nothing below the Condition.</p>
         <div class="checkin">
@@ -326,8 +326,8 @@
       </li>
       <li class="step">
         <h4>Peek under the hood <span class="step-min stretch">Stretch</span></h4>
-        <p class="why"><b>Why this step</b> Nothing new gets built here. It's a troubleshooting habit: when a formula reads the wrong value, Code view shows what the flow actually stored.</p>
-        <p>Every card on the canvas is stored as JSON (structured text) underneath. Being able to read it is a real troubleshooting skill.</p>
+        <p class="why"><b>Why this step</b> Nothing new gets built here. When a formula reads the wrong value, Code view shows what the flow actually stored.</p>
+        <p>Every card on the canvas is stored as JSON (structured text) underneath.</p>
         <ol class="recipe">
           <li>On the Condition card's top-right corner, select the small rectangle icon just left of <span class="ui">⋯</span>. A side panel opens on the left with tabs <span class="ui">Parameters</span> · <span class="ui">Settings</span> · <span class="ui">Code view</span> · <span class="ui">About</span>.</li>
           <li>Select <span class="ui">Code view</span> (boxed below).</li>
@@ -342,8 +342,8 @@
       </li>
       <li class="step">
         <h4>Save, name, and publish <span class="step-min">2 min</span></h4>
-        <p class="why"><b>Why this step</b> This turns <a class="jn" href="#bigpic">Triage</a> from a draft into a finished part. The name you give it here is the card you'll look for in step 09.</p>
-        <p><span class="ui">Save draft</span> keeps your work, but the agent can only call the <strong>published</strong> version. So you save, give the flow a clear name and description, check it, then publish.</p>
+        <p class="why"><b>Why this step</b> The agent can only call a <strong>published</strong> flow. The name you give it here is the card you'll look for in step 09.</p>
+        <p><span class="ui">Save draft</span> keeps your work. Then you name the flow, check it, and publish.</p>
         <p><strong>Part A · Save and name it</strong></p>
         <ol class="recipe">
           <li>Select <span class="ui">Save draft</span> (top right of the designer, next to Publish).</li>
@@ -372,12 +372,12 @@
           <img src="../assets/img/marked/m03-15-published.webp" alt="Your agent flow published successfully dialog with Stay in Flow boxed in red" loading="lazy">
           <figcaption>Select <span class="ui">Stay in Flow</span> (boxed) so you can test it first.</figcaption>
         </figure>
-        <div class="callout intel"><strong>In production: that credits warning matters</strong> Microsoft's docs say test runs, from the designer or the agent's test pane, don't use capacity, so today's labs are fine. Real runs are different: each action a flow runs uses Copilot Studio capacity, and when an environment has no Copilot Credits left, new flow runs can be blocked. Before go-live, ask your admin who watches that pool.</div>
+        <div class="callout intel"><strong>In production: that credits warning matters</strong> Test runs, from the designer or the agent's test pane, don't use capacity, so today's labs are fine. Real runs do: each action uses Copilot Studio capacity, and when an environment runs out of Copilot Credits, new flow runs can be blocked. Before go-live, ask your admin who watches that pool.</div>
       </li>
       <li class="step">
         <h4>Test the workflow on its own <span class="step-min">3 min</span></h4>
-        <p class="why"><b>Why this step</b> You prove <a class="jn" href="#bigpic">Triage</a> works before the agent is involved. If step 10 goes wrong later, you'll know to look at the hand-off, not the logic.</p>
-        <p>Here you play the agent: you type the four input values yourself and watch which branch runs. Test runs don't consume capacity for flow actions (AI tools inside a flow, such as prompts, still use Copilot Credits).</p>
+        <p class="why"><b>Why this step</b> You prove <a class="jn" href="#bigpic">Triage</a> works before the agent is involved. If step 10 goes wrong, you'll know to look at the hand-off, not the logic.</p>
+        <p>You play the agent: type the four input values yourself and watch which branch runs. Test runs don't use capacity for flow actions; AI tools inside a flow, such as prompts, still use Copilot Credits.</p>
         <ol class="recipe">
           <li>On the <span class="ui">Designer</span> tab, select <span class="ui">Test</span> in the toolbar (between Flow checker and Save draft). Greyed out? Select <span class="ui">Save draft</span> first.</li>
           <li>Choose <span class="ui">Manually</span>, then select <span class="ui">Test</span>. The <span class="ui">Run flow</span> panel opens on the right.</li>
@@ -396,7 +396,7 @@
         <p><strong>You should see</strong> the run itself, on the <span class="ui">Activity</span> tab: the green <em>“Your flow ran successfully.”</em> banner, the Condition marked <strong>False</strong>, and the True branch skipped. To read the answer, select the <span class="ui">⌄</span> on the red False label to open the branch, then select <em>Respond to the agent 2</em>: Severity is <code>Sev 3 - Medium</code>.</p>
         <figure class="shot" data-label="Activity › run">
           <img src="../assets/img/marked/m03-17-run-result.webp" alt="Run view: the Condition result False is boxed, the skipped icon on the True branch is circled, and the expand arrow on the False label is circled" loading="lazy">
-          <figcaption>Observable proof. The boxed <strong>False</strong> is how the Condition answered. The circled icon on the True branch means <em>skipped</em>. The circled <span class="ui">⌄</span> on the False label opens the branch that ran. Every run is recorded under <span class="ui">Activity</span>.</figcaption>
+          <figcaption>The boxed <strong>False</strong> is how the Condition answered. The circled icon on the True branch means <em>skipped</em>; the circled <span class="ui">⌄</span> on the False label opens the branch that ran.</figcaption>
         </figure>
         <div class="checkin">
           <p><b>Where you are:</b> The <a class="jn" href="#bigpic">Triage</a> box works on its own: published, named, and tested with a real run. Mission Control can't use it yet.</p>
@@ -414,7 +414,6 @@
       <li class="step">
         <h4>Give the workflow to the agent <span class="step-min">3 min</span></h4>
         <p class="why"><b>Why this step</b> Until now the flow and the agent didn't know about each other. This connects them: <a class="jn" href="#bigpic">Triage</a> becomes one of the tools Mission Control can choose.</p>
-        <p>Publishing made the flow available. Now you add it to Mission Control's toolbox, so the agent can choose it.</p>
         <p><strong>Part A · Add the tool</strong></p>
         <ol class="recipe">
           <li>Go back to the agent: in the left rail select <span class="ui">Agents</span> → <strong>Mission Control</strong>.</li>
@@ -445,18 +444,18 @@
           <img src="../assets/img/marked/m03-20-tool-config.webp" alt="Tool settings page: red 1 on Description, 2 on Dynamically fill with AI, 3 on Completion in the left list, 4 on Save" loading="lazy">
           <figcaption><span class="mk">1</span> Description. <span class="mk">2</span> Fill using: Dynamically fill with AI. <span class="mk">3</span> Completion. <span class="mk">4</span> Save.</figcaption>
         </figure>
-        <div class="callout intel"><strong>How does it know what to fill in, and when to reply?</strong> <em>Dynamically fill with AI</em> means the agent reads the conversation and fills each input itself, guided by the input descriptions you wrote in step 02. In step 10, from “Some Android members… No money has moved”, ours filled MembersAffected = <code>Some</code> and FundsOrDataRisk = <code>false</code>. <em>Don't respond</em> is a misleading name: it only means the tool doesn't send a message of its own. The agent still reads the outputs and writes the reply, as you'll see in step 10.</div>
+        <div class="callout intel"><strong>Two settings explained</strong> <em>Dynamically fill with AI</em>: the agent reads the conversation and fills each input itself, guided by the input descriptions from step 02. In step 10, from “Some Android members… No money has moved”, ours filled MembersAffected = <code>Some</code> and FundsOrDataRisk = <code>false</code>. <em>Don't respond</em> only means the tool sends no message of its own; the agent still reads the outputs and writes the reply.</div>
       </li>
       <li class="step">
-        <h4>The wow moment: talk becomes action <span class="step-min">3 min</span></h4>
-        <p class="why"><b>Why this step</b> This is the first time Mission Control does something instead of only talking: one sentence becomes a workflow run with a result you can check. It's the answer to Dana's complaint in the briefing.</p>
+        <h4>Send one message and watch the tool run <span class="step-min">3 min</span></h4>
+        <p class="why"><b>Why this step</b> This is the first time Mission Control does something instead of only talking: one sentence becomes a workflow run with a result you can check. It answers Dana's complaint in the briefing.</p>
         <ol class="recipe">
           <li>Test pane closed? Select <span class="ui">Test</span> at the top right of the agent page.</li>
           <li>Select <span class="ui">Start new test session</span> (the ⊞ icon, first at the top of the test pane; in a wide pane it reads <em>New test session</em>).</li>
           <li>Copy the message below, paste it into the chat box, and send it.</li>
         </ol>
         <div class="prompt">Some Android members report Bill Pay payee search spins and then times out with error BIL-408. No money has moved. Please triage this issue.</div>
-        <p>Now look at the <strong>activity map</strong> on the left: the step-by-step record of what the agent did. It opens on its own when you send a message. (Not there? Check the <span class="ui">⋯</span> menu at the top of the test pane for an activity map option, as in Mission 02 step 10.)</p>
+        <p><strong>You should see</strong> the <strong>activity map</strong> on the left: the step-by-step record of what the agent did. It opens on its own when you send a message. Not there? Open the <span class="ui">⋯</span> menu at the top of the test pane and turn the activity map on.</p>
         <ul>
           <li><span class="mk">1</span> The agent <strong>decided on its own</strong> to call <em>Triage Digital Issue</em>.</li>
           <li><span class="mk">2</span> It filled every input from your sentence: <code>Service = BIL</code>, <code>MembersAffected = Some</code>, <code>FundsOrDataRisk = false</code>.</li>
@@ -464,9 +463,9 @@
         </ul>
         <figure class="shot" data-label="Activity map · tool call">
           <img src="../assets/img/marked/m03-21-agent-calls-tool.webp" alt="Activity map: red 1 on the Triage Digital Issue tool call, red 2 on the inputs the AI filled in, red 3 pointing at Severity: Sev 3 – Medium in the agent's reply" loading="lazy">
-          <figcaption>From a single sentence to a structured workflow call to a verifiable result. <span class="mk">1</span> The tool it chose. <span class="mk">2</span> The inputs it filled. <span class="mk">3</span> Sev 3 – Medium in the reply.</figcaption>
+          <figcaption><span class="mk">1</span> The tool it chose. <span class="mk">2</span> The inputs it filled. <span class="mk">3</span> Sev 3 – Medium in the reply.</figcaption>
         </figure>
-        <p>The agent may also ask a follow-up question (ours asked when the issue was first seen, because the playbook needs that before a new issue is logged). That comes from your Mission 02 instructions and knowledge; the tool call already happened. Logging the issue for real comes in Mission 06. <strong>No Triage Digital Issue in the activity map?</strong> Check that the tool was saved in step 09, start a new test session, and send the message again.</p>
+        <p>The agent may also ask a follow-up question. Ours asked when the issue was first seen, because the playbook needs that before a new issue is logged. That comes from your Mission 02 instructions and knowledge; the tool call has already happened. <strong>No Triage Digital Issue in the activity map?</strong> Check that the tool was saved in step 09, start a new test session, and send the message again.</p>
         <div class="concept" id="c-roundtrip"><b class="ck">New idea · The round trip</b>
           <p>What just happened, start to finish, in our dry run:</p>
           <div class="table-wrap"><table>
@@ -478,8 +477,29 @@
               <tr><td>4 · Answer back</td><td>The reply showed Sev 3 – Medium</td><td>The agent writes its reply from the outputs. <code>Route</code> is effectively an instruction: what to do next.</td></tr>
             </tbody>
           </table></div>
-          <p>Left something out? The Text inputs are required (a red *), and your Mission 02 instructions tell the agent to ask follow-up questions, one or two at a time. That's AI behavior, so you still test that it asks rather than guesses.</p>
+          <p>Left something out of the message? The Text inputs are required, and your Mission 02 instructions tell the agent to ask follow-up questions. That part is AI behavior, so test that it asks rather than guesses.</p>
         </div>
+        <details class="challenge">
+          <summary><span class="ch-k">Challenge</span> Two more reports from Priya</summary>
+          <div class="inner">
+            <p><strong>Challenge A · Think.</strong> Priya forwards: <em>“A member says QuickPay debited them twice for the same transfer. One member so far.”</em> Without running it, what Severity and Route does the flow return, and which step decided it?</p>
+            <details class="hint"><summary>Hint</summary><p>Which input does the Condition read, and what happens to MembersAffected on that branch?</p></details>
+            <details class="solution"><summary>Solution</summary><p>Duplicate debits mean FundsOrDataRisk is <code>true</code>, so the Condition goes True and the flow returns <code>Sev 1 - Critical</code> with the STOP route (step 04). <code>One</code> never reaches the formula: the True branch returns before step 05's logic runs. The tool description tells the agent to follow the Route exactly, so the reply must send a person to Digital Operations on-call. (The register's open Sev 2 for QuickPay, DSI-1042, is about pending transfers, not duplicates.)</p></details>
+            <p><strong>Challenge B · Build.</strong> The playbook says an unknown member count goes one level higher until confirmed. Teach the flow a fifth answer, <code>Unknown</code>, that returns <code>Sev 2 - High</code>, and prove it with a manual test.</p>
+            <details class="hint"><summary>Hint 1</summary><p>The severity lives in one place: the Severity value of <em>Respond to the agent 2</em> (step 05). Select its pink <em>fx</em> chip to reopen the expression box.</p></details>
+            <details class="hint"><summary>Hint 2</summary><p>Wrap the first test in <code>or()</code> so that <code>Many</code> or <code>Unknown</code> both give Sev 2. The button at the bottom of the box reads <span class="ui">Update</span> when you edit an existing expression. Republish, or the agent keeps the old version.</p></details>
+            <details class="solution"><summary>Solution</summary>
+              <ol>
+                <li>Under the False branch, select <em>Respond to the agent 2</em>, then the pink <em>fx if(...)</em> chip in the Severity value box. The expression box opens.</li>
+                <li>Replace the formula with: <code>if(or(equals(triggerBody()?['text_2'],'Many'),equals(triggerBody()?['text_2'],'Unknown')),'Sev 2 - High',if(equals(triggerBody()?['text_2'],'Some'),'Sev 3 - Medium','Sev 4 - Low'))</code>. Select <span class="ui">Update</span>, then close the box with <span class="ui">✕</span>.</li>
+                <li>Select the trigger card and change the MembersAffected description to <code>How many members are affected: One, Some, Many, or Unknown</code>, so the agent knows it may send Unknown.</li>
+                <li><span class="ui">Save draft</span> → <span class="ui">Publish</span>.</li>
+                <li><span class="ui">Test</span> → <span class="ui">Manually</span> → Service <code>NTF</code>, Symptom <code>Push alerts arriving late, count not yet confirmed</code>, MembersAffected <code>Unknown</code>, FundsOrDataRisk off → <span class="ui">Run flow</span>. On <span class="ui">Activity</span>, <em>Respond to the agent 2</em> shows Severity <code>Sev 2 - High</code>.</li>
+              </ol>
+              <p>Not verified in our dry run; the formula uses the same <code>if()</code> and <code>equals()</code> functions as step 05.</p>
+            </details>
+          </div>
+        </details>
       </li>
     </ol>
     <details class="reveal"><summary>Stuck in the designer? Quick fixes</summary><div class="inner">
@@ -504,6 +524,38 @@
       <label><input type="checkbox"> In the activity map, the agent called the tool and filled the inputs itself</label>
     </div>
     <!-- LAB-STEPS:m03:END -->
+    <div class="quiz" id="quiz">
+      <h3 class="qz-h">Quick check<span class="score"></span></h3>
+      <p>Four questions. Pick an answer and you'll see why it's right or wrong.</p>
+      <fieldset class="q">
+        <legend>1. Contoso's rule is “any risk to member funds or data is Sev 1, and a person must approve the next step.” Where should that rule live?</legend>
+        <label><input type="radio" name="m03q1"> In the agent's instructions, so it applies to every conversation.</label>
+        <label><input type="radio" name="m03q1" data-ok> In the workflow, as the Condition's True branch, so nothing said in the chat can change the answer.</label>
+        <label><input type="radio" name="m03q1"> In the knowledge playbook, so the agent can look it up.</label>
+        <p class="fb" data-ok="Flight rule 03: judgment in the model, arithmetic in the flow. Step 04 hard-codes Sev 1 on the True branch, and every run is recorded under Activity." data-no="Instructions and knowledge are read by the model, which can be talked around. A rule that must hold every time belongs in the flow, as step 04's True branch, where it is also auditable."></p>
+      </fieldset>
+      <fieldset class="q">
+        <legend>2. In the activity map, the agent sent <code>Service = Bill Pay</code> instead of <code>BIL</code>. What is the most direct fix?</legend>
+        <label><input type="radio" name="m03q2"> Add a Condition to the flow that converts “Bill Pay” to BIL.</label>
+        <label><input type="radio" name="m03q2" data-ok> Sharpen the Service input's description so it names the exact codes the flow expects.</label>
+        <label><input type="radio" name="m03q2"> Turn off Dynamically fill with AI and ask the user to type the code.</label>
+        <p class="fb" data-ok="The orchestrator fills each input from its description (step 02's contract box). “Service code: MOB, OLB, P2P, RDC, BIL, MFA or NTF” is what made ours send BIL." data-no="The agent fills inputs from their descriptions, so the description is the lever (step 02). Converting inside the flow or making the user type codes adds work the description already does."></p>
+      </fieldset>
+      <fieldset class="q">
+        <legend>3. A report arrives with MembersAffected = <code>Many</code> and FundsOrDataRisk = <code>false</code>. What does the flow return?</legend>
+        <label><input type="radio" name="m03q3"> Sev 1 - Critical, because many members are affected.</label>
+        <label><input type="radio" name="m03q3" data-ok> Sev 2 - High, from the formula on the False branch.</label>
+        <label><input type="radio" name="m03q3"> Sev 3 - Medium, the same as the Bill Pay test.</label>
+        <p class="fb" data-ok="The Condition goes False, and step 05's formula maps Many to Sev 2 - High, Some to Sev 3 - Medium, anything else to Sev 4 - Low." data-no="Sev 1 only comes from the True branch, which needs FundsOrDataRisk = true. On the False branch step 05's formula maps Many to Sev 2 - High; Some is what gave the Bill Pay test its Sev 3."></p>
+      </fieldset>
+      <fieldset class="q">
+        <legend>4. A teammate's flow always goes down the False branch, even when the agent sends FundsOrDataRisk = true. What is the most likely cause?</legend>
+        <label><input type="radio" name="m03q4"> The inputs were created in the wrong order.</label>
+        <label><input type="radio" name="m03q4" data-ok> They typed <code>true</code> into the Condition's right box as text instead of inserting it as an expression.</label>
+        <label><input type="radio" name="m03q4"> The flow was never published.</label>
+        <p class="fb" data-ok="Typed text “true” never equals a Boolean, so the Condition is always False (step 03, Part C). Code view shows the difference: @true versus “true”." data-no="Input order affects the formula's text_2, not the Condition, and an unpublished flow can't be called at all. A Condition that never matches is the step 03 trap: “true” typed as text instead of a real Boolean."></p>
+      </fieldset>
+    </div>
     <div class="observer">
       <span class="k">Observer / analyst track</span>
       <h3>Paper launch sequence</h3>
@@ -522,7 +574,7 @@
     <div class="takeaways">
       <div><b>01 · TALK → ACTION</b><p>A workflow gives the agent a deterministic, auditable way to act.</p></div>
       <div><b>02 · CONTRACTS</b><p>Clear input and output names and descriptions are how the agent knows what to send and what it gets back.</p></div>
-      <div><b>03 · PROOF</b><p>The returned <code>Severity</code> and <code>Route</code> are your first <em>verifiable result</em>. Coming up: what happens when reports are messy.</p></div>
+      <div><b>03 · PROOF</b><p>The returned <code>Severity</code> and <code>Route</code> are your first <em>verifiable result</em>. Next: what happens when reports are messy.</p></div>
     </div>
     <div class="cs-notes">
       <div class="cs-k">Copilot Studio takeaways</div>

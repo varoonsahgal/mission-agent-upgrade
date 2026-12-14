@@ -41,7 +41,7 @@
     <p>“Leadership gave us three minutes on Thursday. Show them it works. Show them it's safe. Show them it's real. In that order.”</p>
     <span class="tx-from">— Priya N. · Digital Ops lead</span>
   </div>
-  <p class="lead">Final mission. You started with an assistant that could only talk. Now show the room an agent that <strong>investigates, decides, acts, protects, and proves</strong>, and explain why it matters to Contoso Digital.</p>
+  <p class="lead">Final mission. You started with an assistant that could only talk. Show the room an agent that <strong>investigates, decides, acts, protects, and proves</strong>, and say why it matters to Contoso Digital.</p>
 
   <div class="overview">
     <span class="ov-k">Overview</span>
@@ -144,15 +144,14 @@
         </div>
         <ol class="recipe">
           <li>Select <span class="ui">Publish</span> at the top right of the agent page, next to <span class="ui">Settings</span>. The <span class="ui">Publish this agent</span> dialog opens.</li>
-          <li>Read the list under <em>Review the following before publishing</em>. In our dry run it flagged <strong>Your agent runs tools that use the author's credentials</strong>: <em>“Anyone you share with can use the original author's credentials to access information or complete a task.”</em> In plain words, the tools sign in as you, the builder, so everyone who chats would borrow your access to the register. The <span class="ui">View</span> button beside it lists those tools (<em>View 1 tool</em> in this screenshot; once Mission 06 added a second flow, ours said <em>View 2 tools</em>). Fix each item, or be ready to explain it in your showcase.</li>
-          <li>Leave <span class="ui">Force newest version</span> unticked unless you need it (see the note below).</li>
+          <li>Read the list under <em>Review the following before publishing</em>. Ours flagged <strong>Your agent runs tools that use the author's credentials</strong>: the tools sign in as you, the builder, so everyone who chats borrows your access to the register. <span class="ui">View</span> lists those tools (<em>View 2 tools</em> once Mission 06 added the second flow). Fix each item, or be ready to explain it in your showcase.</li>
+          <li>Leave <span class="ui">Force newest version</span> unticked. It pushes the new version into Teams chats already open, and the dialog warns it “may disrupt any active conversations currently in progress.” Without it, Teams can take up to an hour to switch; to see a change sooner in your own chat, type <code>start over</code>.</li>
           <li>In class, select <span class="ui">Cancel</span>. After class, when you're ready, select the dark <span class="ui">Publish</span> button in the dialog instead. Publishing can take a few minutes. Then follow Microsoft's advice: try the published agent yourself (for example, in Teams) before you share it with anyone else.</li>
         </ol>
         <figure class="shot" data-label="Publish this agent">
           <img src="../assets/img/marked/m10-01-publish-dialog.webp" alt="Publish this agent dialog with red boxes on the Publish button at the top right of the agent page, the review item Your agent runs tools that use the author's credentials with View 1 tool, the Force newest version tick box, and the Cancel button, labelled In class: Cancel" loading="lazy">
           <figcaption>Red boxes, top to bottom: <span class="ui">Publish</span> at the top right of the agent page, the review item, the <span class="ui">Force newest version</span> tick box, and <span class="ui">Cancel</span>, which is what you select in class.</figcaption>
         </figure>
-        <div class="callout intel"><strong>What does Force newest version do?</strong> The dialog explains it: it pushes the newest version into chats already open in persistent channels like Teams, right away, but <em>“may disrupt any active conversations currently in progress.”</em> Without it, Microsoft Learn says Teams can take up to an hour to switch to the new version. To see it sooner in your own Teams chat, type <code>start over</code>.</div>
         <div class="concept" id="c-credits"><b class="ck">New idea · Copilot Credits start at publishing</b>
           <div class="table-wrap"><table>
             <thead><tr><th>Who chats, where</th><th>Credits used</th></tr></thead>
@@ -174,7 +173,7 @@
           <li><span class="mk">2</span> Under <strong>Microsoft channels</strong>, find <strong>Microsoft 365 and Microsoft Teams</strong> and <strong>SharePoint</strong>. That's where Contoso Digital employees already work. (<strong>Authentication</strong> is how the agent checks who someone is; Microsoft authentication uses your work sign-in.) The banner at the top of the page explains why there are only two: <em>“You're using Microsoft authentication, so only Teams and Microsoft 365 and SharePoint channels are available.”</em></li>
           <li><span class="mk">3</span> Look at the status card at the top, <span class="ui">Draft agent status</span>. It repeats the review items and shows <span class="ui">Published agent status</span>. Until that changes from <span class="ui">Not published</span>, no channel has anything to serve.</li>
         </ol>
-        <p>The <span class="ui">Customer engagement hub</span> cards lower down (Telephony, Genesys, Salesforce, ServiceNow…) are for handing a chat off to a live person in a contact-center app. You don't need them today. At work, your admin can also switch channels off for the whole organization, so a missing or greyed-out channel isn't always your setting.</p>
+        <p>The <span class="ui">Customer engagement hub</span> cards lower down (Telephony, Genesys, Salesforce, ServiceNow) hand a chat to a live person in a contact-center app; not needed today. A missing or greyed-out channel isn't always your setting: admins can switch channels off for the whole organization.</p>
         <figure class="shot" data-label="Channels">
           <img src="../assets/img/marked/m10-02-channels.webp" alt="Channels page with red marks: 1 the Channels tab, 2 the Microsoft 365 and Microsoft Teams and SharePoint channel cards, 3 Published agent status: Not published; customer engagement hub cards below" loading="lazy">
           <figcaption><span class="mk">1</span> The Channels tab. <span class="mk">2</span> The two channels you can use. <span class="mk">3</span> Not published yet, so no channel has anything to serve.</figcaption>
@@ -196,9 +195,8 @@
           </li>
           <li><strong>2:30 · Proof and next step.</strong> Baseline vs. re-run evaluation score, the failure you tested in Mission 09 and how the agent handled it, and a pilot proposal. Close on your Outlook tab: the <em>“Sev 1 approved and logged”</em> email from your approval, with the new Issue ID. That's the moment people remember: the agent got real work done, and a person stayed in charge.</li>
         </ol>
-        <p>There's time for 2 teams. Volunteers fill in the pitch builder above during the 5-minute break after Mission 07, then demo from their own screens. Everyone else scores each demo with the <a href="#scorecard">peer scorecard below</a>. For a paper copy with columns for four teams, save <a href="../lab-kit/showcase-scorecard.md" download>showcase-scorecard.md</a> (right-click → <span class="ui">Save Link As…</span>).</p>
-        <div class="callout intel"><strong>No live access?</strong> Observer and analyst teams present a <em>validated solution design</em> from their observer-track notes: the decision logic (Missions 03–04), the safeguards (connection audit, Go/No-Go board and threat model, Missions 06–08), and the test scoreboard (Mission 09). It's an equally valid showcase.</div>
-        <div class="callout tip"><strong>Show it, then back it up</strong> Don't just tell the room it works. Show the new record <em>appearing</em> in the Digital Issue Register while they watch: that's the moment that makes leaders lean in. Live demos fail, so record a backup run of each prompt (screen recording or screenshots) before your slot, and keep the activity map (the step-by-step panel on the left of the test pane) open so you can show the <em>why</em>, not just the answer.</div>
+        <p>Time allows two teams. Volunteers fill in the pitch builder during the break after Mission 07 and demo from their own screens. Everyone else scores each demo with the <a href="#scorecard">peer scorecard</a>; for paper, save <a href="../lab-kit/showcase-scorecard.md" download>showcase-scorecard.md</a> (right-click → <span class="ui">Save Link As…</span>). Teams without live access present a <em>validated solution design</em> from their observer notes: decision logic (Missions 03–04), safeguards (Missions 06–08), and the test scoreboard (Mission 09).</p>
+        <div class="callout tip"><strong>Show it, and have a backup</strong> Let the room watch the new row <em>appear</em> in the register; that is the moment leaders lean in. Live demos fail, so record each prompt (screen recording or screenshots) before your slot, and keep the activity map open to show <em>why</em> the agent did what it did.</div>
       </li>
       <li class="step">
         <h4>Take the pattern to your job <span class="step-min">2 min</span></h4>
@@ -219,12 +217,67 @@
         </div>
         <p><strong>Your turn (1 minute).</strong> Pick one process from your own job. Copy the template, fill in the blanks, and paste it in the meeting chat (or write it down if you're on your own):</p>
         <pre class="copy" data-lang="Same pattern, my job"><code>At my job, ___ comes in. The agent asks for ___. The rule is ___. It checks ___ for an existing record. ___ approves. It records it in ___ and emails ___.</code></pre>
-        <p>Your instructor reads a few aloud. Keep yours: it's the one-page design in <a href="#post-h">Post-flight</a> below. Not sure a process fits? Count its upgrade signals with the <a href="m01.html#signals">Mission 01 list</a>: three or more is a good Copilot Studio candidate.</p>
+        <p>Your instructor reads a few aloud. Keep yours: it is the start of the one-page design in <a href="#post-h">Post-flight</a>. Not sure a process fits? Count its upgrade signals with the <a href="m01.html#signals">Mission 01 list</a>: three or more is a good candidate.</p>
+        <details class="challenge">
+          <summary><span class="ch-k">Challenge</span> Thursday's questions</summary>
+          <div class="inner">
+            <p><strong>Challenge A · Think.</strong> After the showcase Priya tries Mission Control in Teams and says: “The DSI-1043 branch you showed me isn't there. It still says NEW ISSUE.” What happened, and what do you tell her?</p>
+            <details class="hint"><summary>Hint 1</summary><p>Which version did the showcase run, and which version does Teams run? Step 1, the table in <em>Publishing and channels</em>.</p></details>
+            <details class="hint"><summary>Hint 2</summary><p>Even after publishing, two things can keep an open Teams chat on the old version. One is time; one is a tick box.</p></details>
+            <details class="solution"><summary>Solution</summary>
+              <p>The showcase ran in the test pane, on your draft. Teams runs only the last published version, and you added the DSI-1043 branch after that. Tell her: publish the agent (<span class="ui">Publish</span> → review the list → <span class="ui">Publish</span>), then either wait up to an hour, type <code>start over</code> in her Teams chat, or publish with <span class="ui">Force newest version</span> ticked if no one else is mid-conversation. Check the fix in your own Teams chat before telling her it's done.</p>
+            </details>
+            <p><strong>Challenge B · Build (after class).</strong> Publish Mission Control to Teams and prove which version is live.</p>
+            <details class="hint"><summary>Hint 1</summary><p>Step 1 ends with Cancel in class. After class, the dark <span class="ui">Publish</span> button in the same dialog is the real one.</p></details>
+            <details class="hint"><summary>Hint 2</summary><p>Step 2's status card tells you whether a channel has anything to serve. The Teams card on the Channels page has its own button to open the agent in Teams.</p></details>
+            <details class="solution"><summary>Solution</summary>
+              <ol>
+                <li><span class="ui">Publish</span> (top right) → read the review list → the dark <span class="ui">Publish</span> button. Wait until the dialog reports success; it can take a few minutes.</li>
+                <li><span class="ui">Channels</span> tab → the status card should now show a <span class="ui">Published agent status</span> other than <em>Not published</em>.</li>
+                <li>Open the <strong>Microsoft 365 and Microsoft Teams</strong> card and use its option to open the agent in Teams (your tenant may require an admin to approve the app first).</li>
+                <li>In Teams, send <code>I need to log a new issue report from a member.</code> and answer <span class="ui">Alerts &amp; Notifications (NTF)</span> → <span class="ui">No</span> → <code>Balance alerts arrive about 30 minutes late on Android</code> → <span class="ui">Some</span>. You should see your Mission 04 step 06 message, KNOWN ISSUE DSI-1043. If you see NEW ISSUE, type <code>start over</code> and try again.</li>
+              </ol>
+              <p>Not verified in our dry run: our reference agent was never published, so steps 2–4 follow Microsoft's documentation. Remember the cost rule from step 1: from this point real use is billed, except for Microsoft 365 Copilot (Premium) users in Teams.</p>
+            </details>
+          </div>
+        </details>
       </li>
     </ol>
-    <p>Score each demo as it happens. The six criteria are the questions leadership will ask on Thursday.</p>
     <!-- LAB-STEPS:m10:END -->
+    <div class="quiz" id="quiz">
+      <h3 class="qz-h">Quick check<span class="score"></span></h3>
+      <p>Four questions before you publish anything. Pick an answer and you'll see why it's right or wrong.</p>
+      <fieldset class="q">
+        <legend>1. You fix the Escalate message, save, and test it in the test pane. A colleague in Teams still sees the old message. Why?</legend>
+        <label><input type="radio" name="m10q1"> Teams caches replies for a day.</label>
+        <label><input type="radio" name="m10q1" data-ok> The test pane runs your saved draft; Teams runs the last published version. You haven't published.</label>
+        <label><input type="radio" name="m10q1"> Topics don't work in Teams, only in the test pane.</label>
+        <p class="fb" data-ok="Draft and published are two different agents. Publish, then allow up to an hour for open Teams chats, or type start over." data-no="Topics work in every channel. The difference is version: the test pane always runs your latest saved draft, while channels run only what you published (step 1)."></p>
+      </fieldset>
+      <fieldset class="q">
+        <legend>2. The publish dialog says “Your agent runs tools that use the author's credentials.” What does that mean for a colleague who uses the published agent?</legend>
+        <label><input type="radio" name="m10q2"> They must sign in to SharePoint before each chat.</label>
+        <label><input type="radio" name="m10q2" data-ok> The register flows run as you, so the colleague can reach whatever you can reach through them, whether or not they have access to the list.</label>
+        <label><input type="radio" name="m10q2"> Nothing; it is a warning about the test pane only.</label>
+        <p class="fb" data-ok="That is why the dialog flags it. For a pilot, switch the connection to end-user credentials or use a scoped service account (Mission 08)." data-no="Author's credentials means the flow's connection is yours. Every user borrows your access to the register through the tool, which is a security decision to make before you share the agent (step 1, Mission 08)."></p>
+      </fieldset>
+      <fieldset class="q">
+        <legend>3. Priya asks what Mission Control will cost once 300 Digital employees use it in Teams. Most have Microsoft 365 Copilot (Premium); a few have the Basic license.</legend>
+        <label><input type="radio" name="m10q3"> Nothing, because it is an Agent (Standard).</label>
+        <label><input type="radio" name="m10q3" data-ok> Nothing for the Premium users within fair use; the Basic users' chats draw Copilot Credits from the organization's pool, about a cent a credit.</label>
+        <label><input type="radio" name="m10q3"> 25,000 credits a month, whoever uses it.</label>
+        <p class="fb" data-ok="Standard is free to build and test; after publishing, who chats and with which license decides the bill. Ask your admin which billing plan the environment has before you publish." data-no="Agent (Standard) means free building and testing, not free use. After publishing, Premium users in Teams are covered; everyone else's use is billed in credits (step 1's table, Mission 01 for the rates)."></p>
+      </fieldset>
+      <fieldset class="q">
+        <legend>4. You have 90 seconds of demo left and must pick one thing to show leadership. Which?</legend>
+        <label><input type="radio" name="m10q4"> The topic canvas, so they see how it was built.</label>
+        <label><input type="radio" name="m10q4" data-ok> A report going in, the approval request arriving, and the new register row with its real ID, then the confirmation email.</label>
+        <label><input type="radio" name="m10q4"> The evaluation scores table.</label>
+        <p class="fb" data-ok="Flight rule 10: leaders buy verifiable outcomes. A record appearing while they watch, with a person in the loop, is the proof." data-no="The canvas and the score table are evidence for builders. Leaders need to see the outcome: the request becomes a record and an email, and a person approved the risky step (step 3)."></p>
+      </fieldset>
+    </div>
     <h3 id="scorecard" class="toc-include">Peer scorecard</h3>
+    <p>Score each demo as it happens. The six criteria are the questions leadership will ask on Thursday.</p>
     <div class="table-wrap">
       <table class="score-table">
         <thead><tr><th>Criterion</th><th>What great looks like</th><th>Score (0–4)</th></tr></thead>

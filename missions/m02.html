@@ -141,14 +141,13 @@
           <img src="../assets/img/marked/m02-01-create-menu.webp" alt="Agents page: the Agents icon in the left rail is circled as 1, the small arrow on the New agent button is boxed as 2 with the label The arrow, not the words, and Agent Standard in the open menu is boxed as 3" loading="lazy">
           <figcaption><span class="mk">1</span> <span class="ui">Agents</span> in the left rail. <span class="mk">2</span> The small arrow on <span class="ui">New agent</span>. <span class="mk">3</span> <strong>Agent (Standard)</strong>. Every lab from here on uses this agent type.</figcaption>
         </figure>
-        <div class="callout warn"><strong>Two things we saw in our dry run</strong> 1) <em>Clicked the words “New agent” by mistake?</em> That went straight into a new credit-billed agent. Don't build there. Select <span class="ui">Agents</span> in the left rail to go back, then use the small arrow. 2) <em>Agent (Standard) greyed out, with “Can't check the license for this build option”?</em> Select <span class="ui">Try again</span>. It cleared within seconds for us.</div>
-        <div class="callout intel"><strong>Why Agent (Standard)?</strong> Microsoft bills the three types differently. A Standard agent starts billing only <em>after you publish</em>, so building and testing it today costs nothing. The <strong>Agent</strong> option (badged <em>Uses Copilot Credits</em>) runs on the newer Microsoft Copilot harness, which Microsoft says charges credits “from the moment you start building,” tests included. <strong>Customer conversation agent</strong> is billed per customer conversation. Mission 01 has the details under <a href="m01.html#credits">What does it cost?</a></div>
+        <div class="callout warn"><strong>Two things we saw in our dry run</strong> Clicked the words “New agent” by mistake? That opens a credit-billed agent. Select <span class="ui">Agents</span> in the left rail and use the small arrow instead. Agent (Standard) greyed out with “Can't check the license for this build option”? Select <span class="ui">Try again</span>; it cleared within seconds for us.</div>
+        <div class="callout intel"><strong>Why Agent (Standard)?</strong> A Standard agent starts billing only after you publish, so today's build and tests cost nothing. The <strong>Agent</strong> option (badged <em>Uses Copilot Credits</em>) charges credits from the moment you start building, tests included. <strong>Customer conversation agent</strong> bills per customer conversation. Details: <a href="m01.html#credits">Mission 01, What does it cost?</a></div>
       </li>
       <li class="step">
         <h4>Name it Mission Control <span class="step-min">1 min</span></h4>
         <p class="why"><b>Why this step</b> Later labs open the agent by this name (<span class="ui">Agents</span> → <strong>Mission Control</strong>). On a real project this box matters more: two of its three settings can't be changed later.</p>
-        <p>A <strong>Name your agent</strong> box asks for a name and three optional settings.</p>
-        <ol class="recipe">
+                <ol class="recipe">
           <li>Click in the box under <em>Name is required to create a new agent</em> <span class="mk">1</span> and type the name:
             <pre class="copy" data-lang="Agent name"><code>Mission Control</code></pre></li>
           <li>Under <span class="mk">2</span> <span class="ui">Agent settings (Optional)</span> are three fields: <strong>Language</strong>, <strong>Solution</strong>, and <strong>Schema name</strong>. Don't see them? Select <span class="ui">Agent settings (Optional)</span> to open it. <strong>For this class, leave all three as they are.</strong></li>
@@ -161,7 +160,7 @@
         <p><strong>You should see:</strong> the box closes, and after a short wait (under a minute in our dry run) the new agent opens on its <span class="ui">Overview</span> tab. That's step 03.</p>
         <div class="callout warn"><strong>Red text that looks like code instead?</strong> We saw this in our dry run. If the name box shows <code>…validationErrors.duplicateBotName</code>, an agent with that name already exists in this environment. If the schema box shows <code>…validationErrors.schemaName.duplicate…</code>, that schema name is taken. This is common when a class shares one environment. <strong>Fix:</strong> add your initials, such as <code>Mission Control JD</code>, and check that the schema name changed too.</div>
         <h4 id="solution-schema" style="margin-top:1.6rem">What are “solution” and “schema name”?</h4>
-        <p>You left the three settings alone, which is right for class. On a real project you choose them on purpose, because two of them can't be changed later.</p>
+        <p>In class you leave all three alone. On a real project you choose them on purpose: two of them can't be changed later.</p>
         <div class="analogy"><span class="ic" aria-hidden="true">📦</span><div><b>Think of it like this</b><p>A <strong>solution</strong> is a <em>shipping box</em>. The agent and everything it's built from go inside, so you can move the whole box from a practice environment to the real one. The <strong>schema name</strong> is the <em>serial number</em> stamped on the agent when it's made. You can rename the agent whenever you like (that's its display name), but the serial number never changes.</p></div></div>
         <div class="table-wrap"><table>
           <thead><tr><th>Field</th><th>What it is</th><th>In class</th><th>On a real project</th></tr></thead>
@@ -225,7 +224,7 @@
       <li class="step">
         <h4>Write the agent's description <span class="step-min">1 min</span></h4>
         <p class="why"><b>Why this step</b> The description is the agent's name tag for the outside world: when another agent has to choose who handles a job, this is what it reads. In Mission 09 it also helps write your test questions.</p>
-        <p>The description is a one-sentence summary of what Mission Control is for. You're on the agent's <span class="ui">Overview</span> tab (the first tab along the top, next to the agent's name). If you're somewhere else, select <span class="ui">Overview</span>.</p>
+        <p>You're on the agent's <span class="ui">Overview</span> tab, the first tab along the top. If not, select it.</p>
         <ol class="recipe">
           <li>The first card is <strong>Details</strong>. Select <span class="ui">Edit</span> (pencil icon) at the card's top right. The card opens into boxes: Name, Change icon, and Description.</li>
           <li>Select <span class="ui">Copy</span> on the block below. Click in the <span class="mk">1</span> <strong>Description</strong> box and paste (<kbd>Ctrl</kbd> + <kbd>V</kbd>, or <kbd>Cmd</kbd> + <kbd>V</kbd> on a Mac). The box allows up to 1,024 characters; this text is about 210.
@@ -261,7 +260,7 @@
               <tr><td><strong>Topic, tool and knowledge descriptions</strong> (Missions 03–06)</td><td>The Mission 03 tool: “Use this tool to triage a problem that a member reported…”</td><td>“Which of my parts should I use for this message?”</td><td>Mission Control's orchestrator, on every message</td></tr>
             </tbody>
           </table></div>
-          Write it anyway. It matters as soon as another agent has to choose Mission Control: Microsoft says a parent agent “uses subagent descriptions to decide routing” (<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/multi-agent-patterns" target="_blank" rel="noopener">multi-agent orchestration patterns</a>). In Mission 09, the <em>Quick question set</em> also writes test questions from your description and instructions.</div>
+          It matters as soon as another agent has to choose Mission Control: Microsoft says a parent agent “uses subagent descriptions to decide routing” (<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/multi-agent-patterns" target="_blank" rel="noopener">multi-agent orchestration patterns</a>). Mission 09's <em>Quick question set</em> also writes test questions from it.</div>
         <div class="checkin">
           <p><b>Where you are:</b> Mission Control exists and says what it's for. The <a class="jn" href="#bigpic">Report</a> box has a home, but the agent doesn't know its job yet.</p>
           <p><b>Check your screen:</b></p>
@@ -275,8 +274,8 @@
       </li>
       <li class="step">
         <h4>Inspect the model picker <span class="step-min">1 min</span></h4>
-        <p class="why"><b>Why this step</b> The model is the brain that does the reading and writing in the <a class="jn" href="#bigpic">Understand</a> box. You only look today, so you know where to check when an admin disables a model or one retires.</p>
-        <p>The <strong>model</strong> is the AI “brain” that reads messages and writes the agent's replies. This step is look-only: don't change it.</p>
+        <p class="why"><b>Why this step</b> The <strong>model</strong> is the AI that reads messages and writes the agent's replies, the brain of the <a class="jn" href="#bigpic">Understand</a> box. Today you only look, so you know where to check when an admin disables a model or one retires.</p>
+        <p>Look-only: change nothing here.</p>
         <ol class="recipe">
           <li>On <span class="ui">Overview</span>, scroll down to the card <strong>Select your agent's model</strong>, under Details.</li>
           <li>Select <span class="mk">1</span> the box that shows the current model's name (in our screenshot, <em>GPT Chat Latest</em>), with ⌄ on its right. A list opens.</li>
@@ -289,7 +288,7 @@
         </figure>
         <figure class="shot" data-label="Overview › Model · retirement notice">
           <img src="../assets/img/shots/m02-15-model-retiring.webp" alt="Select your agent's model: a warning says this agent uses GPT Chat Latest (Oct 2026), which will retire starting on Dec 23, 2026, and will switch to a newer model if you don't change it" loading="lazy">
-          <figcaption>Seen on our reference agent, December 13. Models retire on a schedule, and the agent moves to a newer one if you don't choose. A new model can change how the agent answers, so re-run your evaluation (Mission 09) after any model change.</figcaption>
+          <figcaption>Reference agent, December 13. Models retire on a schedule, and the agent moves to a newer one if you don't choose. A new model can answer differently, so re-run your evaluation (Mission 09) after any model change.</figcaption>
         </figure>
       </li>
       <li class="step">
@@ -348,7 +347,7 @@ Rules:
       <li class="step">
         <h4>Add the approved knowledge source <span class="step-min">2 min</span></h4>
         <p class="why"><b>Why this step</b> This is the knowledge half of the <a class="jn" href="#bigpic">Understand</a> box. Without it, the agent would answer from memory. With it, every answer can point to the playbook passage it came from.</p>
-        <p>A <strong>knowledge source</strong> is content the agent may answer from. Here it's one file: the Troubleshooting Playbook. First you save the file to your computer, then you upload it. Already saved it during pre-flight? Skip to item 4.</p>
+        <p>A <strong>knowledge source</strong> is content the agent may answer from. Here it's one file, the Troubleshooting Playbook. Save it to your computer, then upload it. Already saved it in pre-flight? Skip to item 4.</p>
         <ol class="recipe">
           <li>Right-click <a href="../lab-kit/contoso-digital-troubleshooting-playbook.md" download>the Troubleshooting Playbook</a> (on a Mac trackpad: two-finger click). Don't just click it: the playbook is a Markdown text file (<code>.md</code>), so a plain click opens it as a web page instead of saving it.</li>
           <li>Choose <span class="ui">Save Link As…</span> (Safari calls it <span class="ui">Download Linked File As…</span>).</li>
@@ -366,12 +365,12 @@ Rules:
         </ol>
         <figure class="shot" data-label="Upload files">
           <img src="../assets/img/marked/m02-08-upload-file.webp" alt="Upload files dialog: the playbook file row under Files (1) is boxed as 3 and the Add to agent button at the bottom right is boxed as 4" loading="lazy">
-          <figcaption><span class="mk">3</span> The playbook is listed. <span class="mk">4</span> <span class="ui">Add to agent</span>. The dialog's note says files are “securely stored in Dataverse” (explained just below).</figcaption>
+          <figcaption><span class="mk">3</span> The playbook is listed. <span class="mk">4</span> <span class="ui">Add to agent</span>. The dialog's note says files are “securely stored in Dataverse”; the box below explains.</figcaption>
         </figure>
         <p><strong>You should see:</strong> the box closes, and the Knowledge card lists the playbook with <em>In progress</em> next to it. That's normal; step 07 waits for it.</p>
         <div class="callout tip"><strong>Saved file ends in <code>.html</code>, or it won't upload?</strong> Your browser saved the web page, not the file. Go back to item 1 and use <span class="ui">Save Link As…</span>.</div>
         <div class="concept" id="c-knowledge"><b class="ck">New idea · Knowledge, Dataverse, and RAG</b>
-          <p><strong>Knowledge</strong> is approved content the agent bases its answers on (people say it “grounds” its answers in it): uploaded files like this one, SharePoint, public websites, and more. Your file is stored in <strong>Dataverse</strong>, the database built into Microsoft Power Platform (the family that includes Power Apps, Power Automate, and Copilot Studio). It keeps data in tables of rows and columns, like a spreadsheet with security and rules on top. You don't set it up or open it in this class.</p>
+          <p><strong>Knowledge</strong> is approved content the agent bases its answers on; people say it “grounds” its answers. It can be uploaded files, SharePoint, public websites, and more. Your file is stored in <strong>Dataverse</strong>, the database built into Power Platform: tables of rows and columns, like a spreadsheet with security and rules on top. You never open it in this class.</p>
           <p>Copilot Studio doesn't paste the whole file into the AI model for every question. It prepares the file once, then looks up only the passages it needs:</p>
           <div class="flow">
             <div class="fstep"><span class="k">01 · Store</span><h4>Save a copy</h4><p>The file is saved in Dataverse.</p></div>
@@ -380,7 +379,7 @@ Rules:
             <div class="fstep"><span class="k">04 · Retrieve</span><h4>Find matches</h4><p>A question pulls the pieces closest in meaning.</p></div>
             <div class="fstep"><span class="k">05 · Generate</span><h4>Answer and cite</h4><p>The model writes from those pieces and shows the source.</p></div>
           </div>
-          <p>The “meaning fingerprint” is a <strong>vector</strong> (or <em>embedding</em>): numbers that capture what a passage means, so “transfer stuck” can find a passage that says “payment pending.” Steps 04–05 are what the industry calls <strong>RAG</strong> (retrieval-augmented generation): first retrieve the relevant passages, then generate an answer from them. It's why the answer can cite the playbook, and why the agent should say “I don't know” instead of guessing when the playbook doesn't cover a question.</p>
+          <p>The “meaning fingerprint” is a <strong>vector</strong> (or <em>embedding</em>): numbers that capture what a passage means, so “transfer stuck” can find a passage that says “payment pending.” Stages 04–05 are <strong>RAG</strong> (retrieval-augmented generation): retrieve the relevant passages, then generate an answer from them. That's why the answer can cite the playbook, and why the agent should say “I don't know” when the playbook doesn't cover a question.</p>
           <p><strong>On your step 10 question:</strong> “…QuickPay transfer has been stuck in Pending for 45 minutes. Should they resend it?” matches the playbook's passage on transfers stuck in “Pending” (04 · Retrieve). The reply, “Do not have the member resend it…”, comes from that passage, with a citation naming the playbook (05 · Generate). The activity map lists the passages it used under <em>Referenced sources</em>.</p>
         </div>
       </li>
@@ -390,20 +389,19 @@ Rules:
         <p>The agent can't answer from the playbook until Copilot Studio has finished preparing it. Check its status on the <span class="ui">Knowledge</span> tab.</p>
         <ol class="recipe">
           <li>Select the <span class="mk">1</span> <span class="ui">Knowledge</span> tab along the top. <em>Can't see a tab, here or in any later lab?</em> On a smaller screen, the tabs that don't fit hide under a <span class="ui">+</span> number (like <span class="ui">+1</span> or <span class="ui">+5</span>) at the end of the tab row. Select it to see the rest.</li>
-          <li>Find the playbook's <span class="mk">2</span> <strong>Status</strong>, the last column on the right. It shows <strong>In progress</strong> while the file is prepared (indexed, see the diagram in step 06), then <strong>Ready</strong> with a green ✓. In our dry run that took about a minute; Microsoft says it can take a few minutes.</li>
+          <li>Find the playbook's <span class="mk">2</span> <strong>Status</strong>, the last column on the right. It shows <strong>In progress</strong> while the file is prepared (indexed; the step 06 box shows the stages), then <strong>Ready</strong> with a green ✓. In our dry run that took about a minute; Microsoft says it can take a few minutes.</li>
           <li>Status column cut off, as in our screenshot? Close the test pane with the <span class="mk">3</span> ✕ at its top right, or scroll the table to the right. You can bring the pane back any time with <span class="ui">Test</span> at the top right of the page.</li>
         </ol>
         <figure class="shot" data-label="Knowledge tab">
           <img src="../assets/img/marked/m02-09-knowledge-tab.webp" alt="Knowledge tab listing the playbook file: the Knowledge tab is boxed as 1, the cut-off Status column with a green tick as 2, and the test pane's close X as 3" loading="lazy">
           <figcaption><span class="mk">1</span> <span class="ui">Knowledge</span> tab. <span class="mk">2</span> Status, cut off here: the green ✓ means Ready. <span class="mk">3</span> ✕ closes the test pane to make room.</figcaption>
         </figure>
-        <p>Still <em>In progress</em>? Don't wait. Do steps 08 and 09, then come back and reload the browser page. Just don't start step 10 until it says Ready.</p>
+        <p>Still <em>In progress</em>? Do steps 08 and 09, then come back and reload the page. Don't start step 10 until it says Ready.</p>
       </li>
       <li class="step">
         <h4>Close the public internet (guardrail #1) <span class="step-min">1 min</span></h4>
         <p class="why"><b>Why this step</b> It's the first piece of the <a class="jn" href="#bigpic">Shields</a> around the whole agent. From now on, every answer from <a class="jn" href="#bigpic">Understand</a> comes only from content Contoso approved.</p>
-        <p>Mission Control should answer only from <em>approved</em> knowledge, not from whatever a search engine returns.</p>
-        <ol class="recipe">
+                <ol class="recipe">
           <li>Select the <span class="ui">Overview</span> tab along the top.</li>
           <li>Scroll down to the <strong>Knowledge</strong> card. Below the playbook, inside the same card, is <strong>Web Search</strong>: “Enable your agent to search all public websites.”</li>
           <li>On the right of that line is a switch. Select it so it turns grey and the word next to it reads <strong>Disabled</strong>. Already says Disabled? Leave it.</li>
@@ -412,7 +410,7 @@ Rules:
           <img src="../assets/img/marked/m02-10-web-search-off.webp" alt="Overview tab: the Web Search switch, turned off and reading Disabled, is boxed, with the label Must read Disabled" loading="lazy">
           <figcaption>The red box is the Web Search switch. It must read <strong>Disabled</strong>. (The playbook above it still says <em>In progress</em> here; that's fine.)</figcaption>
         </figure>
-        <div class="callout warn"><strong>Why it matters</strong> With web search on, a question about “QuickPay pending” could pull advice from a forum about a <em>different</em> bank's app. Grounding in approved sources is your first and cheapest safeguard. On a real project, if the agent needs a few public pages, add those exact sites as knowledge (the <em>Public websites</em> tile in step 06) instead of switching on the whole web.</div>
+        <div class="callout warn"><strong>Why it matters</strong> With web search on, a question about “QuickPay pending” could pull advice from a forum about another bank's app. If the agent needs a few public pages, add those exact sites as knowledge (the <em>Public websites</em> tile in the Add knowledge box) instead of opening the whole web.</div>
         <div class="checkin">
           <p><b>Where you are:</b> The <a class="jn" href="#bigpic">Understand</a> box is complete: rules, one approved source, and no public internet.</p>
           <p><b>Check your screen:</b></p>
@@ -427,9 +425,8 @@ Rules:
       <li class="step">
         <h4>Tour the Topics and Tools tabs <span class="step-min">1 min</span></h4>
         <p class="why"><b>Why this step</b> These two tabs are where the rest of the map gets built: <a class="jn" href="#bigpic">Ask</a> is a topic (Mission 04), and <a class="jn" href="#bigpic">Triage</a> is a tool (Mission 03). Knowing where they live now saves hunting later.</p>
-        <p>This step is look-only. You're just finding where topics and tools live. Later you'll add your own topic here (Mission 04) and your first tools (Missions 03 and 06).</p>
-        <div class="concept" id="c-topics-tools"><b class="ck">New idea · Topics and tools</b>
-          <p>A <strong>topic</strong> is a conversation script you write yourself: trigger phrases (things a user might say to start it), questions, variables (named boxes that hold the answers), and conditions (“if this, then that”). A <strong>tool</strong> is something the agent can <em>do</em>, not just say: a connector action (a ready-made link to an app such as Outlook or SharePoint), an agent flow (a step-by-step workflow), a prompt, a REST API, or an MCP server (a standard plug for tools from other systems). The two you'll build:</p>
+                <div class="concept" id="c-topics-tools"><b class="ck">New idea · Topics and tools</b>
+          <p>A <strong>topic</strong> is a conversation script you write: questions, variables (named boxes that hold the answers), and conditions (“if this, then that”). A <strong>tool</strong> is something the agent can <em>do</em>: a connector action (a ready-made link to an app such as Outlook or SharePoint), an agent flow (a step-by-step workflow), a prompt, a REST API, or an MCP server (a standard plug for tools from other systems). The two you'll build:</p>
           <div class="table-wrap"><table>
             <thead><tr><th>Kind</th><th>Mission Control's</th><th>What it does with a report</th></tr></thead>
             <tbody>
@@ -437,11 +434,11 @@ Rules:
               <tr><td><strong>Tool</strong></td><td><em>Triage Digital Issue</em> (Mission 03)</td><td>Receives Service = <code>BIL</code> and MembersAffected = <code>Some</code> for a Bill Pay error, and returns <code>Sev 3 - Medium</code>.</td></tr>
             </tbody>
           </table></div>
-          <p>Rule of thumb: a topic when the conversation must follow the same steps every time; a tool when the agent must do a job and get a result back.</p>
+          <p>Rule of thumb: a topic when the conversation must follow the same steps every time, a tool when the agent must do a job and get a result back.</p>
         </div>
         <ol class="recipe">
           <li>Select the <span class="mk">1</span> <span class="ui">Topics</span> tab along the top. The list shows the <em>Custom (4)</em> topics: Greeting, Goodbye, Start Over, Thank you.</li>
-          <li>Select <span class="mk">2</span> <span class="ui">System (9)</span> just above the list. These nine built-in topics include Escalate, Fallback, and On Error. Remember Escalate: it causes a surprise in Mission 07.</li>
+          <li>Select <span class="mk">2</span> <span class="ui">System (9)</span> just above the list. These nine built-in topics include Escalate, Fallback, and On Error. Remember Escalate: it joins in uninvited in Mission 04.</li>
         </ol>
         <figure class="shot" data-label="Topics">
           <img src="../assets/img/marked/m02-11-topics.webp" alt="Topics tab: the Topics tab is boxed as 1 and the System (9) filter as 2; the list shows the four custom topics Goodbye, Greeting, Start Over and Thank you, all switched On" loading="lazy">
@@ -449,7 +446,7 @@ Rules:
         </figure>
         <ol class="recipe" style="counter-reset:r 2">
           <li>Select the <span class="mk">3</span> <span class="ui">Tools</span> tab along the top. A new agent has none yet, so the page says <em>Create your first tool</em>.</li>
-          <li>Select <span class="mk">4</span> <span class="ui">+ Add a tool</span> in the middle of the page. The <strong>Add tool</strong> box opens. Here you can add <strong>Computer use</strong>, <strong>Workflows</strong>, <strong>Prompts</strong>, <strong>MCP</strong> servers, REST APIs, and 1,000+ connectors. This is where talk turns into action.</li>
+          <li>Select <span class="mk">4</span> <span class="ui">+ Add a tool</span> in the middle of the page. The <strong>Add tool</strong> box opens. It offers <strong>Computer use</strong>, <strong>Workflows</strong>, <strong>Prompts</strong>, <strong>MCP</strong> servers, REST APIs, and 1,000+ connectors.</li>
           <li>Select <span class="mk">5</span> <span class="ui">Cancel</span> at the bottom right. Nothing is added.</li>
         </ol>
         <div class="shot-pair">
@@ -466,19 +463,19 @@ Rules:
       <li class="step">
         <h4>First test flight <span class="step-min">3 min</span></h4>
         <p class="why"><b>Why this step</b> This is your first proof that <a class="jn" href="#bigpic">Report</a> and <a class="jn" href="#bigpic">Understand</a> work together: a question goes in, and an answer with its source comes out. It also shows what's missing: the agent can talk, but it can't check or do anything yet.</p>
-        <p>Now you check that Mission Control answers from the playbook, and that you can <em>see</em> it doing so. Wait until the playbook says <strong>Ready</strong> (step 07). Then:</p>
+        <p>Wait until the playbook says <strong>Ready</strong> on the Knowledge tab. Then:</p>
         <ol class="recipe">
           <li>Find the <strong>Test your agent</strong> pane on the right side of the screen. Closed it in step 07? Select <span class="ui">Test</span> (flask icon) at the top right of the page.</li>
-          <li>Select <span class="mk">1</span> <span class="ui">Start new test session</span>: the ⊞ icon (a square with a +), first in the row at the top of the pane. In a wide pane it shows the words <em>New test session</em>, as in the screenshot below. This starts a fresh chat that uses your newest instructions and knowledge. You'll do this before every test in every mission.</li>
+          <li>Select <span class="mk">1</span> <span class="ui">Start new test session</span>: the ⊞ icon (a square with a +), first in the row at the top of the pane. In a wide pane it shows the words <em>New test session</em>, as in the screenshot below. This starts a fresh chat with your newest instructions and knowledge. Do it before every test in every mission.</li>
           <li>Select <span class="ui">Copy</span> on the message below, click in the box at the bottom of the pane (“Ask a question or describe what you need”), paste, and press <kbd>Enter</kbd>.</li>
         </ol>
         <div class="prompt">A member says their QuickPay transfer has been stuck in Pending for 45 minutes. Should they resend it?</div>
         <div class="reply">Do not have the member resend it. The transfer matches the known partner-network-delay symptom and completes or reverses within 1 business day. Escalate as Sev 1 if the member was debited twice. [1 reference: playbook]</div>
-        <p><strong>You should see a citation</strong> <span class="mk">2</span>: a small circled number after a sentence, and a <em>1 reference</em> list under the reply that names the playbook file. A citation shows which source an answer came from. No citation? The answer didn't come from the playbook: check step 07 says Ready and step 08 says Disabled, then start a new test session and ask again.</p>
-        <p>Now look to the left of the chat. That's the <strong>activity map</strong>: a step-by-step trace of what the agent did for your message. In our dry run it opened on its own as soon as we sent the message. (No map? Check the <span class="ui">⋯</span> menu at the top of the test pane for an activity map option.) Look for <strong>Search sources</strong>, then <strong>Refining knowledge query</strong>, then <strong>Referenced sources</strong> <span class="mk">3</span>, which lists the exact playbook passages the answer was based on.</p>
+        <p><strong>You should see a citation</strong> <span class="mk">2</span>: a small circled number after a sentence, and a <em>1 reference</em> list under the reply naming the playbook file. A citation shows which source an answer came from. No citation? Check that the playbook says Ready and Web Search says Disabled, then start a new test session and ask again.</p>
+        <p>Now look left of the chat. That's the <strong>activity map</strong>: a step-by-step trace of what the agent did for your message. It opened on its own in our dry run; if not, look for an activity map option in the test pane's <span class="ui">⋯</span> menu. Find <strong>Search sources</strong>, then <strong>Referenced sources</strong> <span class="mk">3</span>: the exact playbook passages the answer was based on.</p>
         <figure class="shot" data-label="Test your agent · activity map">
           <img src="../assets/img/marked/m02-14-test-knowledge.webp" alt="Test pane and activity map: New test session at the top of the pane is boxed as 1; in the reply, an arrow points at a small circled citation number and the 1 reference list naming the playbook file is boxed as 2; in the activity map, Referenced sources with two playbook passages is boxed as 3" loading="lazy">
-          <figcaption><span class="mk">1</span> <span class="ui">New test session</span> (the ⊞ icon in a wide pane). <span class="mk">2</span> The citation: the arrow points at a small circled number, and the box is the <em>1 reference</em> list. <span class="mk">3</span> <em>Referenced sources</em> in the activity map: the exact passages used. This is your first piece of <em>observable</em> evidence.</figcaption>
+          <figcaption><span class="mk">1</span> <span class="ui">New test session</span> (the ⊞ icon in a wide pane). <span class="mk">2</span> The citation: the arrow points at a small circled number, and the box is the <em>1 reference</em> list. <span class="mk">3</span> <em>Referenced sources</em> in the activity map: the exact passages used. Your first piece of observable evidence.</figcaption>
         </figure>
         <div class="concept" id="c-orchestrator"><b class="ck">New idea · The orchestrator</b>
           <p>The <strong>orchestrator</strong> is the agent's planner: the AI model that reads each message and decides what to do next, such as answer from knowledge, run a topic, call a tool, or ask a question. It weighs the message, your instructions, and the <strong>names and descriptions</strong> of your topics, tools, and knowledge. The activity map is its plan, written out. Three real runs from this class:</p>
@@ -490,15 +487,33 @@ Rules:
               <tr><td>“A member says QuickPay debited them twice for the same transfer.” (Mission 04)</td><td>Ran your <em>Report a Digital Issue</em> topic, then the built-in <em>Escalate</em> topic as well</td><td>The orchestrator can run several topics in a row for one message</td></tr>
             </tbody>
           </table></div>
-          <p>That's why descriptions are part of your design (flight rule 02): a vague tool description is like an unlabeled switch in the cockpit.</p>
+          <p>That's flight rule 02: descriptions are code.</p>
         </div>
         <div class="callout anomaly"><strong>Spot the overclaim</strong> Look closely at the reply. It may include a line like <em>“The Issue Register search did not return an existing Issue ID, so I can't provide one”</em> (in the screenshot, the sentence that starts “The Issue Register search…”, a few lines above the arrow), or <em>“Issue Register: No matching Issue ID was retrieved.”</em> That sounds as if the agent searched a register and found nothing. It didn't, and it couldn't:
           <ul>
             <li>The <strong>Digital Issue Register</strong> is Contoso's list of known, open issues, each with an Issue ID such as <code>DSI-1042</code>, like a ticket tracker. You build it as a SharePoint list in Mission 06.</li>
-            <li>The instructions you pasted in step 05 tell the agent to <em>check the register</em>, but instructions can't give it a way to do that (see the note in step 05). Today it has the playbook and nothing else.</li>
+            <li>The instructions you pasted in step 05 tell the agent to <em>check the register</em>, but instructions can't give it a way to do that. Today it has the playbook and nothing else.</li>
             <li>The activity map proves it: the only search is the playbook search. In our run its <em>Refining knowledge query</em> line even asked the <em>playbook</em> for “an existing Digital Issue Register record”. There's no register lookup.</li>
           </ul>
-          “I checked and found nothing” is not the same as “I couldn't check”. An honest reply would be: <em>“The playbook documents this symptom. I can't check for an existing Issue ID because I don't have access to the Issue Register yet.”</em> Write down what yours said. It's exactly the “claiming success” failure you'll fix on Day 2.</div>
+          “I checked and found nothing” is not the same as “I couldn't check”. An honest reply would be: <em>“The playbook documents this symptom. I can't check for an existing Issue ID because I don't have access to the Issue Register yet.”</em> Write down what yours said. You fix this “claiming success” failure on Day 2.</div>
+        <details class="challenge">
+          <summary><span class="ch-k">Challenge</span> Make the overclaim honest</summary>
+          <div class="inner">
+            <p><strong>Challenge A · Think.</strong> Priya suggests fixing the “Issue Register search did not return an Issue ID” line with one more rule in the instructions: <em>“Never say you searched the register.”</em> Would that fix the problem? What would, and what wouldn't it fix?</p>
+            <details class="hint"><summary>Hint</summary><p>Step 05's note: an agent can't act on instructions to use a tool it doesn't have. Separate the two problems: what the agent <em>says</em>, and what it can <em>check</em>.</p></details>
+            <details class="solution"><summary>Solution</summary><p>The rule can change the wording: instructions shape how the agent talks, so it may stop claiming a search. It can't make the check happen, because there is no register to search until Mission 06 adds the SharePoint list and a tool that reads it. So the rule treats the symptom; the tool treats the cause. Keep the VERIFY line (“report an action as complete only when a system returns a confirmation”) and add the lookup in Mission 06.</p></details>
+            <p><strong>Challenge B · Build.</strong> Add one rule that changes the reply today, and prove it with a before-and-after test.</p>
+            <details class="hint"><summary>Hint 1</summary><p>Same clicks as step 05: <span class="ui">Overview</span> → Instructions card → <span class="ui">Edit</span>. Add your line under <em>Rules:</em>, then <span class="ui">Save</span>.</p></details>
+            <details class="hint"><summary>Hint 2</summary><p>A rule only takes effect in a fresh chat. Start a new test session before you send the QuickPay question again, and compare the reply with the one you wrote down.</p></details>
+            <details class="solution"><summary>Solution</summary>
+              <ol>
+                <li><span class="ui">Overview</span> → Instructions card → <span class="ui">Edit</span>. Under <em>Rules:</em> add a line: <code>- If you cannot check the Digital Issue Register, say so in one sentence and never mention an Issue ID.</code> Select <span class="ui">Save</span>.</li>
+                <li>In the test pane, <span class="ui">Start new test session</span>, then send: <code>A member says their QuickPay transfer has been stuck in Pending for 45 minutes. Should they resend it?</code></li>
+                <li><strong>You should see</strong> the same playbook guidance with a citation, plus one sentence saying it can't check the register, and no invented “search returned nothing” line. If the old line is still there, confirm the save landed and that you started a new session. Not verified in our dry run; the wording of the sentence will vary.</li>
+              </ol>
+            </details>
+          </div>
+        </details>
       </li>
     </ol>
     <div class="checkpoint">
@@ -510,6 +525,38 @@ Rules:
       <label><input type="checkbox"> I found at least one claim the agent can't actually back up yet</label>
     </div>
     <!-- LAB-STEPS:m02:END -->
+    <div class="quiz" id="quiz">
+      <h3 class="qz-h">Quick check<span class="score"></span></h3>
+      <p>Four questions. Pick an answer and you'll see why it's right or wrong.</p>
+      <fieldset class="q">
+        <legend>1. The test reply says: “The Issue Register search did not return an existing Issue ID.” What actually happened?</legend>
+        <label><input type="radio" name="m02q1"> The agent searched the register and found no matching row.</label>
+        <label><input type="radio" name="m02q1" data-ok> It searched only the playbook. The instructions mention a register, but the agent has no tool to reach one yet.</label>
+        <label><input type="radio" name="m02q1"> The register is empty, so the search returned nothing.</label>
+        <p class="fb" data-ok="The activity map shows one search: the playbook. Instructions can't give the agent a tool it doesn't have (step 05's note, step 10's anomaly box)." data-no="There is no register yet; you build it in Mission 06. The activity map in step 10 shows only a playbook search, so the sentence is an overclaim."></p>
+      </fieldset>
+      <fieldset class="q">
+        <legend>2. A colleague's agent answers a QuickPay question with advice copied from a public forum about another bank. What do you check first?</legend>
+        <label><input type="radio" name="m02q2"> The model picker on Overview.</label>
+        <label><input type="radio" name="m02q2"> The agent's description on the Details card.</label>
+        <label><input type="radio" name="m02q2" data-ok> The Web Search switch on the Overview Knowledge card. It must read Disabled.</label>
+        <p class="fb" data-ok="Step 08: with Web Search on, the agent can answer from any public site. Off means approved sources only." data-no="The model and the description don't add sources. Step 08's Web Search switch does: on, the agent can answer from any public website."></p>
+      </fieldset>
+      <fieldset class="q">
+        <legend>3. Next quarter a parent agent must decide whether to hand a member-services question to Mission Control. Which text does it read to decide?</legend>
+        <label><input type="radio" name="m02q3" data-ok> Mission Control's description (the Details card).</label>
+        <label><input type="radio" name="m02q3"> Mission Control's instructions (“You are Mission Control…”).</label>
+        <label><input type="radio" name="m02q3"> The playbook file.</label>
+        <p class="fb" data-ok="Step 03: the description is what other agents and people read to pick an agent; instructions only steer the agent once it's picked." data-no="Instructions and knowledge are used after Mission Control is chosen. Step 03's table: another agent decides from the description."></p>
+      </fieldset>
+      <fieldset class="q">
+        <legend>4. You upload the playbook, immediately ask the test question, and the reply has no citation. Most likely cause?</legend>
+        <label><input type="radio" name="m02q4"> The instructions are wrong.</label>
+        <label><input type="radio" name="m02q4" data-ok> The file still shows In progress on the Knowledge tab, so the agent can't answer from it yet.</label>
+        <label><input type="radio" name="m02q4"> Uploaded files never produce citations; only SharePoint sources do.</label>
+        <p class="fb" data-ok="Step 07: indexing takes a minute or more. Wait for Ready, start a new test session, and ask again." data-no="Uploaded files do get cited once they are Ready. Step 07: a file that still says In progress can't be used, so wait for Ready and test again."></p>
+      </fieldset>
+    </div>
     <div class="observer">
       <span class="k">Observer / analyst track</span>
       <h3>Blueprint review</h3>
@@ -534,7 +581,7 @@ Rules:
       <div class="cs-k">Copilot Studio takeaways</div>
       <ul>
         <li><b>Instructions have a shape and a limit.</b> Up to 8,000 characters. Ours go role and scope → numbered steps → rules. Microsoft's guidance: number the steps, use strong words (never, always, only) for hard rules, and type <kbd>/</kbd> to pick a tool or topic by its exact name. Instructions can only use tools and knowledge the agent actually has.</li>
-        <li><b>Descriptions are read by the orchestrator.</b> With generative orchestration (the AI model decides which part to use) the agent picks topics, tools, and knowledge from their names and descriptions, so the <span class="ui">Details</span> description and every tool description are design decisions, not labels.</li>
+        <li><b>Descriptions are read by the orchestrator.</b> With generative orchestration (the AI model decides which part to use) the agent picks topics, tools, and knowledge from their names and descriptions, so the <span class="ui">Details</span> description and every tool description are design decisions.</li>
         <li><b>Knowledge has a lifecycle.</b> Uploaded files are stored in Dataverse and show <strong>In progress</strong> on the <span class="ui">Knowledge</span> tab until indexing finishes and they turn <strong>Ready</strong>. <span class="ui">Web Search</span> is a separate toggle on <span class="ui">Overview</span>; off means approved sources only.</li>
         <li><b>The test pane shows its work.</b> The activity map lists <em>Search sources → Referenced sources</em> with the exact passages behind an answer. Select <span class="ui">Start new test session</span> (⊞) after you change instructions or knowledge so old state doesn't mislead you.</li>
         <li><b>A new Standard agent isn't empty.</b> It ships with four custom topics (Greeting, Goodbye, Start Over, Thank you) and nine system topics, including Conversation Start, Escalate, Fallback, and On Error. Customize them; don't delete them.</li>
