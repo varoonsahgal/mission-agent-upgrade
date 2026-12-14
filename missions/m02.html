@@ -89,7 +89,7 @@
   </div>
 
   <h3 id="orchestration" class="toc-include">How the orchestrator decides</h3>
-  <p>When a message arrives, the orchestrator reads the user's intent, your <strong>instructions</strong>, and the <strong>names and descriptions</strong> of your topics, tools, and knowledge. Then it picks what to use. That's why <em>descriptions are part of your design</em>: a vague tool description is like an unlabeled switch in the cockpit.</p>
+  <p>The <strong>orchestrator</strong> is the agent's planner: the AI model that reads each message and decides what to do next (answer from knowledge, run a topic, call a tool, or ask a question). When a message arrives, it reads the user's intent, your <strong>instructions</strong>, and the <strong>names and descriptions</strong> of your topics, tools, and knowledge. Then it picks what to use. That's why <em>descriptions are part of your design</em>: a vague tool description is like an unlabeled switch in the cockpit.</p>
   <div class="flow">
     <div class="fstep"><span class="k">01 · Input</span><h4>User message</h4><p>“QuickPay is stuck on Pending.”</p></div>
     <div class="fstep"><span class="k">02 · Plan</span><h4>Match intent</h4><p>Instructions + descriptions</p></div>
@@ -230,12 +230,22 @@
         </details>
       </li>
       <li class="step">
-        <h4>Write a description the orchestrator can use <span class="step-min">1 min</span></h4>
+        <h4>Write the agent's description <span class="step-min">1 min</span></h4>
         <p>On <span class="ui">Overview</span> → <span class="ui">Details</span>, select <span class="ui">Edit</span>, paste this description (the field allows up to 1,024 characters), and select <span class="ui">Save</span>:</p>
         <pre class="copy" data-lang="Description"><code>Mission Control helps Contoso Digital Services employees triage problems with member-facing digital services (Mobile App, Online Banking, QuickPay, Mobile Check Deposit, Bill Pay, Sign-in Verification, Alerts).</code></pre>
         <figure class="shot" data-label="Overview › Details">
           <img src="../assets/img/shots/m02-04-edit-details.webp" alt="Details card in edit mode with the description filled in" loading="lazy">
         </figure>
+        <div class="callout intel"><strong>Does the agent's description change anything?</strong> Not much in today's chats, and it isn't how MCP or anything else “discovers” your agent. Three kinds of text do three different jobs:
+          <div class="table-wrap"><table>
+            <thead><tr><th>Text</th><th>The question it answers</th><th>Who reads it</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Agent description</strong> (this step)</td><td>“Should this agent be picked for the job?”</td><td>Another agent deciding whether to hand work to Mission Control (a <em>connected agent</em> setup), and people browsing agents</td></tr>
+              <tr><td><strong>Instructions</strong> (step 05)</td><td>“Once picked, how should I behave?”</td><td>Mission Control's orchestrator, on every message</td></tr>
+              <tr><td><strong>Topic, tool and knowledge descriptions</strong> (Missions 03–06)</td><td>“Which of my parts should I use for this message?”</td><td>Mission Control's orchestrator, on every message</td></tr>
+            </tbody>
+          </table></div>
+          Write it anyway: it's a one-line summary of the agent's scope, and it matters as soon as another agent has to choose it. Source: Microsoft Learn, <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/multi-agent-patterns" target="_blank" rel="noopener">multi-agent orchestration patterns</a>.</div>
       </li>
       <li class="step">
         <h4>Inspect the model picker <span class="step-min">1 min</span></h4>
@@ -356,7 +366,13 @@ Rules:
           <img src="../assets/img/shots/m02-14-test-knowledge.webp" alt="Test pane answer with citation and activity map showing knowledge search steps" loading="lazy">
           <figcaption>The agent cites its source, and the activity map shows how it got there. This is your first piece of <em>observable</em> evidence.</figcaption>
         </figure>
-        <div class="callout anomaly"><strong>Spot the overclaim</strong> Look closely: the agent may say the Issue Register search “did not return an existing Issue ID”. <em>There is no register yet.</em> Write that down. It's exactly the “claiming success” failure you'll fix on Day 2.</div>
+        <div class="callout anomaly"><strong>Spot the overclaim</strong> Look closely at the reply. It may end with something like <em>“Issue Register: No matching Issue ID was retrieved.”</em> That sounds as if the agent searched a register and found nothing. It didn't, and it couldn't:
+          <ul>
+            <li>The <strong>Digital Issue Register</strong> is Contoso's list of known, open issues, each with an Issue ID such as <code>DSI-1042</code>, like a ticket tracker. You build it as a SharePoint list in Mission 06.</li>
+            <li>The instructions you pasted in step 05 tell the agent to <em>check the register</em>. But instructions can't give the agent a way to do it. Today it has no tool for the register, only the playbook.</li>
+            <li>The activity map proves it: the only search is the playbook search. There's no register lookup.</li>
+          </ul>
+          “I checked and found nothing” is not the same as “I couldn't check”. An honest reply would be: <em>“The playbook documents this symptom. I can't check for an existing Issue ID because I don't have access to the Issue Register yet.”</em> Write down what yours said. It's exactly the “claiming success” failure you'll fix on Day 2.</div>
       </li>
     </ol>
     <div class="checkpoint">

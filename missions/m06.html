@@ -184,7 +184,7 @@
           <figcaption>The order matters: the flow knows these inputs as <code>text</code>, <code>text_1</code>, <code>text_2</code>, and <code>text_3</code>. Leave <em>Express mode (Preview)</em> off for the class.</figcaption>
         </figure>
         <div class="callout intel"><strong>After you save, the trigger card says “manual”</strong> That's the trigger's internal name, not a mistake. Your inputs are still there: open the card to see them.</div>
-        <p>Between the trigger and <span class="ui">Respond to the agent</span>, select <span class="ui">+</span>, search for <code>SharePoint get items</code>, and choose <strong>Get items</strong>.</p>
+        <p>Select the small circled <span class="ui">+</span> on the line between the trigger card and the <span class="ui">Respond to the agent</span> card. In the <span class="ui">Add an action</span> panel, search for <code>SharePoint get items</code> and choose <strong>Get items</strong>.</p>
         <figure class="shot" data-label="Add an action · SharePoint">
           <img src="../assets/img/shots/m06-12-add-action-sharepoint.webp" alt="Add an action panel searching SharePoint get items, showing Get items, Get item, Create item and other SharePoint actions" loading="lazy">
           <figcaption>Dozens of SharePoint actions are available. <strong>Least privilege</strong> starts here: add only the two the mission needs, Get items and Create item.</figcaption>
@@ -225,10 +225,10 @@
       </li>
       <li class="step">
         <h4>The Duplicate Incident check <span class="step-min">4 min</span></h4>
-        <p>Add a <span class="ui">Condition</span> after Get items. Build the left value in two moves:</p>
+        <p>Select the circled <span class="ui">+</span> just below <span class="ui">Get items</span>, search for <code>Condition</code>, and pick it (or <span class="ui">Built-in tools</span> → <span class="ui">Control</span> → <span class="ui">Condition</span>). Build the left value in two moves:</p>
         <ol class="recipe">
           <li>Type <kbd>/</kbd> → <span class="ui">Insert expression</span>, type <code>length()</code>, and leave the cursor between the brackets.</li>
-          <li>Switch to the <span class="ui">Dynamic content</span> tab, search <code>body</code>, pick <strong>body/value</strong> under <strong>Get items</strong>, and select <span class="ui">Add</span>.</li>
+          <li>Switch to the <span class="ui">Dynamic content</span> tab, search <code>body</code>, pick <strong>body/value</strong> under <strong>Get items</strong>, and select <span class="ui">Add</span>. If the expression box stays open, close it with its <span class="ui">✕</span>: it covers the branches.</li>
         </ol>
         <pre class="copy" data-lang="Left value · what the editor shows"><code>length(outputs('Get_items')?['body/value'])</code></pre>
         <p>Operator: <span class="ui">is greater than</span>. Right value: <code>0</code>.</p>
@@ -246,10 +246,10 @@
         <div class="callout intel"><strong>The empty second row is harmless</strong> Once row 1 has a value, the Condition always shows a blank row underneath, and you can't delete it. It isn't saved: after a reload, the flow's code holds only your <em>greater than</em> check.</div>
         <p><span class="badge-true">True</span>: an open issue already exists, so <strong>do not create anything</strong>. You need its Issue ID as plain text, and a <span class="ui">Select</span> step gets you there:</p>
         <ol class="recipe">
-          <li>In the True branch, select <span class="ui">+</span>, search <code>Select</code>, filter <span class="ui">Built-in</span>, and add <strong>Data Operation · Select</strong>.</li>
+          <li>Select the circled <span class="ui">+</span> just below the green <span class="badge-true">True</span> label (can't see it? <span class="ui">Zoom view to fit</span> on the toolbar at the left edge of the canvas), search <code>Select</code>, filter <span class="ui">Built-in</span>, and add <strong>Data Operation · Select</strong>.</li>
           <li><span class="ui">From</span>: <kbd>/</kbd> → <span class="ui">Insert dynamic content</span> → <strong>body/value</strong> (Get items).</li>
           <li><span class="ui">Map</span>: select the small <span class="ui">Switch Map to text mode</span> icon to the right of the Map box, then type <kbd>/</kbd> → <span class="ui">Insert dynamic content</span> and pick <strong>IssueID</strong> under <strong>Get items</strong>. No loop appears, because Select already works row by row.</li>
-          <li>Below Select, add <span class="ui">Respond to the agent</span> with three <strong>Text</strong> outputs (name, value, description, as in Mission 03), using the table below. For the <code>IssueId</code> value: click its value box, type <kbd>/</kbd> → <span class="ui">Insert expression</span>, type <code>first()</code>, put the cursor between the brackets, open the <span class="ui">Dynamic content</span> tab, pick <strong>Output</strong> under <strong>Select</strong>, and select <span class="ui">Add</span>.</li>
+          <li>Below Select, add <span class="ui">Respond to the agent</span> (search for it, or find it under <span class="ui">AI capabilities</span>) with three <strong>Text</strong> outputs (name, value, description, as in Mission 03), using the table below. For the <code>IssueId</code> value: click its value box, type <kbd>/</kbd> → <span class="ui">Insert expression</span>, type <code>first()</code>, put the cursor between the brackets, open the <span class="ui">Dynamic content</span> tab, pick <strong>Output</strong> under <strong>Select</strong>, and select <span class="ui">Add</span>.</li>
         </ol>
         <div class="table-wrap"><table>
           <thead><tr><th>Name</th><th>Value</th><th>Description</th></tr></thead>
@@ -325,6 +325,13 @@ FirstObserved   = utcNow()    (expression)</code></pre>
         </figure>
         <p>In Mission Control open <span class="ui">Tools</span> → <span class="ui">Add a tool</span> → filter <span class="ui">Workflows</span>, pick <strong>Log Digital Issue</strong>, and select <span class="ui">Add and configure</span>. The default description is just the flow's name. Replace it with one the orchestrator can act on, then select <span class="ui">Save</span>:</p>
         <pre class="copy" data-lang="Tool description"><code>Use this tool AFTER Triage Digital Issue when the Route says to log the issue. It checks the Digital Issue Register for an open issue for the same service and either links the existing Issue ID (Outcome = DUPLICATE) or creates a new record (Outcome = CREATED). Only tell the user an issue was logged if this tool returns an IssueId.</code></pre>
+        <div class="callout intel"><strong>How does the agent know to run this tool, and where do its four values come from?</strong> Nothing is wired together; the orchestrator chains the two tools itself:
+          <ol>
+            <li>The user reports an issue. The agent calls <em>Triage Digital Issue</em>, which returns a Severity and a Route such as <em>“Check the Digital Issue Register, then share approved guidance or log a new issue.”</em></li>
+            <li>The agent reads that Route, sees that this tool's description says <em>“use this tool AFTER Triage Digital Issue when the Route says to log the issue”</em>, and calls <em>Log Digital Issue</em> next.</li>
+            <li>It fills the four inputs: <strong>Service</strong> and <strong>Symptom</strong> from the conversation, <strong>Severity</strong> from Triage's output, and <strong>Title</strong>, which it writes itself as a short summary.</li>
+          </ol>
+          That's why both descriptions, and the Route text, are worth writing carefully: they're the only instructions the orchestrator gets for this hand-off.</div>
         <figure class="shot" data-label="Tool · Log Digital Issue">
           <img src="../assets/img/shots/m06-25-tool-saved.webp" alt="Mission Control tool details for Log Digital Issue: The tool was saved banner, the new description at 332 of 1024 characters, agent flow link, and the test pane" loading="lazy">
           <figcaption>Saved December 12, 2026. The description is what the orchestrator reads when it decides whether to call the tool.</figcaption>

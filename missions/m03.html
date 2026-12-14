@@ -75,6 +75,29 @@
     </table>
   </div>
 
+  <h3 id="how-it-works" class="toc-include">How the agent and the workflow work together</h3>
+  <div class="callout intel"><strong>Workflow, agent flow, tool: one thing, three names</strong> A <strong>workflow</strong> (Copilot Studio also calls it an <strong>agent flow</strong>) is a fixed series of steps that runs the same way every time. Once you add it to an agent, the agent sees it as a <strong>tool</strong>: one of the things it can use. So a workflow is a tool with steps. Other kinds of tool do a single job instead, such as one connector action or an MCP server.</div>
+  <p>Here is one real request, start to finish. You'll watch exactly this happen in step 10:</p>
+  <div class="flow">
+    <div class="fstep"><span class="k">01 · The user asks</span><h4>A message arrives</h4><p>“Some Android members report Bill Pay timing out with error BIL-408. No money has moved. Please triage.”</p></div>
+    <div class="fstep"><span class="k">02 · Pick the tool</span><h4>Description match</h4><p>The orchestrator compares the message with each tool's <strong>description</strong>. Triage Digital Issue's says “use this to triage a problem…”, so it's chosen.</p></div>
+    <div class="fstep"><span class="k">03 · Fill the inputs</span><h4>From the conversation</h4><p>Service = <code>BIL</code>, Symptom = “times out with BIL-408 on Android”, MembersAffected = <code>Some</code>, FundsOrDataRisk = <code>false</code>.</p></div>
+    <div class="fstep"><span class="k">04 · The flow runs</span><h4>Trigger fires</h4><p><em>When an agent calls the flow</em> receives the four values. The Condition and the formula work out Sev 3.</p></div>
+    <div class="fstep"><span class="k">05 · Answer back</span><h4>Outputs → reply</h4><p>Severity = <code>Sev 3 - Medium</code> and the Route come back. The agent writes its reply from them.</p></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Your question</th><th>The answer</th><th>Where you set it</th></tr></thead>
+      <tbody>
+        <tr><td>How does the agent know <strong>when</strong> to call the flow?</td><td>It reads the tool's description and decides. There's no keyword trigger; the AI makes the call.</td><td>Tool description (step 09)</td></tr>
+        <tr><td>Where do the four input values <strong>come from</strong>?</td><td>The agent pulls them out of what the user said. The input descriptions tell it the format, e.g. send Bill Pay as <code>BIL</code>.</td><td>Input names and descriptions (step 02); <em>Dynamically fill with AI</em> (step 09)</td></tr>
+        <tr><td>What if the user left something out?</td><td>Each input is required, so the agent knows what's missing. Your Mission 02 instructions tell it to ask: <em>“Incomplete report: ask focused follow-up questions, one or two at a time.”</em> It's AI behavior, so you still test that it asks rather than guesses.</td><td>Required inputs (step 02) + instructions (Mission 02)</td></tr>
+        <tr><td>Does creating the inputs start anything?</td><td>No. You're designing a blank form. The flow runs only when the agent calls it; that moment is the <strong>trigger</strong>.</td><td>The trigger card (step 01)</td></tr>
+        <tr><td>What does the agent do with the outputs?</td><td>It reads them and writes the reply. The <code>Route</code> output is effectively an instruction: what to do next.</td><td>Output names, values, descriptions (steps 04–05)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <div class="diagram" role="img" aria-label="Triage workflow: the agent calls the flow, a condition checks for funds or data risk, an expression sets severity, and Severity and Route are returned to the agent.">
     <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg">
       <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#a78bfa"/></marker></defs>
@@ -154,7 +177,8 @@
         <figure class="shot" data-label="Trigger › Add an input">
           <img src="../assets/img/shots/m03-03-input-types.webp" alt="Input type chooser with Text, Yes/No, File, Email, Number, Date" loading="lazy">
         </figure>
-        <p>Create the four inputs <strong>in this order, top to bottom</strong>. Step 5 finds <code>MembersAffected</code> by its position, so the order matters. For each one: select <span class="ui">+ Add an input</span>, pick the type, type the <strong>name</strong> in the left box and the <strong>description</strong> in the right box. Type the names exactly as shown, with no spaces. The descriptions matter too: the orchestrator reads them to decide what to pass in.</p>
+        <p>An input is a blank on a form that the agent fills in when it calls the flow. Creating the inputs doesn't run anything. Create the four inputs <strong>in this order, top to bottom</strong>. For each one: select <span class="ui">+ Add an input</span>, pick the type, type the <strong>name</strong> in the left box and the <strong>description</strong> in the right box. Type the names exactly as shown, with no spaces. The descriptions matter too: the orchestrator reads them to decide what to pass in.</p>
+        <div class="callout warn"><strong>Why the order matters</strong> Behind the scenes, the designer doesn't store your input names. It numbers the inputs by type and position: the first Text input is <code>text</code>, the second <code>text_1</code>, the third <code>text_2</code>. The severity formula in step 05 asks for <code>text_2</code>, meaning “the third Text input”, which must be <code>MembersAffected</code>. Put the inputs in a different order and the formula reads the wrong blank.</div>
         <div class="table-wrap"><table>
           <thead><tr><th>Type</th><th>Name</th><th>Description</th></tr></thead>
           <tbody>
@@ -166,11 +190,12 @@
         </table></div>
         <figure class="shot" data-label="Trigger · 4 typed inputs">
           <img src="../assets/img/shots/m03-04-trigger-inputs.webp" alt="Trigger card showing the four inputs with descriptions" loading="lazy">
+          <figcaption>Long names look cut off in their boxes (<em>Members Af…</em>, <em>FundsOrDat…</em>). That's only the display; the full name is saved.</figcaption>
         </figure>
       </li>
       <li class="step">
         <h4>Add the decision point: a Condition <span class="step-min">2 min</span></h4>
-        <p>Select the <span class="ui">+</span> between the trigger and the response, search for <code>Condition</code>, and pick <span class="ui">Control · Condition</span>.</p>
+        <p>Find the small circled <span class="ui">+</span> on the line between the two cards, just below <em>When an agent calls the flow</em> and above <em>Respond to the agent</em>, and select it. The <span class="ui">Add an action</span> panel opens. Type <code>Condition</code> in the search box at the top and pick <span class="ui">Condition</span> (under <em>Control</em>). Or, without searching: under <span class="ui">Built-in tools</span>, select <span class="ui">Control</span> → <span class="ui">Condition</span>.</p>
         <figure class="shot" data-label="Add an action">
           <img src="../assets/img/shots/m03-05-add-action-condition.webp" alt="Add an action search box with Condition typed" loading="lazy">
         </figure>
@@ -179,7 +204,8 @@
           <img src="../assets/img/shots/m03-06-dynamic-content.webp" alt="Dynamic content picker listing Service, Symptom, MembersAffected, FundsOrDataRisk" loading="lazy">
           <figcaption>Press <kbd>/</kbd> in any field to insert a dynamic value or an expression.</figcaption>
         </figure>
-        <p>Leave the operator as <span class="ui">is equal to</span>. On the right side, type <kbd>/</kbd> → <span class="ui">Insert expression</span>, enter <code>true</code>, and select <span class="ui">Add</span>. A second, empty <span class="ui">Choose a value</span> row may appear below. Leave it blank; empty rows aren't saved.</p>
+        <p>Leave the operator as <span class="ui">is equal to</span>. On the right side, type <kbd>/</kbd> → <span class="ui">Insert expression</span>, type <code>true</code> in the big box at the top, and select <span class="ui">Add</span> at the bottom. (The button says <span class="ui">Update</span> instead if you reopen an expression that's already there.) A pink <span class="ui">fx true</span> chip appears in the right box. A second, empty <span class="ui">Choose a value</span> row may appear below. Leave it blank; empty rows aren't saved.</p>
+        <div class="callout warn"><strong>Close the expression box</strong> The expression box can stay open after you select <span class="ui">Add</span>, and it covers the True and False branches. Close it with the <span class="ui">✕</span> at its top right before you go on.</div>
         <figure class="shot" data-label="Expression editor">
           <img src="../assets/img/shots/m03-07-expression-true.webp" alt="Expression editor with true typed" loading="lazy">
         </figure>
@@ -190,7 +216,8 @@
       </li>
       <li class="step">
         <h4>True branch: STOP and route to a human <span class="step-min">3 min</span></h4>
-        <p>Select the <span class="ui">+</span> inside <span class="badge-true">True</span>, search for <code>Respond to the agent</code>, and pick it. Then select <span class="ui">+ Add an output</span> → <span class="ui">Text</span> once for each row below. Each output has three boxes: the <strong>name</strong> (left), the <strong>value</strong> (right), and a <strong>description</strong> (underneath). Type each into its own box; don't paste a whole row into one box.</p>
+        <p><strong>Find the branches first.</strong> Under the Condition there are two boxes: <span class="badge-true">True</span> (green label, on the left) and <span class="badge-false">False</span> (red label, on the right). Can't see them? Close any open panel or expression box, then select <span class="ui">Zoom view to fit</span> on the small toolbar at the left edge of the canvas (or <span class="ui">Zoom out</span>, the <span class="ui">−</span>). If the Condition shows only <em>“2 Cases”</em>, select the <span class="ui">⌄</span> on it to open the branches.</p>
+        <p>Select the circled <span class="ui">+</span> just below the green <span class="badge-true">True</span> label. In <span class="ui">Add an action</span>, search for <code>Respond to the agent</code>, or pick it under <span class="ui">AI capabilities</span>. Then select <span class="ui">+ Add an output</span> → <span class="ui">Text</span> once for each row below. Each output has three boxes: the <strong>name</strong> (left), the <strong>value</strong> (right), and a <strong>description</strong> (underneath). Type each into its own box; don't paste a whole row into one box.</p>
         <div class="table-wrap"><table>
           <thead><tr><th>Name (left box)</th><th>Value (right box)</th><th>Description (underneath)</th></tr></thead>
           <tbody>
@@ -201,15 +228,28 @@
       </li>
       <li class="step">
         <h4>False branch: calculate severity with an expression <span class="step-min">4 min</span></h4>
-        <p>Select the <span class="ui">+</span> inside <span class="badge-false">False</span> and add another <span class="ui">Respond to the agent</span>. Create the <strong>same two Text outputs</strong>, with the same names and descriptions as in the True branch. Then click the <code>Severity</code> value box, type <kbd>/</kbd> → <span class="ui">Insert expression</span>, paste the expression below, and select <span class="ui">Add</span>:</p>
-        <pre class="copy" data-lang="Severity expression"><code>if(equals(triggerBody()?['text_2'],'Many'),'Sev 2 - High',if(equals(triggerBody()?['text_2'],'Some'),'Sev 3 - Medium','Sev 4 - Low'))</code></pre>
+        <p>The False branch is for everything <em>without</em> funds or data risk. Here the flow works out the severity from how many members are affected. It returns the same two outputs as the True branch; only the values differ.</p>
+        <ol class="recipe">
+          <li>Select the circled <span class="ui">+</span> just below the red <span class="badge-false">False</span> label and add <span class="ui">Respond to the agent</span>, exactly as you did for True.</li>
+          <li>Select <span class="ui">+ Add an output</span> → <span class="ui">Text</span> twice. Give them the same names and descriptions as in the True branch, using the table below.</li>
+          <li><strong>Severity value:</strong> click the Severity value box, type <kbd>/</kbd> → <span class="ui">Insert expression</span>, paste the formula below into the big box, select <span class="ui">Add</span>, and close the expression box with <span class="ui">✕</span>.</li>
+          <li><strong>Route value:</strong> click the Route value box and paste the Route text below.</li>
+        </ol>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Name (left box)</th><th>Value (right box)</th><th>Description (underneath)</th></tr></thead>
+          <tbody>
+            <tr><td><code>Severity</code></td><td>the formula below (inserted as an expression)</td><td><code>Severity level from the Contoso severity matrix</code></td></tr>
+            <tr><td><code>Route</code></td><td>the Route text below (pasted as plain text)</td><td><code>What the agent must do next</code></td></tr>
+          </tbody>
+        </table></div>
+        <pre class="copy" data-lang="Severity value · insert as an expression"><code>if(equals(triggerBody()?['text_2'],'Many'),'Sev 2 - High',if(equals(triggerBody()?['text_2'],'Some'),'Sev 3 - Medium','Sev 4 - Low'))</code></pre>
+        <p>In plain words: <em>if MembersAffected is Many, return Sev 2 - High; if it's Some, return Sev 3 - Medium; otherwise return Sev 4 - Low.</em></p>
         <figure class="shot" data-label="Severity expression">
           <img src="../assets/img/shots/m03-11-severity-expression.webp" alt="Expression editor with nested if() severity logic" loading="lazy">
         </figure>
-        <div class="callout intel"><strong>What's text_2?</strong> Open the trigger's <span class="ui">Code view</span> and you'll see the inputs keyed by type and order: <code>text</code>, <code>text_1</code>, <code>text_2</code>, <code>boolean</code>. <code>MembersAffected</code> is the third Text input, so it's <code>text_2</code>. The docs don't list these keys, so Code view is the source of truth if you rename or reorder inputs.</div>
-        <p>Paste this into the <code>Route</code> value box:</p>
-        <pre class="copy" data-lang="False branch · Route value"><code>Check the Digital Issue Register, then share approved guidance or log a new issue</code></pre>
-        <p>Finally, remove the original <span class="ui">Respond to the agent</span> card that sits <em>below</em> the Condition, outside both branches: select its <span class="ui">⋯</span> → <span class="ui">Delete</span>. <strong>You should see</strong> <em>Respond to the agent 1</em> under True, <em>Respond to the agent 2</em> under False, and nothing below the Condition. Each branch now returns its own answer.</p>
+        <pre class="copy" data-lang="Route value · paste as plain text"><code>Check the Digital Issue Register, then share approved guidance or log a new issue</code></pre>
+        <div class="callout intel"><strong>What's text_2?</strong> The third Text input, <code>MembersAffected</code> (see “Why the order matters” in step 02). To check, open the trigger card's <span class="ui">⋯</span> → <span class="ui">Code view</span>: the inputs are listed as <code>text</code>, <code>text_1</code>, <code>text_2</code>, <code>boolean</code>. The docs don't list these keys, so Code view is the source of truth if you rename or reorder inputs.</div>
+        <p>Finally, remove the original, empty <span class="ui">Respond to the agent</span> card that came with the new flow. It now sits <em>below</em> the Condition, outside both branches (zoom out to see it). Select its <span class="ui">⋯</span> → <span class="ui">Delete</span>. <strong>You should see</strong> <em>Respond to the agent 1</em> under True, <em>Respond to the agent 2</em> under False, and nothing below the Condition. Each branch now returns its own answer.</p>
         <figure class="shot" data-label="Condition with both branches">
           <img src="../assets/img/shots/m03-12-branches.webp" alt="Workflow with condition and Respond to the agent in both True and False branches" loading="lazy">
         </figure>
@@ -259,7 +299,7 @@
         <figure class="shot" data-label="Add tool › Workflows">
           <img src="../assets/img/shots/m03-18-add-workflow-tool.webp" alt="Add tool dialog filtered to Workflows showing Triage Digital Issue" loading="lazy">
         </figure>
-        <p>In the tool's <span class="ui">Details</span>, select all the text in <strong>Description</strong> and paste the block below over it. This is what the orchestrator reads when it decides whether to call the tool. Leave every input as <span class="ui">Dynamically fill with AI</span> and select <span class="ui">Save</span>.</p>
+        <p>In the tool's <span class="ui">Details</span>, select all the text in <strong>Description</strong> and paste the block below over it. This is what the orchestrator reads when it decides whether to call the tool. Leave every input as <span class="ui">Dynamically fill with AI</span>, which means the agent fills each input from the conversation. Further down, leave <span class="ui">Completion</span> → <span class="ui">After running</span> on <strong>Don't respond (default)</strong>. The name is misleading: it only means the tool doesn't send a message of its own. The agent still reads the outputs and writes the reply, as you'll see in step 10. Select <span class="ui">Save</span>.</p>
         <pre class="copy" data-lang="Tool description"><code>Use this tool to triage a problem that a member reported with a Contoso digital service once you know the service, the symptom, and how many members are affected. Set FundsOrDataRisk to true if there is any chance of duplicate debits, missing money, or exposed member data. Returns Severity and Route. Always follow the Route exactly.</code></pre>
         <figure class="shot" data-label="Tool configuration">
           <img src="../assets/img/shots/m03-20-tool-config.webp" alt="Tool configuration page with name, description, and inputs set to Dynamically fill with AI" loading="lazy">
@@ -276,9 +316,18 @@
         </figure>
       </li>
     </ol>
-    <details class="reveal"><summary>Stuck? Let the designer's Copilot help (and why to double-check it)</summary><div class="inner">
-      <p>The agent-flow designer has a <span class="ui">Copilot</span> pane where you can describe a change in plain language. It's great for explaining actions and getting unstuck. In our dry run, though, it failed to add variable actions and deleted a step we didn't ask it to delete. Treat its output like a junior colleague's pull request: review every change, and use <span class="ui">Version history</span> if you need to roll back.</p>
-      <figure class="shot small" data-label="Designer Copilot"><img src="../assets/img/shots/m03-07-copilot-prompt.webp" alt="Copilot pane in the agent flow designer" loading="lazy"></figure>
+    <details class="reveal"><summary>Stuck in the designer? Quick fixes</summary><div class="inner">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>Lost on the canvas, or a branch is off-screen</td><td><span class="ui">Zoom view to fit</span> on the small toolbar at the left edge of the canvas. <span class="ui">+</span> and <span class="ui">−</span> zoom in and out.</td></tr>
+          <tr><td>The Condition shows only “2 Cases”</td><td>Select the <span class="ui">⌄</span> on the Condition, or <span class="ui">Expand all action groups</span> (top of the same toolbar).</td></tr>
+          <tr><td>A panel or the expression box covers what you need</td><td>Close it with its <span class="ui">✕</span>.</td></tr>
+          <tr><td>Can't find the <span class="ui">+</span></td><td>It's the small circle on the line between two cards, or just below a True/False label. Hover over the line if you don't see it.</td></tr>
+          <tr><td>You changed something by mistake</td><td>Undo (the curved arrow left of <span class="ui">Version history</span>), or open <span class="ui">Version history</span> to go back to a saved version.</td></tr>
+          <tr><td>Where's the Copilot pane?</td><td>Microsoft retired Copilot in the flow designer on November 30, 2026. The <span class="ui">Create an expression with Copilot</span> button inside the expression box may still appear; if you use it, check every expression it writes.</td></tr>
+        </tbody>
+      </table></div>
     </div></details>
     <div class="checkpoint">
       <h4>Telemetry check · Mission 03</h4>
@@ -311,6 +360,7 @@
     <div class="cs-notes">
       <div class="cs-k">Copilot Studio takeaways</div>
       <ul>
+        <li><b>A workflow is a tool with steps.</b> The agent decides when to call it (from the tool description), fills its inputs from the conversation (guided by the input descriptions), and writes the reply from its outputs.</li>
         <li><b>Workflows are agent flows.</b> They run on the Power Automate engine and live under <span class="ui">Workflows</span> in the left rail, whether you start one there or from <span class="ui">Tools</span> → <span class="ui">Add a tool</span> → <span class="ui">Add new · Workflows</span>.</li>
         <li><b>The trigger and the response are the contract.</b> <em>When an agent calls the flow</em> takes six input types (Text, Yes/No, File, Email, Number, Date); <em>Respond to the agent</em> returns the outputs. Internally, inputs are named by type and order: <code>text</code>, <code>text_1</code>, <code>text_2</code>, <code>boolean</code>. Confirm them in <span class="ui">Code view</span>.</li>
         <li><b>Typed <code>true</code> is a string.</b> In a Condition, use <kbd>/</kbd> → <span class="ui">Insert expression</span> to get a real Boolean. Expressions such as <code>if()</code>, <code>equals()</code>, and <code>triggerBody()</code> are where deterministic business rules belong.</li>
