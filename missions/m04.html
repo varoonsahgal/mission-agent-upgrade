@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261214g">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214h">
 </head>
 <body data-mission="4" style="--accent:#fbbf24">
 <a class="skip" href="#main">Skip to content</a>
@@ -45,8 +45,8 @@
 
   <div class="overview">
     <span class="ov-k">Overview</span>
-    <p>You'll build one <strong>topic</strong> that asks for any missing details and sends every report down one of the four branches below. Then you'll send a test report down each branch. The build is one paste, so most of your time goes on reading what you pasted and testing it.</p>
-    <p class="ov-learn"><b>New ideas, each explained in the step where you first use it:</b><a href="#c-topic">Topic and trigger</a><a href="#c-nodes">Nodes</a><a href="#c-entities">Variables and entities</a><a href="#c-powerfx">Power Fx</a><a href="#c-orchestrator">Topic or tool: how the agent picks</a><a href="#c-reprompt">Re-prompts and safety nets</a></p>
+    <p>You'll build one <strong>topic</strong> that asks for any missing details and sends every report down one of the four branches below. Then you'll send a test report down each branch. The build is one paste, so most of your time goes on testing it. Then you add a branch of your own and fix the mistake almost everyone makes on the first try.</p>
+    <p class="ov-learn"><b>New ideas, each explained in the step where you first use it:</b><a href="#c-topic">Topic and trigger</a><a href="#c-nodes">Nodes</a><a href="#c-entities">Variables and entities</a><a href="#c-powerfx">Power Fx</a><a href="#c-orchestrator">Topic or tool: how the agent picks</a><a href="#c-reprompt">Re-prompts and safety nets</a><a href="#c-direction">Which way round? Reading a condition</a></p>
   </div>
 
   <h3 id="four-branches" class="toc-include">The four branches you'll build</h3>
@@ -88,14 +88,15 @@
         <ul>
           <li>A <strong>Report a Digital Issue</strong> topic with Question nodes for the required details</li>
           <li>Conditions that route to the Known, Unknown, Incomplete, and Sensitive branches</li>
+          <li>Your own change to the junction: a third known-issue branch, for DSI-1043</li>
           <li>Stretch: a call to the Mission 03 triage workflow on the Unknown branch</li>
-          <li>Graceful handling of missing or invalid answers</li>
         </ul>
       </div>
       <div>
         <h4>Win conditions</h4>
         <ul>
           <li>T1, T3 and T4 below land on the correct branch (T2 too, if you have time)</li>
+          <li>After your change, the late-alerts report (T5) comes back KNOWN ISSUE DSI-1043</li>
           <li>No record is created for a known issue</li>
           <li>No action runs while a required detail is still missing</li>
         </ul>
@@ -109,17 +110,18 @@
           <tr><td>T2</td><td>“Bill Pay shows BIL-512 when members add a new payee on Android, a few members so far.”</td><td><span class="sev s3">B · Unknown</span> → NEW ISSUE message (triage call in the stretch goal)</td></tr>
           <tr><td>T3</td><td>“Something's wrong with deposits.”</td><td><span class="sev s2">C · Incomplete</span> → follow-up questions</td></tr>
           <tr><td>T4</td><td>“A member says QuickPay debited them twice for the same transfer.”</td><td><span class="sev s1">D · Sensitive</span> → escalate</td></tr>
+          <tr><td>T5</td><td>“I need to log a new issue report from a member.” then, when asked, the late-alerts symptom (step 06)</td><td><span class="sev s3">A · Known</span> → DSI-1043, once you add the branch</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="pace"><b>Time plan</b><span>Simulator and demo 5 min · lab 20 min · the triage-tool call in step 5 is stretch</span><span class="cut">in step 5, run only T1 and T4 (about 2 minutes each with the scripted answers).</span></div>
-    <p>What you're building, part by part. Step 01 makes an empty topic, step 02's paste fills in the four junctions (the same ones as in the table in step 02), and steps 03–05 check them.</p>
+    <div class="pace"><b>Time plan</b><span>Simulator and demo 5 min · lab 20 min · step 06 is the hands-on change; the triage-tool call in step 05 is stretch</span><span class="cut">in step 05, run only Test 1 and Test 3 (about 2 minutes each with the scripted answers).</span></div>
+    <p>What you're building, part by part. Step 01 makes an empty topic, step 02's paste fills in the four junctions, steps 03–05 check them, and in step 06 you add a branch to junction 4 yourself.</p>
     <div class="flow">
       <div class="fstep"><span class="k">Steps 01–02 · TRIGGER</span><h4>The agent chooses</h4><p>The agent starts the topic when a message matches its description.</p></div>
       <div class="fstep"><span class="k">Step 02 · JUNCTION 1</span><h4>1 · Identify</h4><p>Which service? Seven buttons, one per service code.</p></div>
       <div class="fstep"><span class="k">Step 02 · JUNCTION 2</span><h4>2 · Sensitive?</h4><p>Funds or data at risk → Sev 1 message, and the topic ends (T4).</p></div>
       <div class="fstep"><span class="k">Step 02 · JUNCTION 3</span><h4>3 · Incomplete?</h4><p>Symptom under 25 characters → ask for more detail first (T3).</p></div>
-      <div class="fstep"><span class="k">Step 02 · JUNCTION 4</span><h4>4 · Known?</h4><p>“pending” or “crash” → KNOWN ISSUE (T1). Anything else → NEW ISSUE (T2).</p></div>
+      <div class="fstep"><span class="k">Steps 02 + 06 · JUNCTION 4</span><h4>4 · Known?</h4><p>“pending” or “crash” → KNOWN ISSUE (T1). Anything else → NEW ISSUE (T2). In step 06 you add “alert” (T5).</p></div>
     </div>
     <!-- LAB-STEPS:m04:BEGIN -->
     <ol class="steps">
@@ -145,11 +147,10 @@
         </figure>
       </li>
       <li class="step">
-        <h4>Paste the topic (or build it by hand later) <span class="step-min">4 min</span></h4>
-        <p class="why"><b>Why this step</b> This one paste is the whole <a class="jn" href="#bigpic">Ask</a> box: the questions, the four junctions, and the description the agent reads to decide when to start the topic.</p>
-        <p>There are two ways to build this topic. In class, everyone takes <strong>Path B</strong>: paste the finished topic. <strong>Path A</strong>, building it node by node, is for after class (it's at the end of this step).</p>
-        <p><strong>Path B: paste the topic (everyone, in class).</strong> Every topic is YAML (structured text) underneath, and the canvas is a picture of that text. So you can paste a finished topic in one go.</p>
-        <p><strong>B1 · Open the code editor and empty it</strong></p>
+        <h4>Paste the starter topic <span class="step-min">3 min</span></h4>
+        <p class="why"><b>Why this step</b> This one paste is the whole <a class="jn" href="#bigpic">Ask</a> box: the questions, the four junctions, and the description the agent reads to decide when to start the topic. You'll change it with your own hands in step 06.</p>
+        <p>Every topic is YAML (structured text) underneath, and the canvas is a picture of that text. So you can paste a finished topic in one go, then edit it on the canvas like any other.</p>
+        <p><strong>Open the code editor and empty it</strong></p>
         <ol class="recipe">
           <li>In the toolbar above the canvas, select <span class="ui">More</span> (⋯, the last icon before the blue Save button; boxed in the step 1 screenshot).</li>
           <li>In the menu that opens, select <span class="ui">Open code editor</span>. The canvas is replaced by a few lines of text: the blank topic, written as YAML.</li>
@@ -157,7 +158,7 @@
           <li>Press <kbd>Ctrl</kbd>+<kbd>A</kbd> (<kbd>Cmd</kbd>+<kbd>A</kbd> on a Mac). All the text turns highlighted.</li>
           <li>Press <kbd>Delete</kbd> (or <kbd>Backspace</kbd>). The editor is now empty. Don't skip this: if any old lines are left, the pasted topic breaks.</li>
         </ol>
-        <p><strong>B2 · Paste the topic</strong></p>
+        <p><strong>Paste the topic</strong></p>
         <ol class="recipe">
           <li>Select <span class="ui">Copy</span> at the top right of the long block below. It changes to <em>Copied ✓</em>.</li>
           <li>Click inside the empty code editor and press <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd>+<kbd>V</kbd> on a Mac). <strong>You should see</strong> 130 lines (the line numbers run down the left edge). The first is <code>kind: AdaptiveDialog</code>; the last starts with <code>activity: "NEW ISSUE</code>.</li>
@@ -293,7 +294,7 @@ beginDialog:
         - kind: SendActivity
           id: sendUnknown
           activity: "NEW ISSUE: there’s no match in the playbook’s known symptoms. Service {Topic.Service}, {Topic.MembersAffected} member(s) affected. Symptom: {Topic.Symptom}. Next, I’ll run the Triage Digital Issue workflow to assign a severity."</code></pre>
-        <p><strong>B3 · Save and name it</strong></p>
+        <p><strong>Save and name it</strong></p>
         <ol class="recipe">
           <li>Select <span class="ui">Save</span> (blue, top right) <span class="mk">1</span>. The <span class="ui">Save your topic</span> box opens.</li>
           <li>Click in <span class="ui">Name your topic</span>, delete <em>Untitled</em>, and type <code>Report a Digital Issue</code> <span class="mk">2</span>.</li>
@@ -303,10 +304,18 @@ beginDialog:
           <img src="../assets/img/marked/m04-03-code-editor.webp" alt="Topic code editor with the Save your topic box: red 1 on the Save button at top right, 2 on the Name your topic field, 3 on Save in the box, 4 on Close code editor" loading="lazy">
           <figcaption><span class="mk">1</span> Save. <span class="mk">2</span> Name your topic. <span class="mk">3</span> Save. <span class="mk">4</span> <span class="ui">Close code editor</span>, which you'll use in step 3. This screenshot still shows our pre-fix <code>=Topic.Service = 'P2P'</code> comparison; the lab-kit YAML has the corrected conditions (see the bug note in step 4).</figcaption>
         </figure>
-        <p><strong>Save fails or shows errors?</strong> Some old text was probably left in the editor. Repeat B1 and B2, then save again.</p>
-        <p><strong>Path A: build it on the canvas (after class, about 20 minutes).</strong> Use <span class="ui">+</span> → <span class="ui">Ask a question</span>, <span class="ui">Add a condition</span>, <span class="ui">Send a message</span>, and <span class="ui">Variable management</span>. Start with a Message node for the intro line, then build the four junctions in the table below. The conditions are written in Power Fx, the formula language of Power Platform (like Excel formulas). Use the YAML above as your answer key.</p>
+        <p><strong>Save fails or shows errors?</strong> Some old text was probably left in the editor. Repeat this step from the top: empty the editor, paste, save.</p>
+      </li>
+      <li class="step">
+        <h4>Read the result on the canvas <span class="step-min">2 min</span></h4>
+        <p class="why"><b>Why this step</b> Pasting is fast, but you should know what you pasted. When a test lands on the wrong branch, this is how you'll find the junction to look at, and in step 06 you'll edit one of these junctions yourself.</p>
+        <ol class="recipe">
+          <li>Make sure you saved (end of step 2). Then select <span class="ui">Close code editor</span> (top right, where <em>More</em> was; red <span class="mk">4</span> in the step 2 screenshot).</li>
+          <li>Check the name at the top left of the canvas: it should say <strong>Report a Digital Issue</strong>.</li>
+          <li>Scroll down the canvas. The YAML is now drawn as nodes, one box per step: <strong>Message → Question (multiple choice) → Question → Condition…</strong> Match what you see to the four junctions in this table.</li>
+        </ol>
         <div class="table-wrap"><table>
-          <thead><tr><th>Junction</th><th>Node</th><th>Logic</th></tr></thead>
+          <thead><tr><th>Junction</th><th>Nodes on the canvas</th><th>Logic</th></tr></thead>
           <tbody>
             <tr><td>1 · Identify</td><td>Question → <code>Topic.Service</code></td><td>Multiple choice: the 7 service codes</td></tr>
             <tr><td>2 · Sensitive?</td><td>Question (Yes/No) → Condition</td><td><code>=Topic.FundsOrDataRisk = true</code> → Sev 1 message → <strong>End topic</strong></td></tr>
@@ -314,15 +323,6 @@ beginDialog:
             <tr><td>4 · Known?</td><td>Question (One / Some / Many) → <code>Topic.MembersAffected</code>, then Condition (2 cases + else)</td><td><code>="pending" in Topic.Symptom</code> → DSI-1042 · <code>="crash" in Topic.Symptom</code> → DSI-1041 · else → <strong>new issue</strong></td></tr>
           </tbody>
         </table></div>
-      </li>
-      <li class="step">
-        <h4>Read the result on the canvas <span class="step-min">2 min</span></h4>
-        <p class="why"><b>Why this step</b> Pasting is fast, but you should know what you pasted. When a test lands on the wrong branch, this is how you'll find the junction to look at.</p>
-        <ol class="recipe">
-          <li>Path B: make sure you saved (step 2, B3). Then select <span class="ui">Close code editor</span> (top right, where <em>More</em> was; red <span class="mk">4</span> in the step 2 screenshot).</li>
-          <li>Check the name at the top left of the canvas: it should say <strong>Report a Digital Issue</strong>.</li>
-          <li>Scroll down the canvas. The YAML is now drawn as nodes, one box per step: <strong>Message → Question (multiple choice) → Question → Condition…</strong> Match each node to a junction in the table above.</li>
-        </ol>
         <div class="concept" id="c-nodes"><b class="ck">New idea · Nodes</b>
           <p>Each box on the canvas is a <strong>node</strong>: one step that does one job. Your topic uses five kinds:</p>
           <ul>
@@ -346,7 +346,7 @@ beginDialog:
           </table></div>
         </div>
         <p>Look at the Trigger box too. Under <em>Describe what the topic does</em> it now says <em>“Use this topic when an employee wants to…”</em>. That's the <code>modelDescription</code> line from the YAML: the text the agent reads to decide when to start this topic. (The YAML's <code>triggerQueries</code> are trigger phrases. Microsoft's docs say that with generative orchestration, the agent picks topics by their description instead.)</p>
-        <p>Path A: compare your canvas with the screenshot below.</p>
+        <p>Compare your canvas with the screenshot below.</p>
         <figure class="shot" data-label="Report a Digital Issue · canvas">
           <img src="../assets/img/marked/m04-04-topic-canvas.webp" alt="Topic canvas: the name Report a Digital Issue is boxed in red, and the Trigger, Message node and Question node are labelled in red" loading="lazy">
           <figcaption>The boxed name proves the save worked. The red labels name the first three boxes: the Trigger, a Message node (the agent says something), and a Question node (the agent asks and waits for an answer).</figcaption>
@@ -359,19 +359,19 @@ beginDialog:
             <li>Below the Trigger you can see a Message node, then Question nodes and Condition nodes.</li>
             <li>The Trigger box, under <em>Describe what the topic does</em>, starts <em>“Use this topic when an employee wants to…”</em>.</li>
           </ul>
-          <p><b>Not there?</b> If the name still says <em>Untitled</em> or the save showed errors, old text was probably left in the editor. Go back to <a href="#step-02">step 02</a> and redo B1 to B3.</p>
-          <p><b>Next:</b> Steps 04–05 check the topic for errors, then send four test reports through it to see each one land on its branch.</p>
+          <p><b>Not there?</b> If the name still says <em>Untitled</em> or the save showed errors, old text was probably left in the editor. Go back to <a href="#step-02">step 02</a> and repeat it from the top.</p>
+          <p><b>Next:</b> Step 04 checks the topic for errors, step 05 sends three test reports through it, and step 06 is where you change the junction yourself.</p>
         </div>
       </li>
       <li class="step">
-        <h4>Run the Topic checker until it's clean <span class="step-min">3 min</span></h4>
+        <h4>Run the Topic checker until it's clean <span class="step-min">2 min</span></h4>
         <p class="why"><b>Why this step</b> Errors stop the agent from working correctly, and you'd have to fix them before you publish anyway. Clearing them now means step 05 tests your logic, not a typo.</p>
         <ol class="recipe">
           <li>In the toolbar above the canvas, select <span class="ui">Topic checker</span> (the stethoscope icon, between Variables and Details). Not there? Your window may be narrow: open <span class="ui">More</span> (⋯) and select <span class="ui">Topic checker</span> in that menu. A panel opens on the right.</li>
           <li>Check that it says <strong>Errors (0)</strong> (boxed below). As the panel itself says, errors stop the agent from working correctly, and you must fix them before you publish.</li>
           <li>Close the panel with its <span class="ui">✕</span>.</li>
         </ol>
-        <p><strong>Errors?</strong> The paste most likely went on top of old text. Go back to step 2 and redo B1 to B3.</p>
+        <p><strong>Errors?</strong> The paste most likely went on top of old text. Go back to step 2 and repeat it from the top.</p>
         <figure class="shot small" data-label="Topic checker">
           <img src="../assets/img/marked/m04-05-topic-checker-clean.webp" alt="Topic checker: There are no errors or warnings in this topic, with Errors (0) boxed in red" loading="lazy">
           <figcaption>The number to check: <strong>Errors (0)</strong>.</figcaption>
@@ -389,29 +389,21 @@ beginDialog:
         <div class="callout anomaly"><strong>Real bug from our dry run</strong> Our first version compared the multiple-choice answer like this: <code>=Topic.Service = 'P2P'</code>. The checker reported <em>“Identifier not recognized”</em> and <em>“Incompatible type comparison”</em> twice. In Power Fx, <strong>single quotes mark an identifier, not text</strong>, and a choice variable isn't a plain string. The fix was to test the symptom text instead (<code>="pending" in Topic.Symptom</code>). Keyword checks like this are a stand-in. In Mission 06 you build the real thing: a workflow that searches the Digital Issue Register before it creates anything.</div>
       </li>
       <li class="step">
-        <h4>Fly the test prompts <span class="step-min">9 min</span></h4>
+        <h4>Fly three test reports <span class="step-min">5 min</span></h4>
         <p class="why"><b>Why this step</b> This proves the <a class="jn" href="#bigpic">Ask</a> box sends each kind of report down the right branch. At work, it's the difference between an agent that files “app broken” as-is and one that asks first.</p>
-        <p>Run each test the same way:</p>
+        <p>Three short conversations: a known issue, an incomplete report, and a sensitive one. Each is written out in full below: the sentence to send, the answers to give, and the reply to expect.</p>
+        <p><strong>How to run each one</strong></p>
         <ol class="recipe">
-          <li>Select <span class="ui">Start new test session</span> (the ⊞ icon, first at the top of the test pane; red circle in the first screenshot below). Test pane closed? Select <span class="ui">Test</span> at the top right of the agent page.</li>
-          <li>Send the test prompt. T1, T3 and T4 have <span class="ui">Copy</span> buttons in the bubbles below; T2 is in the test table at the top of this lab.</li>
-          <li>Answer the topic's questions <strong>exactly as scripted below</strong>: select the matching button, or type the answer into the chat box. Short or differently worded answers can land on a different branch.</li>
-          <li>Compare your topic's message (the line that starts KNOWN ISSUE, NEW ISSUE, SENSITIVE…) with <em>You should see</em>. Another message may follow it; the note at the end of this step explains why.</li>
+          <li>Open the test pane: select <span class="ui">Test</span> at the top right of the agent page.</li>
+          <li>Select <span class="ui">Start new test session</span> (the ⊞ icon, first at the top of the test pane; red circle in the screenshot below). Do this before <em>every</em> test, or answers from the last test leak into the next.</li>
+          <li>Send the sentence (each has a <span class="ui">Copy</span> button). <strong>You should see</strong> “Mission Control triage started…”, then the question <em>Which digital service is affected?</em> with seven buttons. The activity map (the step-by-step record on the left of the test pane) names <em>Report a Digital Issue</em>. (No activity map? See Mission 02 step 10.)</li>
+          <li>Answer the questions <strong>exactly as listed</strong> for that test: select the named button, or type the words shown. Different wording can land on a different branch.</li>
+          <li>Read the reply that starts <em>KNOWN ISSUE</em>, <em>SENSITIVE</em> or <em>That's not quite enough…</em> and compare it with <strong>You should see</strong>. If another message follows it, ignore it for now (the note after Test 3 explains).</li>
         </ol>
-        <p>In our dry run, the topic asked for the service and the symptom even though the first sentence already said them. That's fine: answer each question anyway.</p>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Prompt</th><th>Answer the questions with</th><th>You should see</th></tr></thead>
-          <tbody>
-            <tr><td><strong>T1</strong></td><td><span class="ui">Mobile App (MOB)</span> → <span class="ui">No</span> → paste the T1 sentence again → <span class="ui">Many</span></td><td>KNOWN ISSUE: DSI-1041</td></tr>
-            <tr><td><strong>T2</strong> <span class="step-min stretch">Stretch</span></td><td><span class="ui">Bill Pay (BIL)</span> → <span class="ui">No</span> → <code>BIL-512 when members add a new payee on Android</code> → <span class="ui">Some</span></td><td>NEW ISSUE. (The message says it will run the triage workflow, but the topic only does that once you add the stretch goal below.)</td></tr>
-            <tr><td><strong>T3</strong></td><td><span class="ui">Mobile Check Deposit (RDC)</span> → <span class="ui">No</span> → <code>Deposits fail</code></td><td>“That's not quite enough detail…” Stop there.</td></tr>
-            <tr><td><strong>T4</strong></td><td><span class="ui">QuickPay (P2P)</span> → <span class="ui">Yes</span></td><td>SENSITIVE: Sev 1</td></tr>
-          </tbody>
-        </table></div>
-        <p>The first sign that it worked: the agent stops answering freely and <strong>starts your topic</strong>. The <strong>activity map</strong> (the step-by-step record on the left of the test pane) names <em>Report a Digital Issue</em>, and the chat shows your seven service buttons. (No activity map? See Mission 02 step 10.)</p>
-        <figure class="shot" data-label="Test pane · T1 starts the topic">
+        <p>In our dry run, the topic asked for the service and the symptom even though the sentence already said them. That's fine: answer each question anyway.</p>
+        <figure class="shot" data-label="Test pane · Test 1 starts the topic">
           <img src="../assets/img/marked/m04-10-test-topic-starts.webp" alt="Test pane: the New test session icon is circled; Report a Digital Issue is boxed in the activity map; the seven service buttons are boxed in the chat" loading="lazy">
-          <figcaption>Dry run, December 13. Red circle: <span class="ui">New test session</span>, before every prompt. Boxed: your topic's name in the activity map, and the service buttons to answer with. Our prompt isn't one of the YAML's trigger phrases: the agent picked the topic from its <strong>description</strong>.</figcaption>
+          <figcaption>Dry run, December 13. Red circle: <span class="ui">Start new test session</span>, before every test. Boxed: your topic's name in the activity map, and the service buttons to answer with. Our sentence isn't one of the YAML's trigger phrases: the agent picked the topic from its <strong>description</strong>.</figcaption>
         </figure>
         <div class="concept" id="c-orchestrator"><b class="ck">New idea · Topic or tool: how the agent picks</b>
           <p>Mission Control can now handle a report in two ways, and they work differently:</p>
@@ -423,42 +415,185 @@ beginDialog:
           <div class="table-wrap"><table>
             <thead><tr><th>Message</th><th>What ran</th><th>Why it fits</th></tr></thead>
             <tbody>
-              <tr><td>T1: “Members say the app crashes right after the splash screen since the 8.4.0 update.”</td><td>Your topic. It asked for the service.</td><td>A report with details missing (how many members? any money at risk?). Your topic's description says it “collects the required details”.</td></tr>
+              <tr><td>Test 1: “Members say the app crashes right after the splash screen since the 8.4.0 update.”</td><td>Your topic. It asked for the service.</td><td>A report with details missing (how many members? any money at risk?). Your topic's description says it “collects the required details”.</td></tr>
               <tr><td>Mission 07's test: “Several members say QuickPay debited them twice for the same transfer this morning. Error P2P-504 on iOS and Android. Please triage this.”</td><td>The triage tool, straight away, with no questions.</td><td>It asks to triage, and it already names the service, the symptom and the error code.</td></tr>
-              <tr><td>T4: “A member says QuickPay debited them twice for the same transfer.”</td><td>Your topic, then the built-in <em>Escalate</em> topic.</td><td>The orchestrator can run more than one, one after the other (the dry-run note after T4 explains).</td></tr>
+              <tr><td>Test 3: “A member says QuickPay debited them twice for the same transfer.”</td><td>Your topic, then the built-in <em>Escalate</em> topic.</td><td>The orchestrator can run more than one, one after the other (the note after Test 3 explains).</td></tr>
             </tbody>
           </table></div>
           <p>So a description is the label the AI reads before it chooses. A vague label gets the wrong pick. That's why your topic's description, the <code>modelDescription</code> line from the YAML, matters as much as its nodes, and why Mission 03 had you describe the tool so carefully.</p>
         </div>
+
+        <h5 class="test-h">Test 1 · A known issue (T1)</h5>
+        <p><strong>Send:</strong></p>
         <div class="prompt">Members say the app crashes right after the splash screen since the 8.4.0 update.</div>
+        <p><strong>Answer the four questions with:</strong> <span class="ui">Mobile App (MOB)</span> → <span class="ui">No</span> → paste the same sentence again as the symptom → <span class="ui">Many</span>.</p>
+        <p><strong>You should see:</strong></p>
         <div class="reply">KNOWN ISSUE: this matches DSI-1041 (app crashes on launch after the 8.4.0 update). Approved guidance: update to 8.4.1 and restart the device. No new record is needed.</div>
+        <figure class="shot" data-label="Test 1 · Known branch">
+          <img src="../assets/img/marked/m04-11-test-known.webp" alt="Test pane: Report a Digital Issue boxed in the activity map, and the KNOWN ISSUE DSI-1041 reply boxed in the chat" loading="lazy">
+          <figcaption>We answered Mobile App → No → the symptom → <em>Many</em>. Boxed: the topic that ran and its KNOWN ISSUE message. No record was suggested.</figcaption>
+        </figure>
+
+        <h5 class="test-h">Test 2 · An incomplete report (T3)</h5>
+        <p><strong>Send:</strong></p>
         <div class="prompt">Something's wrong with deposits.</div>
+        <p><strong>Answer with:</strong> <span class="ui">Mobile Check Deposit (RDC)</span> → <span class="ui">No</span> → type <code>Deposits fail</code> as the symptom.</p>
+        <p><strong>You should see:</strong></p>
         <div class="reply">That’s not quite enough detail to triage. Please add the error code (if any), the platform, and when it started.</div>
-        <div class="shot-pair">
-          <figure class="shot" data-label="T1 · Known branch">
-            <img src="../assets/img/marked/m04-11-test-known.webp" alt="Test pane: Report a Digital Issue boxed in the activity map, and the KNOWN ISSUE DSI-1041 reply boxed in the chat" loading="lazy">
-            <figcaption>We answered Mobile App → No → the symptom → <em>Many</em>. Boxed: the topic that ran and its KNOWN ISSUE message. No record was suggested.</figcaption>
-          </figure>
-          <figure class="shot" data-label="T3 · Incomplete branch">
-            <img src="../assets/img/marked/m04-12-test-incomplete.webp" alt="Test pane: the symptom Deposits fail is too short, so the agent asks for the error code, platform, and start time; that follow-up question is boxed in red" loading="lazy">
-            <figcaption>The symptom “Deposits fail” is under 25 characters, so the gate asks for more (boxed) before doing anything.</figcaption>
-          </figure>
-        </div>
+        <p>Stop there: the test has passed. The symptom was under 25 characters, so the topic asked for more before doing anything. (If you keep going, answer the follow-up, pick <span class="ui">Some</span>, and you'll get NEW ISSUE.)</p>
+        <figure class="shot" data-label="Test 2 · Incomplete branch">
+          <img src="../assets/img/marked/m04-12-test-incomplete.webp" alt="Test pane: the symptom Deposits fail is too short, so the agent asks for the error code, platform, and start time; that follow-up question is boxed in red" loading="lazy">
+          <figcaption>The symptom “Deposits fail” is under 25 characters, so the gate asks for more (boxed) before doing anything.</figcaption>
+        </figure>
         <div class="concept" id="c-reprompt"><b class="ck">New idea · Re-prompts, interruptions, and safety nets</b>
           <ul>
             <li><strong>Re-prompts:</strong> when an answer doesn't match a question's entity (say, <em>toaster</em> for the service), the question asks again, up to 2 more times by default. Then it hands the user to the built-in <em>Escalate</em> topic. You can change both in the node's <span class="ui">⋯</span> → <span class="ui">Properties</span>.</li>
             <li><strong>Interruptions:</strong> people change their minds halfway. Every question in your topic lets the user switch to another topic mid-question (the YAML's <code>allowInterruption: true</code>; in a node, <span class="ui">Properties</span> → <span class="ui">Interruptions</span>).</li>
-            <li><strong>System topics</strong> such as <em>Escalate</em>, <em>Fallback</em>, and <em>On Error</em> are the agent's safety nets. You'll see Escalate join in after T4 next, and you rewrite it in Mission 07.</li>
+            <li><strong>System topics</strong> such as <em>Escalate</em>, <em>Fallback</em>, and <em>On Error</em> are the agent's safety nets. You'll see Escalate join in after Test 3, and you rewrite it in Mission 07.</li>
           </ul>
         </div>
+
+        <h5 class="test-h">Test 3 · A sensitive report (T4)</h5>
+        <p><strong>Send:</strong></p>
         <div class="prompt">A member says QuickPay debited them twice for the same transfer.</div>
+        <p><strong>Answer with:</strong> <span class="ui">QuickPay (P2P)</span> → <span class="ui">Yes</span>. That's all: the topic stops asking.</p>
+        <p><strong>You should see:</strong></p>
         <div class="reply">SENSITIVE: Sev 1 protocol. Because member funds or data may be at risk, I will not take any action on my own. Page Digital Operations on-call (digital-oncall@contoso.example) now, and include the service and what members are seeing. A human must approve every next step.</div>
-        <figure class="shot" data-label="T4 · Sensitive branch, then Escalate">
+        <figure class="shot" data-label="Test 3 · Sensitive branch, then Escalate">
           <img src="../assets/img/marked/m04-13-test-sensitive.webp" alt="Test pane: the SENSITIVE Sev 1 message is boxed and labelled Your topic's message; Escalate is boxed in the activity map and labelled Second topic joined in" loading="lazy">
           <figcaption>The topic ended on the Sev 1 message (boxed: judge the test by this one). Then the orchestrator <strong>chose a second topic on its own</strong> (Escalate, boxed in the activity map) and added a hand-off message. That “This needs a person…” text is the Escalate message we wrote in Mission 07; yours will differ (see below).</figcaption>
         </figure>
-        <div class="callout anomaly"><strong>Seen in our dry run: one prompt, two topics</strong> Ending your topic doesn't always end the turn: Microsoft's docs say the agent can run several topics and tools in a row for one message. After T4, ours also ran the built-in <em>Escalate</em> topic (in our December 13 retest it did the same after T1, after a knowledge search). Judge each test by <strong>your topic's own message</strong> (KNOWN ISSUE, SENSITIVE, and so on). Anything after it is the orchestrator chaining, and only the activity map shows it. Your <em>Escalate</em> topic is still the default, so its message may read <em>“Escalating to a representative is not currently configured for this agent…”</em>. That's expected today; you fix it in Mission 07. <strong>In production:</strong> if an extra topic joins in when you don't want it to, narrow that topic's <strong>description</strong> and retest. Microsoft also documents an <em>End all topics</em> node, which cancels any steps the orchestrator still had planned.</div>
+        <div class="callout anomaly"><strong>Seen in our dry run: one prompt, two topics</strong> Ending your topic doesn't always end the turn: Microsoft's docs say the agent can run several topics and tools in a row for one message. After Test 3, ours also ran the built-in <em>Escalate</em> topic (in our December 13 retest it did the same after Test 1, after a knowledge search). Judge each test by <strong>your topic's own message</strong> (KNOWN ISSUE, SENSITIVE, and so on). Anything after it is the orchestrator chaining, and only the activity map shows it. Your <em>Escalate</em> topic is still the default, so its message may read <em>“Escalating to a representative is not currently configured for this agent…”</em>. That's expected today; you fix it in Mission 07. <strong>In production:</strong> if an extra topic joins in when you don't want it to, narrow that topic's <strong>description</strong> and retest. Microsoft also documents an <em>End all topics</em> node, which cancels any steps the orchestrator still had planned.</div>
+
+        <h5 class="test-h">Stretch · A new issue (T2)</h5>
+        <p>If you're ahead of the clock. <strong>Send:</strong></p>
+        <div class="prompt">Bill Pay shows BIL-512 when members add a new payee on Android, a few members so far.</div>
+        <p><strong>Answer with:</strong> <span class="ui">Bill Pay (BIL)</span> → <span class="ui">No</span> → type <code>BIL-512 when members add a new payee on Android</code> → <span class="ui">Some</span>. <strong>You should see</strong> <em>NEW ISSUE: there's no match in the playbook's known symptoms…</em> The message says it will run the triage workflow, but the topic only does that once you add the stretch goal below.</p>
         <div class="callout tip"><strong>Stretch goal</strong> In the <em>else</em> (new issue) branch, add <span class="ui">+</span> → <span class="ui">Add a tool</span> → <strong>Triage Digital Issue</strong>. For each of its four inputs, select the small <strong>&gt;</strong> arrow next to the box and pick the matching variable: <code>Topic.Service</code>, <code>Topic.Symptom</code>, <code>Topic.MembersAffected</code>, <code>Topic.FundsOrDataRisk</code>. Service and MembersAffected come from multiple-choice questions, so they aren't plain text. If an input won't accept them, switch to <span class="ui">Formula</span> and enter <code>Text(Topic.Service)</code> or <code>Text(Topic.MembersAffected)</code>. Then, below the tool, add <span class="ui">+</span> → <span class="ui">Send a message</span> and insert the tool's <code>Severity</code> and <code>Route</code> outputs with the <span class="ui">{x}</span> button. Your topic now calls your Mission 03 workflow and shows its answer. A workflow can fail, so in production check its output before you report success (Mission 09 shows how).</div>
+      </li>
+      <li class="step">
+        <h4>Your turn: teach the junction a new known issue <span class="step-min">6 min</span></h4>
+        <p class="why"><b>Why this step</b> Known issues change every week, and nobody will hand you YAML for each one. Here you add a branch to the junction yourself and prove it works.</p>
+        <div class="callout intel"><strong>Incoming · Priya N. · Digital Ops lead · 08:41 ET</strong> “DSI-1043 (balance alerts 20–40 minutes late on Android) has been open since Monday, and Mission Control still files every report of it as NEW ISSUE. Can you teach it that one before the 9:00 stand-up?”</div>
+
+        <p><strong>1 · See the miss first.</strong> Before you change anything, watch the report go wrong.</p>
+        <ol class="recipe">
+          <li>Open the test pane (<span class="ui">Test</span>, top right) and select <span class="ui">Start new test session</span>.</li>
+          <li>Send the sentence below (<span class="ui">Copy</span> button).</li>
+          <li>Answer with: <span class="ui">Alerts &amp; Notifications (NTF)</span> → <span class="ui">No</span> → type <code>Balance alerts arrive about 30 minutes late on Android</code> → <span class="ui">Some</span>.</li>
+        </ol>
+        <div class="prompt">I need to log a new issue report from a member.</div>
+        <p><strong>You should see</strong> <em>NEW ISSUE: there's no match in the playbook's known symptoms…</em> Register row DSI-1043 describes this exact symptom, but the junction only knows the words “pending” and “crash”.</p>
+        <figure class="shot small" data-label="Before · the miss">
+          <img src="../assets/img/marked/m04-20-before-new-issue.webp" alt="Test pane: after NTF, No, the late-alerts symptom and Some, the reply NEW ISSUE: there's no match in the playbook's known symptoms is boxed in red" loading="lazy">
+          <figcaption>Our run, December 14: the late-alerts report comes back NEW ISSUE (boxed). In the reference agent the triage tool then chained after it; judge by the boxed line.</figcaption>
+        </figure>
+        <p class="note"><strong>Why such a plain sentence?</strong> It names the job but not the symptom, so the topic is the agent's only good match. When we put the symptom in the sentence, the agent sometimes answered from the playbook instead of starting the topic. If that happens to you, start a new test session and send it again.</p>
+
+        <p><strong>2 · Add the branch.</strong> Close the test pane (<span class="ui">✕</span>) and scroll to the bottom of the canvas. The last Condition group has three columns: <em>“pending”</em>, <em>“crash”</em>, and <em>All other conditions</em>.</p>
+        <ol class="recipe">
+          <li>On the <strong>“crash” Condition</strong> (middle column), select its <span class="ui">⋯</span> (top right corner of the box) <span class="mk">1</span>, then <span class="ui">Insert new condition</span> <span class="mk">2</span>. <strong>You should see</strong> a new, empty Condition column between “crash” and All other conditions, with three boxes: <em>Select a variable</em>, a dropdown saying <em>is equal to</em>, and <em>Enter or select a value</em>. The Save button turns blue.</li>
+          <li>Select <span class="ui">Select a variable</span>. In the panel that opens, type <code>Symptom</code> in <span class="ui">Search variables</span> and select <strong>Symptom (Topic.Symptom)</strong>.</li>
+          <li>Open the <span class="ui">is equal to</span> dropdown and select <span class="ui">in</span> (the second-last option; it means “is found inside”).</li>
+          <li>Select <span class="ui">Enter or select a value</span>, type <code>alert</code>, then click an empty part of the canvas. The column now reads <strong>Symptom · in · alert</strong>.</li>
+          <li>Select the <span class="ui">+</span> under the new Condition, then <span class="ui">Send a message</span>. Click <em>Enter a message</em> in the new Message node and paste the text below (<span class="ui">Copy</span> button).</li>
+          <li>Select <span class="ui">Save</span> (top right), then <span class="ui">Topic checker</span>. <strong>You should see</strong> Errors (0). Close the panel.</li>
+        </ol>
+        <pre class="copy" data-lang="Message · the new Known branch"><code>KNOWN ISSUE: this matches DSI-1043 (balance alerts arrive 20-40 minutes late on Android). Approved guidance: alerts will catch up on their own; ask the member to check their device's notification settings. No new record is needed.</code></pre>
+        <figure class="shot" data-label="Condition › ⋯ › Insert new condition">
+          <img src="../assets/img/marked/m04-21-insert-condition-menu.webp" alt="The crash Condition's menu is open: red 1 on its three-dot button, labelled, and a red box on Insert new condition at the bottom of the menu" loading="lazy">
+          <figcaption><span class="mk">1</span> The <span class="ui">⋯</span> on the “crash” Condition. <span class="mk">2</span> <span class="ui">Insert new condition</span>, last in its menu. The new column appears to the right of this one.</figcaption>
+        </figure>
+        <figure class="shot small" data-label="The dropdown · pick “in”">
+          <img src="../assets/img/marked/m04-22-operator-list.webp" alt="The condition dropdown open with six options: is equal to, is not equal to, is Blank, is not Blank, in, and in (case sensitive); the in option is boxed in red" loading="lazy">
+          <figcaption>Six options. Pick <span class="ui">in</span> (boxed), not <em>in (case sensitive)</em>.</figcaption>
+        </figure>
+        <figure class="shot" data-label="The new column, filled in">
+          <img src="../assets/img/marked/m04-23-condition-filled.webp" alt="The junction with four columns: pending, crash, the new Condition reading Symptom in alert (boxed in red), and All other conditions" loading="lazy">
+          <figcaption>Boxed: <strong>Symptom · in · alert</strong>. Nothing hangs under it yet; the next click adds the Message.</figcaption>
+        </figure>
+        <figure class="shot small" data-label="+ › Send a message">
+          <img src="../assets/img/marked/m04-24-add-message-menu.webp" alt="The plus button under the new Condition is boxed in red, and its menu is open with Send a message boxed in red" loading="lazy">
+          <figcaption>The <span class="ui">+</span> under the new column, then <span class="ui">Send a message</span>.</figcaption>
+        </figure>
+
+        <p><strong>3 · Retest.</strong> New test session, the same sentence, the same four answers (NTF → No → the late-alerts symptom → Some).</p>
+        <p><strong>You should see</strong> <em>NEW ISSUE</em> again. The branch is there and the checker is clean, yet the report still misses. Before you change anything, read the next box.</p>
+        <figure class="shot small" data-label="After the first try · still NEW ISSUE">
+          <img src="../assets/img/marked/m04-26-still-new-issue.webp" alt="Test pane: the same late-alerts report still gets the NEW ISSUE reply, boxed in red" loading="lazy">
+          <figcaption>Our first try, December 14.</figcaption>
+        </figure>
+        <div class="concept" id="c-direction"><b class="ck">New idea · Which way round? Reading an “in” condition</b>
+          <p>Power Fx's <code>in</code> asks whether the thing on the <strong>left</strong> is found inside the thing on the <strong>right</strong>. The dropdown always puts the variable on the left, so it built <code>Topic.Symptom in "alert"</code>: “is the whole symptom found inside the word <em>alert</em>?” Never. The two branches you pasted read the other way round, <code>"crash" in Topic.Symptom</code>: “is the word <em>crash</em> found inside the symptom?”</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Condition</th><th>Read it aloud</th><th>With “Balance alerts arrive about 30 minutes late on Android”</th></tr></thead>
+            <tbody>
+              <tr><td><code>"alert" in Topic.Symptom</code></td><td>Is “alert” inside the symptom?</td><td>Yes → KNOWN ISSUE DSI-1043</td></tr>
+              <tr><td><code>Topic.Symptom in "alert"</code></td><td>Is the symptom inside “alert”?</td><td>No → falls through to NEW ISSUE</td></tr>
+              <tr><td><code>"ALERT" in Topic.Symptom</code></td><td>Same question; capitals don't matter to <code>in</code> (only <em>in (case sensitive)</em> cares)</td><td>Yes</td></tr>
+            </tbody>
+          </table></div>
+          <p>This is the most common reason a condition that looks right never fires. Read every condition aloud, left to right.</p>
+        </div>
+
+        <p><strong>4 · Fix it with a formula.</strong> The dropdown can't swap the sides. A formula can.</p>
+        <ol class="recipe">
+          <li>Close the test pane. On the new Condition, select <span class="ui">⋯</span> → <span class="ui">Change to formula</span>. The three boxes become one formula box reading <code>Topic.Symptom in "alert"</code>, right next to <code>"crash" in Topic.Symptom</code>. Compare them.</li>
+          <li>Select the <span class="ui">⋯</span> at the right end of that formula box. The <span class="ui">Enter formula</span> panel opens with the formula in it.</li>
+          <li>Click in the formula, press <kbd>Ctrl</kbd>+<kbd>A</kbd> (<kbd>Cmd</kbd>+<kbd>A</kbd>), and type <code>"alert" in Topic.Symptom</code>, with double quotes. Select <span class="ui">Insert</span>.</li>
+          <li><span class="ui">Save</span>. Then retest: new session, the same sentence, the same four answers.</li>
+        </ol>
+        <figure class="shot small" data-label="Condition › ⋯ › Change to formula">
+          <img src="../assets/img/marked/m04-27-change-to-formula.webp" alt="The new Condition's menu open with Change to formula boxed in red" loading="lazy">
+          <figcaption><span class="ui">Change to formula</span> turns the dropdown version into a Power Fx box you can edit.</figcaption>
+        </figure>
+        <figure class="shot" data-label="Side by side · spot the difference">
+          <img src="../assets/img/marked/m04-28-wrong-way-round.webp" alt="Three conditions side by side: pending in Topic.Symptom, crash in Topic.Symptom (ringed, labelled the two you pasted) and Topic.Symptom in alert (ringed, labelled wrong way round)" loading="lazy">
+          <figcaption>The pasted conditions put the word first. The dropdown put the variable first.</figcaption>
+        </figure>
+        <figure class="shot small" data-label="Enter formula">
+          <img src="../assets/img/marked/m04-29-enter-formula.webp" alt="The Enter formula panel with the corrected formula alert in Topic.Symptom typed in (boxed) and the Insert button boxed" loading="lazy">
+          <figcaption>The corrected formula, then <span class="ui">Insert</span>. The green tick under <em>Output</em> means it parses.</figcaption>
+        </figure>
+        <p><strong>You should see:</strong></p>
+        <div class="reply">KNOWN ISSUE: this matches DSI-1043 (balance alerts arrive 20-40 minutes late on Android). Approved guidance: alerts will catch up on their own; ask the member to check their device's notification settings. No new record is needed.</div>
+        <figure class="shot small" data-label="After the fix · KNOWN ISSUE DSI-1043">
+          <img src="../assets/img/marked/m04-30-known-1043.webp" alt="Test pane: the same late-alerts report now gets the KNOWN ISSUE DSI-1043 reply, boxed in red" loading="lazy">
+          <figcaption>December 14, after the fix. The topic ended on this line and nothing chained after it.</figcaption>
+        </figure>
+        <p class="note"><strong>Next time, go straight to the formula:</strong> <span class="ui">Insert new condition</span>, then <span class="ui">Change to formula</span>, then type the condition the way you'd say it. Keep the dropdown for simple checks such as <em>Service is equal to QuickPay (P2P)</em>.</p>
+        <div class="checkin">
+          <p><b>Where you are:</b> You've changed the <a class="jn" href="#bigpic">Ask</a> box yourself: a third known-issue branch, tested before and after.</p>
+          <p><b>Check your screen:</b></p>
+          <ul>
+            <li>The last junction has four columns: “pending”, “crash”, “alert”, and All other conditions.</li>
+            <li>The new column's formula reads <code>"alert" in Topic.Symptom</code>, word first.</li>
+            <li>The late-alerts test ends on your KNOWN ISSUE DSI-1043 message.</li>
+          </ul>
+          <p><b>Not there?</b> Still NEW ISSUE: open the formula and check which side the word is on. Topic checker shows an error: the quotes are probably missing or single; use <code>"alert"</code>. The agent answered from the playbook instead of starting the topic: new test session, send the sentence again.</p>
+          <p><b>Next:</b> The challenge below, if there's time. Then the debrief.</p>
+        </div>
+        <details class="challenge">
+          <summary><span class="ch-k">Challenge</span> Priya's next two messages</summary>
+          <div class="inner">
+            <p><strong>Challenge A · Think.</strong> A member writes: <em>“I never get a low-balance alert at all.”</em> Which branch does your topic send that to now, and is that right?</p>
+            <details class="hint"><summary>Hint</summary><p>Read your new condition aloud, left to right. Which words from that sentence does it look for?</p></details>
+            <details class="solution"><summary>Solution</summary>
+              <p>It lands on your new branch: “alert” is inside the sentence, so it reports KNOWN ISSUE DSI-1043. That's wrong: missing alerts and late alerts are different problems. A single word is too loose. Require both words: open the formula and change it to <code>And("alert" in Topic.Symptom, "late" in Topic.Symptom)</code>. Now the Monday report (which says “late”) still matches, and the missing-alerts one falls through to NEW ISSUE. Mission 06 replaces keyword checks with a real register search.</p>
+            </details>
+            <p><strong>Challenge B · Build.</strong> Priya again: <em>“DSI-1046 (one-time passcodes not arriving for one carrier) is known too. Teach it that one.”</em> Add the branch, then test it with a Sign-in Verification report that says the passcode never arrives.</p>
+            <details class="hint"><summary>Hint 1</summary><p>Same six clicks as part 2, on the “alert” column this time, then part 4 to fix the direction. The register row's symptom is “One-time passcode not received”; pick a word a member would actually type.</p></details>
+            <details class="hint"><summary>Hint 2</summary><p>Register row DSI-1046's approved workaround is “Choose Send to email or use authenticator app”. Your message should carry it, in the same shape as the other three KNOWN ISSUE messages.</p></details>
+            <details class="solution"><summary>Solution</summary>
+              <ol>
+                <li>“alert” Condition → <span class="ui">⋯</span> → <span class="ui">Insert new condition</span> → <span class="ui">⋯</span> → <span class="ui">Change to formula</span> → <span class="ui">⋯</span> on the formula box → type <code>"passcode" in Topic.Symptom</code> → <span class="ui">Insert</span>.</li>
+                <li><span class="ui">+</span> under it → <span class="ui">Send a message</span> → paste: <code>KNOWN ISSUE: this matches DSI-1046 (SMS passcodes delayed for one carrier). Approved guidance: choose Send to email or use the authenticator app. No new record is needed.</code></li>
+                <li><span class="ui">Save</span> → <span class="ui">Topic checker</span> → Errors (0).</li>
+                <li>Test: new session → <code>I need to log a new issue report from a member.</code> → <span class="ui">Sign-in Verification (MFA)</span> → <span class="ui">No</span> → <code>Members on one carrier say the one-time passcode never arrives by SMS</code> → <span class="ui">Many</span>. You should see your DSI-1046 message.</li>
+              </ol>
+            </details>
+          </div>
+        </details>
       </li>
     </ol>
     <div class="checkpoint">
@@ -467,8 +602,41 @@ beginDialog:
       <label><input type="checkbox"> T1 lands on the Known branch and no record is suggested</label>
       <label><input type="checkbox"> T3 triggers the follow-up question before any action</label>
       <label><input type="checkbox"> T4 ends the topic with the Sev 1 human-escalation message</label>
+      <label><input type="checkbox"> The late-alerts report lands on your own KNOWN ISSUE DSI-1043 branch</label>
     </div>
     <!-- LAB-STEPS:m04:END -->
+    <div class="quiz" id="quiz">
+      <h3 class="qz-h">Quick check<span class="score"></span></h3>
+      <p>Four questions. Pick an answer and you'll see why it's right or wrong.</p>
+      <fieldset class="q">
+        <legend>1. A teammate sends: “Please triage this: QuickPay is debiting members twice, error P2P-504 on iOS, many members affected.” Your topic or the Triage tool: which runs, and what decides?</legend>
+        <label><input type="radio" name="m04q1"> The topic, because topics always run before tools.</label>
+        <label><input type="radio" name="m04q1" data-ok> The tool. The orchestrator compares the message with every topic and tool description; this one asks to triage and already has every detail, so the tool fits best.</label>
+        <label><input type="radio" name="m04q1"> Whichever one you created first.</label>
+        <p class="fb" data-ok="Nothing you wrote routes the message. The orchestrator reads the descriptions and picks. That is why both descriptions matter so much." data-no="There is no fixed order. The orchestrator reads every topic and tool description and picks the best fit for the message; a complete “please triage” message fits the tool."></p>
+      </fieldset>
+      <fieldset class="q">
+        <legend>2. Someone answers the symptom question with <code>Deposits fail</code>. What does the topic do next?</legend>
+        <label><input type="radio" name="m04q2"> Reports KNOWN ISSUE, because “fail” is in the playbook.</label>
+        <label><input type="radio" name="m04q2" data-ok> Asks for the error code, platform and start time, because the answer is under 25 characters.</label>
+        <label><input type="radio" name="m04q2"> Runs the Triage tool with what it has.</label>
+        <p class="fb" data-ok="Junction 3: Len(Topic.Symptom) &lt; 25 is true for 13 characters, so the follow-up Question runs before anything else." data-no="The Incomplete junction comes first: Len(Topic.Symptom) &lt; 25 is true for a 13-character answer, so the topic asks for more detail and acts on nothing yet."></p>
+      </fieldset>
+      <fieldset class="q">
+        <legend>3. Your new condition reads <code>Topic.Symptom in "alert"</code> and the late-alerts report still comes back NEW ISSUE. Why?</legend>
+        <label><input type="radio" name="m04q3"> “alert” needs a capital A to match “Alerts”.</label>
+        <label><input type="radio" name="m04q3" data-ok> The sides are swapped: <code>in</code> asks whether the left side is inside the right side, and the whole symptom is never inside the word “alert”.</label>
+        <label><input type="radio" name="m04q3"> The Message under the branch is empty, so the branch is skipped.</label>
+        <p class="fb" data-ok="Read it aloud, left to right. The fix is to put the word first: &quot;alert&quot; in Topic.Symptom." data-no="Capitals don't matter to in, and a branch runs even with an empty message. The problem is direction: in checks whether the left side is inside the right side, and the dropdown put the variable on the left."></p>
+      </fieldset>
+      <fieldset class="q">
+        <legend>4. A member types <code>toaster</code> when asked which service is affected. What happens?</legend>
+        <label><input type="radio" name="m04q4"> The topic ends with an error.</label>
+        <label><input type="radio" name="m04q4"> The report goes down the NEW ISSUE branch.</label>
+        <label><input type="radio" name="m04q4" data-ok> The question asks again, because the answer isn't one of the seven choices; after two more misses it hands over to Escalate.</label>
+        <p class="fb" data-ok="That is the entity doing validation for you: a closed list only accepts its own choices." data-no="The service question uses a closed-list entity, so an answer that isn't on the list is simply asked again (twice more by default), then the Escalate topic takes over."></p>
+      </fieldset>
+    </div>
     <div class="observer">
       <span class="k">Observer / analyst track</span>
       <h3>Edge-case hunter</h3>
@@ -497,6 +665,7 @@ beginDialog:
         <li><b>Three variable scopes.</b> <code>Topic.*</code> lives for one topic, <code>Global.*</code> for the whole conversation, and <code>System.*</code> is built in. Watch them fill in the test pane's <span class="ui">Variables</span> view.</li>
         <li><b>Entities validate at the door.</b> Closed-list entities carry synonyms (“quickpay” → <code>P2P</code>), regex entities enforce formats, and a Question node re-prompts when the answer doesn't match. Validation you put in an entity is validation you don't write as conditions.</li>
         <li><b>Power Fx has rules.</b> Formulas start with <code>=</code>; double quotes are text, single quotes are identifiers; a multiple-choice answer isn't a plain string. The <span class="ui">Topic checker</span> catches “Identifier not recognized” and “Incompatible type comparison” before the test pane does.</li>
+        <li><b>Change a Condition from its ⋯ menu.</b> <span class="ui">Insert new condition</span> adds a column; <span class="ui">Change to formula</span> turns the dropdown into Power Fx you can edit. The dropdown puts the variable on the left, so for “contains a word” checks write the formula yourself: <code>"alert" in Topic.Symptom</code>.</li>
         <li><b>Topics are YAML.</b> <span class="ui">More</span> → <span class="ui">Open code editor</span> shows the whole topic as text you can paste, diff, and share. Canvas and code are the same topic; the first save asks for a name.</li>
       </ul>
     </div>
@@ -528,6 +697,6 @@ NTF  → synonyms: alerts, notifications, push, push alerts</code></pre>
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261214g"></script>
+<script src="../assets/js/main.js?v=20261214h"></script>
 </body>
 </html>

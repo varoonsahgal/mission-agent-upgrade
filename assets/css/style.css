@@ -995,3 +995,33 @@ details.deeper[open] > summary::before{content:"▾ "}
 details.deeper > .inner{padding:0 1.2rem 1.1rem;color:var(--text-2)}
 details.deeper > .inner > :last-child{margin-bottom:0}
 .callout .table-wrap:last-child,.concept .table-wrap:last-child{margin-bottom:0}
+
+/* Challenges, quizzes, test headings (Dec 14c) */
+.test-h{font-family:var(--display);color:#fff;font-size:1.02rem;margin:1.7rem 0 .5rem;padding-top:1rem;border-top:1px dashed var(--line-2)}
+details.challenge{margin:1.3rem 0;border:1px solid rgba(251,191,36,.45);border-radius:14px;background:rgba(251,191,36,.05)}
+details.challenge > summary{cursor:pointer;padding:.85rem 1.2rem;font-family:var(--display);color:#fff;font-weight:600;list-style:none;display:flex;gap:.6rem;align-items:center}
+details.challenge > summary::-webkit-details-marker{display:none}
+details.challenge > summary::after{content:"▸";margin-left:auto;color:var(--amber)}
+details.challenge[open] > summary::after{content:"▾"}
+.ch-k{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#0b0d1f;background:var(--amber);padding:.15em .55em;border-radius:6px}
+details.challenge > .inner{padding:0 1.2rem 1.1rem;color:var(--text-2)}
+details.challenge > .inner > p:first-child{margin-top:0}
+details.hint,details.solution{margin:.55rem 0;border-left:3px solid var(--cyan);border-radius:0 9px 9px 0;background:rgba(34,211,238,.06);padding:.35rem .9rem}
+details.solution{border-left-color:var(--green);background:rgba(52,211,153,.06)}
+details.hint > summary,details.solution > summary{cursor:pointer;color:#fff;font-weight:600;font-size:.93rem}
+details.hint > p,details.solution > p,details.solution > ol{margin:.5rem 0 .3rem}
+.quiz{margin:1.6rem 0 .4rem;padding:1.1rem 1.3rem 1rem;border:1px solid var(--line-2);border-radius:14px;background:rgba(4,6,26,.45)}
+.quiz .qz-h{margin:0 0 .3rem;font-size:1.15rem;color:#fff}
+.quiz .qz-h .score{font-family:var(--body);font-size:.8rem;color:var(--text-2);margin-left:.6rem;font-weight:400}
+.quiz > p{font-size:.93rem;margin-bottom:.9rem}
+.q{border:0;padding:0;margin:0 0 1.15rem;min-width:0}
+.q legend{color:#fff;font-weight:600;margin-bottom:.45rem;padding:0;line-height:1.45}
+.q label{display:block;position:relative;padding:.5rem .75rem .5rem 2.3rem;border:1px solid var(--line);border-radius:9px;margin:.3rem 0;cursor:pointer;color:var(--text-2);font-size:.95rem;line-height:1.45}
+.q label:hover{border-color:var(--line-2)}
+.q input{position:absolute;left:.8rem;top:.8rem;margin:0}
+.q.right label.picked{border-color:var(--green);background:rgba(52,211,153,.1)}
+.q.wrong label.picked{border-color:#f472b6;background:rgba(244,114,182,.1)}
+.q .fb{display:none;margin:.5rem 0 0;font-size:.93rem;color:var(--text-2)}
+.q.right .fb,.q.wrong .fb{display:block}
+.q.right .fb::before{content:"✓ Right. ";color:var(--green);font-weight:700}
+.q.wrong .fb::before{content:"✗ Not quite. ";color:#f472b6;font-weight:700}

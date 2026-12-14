@@ -273,5 +273,171 @@
    ],
    "anchor": "lm"
   }
+ ],
+ "m04-20-before-new-issue.webp": [
+  {
+   "box": [
+    20,
+    185,
+    395,
+    290
+   ]
+  }
+ ],
+ "m04-21-insert-condition-menu.webp": [
+  {
+   "box": [
+    672,
+    36,
+    704,
+    64
+   ]
+  },
+  {
+   "label": [
+    660,
+    50,
+    "⋯ on the “crash” Condition"
+   ],
+   "anchor": "rm"
+  },
+  {
+   "box": [
+    675,
+    250,
+    850,
+    280
+   ]
+  }
+ ],
+ "m04-22-operator-list.webp": [
+  {
+   "box": [
+    23,
+    282,
+    312,
+    308
+   ]
+  }
+ ],
+ "m04-23-condition-filled.webp": [
+  {
+   "box": [
+    760,
+    78,
+    1058,
+    176
+   ]
+  }
+ ],
+ "m04-24-add-message-menu.webp": [
+  {
+   "box": [
+    152,
+    229,
+    182,
+    258
+   ]
+  },
+  {
+   "box": [
+    55,
+    300,
+    282,
+    332
+   ]
+  }
+ ],
+ "m04-25-message-typed.webp": [
+  {
+   "box": [
+    18,
+    316,
+    318,
+    478
+   ]
+  }
+ ],
+ "m04-26-still-new-issue.webp": [
+  {
+   "box": [
+    15,
+    178,
+    412,
+    285
+   ]
+  }
+ ],
+ "m04-27-change-to-formula.webp": [
+  {
+   "box": [
+    295,
+    162,
+    470,
+    194
+   ]
+  }
+ ],
+ "m04-28-wrong-way-round.webp": [
+  {
+   "box": [
+    763,
+    72,
+    982,
+    104
+   ]
+  },
+  {
+   "label": [
+    870,
+    120,
+    "wrong way round"
+   ],
+   "anchor": "ma"
+  },
+  {
+   "box": [
+    393,
+    72,
+    617,
+    104
+   ]
+  },
+  {
+   "label": [
+    505,
+    120,
+    "the two you pasted"
+   ],
+   "anchor": "ma"
+  }
+ ],
+ "m04-29-enter-formula.webp": [
+  {
+   "box": [
+    56,
+    116,
+    302,
+    152
+   ]
+  },
+  {
+   "box": [
+    148,
+    322,
+    247,
+    358
+   ]
+  }
+ ],
+ "m04-30-known-1043.webp": [
+  {
+   "box": [
+    18,
+    218,
+    392,
+    327
+   ]
+  }
  ]
 }

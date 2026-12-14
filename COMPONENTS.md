@@ -187,3 +187,29 @@ Briefings are short: the transmission, the lead (the map follows it), an **Overv
 ```html
 <details class="deeper"><summary>Go deeper after class: reusable entities</summary><div class="inner">…</div></details>
 ```
+
+## Challenges and quick checks (Dec 14c)
+
+- **Challenge** (end of the last lab step, before its `</li>`; hints and the solution stay collapsed so learners think first):
+
+```html
+<details class="challenge"><summary><span class="ch-k">Challenge</span> Short title</summary><div class="inner">
+  <p><strong>Challenge A · Think.</strong> The task.</p>
+  <details class="hint"><summary>Hint</summary><p>…</p></details>
+  <details class="solution"><summary>Solution</summary><p>…</p></details>
+</div></details>
+```
+
+- **Quick check** (right after `<!-- LAB-STEPS:mXX:END -->`): one `fieldset.q` per question, one radio group per fieldset, `data-ok` on the right label, and `p.fb` with `data-ok` / `data-no` explanations. main.js scores it.
+
+```html
+<div class="quiz" id="quiz"><h3 class="qz-h">Quick check<span class="score"></span></h3><p>…</p>
+  <fieldset class="q"><legend>1. Question?</legend>
+    <label><input type="radio" name="mXXq1"> wrong</label>
+    <label><input type="radio" name="mXXq1" data-ok> right</label>
+    <p class="fb" data-ok="why right" data-no="why not"></p>
+  </fieldset>
+</div>
+```
+
+- `h5.test-h`: a dashed-rule heading for each scripted test inside a step (“Test 1 · A known issue (T1)”).

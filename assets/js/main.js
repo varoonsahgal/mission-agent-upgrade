@@ -671,4 +671,24 @@
       set(saved[si] || 0);
     });
   })();
+  /* Quick-check quizzes: one radio group per fieldset.q; the right label has data-ok. */
+  (function () {
+    $$(".quiz").forEach(function (qz) {
+      var qs = $$(".q", qz), score = $(".score", qz);
+      function tally() { var r = qs.filter(function (q) { return q.classList.contains("right"); }).length, d = qs.filter(function (q) { return q.classList.contains("right") || q.classList.contains("wrong"); }).length; if (score) score.textContent = d ? r + " of " + qs.length + " right" : ""; }
+      qs.forEach(function (q) {
+        var fb = $(".fb", q);
+        $$("input[type=radio]", q).forEach(function (inp) {
+          inp.addEventListener("change", function () {
+            var lab = inp.closest("label"), ok = inp.hasAttribute("data-ok");
+            $$("label", q).forEach(function (l) { l.classList.remove("picked"); });
+            lab.classList.add("picked");
+            q.classList.toggle("right", ok); q.classList.toggle("wrong", !ok);
+            if (fb) fb.textContent = ok ? (fb.getAttribute("data-ok") || "") : (fb.getAttribute("data-no") || "");
+            tally();
+          });
+        });
+      });
+    });
+  })();
 })();
