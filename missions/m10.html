@@ -118,8 +118,8 @@
           <li>Tab 1, Mission Control: open the test pane (<span class="ui">Test</span>, top right) and select <span class="ui">Start new test session</span> (the ⊞ icon at the top of the pane).</li>
           <li>Tab 2, the Digital Issue Register list. If you logged the OLB-500 issue in Mission 06, delete that row first (it goes to the site recycle bin). Otherwise the agent finds it and reports a duplicate instead of creating a new row. Delete any leftover <em>Sev 1 (approved)</em> test row from Mission 07 too.</li>
           <li>Tab 3, Power Automate at <span class="ui">Approvals</span> → <span class="ui">Received</span>, so you can show the approval request arrive.</li>
-          <li>Tab 5 (put it last, it's your closing shot): your Outlook inbox, where the “Sev 1 approved and logged” email lands when you approve in Tab 3.</li>
-          <li>Tab 4, the <em>Log Digital Issue</em> flow's run list: open Mission Control again in a new browser tab, then <span class="ui">Tools</span> → <span class="ui">Log Digital Issue</span> → the blue flow name → the <span class="ui">Activity</span> tab. (The blue link replaces the page you're on, which is why this gets its own tab.)</li>
+          <li>Tab 4, the <em>Log Digital Issue</em> flow's run list: open Mission Control again in a new browser tab, then <span class="ui">Tools</span> → <span class="ui">Log Digital Issue</span> → the blue flow name → the <span class="ui">Activity</span> tab. The blue link replaces the page you're on, which is why this gets its own tab.</li>
+          <li>Tab 5, last because it's your closing shot: your Outlook inbox, where the “Sev 1 approved and logged” email lands when you approve in Tab 3.</li>
           <li>Your pitch outline, copied from the builder above.</li>
         </ul>
       </div>
@@ -130,7 +130,7 @@
       <li class="step">
         <h4>Run the pre-flight review <span class="step-min demo">Instructor demo · 1 min</span></h4>
         <p class="why"><b>Why this step</b> This is the doorway to the <a class="jn" href="#bigpic">Go live</a> box. Before real people can use any of the boxes you built, the agent has to be published, and the dialog lists what to fix first.</p>
-        <p><em>Your instructor shows this one on the reference agent. In class, look but don't confirm: select <span class="ui">Cancel</span>. Publish your own agent after class, when you're ready.</em></p>
+        <p><em>Your instructor shows this on the reference agent. You publish your own agent after class.</em></p>
         <div class="concept" id="c-publish"><b class="ck">New idea · Publishing and channels</b>
           <p><strong>Publishing</strong> copies your latest saved draft to the live agent. <strong>Channels</strong> are the places people chat with the agent, such as Teams.</p>
           <div class="table-wrap"><table>
@@ -170,7 +170,7 @@
         <p>The numbers match the red dots in the screenshot:</p>
         <ol class="recipe">
           <li><span class="mk">1</span> Select the <span class="ui">Channels</span> tab at the top of the agent page. (On a narrow screen it hides under <span class="ui">+1</span> or a similar + number at the end of the tabs.)</li>
-          <li><span class="mk">2</span> Under <strong>Microsoft channels</strong>, find <strong>Microsoft 365 and Microsoft Teams</strong> and <strong>SharePoint</strong>. That's where Contoso Digital employees already work. (<strong>Authentication</strong> is how the agent checks who someone is; Microsoft authentication uses your work sign-in.) The banner at the top of the page explains why there are only two: <em>“You're using Microsoft authentication, so only Teams and Microsoft 365 and SharePoint channels are available.”</em></li>
+          <li><span class="mk">2</span> Under <strong>Microsoft channels</strong>, find <strong>Microsoft 365 and Microsoft Teams</strong> and <strong>SharePoint</strong>: where Contoso Digital employees already work. Only these two are offered because Mission Control uses Microsoft <strong>authentication</strong>, which checks who someone is by their work sign-in. The banner at the top of the page says so: <em>“You're using Microsoft authentication, so only Teams and Microsoft 365 and SharePoint channels are available.”</em></li>
           <li><span class="mk">3</span> Look at the status card at the top, <span class="ui">Draft agent status</span>. It repeats the review items and shows <span class="ui">Published agent status</span>. Until that changes from <span class="ui">Not published</span>, no channel has anything to serve.</li>
         </ol>
         <p>The <span class="ui">Customer engagement hub</span> cards lower down (Telephony, Genesys, Salesforce, ServiceNow) hand a chat to a live person in a contact-center app; not needed today. A missing or greyed-out channel isn't always your setting: admins can switch channels off for the whole organization.</p>
@@ -182,6 +182,8 @@
       <li class="step">
         <h4>Deliver: three-minute volunteer demos <span class="step-min">6 min</span></h4>
         <p class="why"><b>Why this step</b> A demo is the whole map in three minutes: one report goes in, and the room sees a decision, a record and an email come out. That's the story leadership needs to hear before a pilot.</p>
+        <p>Two volunteer teams demo from their own screens, using the pitch outline they filled in during the break after Mission 07. Everyone else scores each demo with the <a href="#scorecard">peer scorecard</a>; for paper, save <a href="../lab-kit/showcase-scorecard.md" download>showcase-scorecard.md</a> (right-click → <span class="ui">Save Link As…</span>). Teams without live access present a <em>validated solution design</em> from their observer notes: decision logic (Missions 03–04), safeguards (Missions 06–08), and the test scoreboard (Mission 09).</p>
+        <p>The script, with the prompts to send:</p>
         <ol>
           <li><strong>0:00 · The problem.</strong> “Triaging a member-facing incident takes a Digital employee 20+ minutes across three tools.”</li>
           <li><strong>0:30 · Known issue.</strong> Send the QuickPay pending prompt. The agent answers with DSI-1042 and creates no record.
@@ -195,7 +197,6 @@
           </li>
           <li><strong>2:30 · Proof and next step.</strong> Baseline vs. re-run evaluation score, the failure you tested in Mission 09 and how the agent handled it, and a pilot proposal. Close on your Outlook tab: the <em>“Sev 1 approved and logged”</em> email from your approval, with the new Issue ID. That's the moment people remember: the agent got real work done, and a person stayed in charge.</li>
         </ol>
-        <p>Time allows two teams. Volunteers fill in the pitch builder during the break after Mission 07 and demo from their own screens. Everyone else scores each demo with the <a href="#scorecard">peer scorecard</a>; for paper, save <a href="../lab-kit/showcase-scorecard.md" download>showcase-scorecard.md</a> (right-click → <span class="ui">Save Link As…</span>). Teams without live access present a <em>validated solution design</em> from their observer notes: decision logic (Missions 03–04), safeguards (Missions 06–08), and the test scoreboard (Mission 09).</p>
         <div class="callout tip"><strong>Show it, and have a backup</strong> Let the room watch the new row <em>appear</em> in the register; that is the moment leaders lean in. Live demos fail, so record each prompt (screen recording or screenshots) before your slot, and keep the activity map open to show <em>why</em> the agent did what it did.</div>
       </li>
       <li class="step">
@@ -217,7 +218,7 @@
         </div>
         <p><strong>Your turn (1 minute).</strong> Pick one process from your own job. Copy the template, fill in the blanks, and paste it in the meeting chat (or write it down if you're on your own):</p>
         <pre class="copy" data-lang="Same pattern, my job"><code>At my job, ___ comes in. The agent asks for ___. The rule is ___. It checks ___ for an existing record. ___ approves. It records it in ___ and emails ___.</code></pre>
-        <p>Your instructor reads a few aloud. Keep yours: it is the start of the one-page design in <a href="#post-h">Post-flight</a>. Not sure a process fits? Count its upgrade signals with the <a href="m01.html#signals">Mission 01 list</a>: three or more is a good candidate.</p>
+        <p>Your instructor reads a few aloud. Keep yours: it is the start of the one-page design in <a href="#post-h">Post-flight</a>. If you're not sure a process fits, count its upgrade signals with the <a href="m01.html#signals">Mission 01 list</a>: three or more is a good candidate.</p>
         <details class="challenge">
           <summary><span class="ch-k">Challenge</span> Thursday's questions</summary>
           <div class="inner">
@@ -316,7 +317,7 @@
 <section id="debrief">
   <div class="debrief">
     <h2 id="debrief-h">Mission accomplished <span class="tag">Splashdown</span></h2>
-    <p style="font-size:1.15rem;color:#fff">An AI assistant can answer questions. A well-designed Copilot Studio solution helps get business work done: safely, intelligently, and at scale. <strong>You just built one.</strong></p>
+    <p style="font-size:1.15rem;color:#fff">An AI assistant answers questions. The agent you built investigates, decides, acts, protects, and proves it did. <strong>That is what you show on Thursday.</strong></p>
     <div class="takeaways">
       <div><b>UNDERSTAND → VERIFY</b><p>Mission Control now does all six stages from its Mission 02 instructions: understand, investigate, decide, act, protect, verify.</p></div>
       <div><b>FOUR ANOMALIES</b><p>403, Duplicate, Rogue Document, Approval Gate: you met all four, and you know the defense for each.</p></div>

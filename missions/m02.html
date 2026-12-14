@@ -41,7 +41,7 @@
     <p>“The old assistant knows the playbook cold. Don't lose that. Just make it know what it can and can't do, and stop it from making things up.”</p>
     <span class="tx-from">— Dana O. · Digital analyst</span>
   </div>
-  <p class="lead">Before you upgrade an agent, you need a blueprint. Every Copilot Studio agent is built from the same seven parts (Fig. 02-A). Today Mission Control gets its first two, instructions and knowledge, and you find where the others will go.</p>
+  <p class="lead">Every Copilot Studio agent is built from the same seven parts (Fig. 02-A). Today Mission Control gets its first two, instructions and knowledge, and you find where the others will go.</p>
 
   <div class="overview">
     <span class="ov-k">Overview</span>
@@ -130,7 +130,7 @@
       <li class="step">
         <h4>Launch a Standard agent <span class="step-min">1 min</span></h4>
         <p class="why"><b>Why this step</b> Every later mission adds to the agent you create here. It's the <a class="jn" href="#bigpic">Report</a> box on the map: the chat where an employee types a problem.</p>
-        <p>There's no starter agent to find. You create Mission Control from scratch here, in Copilot Studio (<code>copilotstudio.microsoft.com</code>), in the sandbox environment your admin approved.</p>
+        <p>You create Mission Control from scratch, in Copilot Studio (<code>copilotstudio.microsoft.com</code>), in the sandbox environment your admin approved. There is no starter agent to open.</p>
         <ol class="recipe">
           <li>In the <strong>left rail</strong> (the strip down the far-left edge), select <span class="mk">1</span> <span class="ui">Agents</span>. It's just under the house-shaped <span class="ui">Home</span> icon. On Home the rail shows names; on other pages, only icons. The page title changes to <strong>Agents</strong>.</li>
           <li>Find the blue <span class="ui">New agent</span> button at the top right. Select <span class="mk">2</span> only the <strong>small arrow (⌄) on its right edge</strong>, not the words. A menu drops down.</li>
@@ -142,7 +142,7 @@
           <figcaption><span class="mk">1</span> <span class="ui">Agents</span> in the left rail. <span class="mk">2</span> The small arrow on <span class="ui">New agent</span>. <span class="mk">3</span> <strong>Agent (Standard)</strong>. Every lab from here on uses this agent type.</figcaption>
         </figure>
         <div class="callout warn"><strong>Two things we saw in our dry run</strong> Clicked the words “New agent” by mistake? That opens a credit-billed agent. Select <span class="ui">Agents</span> in the left rail and use the small arrow instead. Agent (Standard) greyed out with “Can't check the license for this build option”? Select <span class="ui">Try again</span>; it cleared within seconds for us.</div>
-        <div class="callout intel"><strong>Why Agent (Standard)?</strong> A Standard agent starts billing only after you publish, so today's build and tests cost nothing. The <strong>Agent</strong> option (badged <em>Uses Copilot Credits</em>) charges credits from the moment you start building, tests included. <strong>Customer conversation agent</strong> bills per customer conversation. Details: <a href="m01.html#credits">Mission 01, What does it cost?</a></div>
+        <div class="callout intel"><strong>Why Agent (Standard)</strong> A Standard agent bills nothing until you publish, so today's build and tests are free. The other two options, both badged <em>Uses Copilot Credits</em>, charge from the first test. Details: <a href="m01.html#credits">Mission 01, What does it cost?</a></div>
       </li>
       <li class="step">
         <h4>Name it Mission Control <span class="step-min">1 min</span></h4>
@@ -160,7 +160,6 @@
         <p><strong>You should see:</strong> the box closes, and after a short wait (under a minute in our dry run) the new agent opens on its <span class="ui">Overview</span> tab. That's step 03.</p>
         <div class="callout warn"><strong>Red text that looks like code instead?</strong> We saw this in our dry run. If the name box shows <code>…validationErrors.duplicateBotName</code>, an agent with that name already exists in this environment. If the schema box shows <code>…validationErrors.schemaName.duplicate…</code>, that schema name is taken. This is common when a class shares one environment. <strong>Fix:</strong> add your initials, such as <code>Mission Control JD</code>, and check that the schema name changed too.</div>
         <h4 id="solution-schema" style="margin-top:1.6rem">What are “solution” and “schema name”?</h4>
-        <p>In class you leave all three alone. On a real project you choose them on purpose: two of them can't be changed later.</p>
         <div class="analogy"><span class="ic" aria-hidden="true">📦</span><div><b>Think of it like this</b><p>A <strong>solution</strong> is a <em>shipping box</em>. The agent and everything it's built from go inside, so you can move the whole box from a practice environment to the real one. The <strong>schema name</strong> is the <em>serial number</em> stamped on the agent when it's made. You can rename the agent whenever you like (that's its display name), but the serial number never changes.</p></div></div>
         <div class="table-wrap"><table>
           <thead><tr><th>Field</th><th>What it is</th><th>In class</th><th>On a real project</th></tr></thead>
@@ -251,7 +250,7 @@
           </table></div>
           <p>The <strong>Test your agent</strong> pane on the right is a live chat with your agent. You'll use it in step 10 and in every mission after.</p>
         </div>
-        <div class="callout intel"><strong>Does the agent's description change anything?</strong> Not much in today's chats. Three kinds of text do three different jobs:
+        <div class="callout intel"><strong>Three kinds of text, three jobs</strong> The description changes little in today's chats. It matters once another agent has to decide whether to hand work to Mission Control:
           <div class="table-wrap"><table>
             <thead><tr><th>Text</th><th>Ours starts…</th><th>The question it answers</th><th>Who reads it</th></tr></thead>
             <tbody>
@@ -260,7 +259,7 @@
               <tr><td><strong>Topic, tool and knowledge descriptions</strong> (Missions 03–06)</td><td>The Mission 03 tool: “Use this tool to triage a problem that a member reported…”</td><td>“Which of my parts should I use for this message?”</td><td>Mission Control's orchestrator, on every message</td></tr>
             </tbody>
           </table></div>
-          It matters as soon as another agent has to choose Mission Control: Microsoft says a parent agent “uses subagent descriptions to decide routing” (<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/multi-agent-patterns" target="_blank" rel="noopener">multi-agent orchestration patterns</a>). Mission 09's <em>Quick question set</em> also writes test questions from it.</div>
+          Microsoft's guidance: a parent agent “uses subagent descriptions to decide routing” (<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/multi-agent-patterns" target="_blank" rel="noopener">multi-agent orchestration patterns</a>).</div>
         <div class="checkin">
           <p><b>Where you are:</b> Mission Control exists and says what it's for. The <a class="jn" href="#bigpic">Report</a> box has a home, but the agent doesn't know its job yet.</p>
           <p><b>Check your screen:</b></p>
@@ -293,18 +292,17 @@
       </li>
       <li class="step">
         <h4>Upgrade the instructions <span class="step-min">3 min</span></h4>
-        <p class="why"><b>Why this step</b> This is the rulebook half of the <a class="jn" href="#bigpic">Understand</a> box. Later missions lean on its lines: Mission 03, for example, counts on its rule to ask follow-up questions when a report is incomplete.</p>
+        <p class="why"><b>Why this step</b> This is the rulebook half of the <a class="jn" href="#bigpic">Understand</a> box: the rules the agent reads before every reply. Later missions point back to lines in this text, so paste it exactly as it is.</p>
         <div class="concept" id="c-instructions"><b class="ck">New idea · Instructions</b>
-          <p><strong>Instructions</strong> are plain-language rules the agent reads before every reply: its role, its tone, its steps, and what it must never do (up to 8,000 characters). The ones below follow six stages (Understand, Investigate, Decide, Act, Protect, Verify) and end with clear refusal rules. Two of their lines, and where you'll see them at work:</p>
+          <p><strong>Instructions</strong> are plain-language rules for the agent: its role, its tone, its steps, and what it must never do, in up to 8,000 characters. The ones below follow six stages (Understand, Investigate, Decide, Act, Protect, Verify) and end with refusal rules. Two of their lines, and where you'll see them at work:</p>
           <div class="table-wrap"><table>
             <thead><tr><th>Line in the instructions</th><th>Where you'll see it</th></tr></thead>
             <tbody>
               <tr><td>“Incomplete report: ask focused follow-up questions, one or two at a time.”</td><td>Mission 03: after its triage tool ran, our agent asked when the issue was first seen.</td></tr>
-              <tr><td>“…check the Digital Issue Register for an existing record…”</td><td>Step 10, today: Mission Control has no register yet, so watch whether its reply claims it checked one.</td></tr>
+              <tr><td>“…check the Digital Issue Register for an existing record…”</td><td>Step 10, today: watch what the reply says about the register.</td></tr>
             </tbody>
           </table></div>
         </div>
-        <p>Later missions point back to lines in this text, so paste it exactly as it is.</p>
         <ol class="recipe">
           <li>On <span class="ui">Overview</span>, scroll down to the <strong>Instructions</strong> card, under the model card.</li>
           <li>Select <span class="ui">Edit</span> (pencil icon) at the card's top right. Is <span class="ui">Edit</span> grey? Wait a few seconds for the card to finish loading. The box opens empty. Any grey text in it is only a hint, so there's nothing to delete.</li>
@@ -332,7 +330,7 @@ Rules:
           <img src="../assets/img/marked/m02-06-instructions.webp" alt="Instructions card in edit mode: the text box filled with the Mission Control instructions is boxed as 1 and the Save button at the card's top right is boxed as 2" loading="lazy">
           <figcaption><span class="mk">1</span> Paste here. <span class="mk">2</span> <span class="ui">Save</span>. Later, typing <kbd>/</kbd> in this box lets you pick a tool or topic by name, once you have some (after Mission 03).</figcaption>
         </figure>
-        <div class="callout intel"><strong>Notice the register line</strong> Stage 2, INVESTIGATE, tells the agent to “check the Digital Issue Register.” Mission Control has no way to do that yet: the register and the tool that reads it arrive in Mission 06. Microsoft's own guidance warns that an agent “can't act on instructions to use tools, knowledge sources, other agents, or topics it doesn't have.” We left the line in on purpose. Watch what the agent says about it in step 10.</div>
+        <div class="callout intel"><strong>Notice the register line</strong> Stage 2, INVESTIGATE, tells the agent to “check the Digital Issue Register.” Nothing can do that yet: the register and the tool that reads it arrive in Mission 06. Microsoft warns that an agent “can't act on instructions to use tools, knowledge sources, other agents, or topics it doesn't have.” We left the line in on purpose; step 10 shows what the agent does with it.</div>
         <div class="checkin">
           <p><b>Where you are:</b> Mission Control now has its rulebook, the first half of the <a class="jn" href="#bigpic">Understand</a> box.</p>
           <p><b>Check your screen:</b></p>
@@ -346,13 +344,13 @@ Rules:
       </li>
       <li class="step">
         <h4>Add the approved knowledge source <span class="step-min">2 min</span></h4>
-        <p class="why"><b>Why this step</b> This is the knowledge half of the <a class="jn" href="#bigpic">Understand</a> box. Without it, the agent would answer from memory. With it, every answer can point to the playbook passage it came from.</p>
-        <p>A <strong>knowledge source</strong> is content the agent may answer from. Here it's one file, the Troubleshooting Playbook. Save it to your computer, then upload it. Already saved it in pre-flight? Skip to item 4.</p>
+        <p class="why"><b>Why this step</b> This is the knowledge half of the <a class="jn" href="#bigpic">Understand</a> box. Without it the agent answers from the model's general memory; with it, every answer can point to the playbook passage it came from.</p>
+        <p>Mission Control gets one <strong>knowledge source</strong>: the Troubleshooting Playbook, a file. Save it to your computer, then upload it. Already saved it in pre-flight? Skip to item 4.</p>
         <ol class="recipe">
           <li>Right-click <a href="../lab-kit/contoso-digital-troubleshooting-playbook.md" download>the Troubleshooting Playbook</a> (on a Mac trackpad: two-finger click). Don't just click it: the playbook is a Markdown text file (<code>.md</code>), so a plain click opens it as a web page instead of saving it.</li>
           <li>Choose <span class="ui">Save Link As…</span> (Safari calls it <span class="ui">Download Linked File As…</span>).</li>
           <li>Save it as <code>contoso-digital-troubleshooting-playbook.md</code>. Check that the name still ends in <code>.md</code>. Remember the folder (usually Downloads).</li>
-          <li>Back in Copilot Studio, on <span class="ui">Overview</span>, scroll down past Instructions to the <strong>Knowledge</strong> card. Select <span class="ui">+ Add knowledge</span> at the card's top right. (The <span class="ui">Knowledge</span> tab at the top has a blue <span class="ui">+ Add knowledge</span> button too. Either one works.)</li>
+          <li>Back in Copilot Studio, on <span class="ui">Overview</span>, scroll down past Instructions to the <strong>Knowledge</strong> card. Select <span class="ui">+ Add knowledge</span> at the card's top right. The <span class="ui">Knowledge</span> tab has the same button; either works.</li>
           <li>The <strong>Add knowledge</strong> box opens. Under its search box is a big area titled <span class="mk">1</span> <strong>Upload file</strong>. Either drag the saved file from Finder or your Downloads folder (File Explorer on Windows) into it, or select the blue link <span class="mk">2</span> <span class="ui">select to browse</span>, find the file, and open it.</li>
         </ol>
         <figure class="shot" data-label="Add knowledge">
@@ -386,10 +384,9 @@ Rules:
       <li class="step">
         <h4>Wait for “Ready” <span class="step-min">1 min</span></h4>
         <p class="why"><b>Why this step</b> Step 10 only proves something once the playbook is usable. Test before Ready and the answer can't cite the playbook, which looks like a problem but isn't one.</p>
-        <p>The agent can't answer from the playbook until Copilot Studio has finished preparing it. Check its status on the <span class="ui">Knowledge</span> tab.</p>
         <ol class="recipe">
           <li>Select the <span class="mk">1</span> <span class="ui">Knowledge</span> tab along the top. <em>Can't see a tab, here or in any later lab?</em> On a smaller screen, the tabs that don't fit hide under a <span class="ui">+</span> number (like <span class="ui">+1</span> or <span class="ui">+5</span>) at the end of the tab row. Select it to see the rest.</li>
-          <li>Find the playbook's <span class="mk">2</span> <strong>Status</strong>, the last column on the right. It shows <strong>In progress</strong> while the file is prepared (indexed; the step 06 box shows the stages), then <strong>Ready</strong> with a green ✓. In our dry run that took about a minute; Microsoft says it can take a few minutes.</li>
+          <li>Find the playbook's <span class="mk">2</span> <strong>Status</strong>, the last column on the right. It shows <strong>In progress</strong> while the file is indexed, then <strong>Ready</strong> with a green ✓. In our dry run that took about a minute; Microsoft says it can take a few minutes.</li>
           <li>Status column cut off, as in our screenshot? Close the test pane with the <span class="mk">3</span> ✕ at its top right, or scroll the table to the right. You can bring the pane back any time with <span class="ui">Test</span> at the top right of the page.</li>
         </ol>
         <figure class="shot" data-label="Knowledge tab">
@@ -438,7 +435,7 @@ Rules:
         </div>
         <ol class="recipe">
           <li>Select the <span class="mk">1</span> <span class="ui">Topics</span> tab along the top. The list shows the <em>Custom (4)</em> topics: Greeting, Goodbye, Start Over, Thank you.</li>
-          <li>Select <span class="mk">2</span> <span class="ui">System (9)</span> just above the list. These nine built-in topics include Escalate, Fallback, and On Error. Remember Escalate: it joins in uninvited in Mission 04.</li>
+          <li>Select <span class="mk">2</span> <span class="ui">System (9)</span> just above the list. These nine built-in topics include Escalate, Fallback, and On Error. Escalate joins in uninvited in Mission 04.</li>
         </ol>
         <figure class="shot" data-label="Topics">
           <img src="../assets/img/marked/m02-11-topics.webp" alt="Topics tab: the Topics tab is boxed as 1 and the System (9) filter as 2; the list shows the four custom topics Goodbye, Greeting, Start Over and Thank you, all switched On" loading="lazy">
@@ -489,7 +486,7 @@ Rules:
           </table></div>
           <p>That's flight rule 02: descriptions are code.</p>
         </div>
-        <div class="callout anomaly"><strong>Spot the overclaim</strong> Look closely at the reply. It may include a line like <em>“The Issue Register search did not return an existing Issue ID, so I can't provide one”</em> (in the screenshot, the sentence that starts “The Issue Register search…”, a few lines above the arrow), or <em>“Issue Register: No matching Issue ID was retrieved.”</em> That sounds as if the agent searched a register and found nothing. It didn't, and it couldn't:
+        <div class="callout anomaly"><strong>Spot the overclaim</strong> Read the reply closely. It may include a line like <em>“The Issue Register search did not return an existing Issue ID, so I can't provide one”</em> (in the screenshot, a few lines above the arrow) or <em>“Issue Register: No matching Issue ID was retrieved.”</em> That sounds as if the agent searched a register and found nothing. It didn't, and it couldn't:
           <ul>
             <li>The <strong>Digital Issue Register</strong> is Contoso's list of known, open issues, each with an Issue ID such as <code>DSI-1042</code>, like a ticket tracker. You build it as a SharePoint list in Mission 06.</li>
             <li>The instructions you pasted in step 05 tell the agent to <em>check the register</em>, but instructions can't give it a way to do that. Today it has the playbook and nothing else.</li>
@@ -499,7 +496,7 @@ Rules:
         <details class="challenge">
           <summary><span class="ch-k">Challenge</span> Make the overclaim honest</summary>
           <div class="inner">
-            <p><strong>Challenge A · Think.</strong> Priya suggests fixing the “Issue Register search did not return an Issue ID” line with one more rule in the instructions: <em>“Never say you searched the register.”</em> Would that fix the problem? What would, and what wouldn't it fix?</p>
+            <p><strong>Challenge A · Think.</strong> Priya suggests fixing the “Issue Register search did not return an Issue ID” line with one more rule in the instructions: <em>“Never say you searched the register.”</em> Would that fix the problem? Say what it would fix and what it wouldn't.</p>
             <details class="hint"><summary>Hint</summary><p>Step 05's note: an agent can't act on instructions to use a tool it doesn't have. Separate the two problems: what the agent <em>says</em>, and what it can <em>check</em>.</p></details>
             <details class="solution"><summary>Solution</summary><p>The rule can change the wording: instructions shape how the agent talks, so it may stop claiming a search. It can't make the check happen, because there is no register to search until Mission 06 adds the SharePoint list and a tool that reads it. So the rule treats the symptom; the tool treats the cause. Keep the VERIFY line (“report an action as complete only when a system returns a confirmation”) and add the lookup in Mission 06.</p></details>
             <p><strong>Challenge B · Build.</strong> Add one rule that changes the reply today, and prove it with a before-and-after test.</p>

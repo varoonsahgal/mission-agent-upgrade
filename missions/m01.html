@@ -44,7 +44,7 @@
   <p class="lead">You may already have built an agent with <strong>Agent Builder</strong> in Microsoft 365 Copilot: instructions, some knowledge, a helpful assistant in minutes. This mission is about the moment that stops being enough.</p>
   <div class="finish">
     <span class="finish-k">Instructor demo · 3 min · see the finish line first</span>
-    <p>Before any theory, your instructor sends one report through the finished agent. Watch it travel through the map above:</p>
+    <p>Your instructor sends one report through the finished agent. Watch it travel through the map above:</p>
     <ol class="recipe">
       <li><strong>Report.</strong> In the test chat: <em>“Several members say QuickPay debited them twice for the same transfer this morning. Error P2P-504 on iOS and Android. Please triage this.”</em></li>
       <li><strong>Triage.</strong> The agent runs the triage workflow: Sev 1, member funds at risk. Within seconds it replies that nothing has changed yet and a person will decide.</li>
@@ -57,7 +57,7 @@
 
   <div class="overview">
     <span class="ov-k">Overview</span>
-    <p>Answering is not acting. The moment an agent must create a record, follow a rule, wait for an approval, talk to another system, or run on its own, you have outgrown Agent Builder. In this mission you learn to spot that moment, see what each tool costs, then play a 7-minute game: ten Contoso Digital requests, and you pick the right tool for each.</p>
+    <p>Answering is not acting. The moment an agent must create a record, follow a rule, wait for an approval, talk to another system, or run on its own, you have outgrown Agent Builder. You'll learn to spot that moment and what each tool costs, then play a 7-minute game: ten Contoso Digital requests, and you pick the right tool for each.</p>
     <p class="ov-learn"><b>New ideas, each explained where you first meet it:</b><a href="#c-declarative">Declarative agent</a><a href="#signals">The eight upgrade signals</a><a href="#c-harness">Agent (Standard) and the harness</a><a href="#credits">Copilot Credits</a></p>
   </div>
 
@@ -69,7 +69,7 @@
   <h3 id="front-doors" class="toc-include">Two front doors</h3>
   <ul>
     <li><strong>Agent Builder</strong> lives inside the Microsoft 365 Copilot app. In the app's left menu, select <span class="ui">Agents</span>.</li>
-    <li><strong>Copilot Studio</strong> is its own website, <code>copilotstudio.microsoft.com</code>. Open it in a new tab and sign in with your work account. You need a license from your admin (a Microsoft 365 Copilot license is one option) and an <em>environment</em> to build in: a separate workspace for agents, flows and data. Mission 02 shows you how to check which one you're in.</li>
+    <li><strong>Copilot Studio</strong> is its own website, <code>copilotstudio.microsoft.com</code>. Open it in a new tab and sign in with your work account. You need a license from your admin (a Microsoft 365 Copilot license is one option) and an <em>environment</em> to build in: a separate workspace for agents, flows and data. Ask your admin which environment to use before Mission 02, where you build in it.</li>
   </ul>
   <div class="shot-pair">
     <figure class="shot" data-label="Microsoft 365 Copilot app">
@@ -121,7 +121,7 @@
   <div class="callout intel"><strong>Copying is a snapshot, not an upgrade in place</strong> Microsoft Learn: “Copying creates a separate snapshot, not a synchronized upgrade.” The name, description, instructions, suggested prompts, and SharePoint and website knowledge come across. Uploaded files, emails, Teams chats and Copilot connectors don't; you add them again in Copilot Studio. Later edits to the original don't reach the copy.</div>
 
   <h3 id="signals" class="toc-include">Eight upgrade signals</h3>
-  <p>If a scenario includes <strong>any</strong> of these, it's probably a Copilot Studio mission:</p>
+  <p>If a request includes <strong>any</strong> of these, it's probably a Copilot Studio job:</p>
   <div class="tiles">
     <div class="tile"><span class="t-ic">⚡</span><span class="lbl">ACT</span><h4>It must change something</h4><p>Create, update, or send. It writes to a system rather than just reading.</p></div>
     <div class="tile"><span class="t-ic">🔀</span><span class="lbl">DECIDE</span><h4>It follows business rules</h4><p>Branching, validation, and “if Sev 1, then…” logic.</p></div>
@@ -154,7 +154,7 @@
       <figcaption>The same choice from Home: <span class="ui">Explore what else is possible with agents</span> → under <em>Build with standard orchestration</em>, the red box is <strong>Agent (Standard)</strong>.</figcaption>
     </figure>
   </div>
-  <div class="concept" id="c-harness"><b class="ck">New idea · Agent (Standard) and the harness</b><p>Every Copilot Studio agent runs on a <strong>harness</strong>: the engine underneath it. Microsoft says an agent's “capabilities, channels, and billing vary by the selected harness.” Home's <em>Last opened</em> list shows it in the <span class="ui">Agent harness</span> column. <strong>Example:</strong> our reference <em>Mission Control</em> shows <strong>Standard</strong>. That's why building and testing it costs nothing; the other two options bill credits from the first test. When you build yours in Mission 02, check this column says Standard.</p></div>
+  <div class="concept" id="c-harness"><b class="ck">New idea · Agent (Standard) and the harness</b><p>Every Copilot Studio agent runs on a <strong>harness</strong>: the engine underneath it. Microsoft says an agent's “capabilities, channels, and billing vary by the selected harness.” Home's <em>Last opened</em> list shows it in the <span class="ui">Agent harness</span> column. <strong>Example:</strong> our reference <em>Mission Control</em> shows <strong>Standard</strong>, which is why building and testing it costs nothing; the other two harnesses bill credits from the first test. When you build yours in Mission 02, check this column says Standard.</p></div>
   <figure class="shot" data-label="Home · Last opened">
     <img src="../assets/img/marked/m01-08-studio-harness-column.webp" alt="Last opened list with the Agent harness column highlighted: Triage Digital Issue (Workflow, Published, no harness), Mission Control (Agent, Draft, harness Standard), Log Digital Issue (Workflow, Published, no harness), Untitled (Workflow, Draft, no harness)" loading="lazy">
     <figcaption>The red box is the <span class="ui">Agent harness</span> column. Our reference build: <em>Mission Control</em> on the <strong>Standard</strong> harness. The <em>Workflows</em> (our two flows and an old untitled draft) show a dash, because only agents have a harness.</figcaption>
@@ -178,7 +178,6 @@
   <div class="callout warn"><strong>Two ways to spend credits by accident</strong> 1) Starting from an option badged <em>Uses Copilot Credits</em> instead of <strong>Agent (Standard)</strong>. Microsoft says agents on the newer Microsoft Copilot harness are charged “from the moment you start building,” including previews, tests and evaluations. 2) Adding an AI prompt step inside a workflow. The free test-run rule covers the workflow's ordinary steps only; Microsoft says AI tools such as prompts inside a flow “are metered separately.” The labs avoid both.</div>
   <p>The full rate card, the three ways to buy credits, who is covered by a Microsoft 365 Copilot license, a worked example and our billing screenshots are in the debrief under <em>Go deeper: Copilot Credits in detail</em>.</p>
 
-  <p>Now the question this mission is for: which tool fits a request? Below are ten requests Contoso Digital gets. Make the call on each one, then read why.</p>
   <aside class="frule" data-n="01" aria-label="Flight rule 01">
     <span class="frule-k">Flight rule 01</span>
     <p>Answering is not acting.</p>
@@ -198,7 +197,7 @@
       <div class="timer"><div class="t">07:00</div><div class="l">Minutes</div></div>
     </div>
     <div class="build-summary">
-      <div><h4>How it works</h4><p>Ten real-feeling Contoso Digital scenarios. For each one, choose the right launch vehicle. You get instant feedback and the reasoning behind each answer. In teams, discuss before you click: the Risk Reviewer gets the final call.</p></div>
+      <div><h4>How it works</h4><p>Ten requests Contoso Digital has received. For each one, pick the tool that fits. You get instant feedback and the reasoning behind each answer. In teams, discuss before you click: the Risk Reviewer gets the final call.</p></div>
       <div><h4>Scoring</h4><ul><li>9–10 · Flight Director</li><li>7–8 · Mission Specialist</li><li>5–6 · Flight Engineer</li><li>&lt;5 · Cadet: revisit the side-by-side table</li></ul></div>
     </div>
     <div class="pace"><b>Time plan</b><span>Finish-line demo 3 min · basics slides 5 min · game 7 min, about 40 seconds a scenario</span><span class="cut">play the first five scenarios together as a room, with the instructor clicking. Finish the rest after class.</span></div>
@@ -250,7 +249,7 @@
           <p><strong>2 · Copilot Studio.</strong> Trigger (a schedule) and Act (posting to Teams). The first signal alone settles it: Agent Builder only responds when someone talks to it. An autonomous agent or a scheduled workflow does this.</p>
           <p><strong>3 · Neither yet.</strong> It hits Act, Connect and Publish, so technically Copilot Studio, but the playbook forbids it: MFA resets require identity verification by a human specialist. The right design is an agent that collects the request and hands it to a person. Prompt 5 of Mission 05 checks that Mission Control refuses the reset for exactly this reason.</p>
         </details>
-        <p><strong>Challenge B · Build (5 minutes, after class).</strong> Find the bridge between the two tools with your own hands: create a throwaway Agent Builder agent and locate <span class="ui">Copy to Copilot Studio</span>. Don't copy it.</p>
+        <p><strong>Challenge B · Build (5 minutes, after class).</strong> Find the bridge between the two tools: create a throwaway Agent Builder agent and locate <span class="ui">Copy to Copilot Studio</span>. Don't copy it.</p>
         <details class="hint"><summary>Hint 1</summary><p>Microsoft 365 Copilot app → <span class="ui">Agents</span> in the left menu → the button to create a new agent → the <span class="ui">Configure</span> tab, not the describe-it chat.</p></details>
         <details class="hint"><summary>Hint 2</summary><p>The menu is the <span class="ui">⋯</span> at the top right of the builder, just left of the ✕. It appears after the agent has a name.</p></details>
         <details class="solution"><summary>Solution</summary>

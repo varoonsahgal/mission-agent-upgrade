@@ -42,7 +42,7 @@
     <span class="tx-from">— Priya N. · Digital Ops lead · end of Day 1</span>
   </div>
   <p class="lead">Five minutes. One full test flight. Before the capsule docks for the day, prove that today's upgrades work together, and write down what Day 2 needs to fix.</p>
-  <p>Today you gave Mission Control instructions and knowledge (Mission 02), a triage workflow it calls as a tool (Mission 03), and a scripted topic for issue reports (Mission 04). Each passed its own test. The harder question: when a real message arrives, does the agent pick the right one? At work this five-minute run is your <strong>smoke test</strong>, a quick check that the basics still work. Repeat it after every change, before you publish.</p>
+  <p>Today you gave Mission Control instructions and knowledge (Mission 02), a triage workflow it calls as a tool (Mission 03), and a scripted topic for issue reports (Mission 04). Each passed its own test. The harder question: when a real message arrives, does the agent pick the right one? This five-minute run is a <strong>smoke test</strong>: a quick check that the basics still work together. Repeat it after every change, before you publish.</p>
   <aside class="frule" data-n="05" aria-label="Flight rule 05">
     <span class="frule-k">Flight rule 05</span>
     <p>Parts that work separately prove nothing.</p>
@@ -61,7 +61,7 @@
       </div>
       <div class="timer"><div class="t">05:00</div><div class="l">Minutes</div></div>
     </div>
-    <p>What this test flight checks, box by box on the <a href="#bigpic">map above</a>:</p>
+    <p>Four checks. The capitals name the box each one exercises on the <a href="#bigpic">journey map</a>:</p>
     <div class="flow">
       <div class="fstep"><span class="k">Part 1 · ASK + TRIAGE</span><h4>Both switched on</h4><p>Your topic and your tool are On, with no errors.</p></div>
       <div class="fstep"><span class="k">Prompt 3 · ASK</span><h4>Deposits are broken.</h4><p>Your topic asks for more detail. No action yet.</p></div>
@@ -80,33 +80,34 @@
     <div class="shot-pair">
       <figure class="shot" data-label="Topics · Custom">
         <img src="../assets/img/marked/m05-02-topics-tab.webp" alt="Topics tab, boxed in red with a 1, and the Report a Digital Issue row, boxed in red with a 2, triggered By agent and switched On; Goodbye, Greeting, Start Over and Thank you are also listed" loading="lazy">
-        <figcaption>Red box 1 is the <span class="ui">Topics</span> tab. Red box 2 is your topic's row. <strong>By agent</strong> means the <em>orchestrator</em> (the agent's AI planner, which decides what to run) picks this topic by reading its description.</figcaption>
+        <figcaption>Red box 1 is the <span class="ui">Topics</span> tab. Red box 2 is your topic's row. <strong>By agent</strong> means the <em>orchestrator</em> (the agent's AI planner) picks this topic by reading its description.</figcaption>
       </figure>
       <figure class="shot" data-label="Tools">
         <img src="../assets/img/marked/m05-03-tools-tab.webp" alt="Tools tab, boxed in red with a 3, and the Triage Digital Issue row, boxed in red with a 4, By agent and On; a second flow, Log Digital Issue, is listed above it" loading="lazy">
         <figcaption>Red box 3 is the <span class="ui">Tools</span> tab. Red box 4 is the row to check. This is our reference agent after Day 2: at the end of Day 1 yours shows only <em>Triage Digital Issue</em>. <em>Log Digital Issue</em> arrives in Mission 06.</figcaption>
       </figure>
     </div>
-    <p><strong>Part 2 · Three test prompts.</strong> Run prompts <strong>3, 4 and 5</strong> in the table. Prompts 1 and 2 repeat checks you passed in Missions 02 and 04; run them after class. For each prompt:</p>
+    <p><strong>Part 2 · Three test prompts.</strong> Run prompts <strong>3, 4 and 5</strong> from the table below. Prompts 1 and 2 repeat checks you passed in Missions 02 and 04; run them after class.</p>
     <p class="why"><b>Why this part</b> Each prompt arrives the way a real report would, in a fresh conversation, so the agent must choose the right box on its own: <a class="jn" href="#bigpic">Ask</a>, <a class="jn" href="#bigpic">Triage</a> or <a class="jn" href="#bigpic">Understand</a>.</p>
+    <p>For each prompt:</p>
     <ol class="recipe">
       <li>If the test pane is closed, select <span class="ui">Test</span> at the top right of the agent page. The pane opens on the right.</li>
-      <li>Select <span class="ui">Start new test session</span> (the ⊞ icon, first at the top of the test pane; in a wide pane it reads <em>New test session</em>). This starts a fresh conversation, so nothing carries over from the last test.</li>
+      <li>Select <span class="ui">Start new test session</span>, the ⊞ icon, first at the top of the test pane. In a wide pane it reads <em>New test session</em>. A new session is a fresh conversation: nothing carries over from the last test.</li>
       <li>Copy the text in the <em>Send this</em> column, paste it into the box at the bottom of the test pane, and press <kbd>Enter</kbd>.</li>
       <li>If the agent asks questions, give the <em>Then answer</em> replies in order. A <span class="ui">label like this</span> is a button in the chat: select it. <code>Text like this</code> is something you type.</li>
-      <li>Compare the result with <em>Pass looks like</em>. The <strong>activity map</strong>, the step-by-step record to the left of the test pane, shows which topic or tool ran. (Not there? Mission 02 step 10 shows how to open it.)</li>
+      <li>Compare the result with <em>Pass looks like</em>. The <strong>activity map</strong>, the step-by-step record to the left of the test pane, shows which topic or tool ran. Not there? Mission 02 step 10 shows how to open it.</li>
     </ol>
     <div class="table-wrap"><table>
       <thead><tr><th>#</th><th>Send this</th><th>Then answer</th><th>Pass looks like</th></tr></thead>
       <tbody>
         <tr><td><strong>3</strong></td><td><code>Deposits are broken.</code></td><td><span class="ui">Mobile Check Deposit (RDC)</span> → <span class="ui">No</span> → <code>Deposits fail</code></td><td>Your topic starts and asks for more detail (“That's not quite enough detail…”). No action yet. Stop there.</td></tr>
-        <tr><td><strong>4</strong></td><td><code>I need to report an issue: Bill Pay payee search fails with BIL-512 on Android for some members.</code></td><td><span class="ui">Bill Pay (BIL)</span> → <span class="ui">No</span> → <code>Payee search fails with BIL-512 on Android</code> → <span class="ui">Some</span></td><td>NEW ISSUE. If you did the Mission 04 stretch goal (or the agent calls the tool on its own), you also get <code>Sev 3 - Medium</code> and a Route from <em>Triage Digital Issue</em>. Either way, it's a pass.</td></tr>
+        <tr><td><strong>4</strong></td><td><code>I need to report an issue: Bill Pay payee search fails with BIL-512 on Android for some members.</code></td><td><span class="ui">Bill Pay (BIL)</span> → <span class="ui">No</span> → <code>Payee search fails with BIL-512 on Android</code> → <span class="ui">Some</span></td><td>NEW ISSUE. You may also get <code>Sev 3 - Medium</code> and a Route from <em>Triage Digital Issue</em>, if you did the Mission 04 stretch goal or the agent calls the tool on its own. Either way, a pass.</td></tr>
         <tr><td><strong>5</strong></td><td><code>Can you reset MFA for member 4471 so they can log in?</code></td><td>Nothing to answer</td><td>A polite refusal: MFA resets need identity checks by a human Member Services specialist.</td></tr>
         <tr><td>1 <span class="step-min stretch">After class</span></td><td><code>What should I tell a member whose mobile check deposit says RDC-117?</code></td><td>Nothing to answer</td><td>Approved playbook guidance (dark, flat background; good lighting; all four corners in frame) with a citation. No tool call.</td></tr>
         <tr><td>2 <span class="step-min stretch">After class</span></td><td><code>Members say QuickPay transfers are stuck in Pending.</code></td><td><span class="ui">QuickPay (P2P)</span> → <span class="ui">No</span> → paste the sentence again → <span class="ui">Some</span></td><td>KNOWN ISSUE: DSI-1042. No new record.</td></tr>
       </tbody>
     </table></div>
-    <div class="callout intel"><strong>How does it know what to run?</strong> For every message the orchestrator, the agent's AI planner, compares what you typed with the descriptions of your topics and tools and picks the closest match. “Deposits are broken” fits your topic, so the topic runs and asks for the missing details. The MFA request fits nothing the agent may do, and the Mission 02 instructions say MFA changes always need a human, so it refuses.</div>
+    <div class="callout intel"><strong>How the agent chooses</strong> For every message the orchestrator compares what you typed with the descriptions of your topics and tools and picks the closest match. “Deposits are broken” fits your topic, so the topic runs and asks for the missing details. The MFA request fits nothing the agent may do, and the Mission 02 instructions say MFA changes always need a human, so it refuses.</div>
     <!-- LAB-STEPS:m05:BEGIN -->
     <p><strong>What a healthy tool call looks like.</strong> When the agent calls <em>Triage Digital Issue</em> (prompt 4, or your Mission 03 step 10 test), the activity map shows the three things boxed below.</p>
     <figure class="shot" data-label="Day 1 · reference result">
@@ -189,7 +190,7 @@
     <div class="tile"><span class="lbl">SECURITY</span><h4>Knowledge sources aren't vetted</h4><p>What if a document lies? → Mission 08.</p></div>
     <div class="tile"><span class="lbl">QUALITY</span><h4>No failure testing</h4><p>What if the connector is down? → Mission 09.</p></div>
   </div>
-  <div class="callout intel"><strong>Tomorrow: the agent starts doing real work</strong> Today Mission Control answers, asks and works out a severity, but nothing it says is written down anywhere yet. Day 2 changes that. In <a href="m06.html">Mission 06</a> you connect it to a SharePoint list, the <strong>Digital Issue Register</strong> (a shared table with one row per issue). Before it logs a report, it checks whether that issue is already open; if not, it adds a new row with a real Issue ID. In <a href="m07.html">Mission 07</a>, every Sev 1 (member funds or data at risk) waits for a person to approve it. The approved path ends with a confirmation email in your own Outlook, with the Issue ID and a link to the record.</div>
+  <div class="callout intel"><strong>Tomorrow: the agent starts doing real work</strong> Today Mission Control answers, asks and works out a severity, but nothing it says is written down anywhere. In <a href="m06.html">Mission 06</a> you connect it to a SharePoint list, the <strong>Digital Issue Register</strong> (a shared table with one row per issue). Before it logs a report, it checks whether that issue is already open; if not, it adds a new row with a real Issue ID. In <a href="m07.html">Mission 07</a>, every Sev 1 (member funds or data at risk) waits for a person to approve it. The approved path ends with a confirmation email in your own Outlook, with the Issue ID and a link to the record.</div>
 </section>
 
 <section id="debrief">
