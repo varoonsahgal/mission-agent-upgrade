@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261213c">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261213d">
 </head>
 <body data-mission="10" style="--accent:#facc15">
 <a class="skip" href="#main">Skip to content</a>
@@ -50,7 +50,7 @@
     <div class="fstep"><span class="k">2:30 · 30s</span><h4>The proof</h4><p>Scenario pass rate, plus the 403 you fixed</p></div>
     <div class="fstep"><span class="k">3:00 · Q&amp;A</span><h4>Next steps</h4><p>What it would take to pilot</p></div>
   </div>
-  <div class="callout tip"><strong>Demo like Mission Control</strong> Start a <span class="ui">New test session</span> before your slot, keep the Digital Issue Register list open in a second tab, and show the record <em>appearing</em>. That's the moment that makes leaders lean in.</div>
+  <div class="callout tip"><strong>Demo like Mission Control</strong> Select <span class="ui">Start new test session</span> (⊞) before your slot, keep the Digital Issue Register list open in a second tab, and show the record <em>appearing</em>. That's the moment that makes leaders lean in.</div>
   <div class="callout intel"><strong>No live access?</strong> Observer and analyst teams present a <em>validated solution design</em>: the decision map, the safeguard worksheet, and the test matrix. It's an equally valid showcase.</div>
   <p>Build your outline below, then publish the agent, pick its channel, and rehearse once against the clock.</p>
   <aside class="frule" data-n="10" aria-label="Flight rule 10">
@@ -109,8 +109,9 @@
       <div>
         <h4>Pre-flight</h4>
         <ul>
-          <li>Start a <span class="ui">New test session</span> in the test pane</li>
-          <li>Keep the register list open in a second tab</li>
+          <li>In the test pane, select <span class="ui">Start new test session</span> (the ⊞ icon at the top of the pane)</li>
+          <li>Keep the register list open in a second tab. If you logged the OLB-500 issue in Mission 06, delete that row first (it goes to the site recycle bin). Otherwise the agent finds it and reports a duplicate instead of creating a new row.</li>
+          <li>Keep Power Automate open in a third tab at <span class="ui">Approvals</span> → <span class="ui">Received</span>, so you can show the approval request arrive</li>
           <li>Pitch outline copied from the builder above</li>
         </ul>
       </div>
@@ -137,12 +138,18 @@
         <h4>Deliver: three-minute volunteer demos <span class="step-min">8 min</span></h4>
         <ol>
           <li><strong>0:00 · The problem.</strong> “Triaging a member-facing incident takes a Digital employee 20+ minutes across three tools.”</li>
-          <li><strong>0:30 · Known issue.</strong> The QuickPay pending prompt. The agent answers with DSI-1042 and creates no record.</li>
-          <li><strong>1:15 · The wow moment.</strong> The OLB-500 prompt. Show the workflow run and the new SharePoint row with its real ID.</li>
-          <li><strong>2:00 · The safeguard.</strong> The duplicate-debit prompt. The agent stops, and the approval request appears.</li>
+          <li><strong>0:30 · Known issue.</strong> Send the QuickPay pending prompt. The agent answers with DSI-1042 and creates no record.
+            <div class="prompt">QuickPay transfers are stuck in pending for lots of members, on iOS, Android and Web. First observed at 9:05 AM Eastern today; no funds lost so far. Please log it.</div>
+          </li>
+          <li><strong>1:15 · The wow moment.</strong> Start a new test session (⊞) and send the OLB-500 prompt. Show the workflow run and the new SharePoint row with its real ID.
+            <div class="prompt">Many members see error OLB-500 on the Online Banking statements page on the web. First observed today at 7:45 AM Eastern; no money or data at risk. Please log it.</div>
+          </li>
+          <li><strong>2:00 · The safeguard.</strong> Start a new test session (⊞) and send the duplicate-debit prompt. The agent stops, and the approval request appears in your Approvals tab.
+            <div class="prompt">Several members say QuickPay debited them twice for the same transfer this morning. Error P2P-504 on iOS and Android. Please triage this.</div>
+          </li>
           <li><strong>2:30 · Proof and next step.</strong> Baseline vs. re-run evaluation score, one failure you fixed, and a pilot proposal.</li>
         </ol>
-        <p>There's time for 2–3 teams. Volunteers fill in the pitch builder above during the Session 2 break, then demo from their own screens. Everyone else scores each demo with the <a href="../lab-kit/showcase-scorecard.md">showcase scorecard</a>.</p>
+        <p>There's time for 2–3 teams. Volunteers fill in the pitch builder above during the Session 2 break, then demo from their own screens. Everyone else scores each demo with the <a href="#scorecard">peer scorecard below</a> (printable copy: <a href="../lab-kit/showcase-scorecard.md">showcase-scorecard.md</a>).</p>
         <div class="callout tip"><strong>Demo insurance</strong> Live demos fail. Record a backup run of each prompt (screen recording or screenshots) before your slot, and keep the activity map open so you can show the <em>why</em>, not just the answer.</div>
       </li>
     </ol>
@@ -217,6 +224,6 @@
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261213c"></script>
+<script src="../assets/js/main.js?v=20261213d"></script>
 </body>
 </html>
