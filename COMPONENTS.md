@@ -138,3 +138,26 @@ python3 tools/annotate.py preview NAME          # look at the result before usin
 In text, `<span class="mk">1</span>` draws the same red numbered dot, so a step can say "select <span class="mk">1</span> the + then <span class="mk">2</span> Condition".
 
 `python3 tools/check.py` checks tag balance, links and anchors, chip sums and leak words.
+
+## "Where am I?" components (Dec 14)
+
+- **Big-picture map** (automatic): `main.js` draws one report's journey through the finished agent (Report → Understand → Ask → Triage → Sev 1? → Approve → Record + email, or Check register → Log + reply; Shields, Test + monitor and Go live around it) right after the briefing's `p.lead`, with `id="bigpic"`. Boxes are coloured built / this mission / coming from `JOURNEY` and `HERE` in `main.js`. Mission 01 shows it as "the finish line". Anywhere else: `<figure class="bigpic" data-here="0"></figure>`.
+- **Journey chip**: `<a class="jn" href="#bigpic">Triage</a>` names a map box in text.
+- **Why this step**: right after a step's `<h4>`: `<p class="why"><b>Why this step</b> one or two sentences on where the step fits.</p>`
+- **Route map + step tracker** (automatic): every lab with 2+ `li.step` gets a "Your route through this lab" strip above the steps (`id="route"`) and a bottom pill "Step 04/10 · title". Steps get ids `step-01`, `step-02`… (or a `.step-anchor` if the step already has an id), so `#step-03` links work.
+- **Check-in** (every 2–3 steps, as the last child of the step that ends a group; not in the final step, which is followed by the `.checkpoint`):
+
+```html
+<div class="checkin">
+  <p><b>Where you are:</b> …</p>
+  <p><b>Check your screen:</b></p>
+  <ul><li>…</li></ul>
+  <p><b>Not there?</b> …</p>
+  <p><b>Next:</b> …</p>
+</div>
+```
+
+  The JS adds the "Check-in · after step 03 of 09" header, a progress bar and the "type ✅ in the meeting chat" line.
+- **Finish-line demo box** (Mission 01): `<div class="finish"><span class="finish-k">…</span>…</div>`.
+
+Preview tip: headless Chrome needs `--force-prefers-reduced-motion` (or the scroll-reveal leaves lower sections blank), and windows taller than about 16,000px capture blank, so hide the top of the page with injected CSS to see the bottom.

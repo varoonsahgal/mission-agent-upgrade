@@ -336,6 +336,149 @@
     hero.insertAdjacentElement("afterend", el);
   })();
 
+  /* ---------- big picture: where this mission fits in the finished agent ---------- */
+  var JOURNEY = {
+    main: [
+      { t: "Report", d: ["An employee types", "a problem in chat"], m: [2] },
+      { t: "Understand", d: ["Instructions and", "playbook knowledge"], m: [2] },
+      { t: "Ask", d: ["A topic asks for", "missing details"], m: [4] },
+      { t: "Triage", d: ["A workflow works", "out the severity"], m: [3] }
+    ],
+    yes: [
+      { t: "Approve", d: ["A person says yes", "or no to a Sev 1"], m: [7] },
+      { t: "Record + email", d: ["New register row,", "Outlook email + ID"], m: [7] }
+    ],
+    no: [
+      { t: "Check register", d: ["Already logged?", "Reuse its Issue ID"], m: [6] },
+      { t: "Log + reply", d: ["New register row;", "real ID in the chat"], m: [6] }
+    ],
+    around: [
+      { t: "Shields", d: "attacks, leaks, least privilege", m: [8] },
+      { t: "Test + monitor", d: "test flight, test sets, run history", m: [5, 9] },
+      { t: "Go live", d: "publish to Teams, show the room", m: [10] }
+    ]
+  };
+  var HERE = {
+    0: "This is Mission Control, the agent you finish by the end of Day 2. Follow one report from left to right: each box is one mission's build.",
+    1: "This is the finish line: the agent you'll have by the end of tomorrow. An Agent Builder agent covers about the first two boxes (it answers from instructions and knowledge). Every box after that is why this class uses Copilot Studio.",
+    2: "You build the first two boxes: the agent itself, its instructions, and the playbook it answers from. Every later mission plugs into this agent.",
+    3: "You build Triage: a workflow that turns a report into a severity and a next step, using fixed rules instead of the model's guess.",
+    4: "You build Ask: a topic that collects the missing details and sends each report down the right branch before anything acts.",
+    5: "Test flight: you run every Day 1 box in one fresh conversation. Day 2 builds the two paths on the right.",
+    6: "You build the lower path: check the SharePoint register for an issue that's already open, and log a new one with a real Issue ID.",
+    7: "You build the upper path: a person approves every Sev 1, and only then does the register row appear and the confirmation email land in Outlook.",
+    8: "Every box is built. Now you attack all of them, and check the shields around the whole agent.",
+    9: "You prove the whole journey works, and that it fails honestly, with test sets and the run history.",
+    10: "You take the whole journey live: publish to Teams, then show the room one report going all the way through."
+  };
+  function bpState(m, me) {
+    if (me <= 1) return "goal";
+    if (m.indexOf(me) > -1) return "now";
+    return Math.min.apply(null, m) < me ? "done" : "todo";
+  }
+  function bpTag(m, me) { return m.map(function (v) { return "M" + (v < 10 ? "0" : "") + v + (me > 1 && v < me ? " ✓" : ""); }).join(" · "); }
+  function bpNode(x, y, n, me) {
+    var w = 134, h = 76, st = bpState(n.m, me), cx = x + w / 2;
+    var s = '<g class="bp-n ' + st + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14"/>' +
+      '<text class="m" x="' + (x + 11) + '" y="' + (y + 18) + '">' + bpTag(n.m, me) + "</text>" +
+      '<text class="t" x="' + (x + 11) + '" y="' + (y + 38) + '">' + n.t + "</text>" +
+      '<text class="d" x="' + (x + 11) + '" y="' + (y + 55) + '">' + n.d[0] + "</text>" +
+      '<text class="d" x="' + (x + 11) + '" y="' + (y + 69) + '">' + n.d[1] + "</text></g>";
+    if (st === "now") s += '<g class="bp-here"><rect x="' + (cx - 46) + '" y="' + (y - 9) + '" width="92" height="17" rx="8.5"/><text x="' + cx + '" y="' + (y + 3) + '" text-anchor="middle">YOU ARE HERE</text></g>';
+    return s;
+  }
+  function bpBand(x, y, w, n, me) {
+    var st = bpState(n.m, me), cx = x + w / 2;
+    var s = '<g class="bp-n ' + st + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="46" rx="12"/>' +
+      '<text class="t" style="font-size:13px" x="' + (x + 12) + '" y="' + (y + 20) + '">' + n.t + '<tspan class="m" dx="8">' + bpTag(n.m, me) + "</tspan></text>" +
+      '<text class="d" x="' + (x + 12) + '" y="' + (y + 36) + '">' + n.d + "</text></g>";
+    if (st === "now") s += '<g class="bp-here"><rect x="' + (cx - 46) + '" y="' + (y - 9) + '" width="92" height="17" rx="8.5"/><text x="' + cx + '" y="' + (y + 3) + '" text-anchor="middle">YOU ARE HERE</text></g>';
+    return s;
+  }
+  function bigPicture(el, me) {
+    var J = JOURNEY, svg = "", y0 = 120, xs = [8, 158, 308, 458];
+    svg += '<defs><marker id="bpar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="rgba(150,170,255,.6)"/></marker></defs>';
+    for (var i = 0; i < 3; i++) svg += '<path class="bp-a" d="M' + (xs[i] + 134) + " " + (y0 + 38) + "H" + (xs[i + 1] - 3) + '" marker-end="url(#bpar)"/>';
+    svg += '<path class="bp-a" d="M592 ' + (y0 + 38) + 'H607" marker-end="url(#bpar)"/>';
+    svg += '<path class="bp-dia" d="M644 ' + (y0 + 4) + "L678 " + (y0 + 38) + "L644 " + (y0 + 72) + "L610 " + (y0 + 38) + 'Z"/>';
+    svg += '<text class="bp-dt" x="644" y="' + (y0 + 43) + '" text-anchor="middle">Sev 1?</text>';
+    svg += '<text class="bp-lbl" x="644" y="' + (y0 + 90) + '" text-anchor="middle">funds or data at risk?</text>';
+    if (me <= 1) svg += '<path class="bp-br" d="M10 104V97H290V104"/><text class="bp-lbl ab" x="150" y="91" text-anchor="middle">AN AGENT BUILDER AGENT STOPS ABOUT HERE</text>';
+    svg += '<path class="bp-a" d="M678 ' + (y0 + 38) + "H698V58H723" + '" marker-end="url(#bpar)"/>';
+    svg += '<path class="bp-a" d="M698 ' + (y0 + 38) + "V" + (y0 + 136) + "H723" + '" marker-end="url(#bpar)"/>';
+    svg += '<text class="bp-lbl yes" x="692" y="96" text-anchor="end">YES</text>';
+    svg += '<text class="bp-lbl no" x="692" y="' + (y0 + 122) + '" text-anchor="end">NO</text>';
+    svg += '<path class="bp-a" d="M860 58H863" marker-end="url(#bpar)"/>';
+    svg += '<path class="bp-a" d="M860 ' + (y0 + 136) + "H863" + '" marker-end="url(#bpar)"/>';
+    J.main.forEach(function (n, i) { svg += bpNode(xs[i], y0, n, me); });
+    svg += bpNode(726, 20, J.yes[0], me) + bpNode(866, 20, J.yes[1], me);
+    svg += bpNode(726, y0 + 98, J.no[0], me) + bpNode(866, y0 + 98, J.no[1], me);
+    svg += '<text class="bp-lbl" x="8" y="' + (y0 + 222) + '">AROUND THE</text><text class="bp-lbl" x="8" y="' + (y0 + 236) + '">WHOLE AGENT</text>';
+    J.around.forEach(function (n, i) { svg += bpBand(110 + i * 298, y0 + 206, 286, n, me); });
+    var li = function (n) { var st = bpState(n.m, me); return '<li class="' + st + '"><b>' + n.t + "</b> <span>" + bpTag(n.m, me) + (st === "now" ? " · you are here" : st === "done" ? " · built" : "") + "</span><br>" + (typeof n.d === "string" ? n.d : n.d.join(" ")) + "</li>"; };
+    var list = '<ol class="bp-list">' + J.main.map(li).join("") +
+      '<li class="fork">Sev 1 (funds or data at risk)?<ol>' + '<li class="sub">Yes:<ol>' + J.yes.map(li).join("") + "</ol></li>" + '<li class="sub">No:<ol>' + J.no.map(li).join("") + "</ol></li></ol></li>" +
+      '<li class="fork">Around the whole agent:<ol>' + J.around.map(li).join("") + "</ol></li></ol>";
+    el.id = el.id || "bigpic";
+    el.innerHTML = '<div class="bp-head"><span class="bp-k">' + (me <= 1 ? "The finish line · one report's journey through Mission Control" : "Where this mission fits · one report's journey through Mission Control") + "</span>" +
+      '<span class="bp-legend">' + (me <= 1 ? '<span><i class="l-goal"></i>what you will build</span>' : '<span><i class="l-done"></i>built</span><span><i class="l-now"></i>this mission</span><span><i class="l-todo"></i>coming</span>') + "</span></div>" +
+      '<svg viewBox="0 0 1000 375" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">' + svg + "</svg>" + list +
+      '<p class="bp-cap">' + (HERE[me] || "") + (me > 1 ? ' <span class="bp-day">Day 1 = M02–M05 · Day 2 = M06–M10</span>' : "") + "</p>";
+  }
+  (function () {
+    $$(".bigpic[data-here]").forEach(function (el) { bigPicture(el, +el.getAttribute("data-here")); });
+    var me = +document.body.getAttribute("data-mission"); if (!me || $(".bigpic")) return;
+    var lead = $("#briefing p.lead"); if (!lead) return;
+    var el = document.createElement("figure"); el.className = "bigpic"; lead.insertAdjacentElement("afterend", el); bigPicture(el, me);
+  })();
+
+  /* ---------- lab route: step map, check-ins, and a "you are on step N" tracker ---------- */
+  (function () {
+    var ol = $(".lab ol.steps"); if (!ol) return;
+    var steps = $$(".lab ol.steps > li.step"), N = steps.length; if (N < 2) return;
+    var two = function (v) { return (v < 10 ? "0" : "") + v; };
+    var titles = steps.map(function (s, i) {
+      if (!s.id) s.id = "step-" + two(i + 1);
+      else if (!document.getElementById("step-" + two(i + 1))) s.insertAdjacentHTML("afterbegin", '<span id="step-' + two(i + 1) + '" class="step-anchor"></span>');
+      var h = $("h4", s), c = h ? h.cloneNode(true) : null; if (c) $$(".step-min", c).forEach(function (t) { t.remove(); });
+      return c ? c.textContent.trim() : "Step " + two(i + 1);
+    });
+    var me = +document.body.getAttribute("data-mission");
+    var items = steps.map(function (s, i) {
+      var chip = $(".step-min", s), kind = chip && chip.classList.contains("demo") ? " demo" : chip && chip.classList.contains("stretch") ? " stretch" : "";
+      var out = '<li class="sm-s' + kind + '"><a href="#' + s.id + '"><b>' + two(i + 1) + "</b><span>" + titles[i] + "</span></a></li>";
+      if ($(".checkin", s)) out += '<li class="sm-ci" title="Check-in after step ' + two(i + 1) + '">✋ Check-in</li>';
+      return out;
+    }).join("");
+    var map = document.createElement("nav"); map.className = "stepmap"; map.id = "route"; map.setAttribute("aria-label", "Your route through this lab");
+    map.innerHTML = '<div class="sm-head"><span class="sm-k">Your route through this lab · ' + N + " steps</span>" + ($(".bigpic") ? '<a href="#' + ($(".bigpic").id || "bigpic") + '">Where this lab fits ↑</a>' : "") + "</div><ol>" + items + "</ol>" +
+      '<p class="sm-note">✋ = check-in: stop, compare your screen with the list, and in a live class type ✅ in the meeting chat (or ✋ if you are stuck).</p>';
+    ol.parentNode.insertBefore(map, ol);
+    $$(".checkin", ol).forEach(function (ci) {
+      var li = ci.closest("li.step"), at = steps.indexOf(li) + 1;
+      var k = $(".ci-k", ci); if (!k) { k = document.createElement("span"); k.className = "ci-k"; ci.insertBefore(k, ci.firstChild); }
+      k.innerHTML = "Check-in" + (at ? " <em>· after step " + two(at) + " of " + two(N) + "</em>" : "") +
+        '<span class="ci-bar" aria-hidden="true">' + steps.map(function (s, j) { return '<i class="' + (j < at ? "on" : "") + '"></i>'; }).join("") + "</span>";
+      if (!$(".ci-chat", ci)) ci.insertAdjacentHTML("beforeend", '<p class="ci-chat">Live class: type ✅ in the meeting chat when you get here, or ✋ if you are stuck.</p>');
+    });
+    var bar = document.createElement("a"); bar.className = "steptrack"; bar.href = "#route"; bar.setAttribute("aria-label", "Jump to the list of lab steps");
+    bar.innerHTML = '<span class="st-k">' + (me ? "M" + two(me) + " · " : "") + 'Step <b>01</b>/' + two(N) + '</span><span class="st-t"></span><span class="st-seg">' + steps.map(function () { return "<i></i>"; }).join("") + "</span>";
+    document.body.appendChild(bar);
+    var segs = $$(".st-seg i", bar), links = $$(".sm-s", map), last = -1, ticking = false;
+    function upd() {
+      ticking = false;
+      var r = ol.getBoundingClientRect(), vis = r.top < innerHeight * .55 && r.bottom > innerHeight * .35;
+      bar.classList.toggle("on", vis); if (!vis) return;
+      var cur = 0; steps.forEach(function (s, i) { if (s.getBoundingClientRect().top < innerHeight * .45) cur = i; });
+      if (cur === last) return; last = cur;
+      $("b", bar).textContent = two(cur + 1); $(".st-t", bar).textContent = titles[cur];
+      segs.forEach(function (g, i) { g.className = i < cur ? "on" : i === cur ? "cur" : ""; });
+      links.forEach(function (l, i) { l.classList.toggle("cur", i === cur); });
+    }
+    addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+    addEventListener("resize", upd); upd();
+  })();
+
   /* ---------- reading progress (mission pages) ---------- */
   (function () {
     if (!$(".prose")) return;

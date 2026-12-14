@@ -91,6 +91,23 @@
   </div>
 </section>
 
+<!-- THE FINISH LINE (instructor demo, opens Mission 01) -->
+<section class="slide" data-title="The finish line">
+  <div class="content center">
+    <p class="kicker reveal">Live demo · 3 minutes · the agent you'll finish tomorrow</p>
+    <h2 class="reveal" style="--d:.1s">One report, <em>all the way through.</em></h2>
+    <div class="stages">
+      <div class="st reveal" style="--d:.2s;--c:#22d3ee"><i>M02</i><b>Report</b><p>An employee describes a problem in chat</p></div>
+      <div class="st reveal" style="--d:.26s;--c:#fbbf24"><i>M04</i><b>Ask</b><p>A topic collects what's missing</p></div>
+      <div class="st reveal" style="--d:.32s;--c:#a78bfa"><i>M03</i><b>Triage</b><p>A workflow works out the severity</p></div>
+      <div class="st reveal" style="--d:.38s;--c:#38bdf8"><i>M06</i><b>Check</b><p>Already in the register? Reuse its ID</p></div>
+      <div class="st reveal" style="--d:.44s;--c:#f472b6"><i>M07</i><b>Approve</b><p>A person decides every Sev 1</p></div>
+      <div class="st reveal" style="--d:.5s;--c:#34d399"><i>M07</i><b>Record + email</b><p>SharePoint row, Outlook email with the ID</p></div>
+    </div>
+    <p class="lede center reveal" style="--d:.6s;margin-top:34px">Watch: QuickPay double-debit → “pending” in seconds → Approve → new register row → “Sev 1 approved and logged” in Outlook.</p>
+  </div>
+</section>
+
 <!-- 04 THE MICROSOFT AGENT FAMILY -->
 <section class="slide s-family" data-title="The Microsoft agent family">
   <div class="content">
@@ -716,14 +733,14 @@
       </figure>
       <figure class="reveal" style="--d:.3s">
         <div class="mon" data-label="Power Automate › Approvals"><img src="../assets/img/shots/m07-24-approval-request.webp" alt="Power Automate Approvals Received list with Sev 1 approval needed: P2P and a Respond panel showing the details and a Choose your response box" style="--pos:100% 0"></div>
-        <figcaption><b>2 · A person decides</b>The request has the service, symptom, and members affected. Approve → a register row.</figcaption>
+        <figcaption><b>2 · A person decides</b>The request has the service, symptom, and members affected. Approve → a register row and a confirmation email.</figcaption>
       </figure>
       <figure class="reveal" style="--d:.4s">
         <div class="mon" data-label="Run history › no answer"><img src="../assets/img/shots/m07-28-run-timedout.webp" alt="Flow run failed: the approval waited 3 minutes and timed out, Condition 1 was skipped, and the no-answer email step succeeded" style="--pos:40% 0"></div>
         <figcaption><b>3 · No answer in 3 minutes</b>The run shows Failed and the timeout branch sends an email. That's the design working.</figcaption>
       </figure>
     </div>
-    <div class="nuggets reveal" style="--d:.5s"><span>Approve → “Sev 1 (approved)” row in the register</span><span>Reject → email, no row</span><span>No answer → email, never a default yes</span><span>A late answer changes nothing</span></div>
+    <div class="nuggets reveal" style="--d:.5s"><span>Approve → “Sev 1 (approved)” row + “Sev 1 approved and logged” email with the ID and a link</span><span>Reject → email, no row</span><span>No answer → email, never a default yes</span><span>A late answer changes nothing</span></div>
   </div>
 </section>
 
@@ -839,7 +856,7 @@
         <div class="reveal" style="--d:.2s"><i>0:00</i><b>The problem</b><p>Who hurts today, and how much</p></div>
         <div class="reveal" style="--d:.26s"><i>0:30</i><b>The wow demo</b><p>A live request becomes a record in the register</p></div>
         <div class="reveal" style="--d:.32s"><i>2:00</i><b>The safeguards</b><p>The gate, least privilege, the injection defense</p></div>
-        <div class="reveal" style="--d:.38s"><i>2:30</i><b>The proof</b><p>Scenario pass rate, plus the 403 you fixed</p></div>
+        <div class="reveal" style="--d:.38s"><i>2:30</i><b>The proof</b><p>Scenario pass rate, the failure you tested, and the confirmation email</p></div>
         <div class="reveal" style="--d:.44s"><i>3:00</i><b>Next steps</b><p>What it would take to pilot</p></div>
       </div>
       <div class="rule reveal" style="--d:.54s"><b>Flight rule 10</b>Leaders don't buy agents. They buy verifiable outcomes.</div>
@@ -848,6 +865,23 @@
       <figure class="mon reveal-img" data-label="Publish this agent" style="--z:1.5;--o:50% 45%"><img src="../assets/img/shots/m10-01-publish-dialog.webp" alt="Publish dialog warning that tools run with the author's credentials"></figure>
       <figure class="mon reveal-img" data-label="Channels"><img src="../assets/img/shots/m10-02-channels.webp" alt="Channels tab listing Microsoft 365 Copilot, Teams, SharePoint, and engagement hub channels"></figure>
     </div>
+  </div>
+</section>
+
+<!-- SAME PATTERN, YOUR JOB (Mission 10 step 4) -->
+<section class="slide" data-title="Same pattern, your job">
+  <div class="content center">
+    <p class="kicker reveal">Mission 10 · Take it back to your desk · 2 minutes</p>
+    <h2 class="reveal" style="--d:.1s">Same six beats. <em>Your process.</em></h2>
+    <div class="stages">
+      <div class="st reveal" style="--d:.2s;--c:#22d3ee"><i>01</i><b>Request</b><p>Someone asks in chat</p></div>
+      <div class="st reveal" style="--d:.26s;--c:#fbbf24"><i>02</i><b>Ask</b><p>Collect what's missing</p></div>
+      <div class="st reveal" style="--d:.32s;--c:#a78bfa"><i>03</i><b>Decide</b><p>Rules, not guesses</p></div>
+      <div class="st reveal" style="--d:.38s;--c:#38bdf8"><i>04</i><b>Check</b><p>The system of record first</p></div>
+      <div class="st reveal" style="--d:.44s;--c:#f472b6"><i>05</i><b>Approve</b><p>A person signs off</p></div>
+      <div class="st reveal" style="--d:.5s;--c:#34d399"><i>06</i><b>Record + tell</b><p>Row saved, email sent</p></div>
+    </div>
+    <p class="lede center reveal" style="--d:.6s;margin-top:34px">New-hire onboarding · access requests · purchase approvals · member follow-up. In the chat: “At my job, ___ comes in. The agent asks for ___ …”</p>
   </div>
 </section>
 

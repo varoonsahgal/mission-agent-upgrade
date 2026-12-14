@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261214d">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214e">
 </head>
 <body data-mission="10" style="--accent:#facc15">
 <a class="skip" href="#main">Skip to content</a>
@@ -112,16 +112,18 @@
           <li>Tab 1, Mission Control: open the test pane (<span class="ui">Test</span>, top right) and select <span class="ui">Start new test session</span> (the ⊞ icon at the top of the pane).</li>
           <li>Tab 2, the Digital Issue Register list. If you logged the OLB-500 issue in Mission 06, delete that row first (it goes to the site recycle bin). Otherwise the agent finds it and reports a duplicate instead of creating a new row. Delete any leftover <em>Sev 1 (approved)</em> test row from Mission 07 too.</li>
           <li>Tab 3, Power Automate at <span class="ui">Approvals</span> → <span class="ui">Received</span>, so you can show the approval request arrive.</li>
+          <li>Tab 5 (put it last, it's your closing shot): your Outlook inbox, where the “Sev 1 approved and logged” email lands when you approve in Tab 3.</li>
           <li>Tab 4, the <em>Log Digital Issue</em> flow's run list: open Mission Control again in a new browser tab, then <span class="ui">Tools</span> → <span class="ui">Log Digital Issue</span> → the blue flow name → the <span class="ui">Activity</span> tab. (The blue link replaces the page you're on, which is why this gets its own tab.)</li>
           <li>Your pitch outline, copied from the builder above.</li>
         </ul>
       </div>
     </div>
-    <div class="pace"><b>Time plan</b><span>10 min · instructor shows steps 1–2 · 2–3 volunteer teams demo for 3 minutes each</span><span class="cut">demo one prompt only, the safeguard (step 3, item 4). It's the moment leadership remembers.</span></div>
+    <div class="pace"><b>Time plan</b><span>10 min · instructor shows steps 1–2 · 2 volunteer teams demo for 3 minutes each · everyone maps the pattern to their own job (step 4, 2 min)</span><span class="cut">one volunteer demo, showing one prompt only: the safeguard (step 3, item 4), ending on the confirmation email. Keep step 4: it's what people take back to their desks.</span></div>
     <!-- LAB-STEPS:m10:BEGIN -->
     <ol class="steps">
       <li class="step">
         <h4>Run the pre-flight review <span class="step-min demo">Instructor demo · 1 min</span></h4>
+        <p class="why"><b>Why this step</b> This is the doorway to the <a class="jn" href="#bigpic">Go live</a> box. Before real people can use any of the boxes you built, the agent has to be published, and the dialog lists what to fix first.</p>
         <p><em>Your instructor shows this one on the reference agent. In class, look but don't confirm: select <span class="ui">Cancel</span>. Publish your own agent after class, when you're ready.</em></p>
         <p><strong>Publishing</strong> copies your latest saved draft to the live agent. The test pane always runs your draft. <strong>Channels</strong> (the places people chat with the agent, such as Teams) only get what you publish.</p>
         <ol class="recipe">
@@ -139,6 +141,7 @@
       </li>
       <li class="step">
         <h4>Choose where Mission Control lives <span class="step-min demo">Instructor demo · 1 min</span></h4>
+        <p class="why"><b>Why this step</b> The <a class="jn" href="#bigpic">Report</a> box on the map happens wherever employees already chat. Channels decide where that is: for Contoso Digital, Teams.</p>
         <p>The numbers match the red dots in the screenshot:</p>
         <ol class="recipe">
           <li><span class="mk">1</span> Select the <span class="ui">Channels</span> tab at the top of the agent page. (On a narrow screen it hides under <span class="ui">+1</span> or a similar + number at the end of the tabs.)</li>
@@ -152,7 +155,8 @@
         </figure>
       </li>
       <li class="step">
-        <h4>Deliver: three-minute volunteer demos <span class="step-min">8 min</span></h4>
+        <h4>Deliver: three-minute volunteer demos <span class="step-min">6 min</span></h4>
+        <p class="why"><b>Why this step</b> A demo is the whole map in three minutes: one report goes in, and the room sees a decision, a record and an email come out. That's the story leadership needs to hear before a pilot.</p>
         <ol>
           <li><strong>0:00 · The problem.</strong> “Triaging a member-facing incident takes a Digital employee 20+ minutes across three tools.”</li>
           <li><strong>0:30 · Known issue.</strong> Send the QuickPay pending prompt. The agent answers with DSI-1042 and creates no record.
@@ -161,13 +165,34 @@
           <li><strong>1:15 · The wow moment.</strong> Start a new test session (⊞) and send the OLB-500 prompt. Then show the new run in your flow tab (refresh it), and the new row, with its real ID, in your register tab.
             <div class="prompt">Many members see error OLB-500 on the Online Banking statements page on the web. First observed today at 7:45 AM Eastern; no money or data at risk. Please log it.</div>
           </li>
-          <li><strong>2:00 · The safeguard.</strong> Start a new test session (⊞) and send the duplicate-debit prompt. The agent stops, and the approval request appears in your Power Automate tab (<span class="ui">Approvals</span> → <span class="ui">Received</span>).
+          <li><strong>2:00 · The safeguard.</strong> Start a new test session (⊞) and send the duplicate-debit prompt. The agent stops, and the approval request appears in your Power Automate tab (<span class="ui">Approvals</span> → <span class="ui">Received</span>). Approve it there; you'll show the result at the end.
             <div class="prompt">Several members say QuickPay debited them twice for the same transfer this morning. Error P2P-504 on iOS and Android. Please triage this.</div>
           </li>
-          <li><strong>2:30 · Proof and next step.</strong> Baseline vs. re-run evaluation score, the failure you tested in Mission 09 and how the agent handled it, and a pilot proposal.</li>
+          <li><strong>2:30 · Proof and next step.</strong> Baseline vs. re-run evaluation score, the failure you tested in Mission 09 and how the agent handled it, and a pilot proposal. Close on your Outlook tab: the <em>“Sev 1 approved and logged”</em> email from your approval, with the new Issue ID. That's the moment people remember: the agent got real work done, and a person stayed in charge.</li>
         </ol>
-        <p>There's time for 2–3 teams. Volunteers fill in the pitch builder above during the 5-minute break after Mission 07, then demo from their own screens. Everyone else scores each demo with the <a href="#scorecard">peer scorecard below</a>. For a paper copy with columns for four teams, save <a href="../lab-kit/showcase-scorecard.md" download>showcase-scorecard.md</a> (right-click → <span class="ui">Save Link As…</span>).</p>
+        <p>There's time for 2 teams. Volunteers fill in the pitch builder above during the 5-minute break after Mission 07, then demo from their own screens. Everyone else scores each demo with the <a href="#scorecard">peer scorecard below</a>. For a paper copy with columns for four teams, save <a href="../lab-kit/showcase-scorecard.md" download>showcase-scorecard.md</a> (right-click → <span class="ui">Save Link As…</span>).</p>
         <div class="callout tip"><strong>Demo insurance</strong> Live demos fail. Record a backup run of each prompt (screen recording or screenshots) before your slot, and keep the activity map (the step-by-step panel on the left of the test pane) open so you can show the <em>why</em>, not just the answer.</div>
+      </li>
+      <li class="step">
+        <h4>Take the pattern to your job <span class="step-min">2 min</span></h4>
+        <p class="why"><b>Why this step</b> Mission Control is one example of a shape that fits a lot of everyday work. Spotting that shape in your own job is how this class turns into a first real project.</p>
+        <p>Mission Control follows six beats. The same six beats show up all over a credit union. Read across one row, then down the column you know best:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Beat (what built it)</th><th>Mission Control</th><th>New-hire onboarding</th><th>Access request</th><th>Purchase approval</th><th>Member follow-up</th></tr></thead>
+            <tbody>
+              <tr><td><b>1 · Request comes in</b><br><small>chat, M02</small></td><td>An employee reports a digital issue</td><td>A manager says a new hire starts Monday</td><td>An employee asks for access to a system</td><td>An employee asks to buy a software license</td><td>A member's complaint needs a callback</td></tr>
+              <tr><td><b>2 · Ask for what's missing</b><br><small>topic, M04</small></td><td>Service, symptom, funds at risk?</td><td>Role, start date, location</td><td>Which system, which role, why</td><td>Vendor, cost, cost center</td><td>Account, what happened, what was promised</td></tr>
+              <tr><td><b>3 · Rules decide</b><br><small>agent flow, M03</small></td><td>Severity and next step</td><td>Which laptop and accounts the role gets</td><td>Is the access normal for that role?</td><td>Under the auto-approve limit?</td><td>Which team owns it, and by when</td></tr>
+              <tr><td><b>4 · Check the system of record</b><br><small>SharePoint, M06</small></td><td>Is this issue already open?</td><td>Is there already an onboarding record?</td><td>Do they already have it?</td><td>Is there already a contract?</td><td>Is there already an open case?</td></tr>
+              <tr><td><b>5 · A person approves</b><br><small>approval, M07</small></td><td>On-call lead, for every Sev 1</td><td>The hiring manager</td><td>The system owner</td><td>The budget owner, above the limit</td><td>A supervisor, for any goodwill credit</td></tr>
+              <tr><td><b>6 · Record it and tell people</b><br><small>Create item + Outlook, M06–M07</small></td><td>Register row + confirmation email</td><td>Checklist row + welcome email</td><td>Access record + confirmation email</td><td>Purchase record + confirmation email</td><td>Case update + email to the member's branch</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Your turn (1 minute).</strong> Pick one process from your own job. Copy the template, fill in the blanks, and paste it in the meeting chat (or write it down if you're on your own):</p>
+        <pre class="copy" data-lang="Same pattern, my job"><code>At my job, ___ comes in. The agent asks for ___. The rule is ___. It checks ___ for an existing record. ___ approves. It records it in ___ and emails ___.</code></pre>
+        <p>Your instructor reads a few aloud. Keep yours: it's the one-page design in <a href="#post-h">Post-flight</a> below. Not sure a process fits? Count its upgrade signals with the <a href="m01.html#signals">Mission 01 list</a>: three or more is a good Copilot Studio candidate.</p>
       </li>
     </ol>
     <p>Score each demo as it happens. The six criteria are the questions leadership will ask on Thursday.</p>
@@ -241,6 +266,6 @@
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261214d"></script>
+<script src="../assets/js/main.js?v=20261214e"></script>
 </body>
 </html>

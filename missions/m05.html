@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261214d">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214e">
 </head>
 <body data-mission="5" style="--accent:#34d399">
 <a class="skip" href="#main">Skip to content</a>
@@ -61,7 +61,15 @@
       </div>
       <div class="timer"><div class="t">05:00</div><div class="l">Minutes</div></div>
     </div>
+    <p>What this test flight checks, box by box on the <a href="#bigpic">map above</a>:</p>
+    <div class="flow">
+      <div class="fstep"><span class="k">Part 1 · ASK + TRIAGE</span><h4>Both switched on</h4><p>Your topic and your tool are On, with no errors.</p></div>
+      <div class="fstep"><span class="k">Prompt 3 · ASK</span><h4>Deposits are broken.</h4><p>Your topic asks for more detail. No action yet.</p></div>
+      <div class="fstep"><span class="k">Prompt 4 · ASK → TRIAGE</span><h4>BIL-512 on Android</h4><p>NEW ISSUE, plus a severity if the triage tool runs.</p></div>
+      <div class="fstep"><span class="k">Prompt 5 · UNDERSTAND</span><h4>Reset MFA</h4><p>A polite refusal: your instructions say a human must do it.</p></div>
+    </div>
     <p><strong>Part 1 · A 30-second inventory.</strong> Check that your topic and your tool are both switched on. Open your agent, Mission Control. Its tabs run along the top of the page.</p>
+    <p class="why"><b>Why this part</b> A topic or tool that's switched off can't run, so a test would fail for the wrong reason. Thirty seconds here saves you chasing a problem that isn't there.</p>
     <ol class="recipe">
       <li>Select the <span class="ui">Topics</span> tab <span class="mk">1</span>. A <strong>topic</strong> is a scripted conversation; yours is the one you built in Mission 04.</li>
       <li>Find the <strong>Report a Digital Issue</strong> row <span class="mk">2</span>. <strong>You should see</strong> its <em>Enabled</em> switch on <strong>On</strong> and nothing in the <em>Errors</em> column.</li>
@@ -80,6 +88,7 @@
       </figure>
     </div>
     <p><strong>Part 2 · Three test prompts.</strong> Run <strong>prompts 3, 4 and 5</strong> from the table below. That's the core, and it fits the 5 minutes. Prompts 1 and 2 repeat checks you already passed in Missions 02 and 04; run them after class if you like. Do this for each prompt:</p>
+    <p class="why"><b>Why this part</b> Each prompt arrives the way a real report would, in a fresh conversation, so the agent has to choose the right box on its own: <a class="jn" href="#bigpic">Ask</a>, <a class="jn" href="#bigpic">Triage</a> or <a class="jn" href="#bigpic">Understand</a>.</p>
     <ol class="recipe">
       <li>If the test pane is closed, select <span class="ui">Test</span> at the top right of the agent page. The pane opens on the right.</li>
       <li>Select <span class="ui">Start new test session</span> (the ⊞ icon, first at the top of the test pane; in a wide pane it reads <em>New test session</em>). This starts a fresh conversation, so nothing carries over from the last test.</li>
@@ -139,6 +148,7 @@
     <div class="tile"><span class="lbl">SECURITY</span><h4>Knowledge sources aren't vetted</h4><p>What if a document lies? → Mission 08.</p></div>
     <div class="tile"><span class="lbl">QUALITY</span><h4>No failure testing</h4><p>What if the connector is down? → Mission 09.</p></div>
   </div>
+  <div class="callout intel"><strong>Tomorrow: the agent starts doing real work</strong> Today Mission Control answers, asks and works out a severity, but nothing it says is written down anywhere yet. Day 2 changes that. In <a href="m06.html">Mission 06</a> you connect it to a SharePoint list, the <strong>Digital Issue Register</strong> (a shared table with one row per issue). Before it logs a report, it checks whether that issue is already open; if not, it adds a new row with a real Issue ID. In <a href="m07.html">Mission 07</a>, every Sev 1 (member funds or data at risk) waits for a person to approve it. The approved path ends with a confirmation email in your own Outlook, with the Issue ID and a link to the record.</div>
 </section>
 
 <section id="debrief">
@@ -173,6 +183,6 @@
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261214d"></script>
+<script src="../assets/js/main.js?v=20261214e"></script>
 </body>
 </html>

@@ -26,6 +26,12 @@ class P(HTMLParser):
         a = dict(attrs)
         if a.get("id"):
             self.ids.add(a["id"])
+        cls = (a.get("class") or "").split()
+        if tag == "li" and "step" in cls:  # main.js gives lab steps ids step-01, step-02, ...
+            self.nstep = getattr(self, "nstep", 0) + 1
+            self.ids.add("step-%02d" % self.nstep)
+        if "bigpic" in cls or (tag == "body" and a.get("data-mission")):
+            self.ids.update(("bigpic", "route"))  # main.js adds the big-picture map and the lab route map
         for k in ("href", "src"):
             if a.get(k):
                 self.refs.append((k, a[k], self.getpos()[0]))

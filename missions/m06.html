@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261214d">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214e">
 </head>
 <body data-mission="6" style="--accent:#38bdf8">
 <a class="skip" href="#main">Skip to content</a>
@@ -82,12 +82,13 @@
 
   <h3 id="pattern" class="toc-include">The integration pattern: look before you leap</h3>
   <div class="flow">
-    <div class="fstep"><span class="k">01 · Read</span><h4>Get items</h4><p>Filter by service + open status</p></div>
-    <div class="fstep"><span class="k">02 · Decide</span><h4>Match?</h4><p>Count &gt; 0 → known issue</p></div>
-    <div class="fstep"><span class="k">03a · Link</span><h4>Return existing ID</h4><p>No new record</p></div>
-    <div class="fstep"><span class="k">03b · Write</span><h4>Create item</h4><p>Status = New</p></div>
-    <div class="fstep"><span class="k">04 · Verify</span><h4>Return the real ID</h4><p>From the system's response</p></div>
+    <div class="fstep"><span class="k">01 · Read · lab step 04</span><h4>Get items</h4><p>Filter by service + open status</p></div>
+    <div class="fstep"><span class="k">02 · Decide · lab step 05</span><h4>Match?</h4><p>Count &gt; 0 → known issue</p></div>
+    <div class="fstep"><span class="k">03a · Link · lab step 05</span><h4>Return existing ID</h4><p>No new record</p></div>
+    <div class="fstep"><span class="k">03b · Write · lab step 06</span><h4>Create item</h4><p>Status = New</p></div>
+    <div class="fstep"><span class="k">04 · Verify · lab step 06</span><h4>Return the real ID</h4><p>From the system's response</p></div>
   </div>
+  <p>Around those five parts, lab steps 01–03 make the register list, the flow with its inputs, an empty Get items card and its SharePoint sign-in. Step 07 hands the finished flow to the agent as a tool, and step 08 proves it. On the map, 01 to 03a are the <a class="jn" href="#bigpic">Check register</a> box, and 03b to 04 are <a class="jn" href="#bigpic">Log + reply</a>.</p>
   <pre class="copy" data-lang="OData filter · Get items (SharePoint)"><code>Service eq 'P2P' and Status ne 'Resolved'</code></pre>
   <div class="callout tip"><strong>Verifiable results only</strong> The Issue ID the agent reports must come from the <em>Create item</em> response, never from the model. If the system didn't return an ID, nothing was created.</div>
   <aside class="frule" data-n="06" aria-label="Flight rule 06">
@@ -145,6 +146,7 @@
     <ol class="steps">
       <li class="step">
         <h4>Stand up the Digital Issue Register <span class="step-min">2 min</span></h4>
+        <p class="why"><b>Why this step</b> This is the register itself: the list that the <a class="jn" href="#bigpic">Check register</a> and <a class="jn" href="#bigpic">Log + reply</a> boxes read and write. Without it, the agent has nothing real to check.</p>
         <p>A <strong>SharePoint list</strong> is a simple table that lives on a SharePoint site, a bit like a shared spreadsheet with typed columns. You'll make one and fill it from the CSV file.</p>
         <p>First, open a SharePoint site in your organization where you're allowed to create lists. Copy its address from the browser's address bar, for example <code>https://&lt;org&gt;.sharepoint.com/sites/&lt;site&gt;</code>. Paste it somewhere handy: you need it in step 04. Then:</p>
         <ol>
@@ -163,6 +165,7 @@
       </li>
       <li class="step">
         <h4>Create the “Log Digital Issue” agent flow <span class="step-min">3 min</span></h4>
+        <p class="why"><b>Why this step</b> This flow is the one tool behind both boxes on the lower path of the map. Its four inputs are what the agent must hand over, and the descriptions you write tell it what to send.</p>
         <p>An <strong>agent flow</strong> is a workflow the agent can call as a tool, the same kind you built in Mission 03. Start it from the agent:</p>
         <ol class="recipe">
           <li>In Mission Control, select the <span class="ui">Tools</span> tab at the top, then the blue <span class="ui">+ Add a tool</span> button.</li>
@@ -215,6 +218,7 @@
       </li>
       <li class="step">
         <h4>Sign in: the connection is an identity <span class="step-min">1 min</span></h4>
+        <p class="why"><b>Why this step</b> This decides whose account every read and write runs as. At work, it's the answer to Sam's question in the briefing: “whose account is it using?”</p>
         <p>The first SharePoint action asks you to create a <strong>connection</strong>. That connection decides <em>whose permissions</em> the workflow runs with. Here it's yours: every run reads and writes the list as your account, no matter who is chatting with the agent.</p>
         <ol class="recipe">
           <li>On the Get items card, leave <em>Connect via on-premises data gateway</em> <strong>unticked</strong> (red circle). A gateway is only for SharePoint servers your organization runs itself, not SharePoint Online. If a faint tick shows while your mouse is over the box, that's just the hover effect.</li>
@@ -233,9 +237,21 @@
           </ol>
           Better still, allow pop-ups for copilotstudio.microsoft.com <strong>before class</strong> (it's on the learner pre-flight list), so this never interrupts the lab.</div>
         <div class="callout intel"><strong>In a real rollout</strong> Your own account is fine for a class. In production, a flow like this would run on a <em>service account</em> (an account made just for the job) that can reach only this one list. Then the agent keeps working when someone leaves the team, and it can't reach anything else that person can.</div>
+        <div class="checkin">
+          <p><b>Where you are:</b> The register exists, and the flow behind <a class="jn" href="#bigpic">Check register</a> has its inputs and a signed-in SharePoint connection. It doesn't read anything yet.</p>
+          <p><b>Check your screen:</b></p>
+          <ul>
+            <li>Your <strong>Digital Issue Register</strong> list shows seven rows, DSI-1041 to DSI-1047.</li>
+            <li>The trigger card (it now says <strong>manual</strong>) has four Text inputs: Service, Title, Symptom and Severity, in that order.</li>
+            <li>The Get items card shows <span class="ui">Site Address</span> and <span class="ui">List Name</span> boxes, not a <span class="ui">Sign in</span> button.</li>
+          </ul>
+          <p><b>Not there?</b> Still see <span class="ui">Sign in</span>? The browser probably blocked the sign-in pop-up. Allow pop-ups for copilotstudio.microsoft.com (the field note in <a href="#step-03">step 03</a>) and select <span class="ui">Sign in</span> again.</p>
+          <p><b>Next:</b> Steps 04–05 make the flow look in the register and decide: is this issue already open, or new?</p>
+        </div>
       </li>
       <li class="step">
         <h4>Look up open issues for the service <span class="step-min">3 min</span></h4>
+        <p class="why"><b>Why this step</b> This is the first half of the <a class="jn" href="#bigpic">Check register</a> box: the flow asks SharePoint only for open rows for the same service, so the next step can tell whether the issue is already logged.</p>
         <p>Tell Get items which list to read, and ask only for <em>open</em> rows for the reported service. The filter mixes typed text with one <strong>token</strong>: a coloured chip that stands for a value the flow fills in at run time (here, the Service the agent sends). Tokens come from <strong>dynamic content</strong>, the list of values from the trigger and earlier steps.</p>
         <ol class="recipe">
           <li>Open <span class="ui">Site Address</span> <span class="mk">1</span> and pick your site. Not in the list? Scroll to the bottom, choose <span class="ui">Enter custom value</span>, and paste the address you copied in step 01 (nothing after the site name).</li>
@@ -261,6 +277,7 @@
       </li>
       <li class="step">
         <h4>The Duplicate Incident check <span class="step-min">4 min</span></h4>
+        <p class="why"><b>Why this step</b> This finishes the <a class="jn" href="#bigpic">Check register</a> box: if the issue is already open, the agent reuses its Issue ID and writes nothing. It's what stops three teams working one incident.</p>
         <p>A <strong>Condition</strong> is an if/else check: it sends the flow down a <span class="badge-true">True</span> branch or a <span class="badge-false">False</span> branch. This one asks: “did Get items find any open rows for this service?”</p>
         <ol class="recipe">
           <li>Select the circled <span class="ui">+</span> <span class="mk">1</span> just below <span class="ui">Get items</span>, search for <code>Condition</code>, and pick it (or <span class="ui">Built-in tools</span> → <span class="ui">Control</span> → <span class="ui">Condition</span>).</li>
@@ -321,9 +338,21 @@
           <img src="../assets/img/marked/m06-32-issueid-whole-record.webp" alt="Activity map showing Outcome DUPLICATE but IssueId containing a full JSON SharePoint record, boxed in red and labelled Bug: whole record, next to a chat reply that correctly says DSI-1047; personal details are blurred" loading="lazy">
           <figcaption>Before the fix: the reply on the right is right, but the output in the red box is wrong. IssueId should be just <code>DSI-1047</code>, not a whole record. Personal details blurred.</figcaption>
         </figure>
+        <div class="checkin">
+          <p><b>Where you are:</b> The <a class="jn" href="#bigpic">Check register</a> box is built: the flow finds open rows for the service, and if there are any, it sends back the existing Issue ID and writes nothing.</p>
+          <p><b>Check your screen:</b></p>
+          <ul>
+            <li>On the Get items card, <span class="ui">Filter Query</span> reads <code>Service eq '</code>, then the <em>Service</em> chip, then <code>' and Status ne 'Resolved'</code>. <span class="ui">Top Count</span> is 5.</li>
+            <li>The Condition's first row reads <em>length(...) is greater than 0</em>.</li>
+            <li>Under <span class="badge-true">True</span>: Select, then Respond to the agent with Outcome (<code>DUPLICATE</code>), IssueId (a pink <span class="ui">fx first(...)</span> chip) and Message.</li>
+          </ul>
+          <p><b>Not there?</b> The expression box said <em>“This expression has a problem”</em>? Type only <code>length()</code>, then insert <strong>body/value</strong> from the <span class="ui">Dynamic content</span> tab instead of typing it (<a href="#step-05">step 05</a>, first list, item 4).</p>
+          <p><b>Next:</b> Step 06 builds the other branch, the <a class="jn" href="#bigpic">Log + reply</a> box: write a new row and return the ID SharePoint gives back.</p>
+        </div>
       </li>
       <li class="step">
         <h4>Record a genuinely new issue <span class="step-min">4 min</span></h4>
+        <p class="why"><b>Why this step</b> This is the <a class="jn" href="#bigpic">Log + reply</a> box: a new row in the register, and an Issue ID that comes from SharePoint's response, not from the model.</p>
         <p><span class="badge-false">False</span> means no open issue was found, so this branch writes a new row. <strong>Create item</strong> is the SharePoint action that adds one row to a list.</p>
         <ol class="recipe">
           <li>Select the circled <span class="ui">+</span> <span class="mk">1</span> just below the red <span class="badge-false">False</span> label, on the right (can't see it? <span class="ui">Zoom view to fit</span>). Search <code>SharePoint create item</code> and choose <strong>Create item</strong>.</li>
@@ -383,6 +412,7 @@
       </li>
       <li class="step">
         <h4>Publish it, add it to the agent, and say when to use it <span class="step-min">2 min</span></h4>
+        <p class="why"><b>Why this step</b> Until now the flow only exists in the designer. Publishing it and adding it as a tool is what lets Mission Control call it, and the tool's description says when: right after <a class="jn" href="#bigpic">Triage</a>.</p>
         <p>Three buttons in the toolbar at the top right of the designer finish the flow. <strong>Publish</strong> makes this version the one the agent can call.</p>
         <ol class="recipe">
           <li>Select <span class="ui">Save draft</span>.</li>
@@ -437,9 +467,21 @@
             </figure>
           </div>
         </div></details>
+        <div class="checkin">
+          <p><b>Where you are:</b> The whole lower path of the map, <a class="jn" href="#bigpic">Check register</a> and <a class="jn" href="#bigpic">Log + reply</a>, is published, and Mission Control can call it as a tool.</p>
+          <p><b>Check your screen:</b></p>
+          <ul>
+            <li>The designer showed the green banner <em>“Your agent flow was published.”</em></li>
+            <li>After you pasted the tool description and selected <span class="ui">Save</span>, the green bar said <em>“The tool was saved.”</em></li>
+            <li>The tool's <em>Inputs</em> are on <em>Dynamically fill with AI</em>, and <em>Completion</em> is <em>Don't respond (default)</em>.</li>
+          </ul>
+          <p><b>Not there?</b> <span class="ui">Publish</span> stayed grey? Get items is still loading its lookups. Wait for the spinners to stop (the note in <a href="#step-04">step 04</a>), then select <span class="ui">Save draft</span> and <span class="ui">Publish</span> again.</p>
+          <p><b>Next:</b> Step 08 sends two real reports: one should reuse DSI-1047, and one should add a new row you can see in SharePoint.</p>
+        </div>
       </li>
       <li class="step">
         <h4>Prove it <span class="step-min">3 min</span></h4>
+        <p class="why"><b>Why this step</b> This is the agent's first real work: one report is linked to an issue that's already open, and another becomes a new row you can see in SharePoint, with a real ID in the chat.</p>
         <p>Send the two core prompts below. (The Anomaly-DUP pair after them is stretch.) For <strong>each</strong> prompt:</p>
         <ol class="recipe">
           <li>Select <span class="ui">Start new test session</span>: the ⊞ icon, first at the top of the test pane (circled in the first screenshot below).</li>
@@ -552,6 +594,6 @@
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261214d"></script>
+<script src="../assets/js/main.js?v=20261214e"></script>
 </body>
 </html>

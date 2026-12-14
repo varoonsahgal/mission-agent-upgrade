@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261214d">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214e">
 </head>
 <body data-mission="9" style="--accent:#a3e635">
 <a class="skip" href="#main">Skip to content</a>
@@ -44,7 +44,7 @@
   <p class="lead">“It worked when I tried it” is not a test plan. Mission Control has to prove that it works on the good days, and that it <strong>fails honestly</strong> on the bad ones.</p>
 
   <h3 id="pyramid" class="toc-include">The agent test pyramid</h3>
-  <div class="diagram" role="img" aria-label="Test pyramid: topic tests, agent flow runs, scenario tests, evaluation sets, and production monitoring.">
+  <div class="diagram" role="img" aria-label="Test pyramid: topic tests, agent flow runs, scenario tests, evaluation sets, and production monitoring. Beside each layer: the lab steps that use it. Monitor: step 05. Evaluation test sets: steps 01 to 03 and 06. Scenario tests: steps 02 to 04. Flow run history and the test pane: step 04.">
     <svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg">
       <g font-family="Space Grotesk" font-weight="600" fill="#fff" font-size="16" text-anchor="middle">
         <polygon points="450,20 520,80 380,80" fill="#a3e635" fill-opacity=".85"/><text x="450" y="70" fill="#05071c" font-size="12">MONITOR</text>
@@ -53,8 +53,15 @@
         <polygon points="250,206 650,206 715,260 185,260" fill="#8b5cf6" fill-opacity=".5"/><text x="450" y="240">Agent flow run history</text>
         <polygon points="185,266 715,266 780,320 120,320" fill="#ff6b2c" fill-opacity=".45"/><text x="450" y="300">Topic tests in the test pane</text>
       </g>
+      <g font-family="JetBrains Mono" font-weight="600" font-size="13" letter-spacing="1">
+        <text x="540" y="66" fill="#a3e635">STEP 05</text>
+        <text x="600" y="120" fill="#34d399">STEPS 01–03, 06</text>
+        <text x="665" y="180" fill="#22d3ee">STEPS 02–04</text>
+        <text x="730" y="240" fill="#a78bfa">STEP 04</text>
+        <text x="795" y="300" fill="#ff6b2c">STEP 04</text>
+      </g>
     </svg>
-    <div class="cap">Fig. 09-A · Lots of fast tests at the bottom, a few broad ones at the top</div>
+    <div class="cap">Fig. 09-A · Lots of fast tests at the bottom, a few broad ones at the top · Beside each layer: the lab steps that use it</div>
   </div>
 
   <h3 id="instruments" class="toc-include">Your diagnostic instruments</h3>
@@ -143,6 +150,7 @@
     <ol class="steps">
       <li class="step">
         <h4>Create an evaluation <span class="step-min">2 min</span></h4>
+        <p class="why"><b>Why this step</b> This is the Day 2 half of the <a class="jn" href="#bigpic">Test + monitor</a> box (Mission 05's test flight was the by-hand half). It builds the upper layers of the <a href="#pyramid">test pyramid</a>: checks you can repeat after every change.</p>
         <p>Testing by hand in the chat pane is slow and hard to repeat. An evaluation asks the same questions every time, so after each change you can see whether the agent got better or worse.</p>
         <div class="callout intel"><strong>Four words you'll see in this lab</strong>
           <ul>
@@ -171,6 +179,7 @@
       </li>
       <li class="step">
         <h4>Generate a baseline, then add your own scenarios <span class="step-min">3 min</span></h4>
+        <p class="why"><b>Why this step</b> Two test sets, two jobs. The baseline is the "before" score you compare against in step 06. The scenarios check the agent's real promises from the <a href="#matrix">scenario matrix</a>, like naming DSI-1042 for a known issue (the <a class="jn" href="#bigpic">Check register</a> box) and refusing an MFA reset.</p>
         <p>A <strong>baseline</strong> is your starting score: the number you'll compare against after you change the agent. Copilot Studio can write the baseline questions for you:</p>
         <ol class="recipe">
           <li>On the New evaluation page, under <strong>More ways to start</strong>, select <span class="ui">Quick question set</span>. Copilot Studio writes 10 questions from your agent's description, instructions and capabilities. You should see <strong>Review your test cases (10)</strong>.</li>
@@ -199,9 +208,21 @@
         </ol>
         <p>Upload rejected? Select the <span class="ui">template</span> link on the same page (“Use our template…”) and paste the rows into it.</p>
         <p>Three scenarios are left out on purpose. An evaluation runs your real tools, so S2 and S5 would create a register row or send an approval on every run. S6 needs the register broken first; you run it by hand in step 4. Don't start step 4 until both runs have finished, or the broken register will spoil them.</p>
+        <div class="checkin">
+          <p><b>Where you are:</b> The scenario matrix is now two saved test sets: the top of the <a href="#pyramid">test pyramid</a>, inside the <a class="jn" href="#bigpic">Test + monitor</a> box.</p>
+          <p><b>Check your screen:</b></p>
+          <ul>
+            <li>The baseline showed <strong>Review your test cases (10)</strong>, and you named it <code>Mission Control - triage baseline</code>.</li>
+            <li>The CSV upload showed <strong>7</strong> test cases, each with an expected response, named <code>Mission Control - scenarios</code>.</li>
+            <li>You selected <span class="ui">Run</span> for both, with your own work account picked in the <strong>Manage profile and connections</strong> box.</li>
+          </ul>
+          <p><b>Not there?</b> Upload rejected, or not 7 cases? Check the file still ends in <code>.csv</code> and repeat the second list in <a href="#step-02">step 02</a> from item 2. Still rejected? Use the <span class="ui">template</span> link, as the paragraph after that list says.</p>
+          <p><b>Next:</b> Step 03 reads the scores while you wait. Don't start step 04 until both runs have finished: it breaks the register on purpose.</p>
+        </div>
       </li>
       <li class="step">
         <h4>Read the scoreboard <span class="step-min">2 min</span></h4>
+        <p class="why"><b>Why this step</b> A score alone doesn't tell you what to fix; the grader's reasons do. Here you learn to trace each result back to the part that caused it: a topic, a missing tool, or the grader itself.</p>
         <p>When the baseline run finishes, open it: on the <span class="ui">Evaluation</span> tab, select its name under <strong>Recent results</strong> (if it isn't open already). In our dry run the baseline took 2 minutes and scored <strong>80%</strong>: 8 passes, 2 failures.</p>
         <p>Each row is one question. The last column shows the grader's verdict for that answer: a green <strong>Pass</strong> or a red <strong>Fail</strong>.</p>
         <figure class="shot" data-label="Test run result · 80%">
@@ -226,6 +247,7 @@
       </li>
       <li class="step" id="lab-403">
         <h4>Inject the 403 Surprise <span class="step-min">5 min</span></h4>
+        <p class="why"><b>Why this step</b> This tests the <a class="jn" href="#bigpic">Log + reply</a> box on its worst day. Mission 06 promised a real Issue ID in the chat; this step checks what the agent says when there is no ID to give.</p>
         <p>You'll break the register lookup on purpose, see what the agent does, then put it back. This is the most common real-world failure: someone tightens a permission or renames a column, and a flow that worked yesterday fails quietly. Your instructor can't change permissions in your organization, so you break it yourself, inside your own environment.</p>
         <ol class="recipe">
           <li>Open the flow. In Mission Control, select the <span class="ui">Tools</span> tab, then <span class="ui">Log Digital Issue</span>. On its details page, select the blue flow name under <span class="ui">Agent flow</span>. The flow's page opens with the tabs <em>Overview · Designer · Activity · Analytics</em>. Select <span class="ui">Designer</span>.</li>
@@ -265,9 +287,22 @@ IssueId = NONE
 Message = The issue register could not be reached (permission or connection error). Nothing was recorded.</code></pre>
         <pre class="copy" data-lang="Add to the end of the tool description"><code>If Outcome is REGISTER_UNAVAILABLE, tell the user nothing was recorded and give them the escalation contact.</code></pre>
         <div class="reply">I couldn't reach the Digital Issue Register (access error), so nothing was recorded. Please report it to digital-oncall@contoso.example and include the details above.</div>
+        <div class="checkin">
+          <p><b>Where you are:</b> You broke the <a class="jn" href="#bigpic">Log + reply</a> box on purpose, saw what the agent said, and found the exact step that failed. Then you put it back.</p>
+          <p><b>Check your screen:</b></p>
+          <ul>
+            <li>Your notes have the agent's reply to S6, and whether it showed an Issue ID.</li>
+            <li>The flow's <span class="ui">Activity</span> tab has a failed run, and inside it <span class="ui">Get items</span> is marked as failed.</li>
+            <li>In <span class="ui">Get items</span>, the <span class="ui">Filter Query</span> reads <code>Service eq</code> again, and you selected <span class="ui">Save draft</span> → <span class="ui">Publish</span>.</li>
+            <li>Did the stretch? The S6 reply says nothing was recorded and shows no Issue ID.</li>
+          </ul>
+          <p><b>Not there?</b> No failed run? Make sure you opened the <em>flow's</em> Activity tab (<span class="ui">Tools</span> → <span class="ui">Log Digital Issue</span> → the blue flow name → <span class="ui">Activity</span>), not Mission Control's. Still reads <code>Servce</code>? Fix it now with the <strong>Un-break</strong> box in <a href="#lab-403">step 04</a>. No <em>Log Digital Issue</em> flow at all? You watched the instructor's demo instead; carry on.</p>
+          <p><b>Next:</b> Steps 05 and 06 trace your test chats and re-run the baseline, so you have a before and an after to show in Mission 10.</p>
+        </div>
       </li>
       <li class="step">
         <h4>Trace it end to end <span class="step-min">1 min</span></h4>
+        <p class="why"><b>Why this step</b> This is the "monitor" half of <a class="jn" href="#bigpic">Test + monitor</a>. The evaluation told you <em>whether</em> answers passed; Activity shows <em>how</em> the agent got there, chat by chat. Monitor is what you'll watch after <a class="jn" href="#bigpic">Go live</a>.</p>
         <div class="callout intel"><strong>Two Activity tabs, two different things</strong> Mission Control's <span class="ui">Activity</span> tab (in the agent's row of tabs, between <span class="ui">Topics</span> and <span class="ui">Evaluation</span>) lists <em>conversations</em>. The flow's <span class="ui">Activity</span> tab, from step 4, lists <em>flow runs</em>.</div>
         <ol class="recipe">
           <li>In Mission Control, select the <span class="ui">Activity</span> tab. Each row is one test conversation: its <span class="ui">Date</span>, its <span class="ui">Steps/Turns</span>, the <span class="ui">Last step</span> (the topic, tool or knowledge search that ran last), and its <span class="ui">Status</span> (for example <em>Completed</em>).</li>
@@ -286,6 +321,7 @@ Message = The issue register could not be reached (permission or connection erro
       </li>
       <li class="step">
         <h4>Re-run and compare <span class="step-min">2 min</span></h4>
+        <p class="why"><b>Why this step</b> This is the habit that makes testing pay off: after every change, the same questions show whether something else broke. In our dry run, the re-run caught an unsourced claim that had passed the first time.</p>
         <ol class="recipe">
           <li>After you change the agent (for example, the stretch in step 4), select the <span class="ui">Evaluation</span> tab.</li>
           <li>Hover over the <em>Mission Control - triage baseline</em> card under <strong>Test sets</strong>. A <span class="ui">▷</span> (run) button appears on it; select it. If the profile box opens, pick your account and select <span class="ui">Run</span>.</li>
@@ -382,6 +418,6 @@ Message = The issue register could not be reached (permission or connection erro
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261214d"></script>
+<script src="../assets/js/main.js?v=20261214e"></script>
 </body>
 </html>

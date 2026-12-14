@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261214d">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214e">
 </head>
 <body data-mission="4" style="--accent:#fbbf24">
 <a class="skip" href="#main">Skip to content</a>
@@ -144,10 +144,19 @@ NTF  → synonyms: alerts, notifications, push, push alerts</code></pre>
       </table>
     </div>
     <div class="pace"><b>Time plan</b><span>Simulator and demo 5 min · lab 20 min · the triage-tool call in step 5 is stretch</span><span class="cut">in step 5, run only T1 and T4 (about 2 minutes each with the scripted answers).</span></div>
+    <p>What you're building, part by part. Step 01 makes an empty topic, step 02's paste fills in the four junctions (the same ones as in the table in step 02), and steps 03–05 check them.</p>
+    <div class="flow">
+      <div class="fstep"><span class="k">Steps 01–02 · TRIGGER</span><h4>The agent chooses</h4><p>The agent starts the topic when a message matches its description.</p></div>
+      <div class="fstep"><span class="k">Step 02 · JUNCTION 1</span><h4>1 · Identify</h4><p>Which service? Seven buttons, one per service code.</p></div>
+      <div class="fstep"><span class="k">Step 02 · JUNCTION 2</span><h4>2 · Sensitive?</h4><p>Funds or data at risk → Sev 1 message, and the topic ends (T4).</p></div>
+      <div class="fstep"><span class="k">Step 02 · JUNCTION 3</span><h4>3 · Incomplete?</h4><p>Symptom under 25 characters → ask for more detail first (T3).</p></div>
+      <div class="fstep"><span class="k">Step 02 · JUNCTION 4</span><h4>4 · Known?</h4><p>“pending” or “crash” → KNOWN ISSUE (T1). Anything else → NEW ISSUE (T2).</p></div>
+    </div>
     <!-- LAB-STEPS:m04:BEGIN -->
     <ol class="steps">
       <li class="step">
         <h4>Create a topic from blank <span class="step-min">2 min</span></h4>
+        <p class="why"><b>Why this step</b> This makes the empty home for the <a class="jn" href="#bigpic">Ask</a> box. A topic is where you script the questions the agent must ask before it does anything with a report.</p>
         <ol class="recipe">
           <li>In Mission Control, select the <span class="ui">Topics</span> tab at the top of the agent page <span class="mk">1</span>.</li>
           <li>Select <span class="ui">+ Add a topic</span> (blue button, top left of the topic list) <span class="mk">2</span>. A small menu opens with two choices.</li>
@@ -166,6 +175,7 @@ NTF  → synonyms: alerts, notifications, push, push alerts</code></pre>
       </li>
       <li class="step">
         <h4>Paste the topic (or build it by hand later) <span class="step-min">4 min</span></h4>
+        <p class="why"><b>Why this step</b> This one paste is the whole <a class="jn" href="#bigpic">Ask</a> box: the questions, the four junctions, and the description the agent reads to decide when to start the topic.</p>
         <p>There are two ways to build this topic. In class, everyone takes <strong>Path B</strong>: paste the finished topic. <strong>Path A</strong>, building it node by node, is for after class (it's at the end of this step).</p>
         <p><strong>Path B: paste the topic (everyone, in class).</strong> Every topic is YAML (structured text) underneath, and the canvas is a picture of that text. So you can paste a finished topic in one go.</p>
         <p><strong>B1 · Open the code editor and empty it</strong></p>
@@ -336,6 +346,7 @@ beginDialog:
       </li>
       <li class="step">
         <h4>Read the result on the canvas <span class="step-min">2 min</span></h4>
+        <p class="why"><b>Why this step</b> Pasting is fast, but you should know what you pasted. When a test lands on the wrong branch, this is how you'll find the junction to look at.</p>
         <ol class="recipe">
           <li>Path B: make sure you saved (step 2, B3). Then select <span class="ui">Close code editor</span> (top right, where <em>More</em> was; red <span class="mk">4</span> in the step 2 screenshot).</li>
           <li>Check the name at the top left of the canvas: it should say <strong>Report a Digital Issue</strong>.</li>
@@ -347,9 +358,21 @@ beginDialog:
           <img src="../assets/img/marked/m04-04-topic-canvas.webp" alt="Topic canvas: the name Report a Digital Issue is boxed in red, and the Trigger, Message node and Question node are labelled in red" loading="lazy">
           <figcaption>The boxed name proves the save worked. The red labels name the first three boxes: the Trigger, a Message node (the agent says something), and a Question node (the agent asks and waits for an answer).</figcaption>
         </figure>
+        <div class="checkin">
+          <p><b>Where you are:</b> The <a class="jn" href="#bigpic">Ask</a> box is built: your topic is saved, named, and drawn on the canvas.</p>
+          <p><b>Check your screen:</b></p>
+          <ul>
+            <li>The name at the top left of the canvas reads <strong>Report a Digital Issue</strong>.</li>
+            <li>Below the Trigger you can see a Message node, then Question nodes and Condition nodes.</li>
+            <li>The Trigger box, under <em>Describe what the topic does</em>, starts <em>“Use this topic when an employee wants to…”</em>.</li>
+          </ul>
+          <p><b>Not there?</b> If the name still says <em>Untitled</em> or the save showed errors, old text was probably left in the editor. Go back to <a href="#step-02">step 02</a> and redo B1 to B3.</p>
+          <p><b>Next:</b> Steps 04–05 check the topic for errors, then send four test reports through it to see each one land on its branch.</p>
+        </div>
       </li>
       <li class="step">
         <h4>Run the Topic checker until it's clean <span class="step-min">3 min</span></h4>
+        <p class="why"><b>Why this step</b> Errors stop the agent from working correctly, and you'd have to fix them before you publish anyway. Clearing them now means step 05 tests your logic, not a typo.</p>
         <ol class="recipe">
           <li>In the toolbar above the canvas, select <span class="ui">Topic checker</span> (the stethoscope icon, between Variables and Details). Not there? Your window may be narrow: open <span class="ui">More</span> (⋯) and select <span class="ui">Topic checker</span> in that menu. A panel opens on the right.</li>
           <li>Check that it says <strong>Errors (0)</strong> (boxed below). As the panel itself says, errors stop the agent from working correctly, and you must fix them before you publish.</li>
@@ -364,6 +387,7 @@ beginDialog:
       </li>
       <li class="step">
         <h4>Fly the test prompts <span class="step-min">9 min</span></h4>
+        <p class="why"><b>Why this step</b> This proves the <a class="jn" href="#bigpic">Ask</a> box sends each kind of report down the right branch. At work, it's the difference between an agent that files “app broken” as-is and one that asks first.</p>
         <p>Run each test the same way:</p>
         <ol class="recipe">
           <li>Select <span class="ui">Start new test session</span> (the ⊞ icon, first at the top of the test pane; red circle in the first screenshot below). Test pane closed? Select <span class="ui">Test</span> at the top right of the agent page.</li>
@@ -463,6 +487,6 @@ beginDialog:
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261214d"></script>
+<script src="../assets/js/main.js?v=20261214e"></script>
 </body>
 </html>

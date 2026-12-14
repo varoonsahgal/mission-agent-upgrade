@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261214d">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214e">
 </head>
 <body data-mission="1" style="--accent:#ff6b2c">
 <a class="skip" href="#main">Skip to content</a>
@@ -42,6 +42,18 @@
     <span class="tx-from">— Priya N. · Digital Ops lead · T-minus 7 days</span>
   </div>
   <p class="lead">You may already have built an agent with <strong>Agent Builder</strong> in Microsoft 365 Copilot. You write instructions, point it at some knowledge, and in a few minutes you have a helpful assistant. So why would anyone need Copilot Studio?</p>
+  <div class="finish">
+    <span class="finish-k">Instructor demo · 3 min · see the finish line first</span>
+    <p>Before any theory, your instructor sends one report through the finished agent, on the instructor's own reference agent. Watch it travel through the map above:</p>
+    <ol class="recipe">
+      <li><strong>Report.</strong> In the test chat: <em>“Several members say QuickPay debited them twice for the same transfer this morning. Error P2P-504 on iOS and Android. Please triage this.”</em></li>
+      <li><strong>Triage.</strong> The agent runs the triage workflow: Sev 1, member funds at risk. Within seconds it replies that nothing has changed yet and a person will decide.</li>
+      <li><strong>Approve.</strong> An approval request appears for the on-call lead in Power Automate (<span class="ui">Approvals</span> → <span class="ui">Received</span>). The instructor picks <strong>Approve</strong>.</li>
+      <li><strong>Record.</strong> A new row appears in the SharePoint register list with a real Issue ID.</li>
+      <li><strong>Email.</strong> An email lands in Outlook, <em>“Sev 1 approved and logged: DSI-…”</em>, with a link that opens the new row.</li>
+    </ol>
+    <p>That shape fits a lot of everyday work: a request comes in, rules decide, a person approves, a system of record is updated, and people are told. Every box on the map is one mission's build, and by the end of Day 2 you'll have built all of it in your own environment. In Mission 10 you'll map the same shape to a process from your own job.</p>
+  </div>
   <p>Because <strong>answering is not the same as acting.</strong> The moment an agent has to create a record, follow business rules, wait for an approval, connect to another system, run on a schedule, reach people outside Microsoft 365, or move through test and release steps, you've outgrown the lightweight builder. This mission teaches you to spot that moment. That's what this class is named for: going <em>beyond Agent Builder</em>.</p>
   <p>At Contoso Credit Union, the Digital Services team gets requests like these every week. In this mission you learn the difference, see what each tool costs, and then play a 7-minute game: ten real requests, and you pick the right tool for each.</p>
 
@@ -313,7 +325,7 @@
       <div><h4>How it works</h4><p>Ten real-feeling Contoso Digital scenarios. For each one, choose the right launch vehicle. You get instant feedback and the reasoning behind each answer. In teams, discuss before you click: the Risk Reviewer gets the final call.</p></div>
       <div><h4>Scoring</h4><ul><li>9–10 · Flight Director</li><li>7–8 · Mission Specialist</li><li>5–6 · Flight Engineer</li><li>&lt;5 · Cadet: revisit the matrix</li></ul></div>
     </div>
-    <div class="pace"><b>Time plan</b><span>Basics slides 8 min · game 7 min, about 40 seconds a scenario</span><span class="cut">play the first five scenarios together as a room, with the instructor clicking. Finish the rest after class.</span></div>
+    <div class="pace"><b>Time plan</b><span>Finish-line demo 3 min · basics slides 5 min · game 7 min, about 40 seconds a scenario</span><span class="cut">play the first five scenarios together as a room, with the instructor clicking. Finish the rest after class.</span></div>
     <div class="game" id="toolgame" aria-live="polite"><noscript>This interactive challenge requires JavaScript.</noscript></div>
     <div class="observer">
       <span class="k">Observer / analyst track</span>
@@ -364,6 +376,6 @@
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261214d"></script>
+<script src="../assets/js/main.js?v=20261214e"></script>
 </body>
 </html>

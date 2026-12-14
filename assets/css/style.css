@@ -856,3 +856,114 @@ details.reveal .inner p:last-child{margin-bottom:0}
 .pace b{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .pace .cut{flex-basis:100%}
 .pace .cut::before{content:"If you fall behind: ";font-weight:600;color:#fff}
+
+/* ---------- big picture map (main.js renders it under the briefing's lead) ---------- */
+.bigpic{margin:1.8rem 0 2rem;padding:1.1rem 1.2rem 1rem;border-radius:18px;border:1px solid var(--line-2);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));scroll-margin-top:90px}
+.bigpic .bp-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.35rem 1rem;margin-bottom:.6rem}
+.bigpic .bp-k{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.bigpic .bp-legend{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;color:var(--muted);display:flex;gap:.9rem;flex-wrap:wrap}
+.bigpic .bp-legend i{display:inline-block;width:.75rem;height:.75rem;border-radius:3px;margin-right:.35rem;vertical-align:-.1rem;border:1.5px solid}
+.bigpic .l-done{border-color:var(--green);background:rgba(52,211,153,.15)}
+.bigpic .l-now{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 35%,transparent)}
+.bigpic .l-todo{border-color:rgba(150,170,255,.4);border-style:dashed !important}
+.bigpic .l-goal{border-color:var(--cyan);background:rgba(34,211,238,.12)}
+.bigpic svg{display:block;width:100%;height:auto;overflow:visible}
+.bigpic svg text{font-family:var(--body)}
+.bp-n rect{fill:rgba(255,255,255,.015);stroke:rgba(150,170,255,.32);stroke-width:1.2;stroke-dasharray:4 4}
+.bp-n .t{font-family:var(--display);font-weight:700;font-size:16px;fill:#8f9ac2}
+.bp-n .d{font-size:11px;fill:#6f7aa3}
+.bp-n .m{font-family:var(--mono);font-size:10px;letter-spacing:.06em;fill:#6f7aa3;font-weight:400}
+.bp-n.done rect{fill:rgba(52,211,153,.07);stroke:rgba(52,211,153,.6);stroke-dasharray:none}
+.bp-n.done .t{fill:#d1fae5}.bp-n.done .d{fill:#a3bfb6}.bp-n.done .m{fill:#34d399}
+.bp-n.now rect{fill:color-mix(in srgb,var(--accent) 22%,#0a0f2e);stroke:var(--accent);stroke-width:2.4;stroke-dasharray:none;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--accent) 55%,transparent))}
+.bp-n.now .t{fill:#fff}.bp-n.now .d{fill:#e8ecff}.bp-n.now .m{fill:var(--accent)}
+.bp-n.goal rect{fill:rgba(34,211,238,.06);stroke:rgba(34,211,238,.6);stroke-dasharray:none}
+.bp-n.goal .t{fill:#fff}.bp-n.goal .d{fill:#c3cbef}.bp-n.goal .m{fill:#22d3ee}
+.bp-here rect{fill:var(--accent)}
+.bp-here text{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.12em;fill:#08091c}
+.bp-a{stroke:rgba(150,170,255,.5);stroke-width:1.6;fill:none}
+.bp-dia{fill:rgba(251,191,36,.08);stroke:rgba(251,191,36,.6);stroke-width:1.4}
+.bp-dt{font-family:var(--display);font-weight:700;font-size:13px;fill:#fde68a}
+.bp-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.08em;fill:#8f9ac2}
+.bp-lbl.yes{fill:#fbbf24}.bp-lbl.no{fill:#fbbf24}
+.bp-br{fill:none;stroke:rgba(34,211,238,.6);stroke-width:1.4}
+.bp-lbl.ab{fill:#22d3ee;font-size:9.5px}
+.bigpic .bp-cap{margin:.7rem 0 0;font-size:.95rem;color:var(--text-2);line-height:1.55}
+.bigpic .bp-day{display:inline-block;margin-left:.3rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:var(--muted)}
+.bp-list{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:720px){
+  .bigpic svg{display:none}
+  .bp-list{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;margin:.2rem 0 0;padding-left:1.2rem;font-size:.9rem;color:var(--text-2)}
+  .bp-list ol{padding-left:1.1rem;margin:.2rem 0}
+  .bp-list li{margin:.25rem 0}
+  .bp-list li span{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+  .bp-list li.done b{color:var(--green)}
+  .bp-list li.now b{color:var(--accent)}
+  .bp-list li.now span{color:var(--accent)}
+  .bp-list li.fork,.bp-list li.sub{font-weight:600;color:#fff}
+  .bp-list li.fork li,.bp-list li.sub li{font-weight:400;color:var(--text-2)}
+}
+
+/* ---------- "why this step" line and journey-box chips ---------- */
+ol.steps > li.step > p.why,p.why{margin:-.25rem 0 .9rem;padding:.15rem 0 .15rem .8rem;border-left:2px solid var(--accent);font-size:.93rem;color:var(--text-2);line-height:1.55}
+p.why > b:first-child{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-right:.45rem;font-weight:600}
+.jn{display:inline-block;padding:0 .45rem;border-radius:6px;border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:#fff;font-family:var(--display);font-weight:600;font-size:.86em;line-height:1.45;text-decoration:none;white-space:nowrap}
+a.jn:hover{background:color-mix(in srgb,var(--accent) 25%,transparent)}
+
+/* ---------- lab route map ---------- */
+.stepmap{margin:1.4rem 0 .4rem;padding:.9rem 1rem .8rem;border-radius:14px;border:1px solid var(--line-2);background:rgba(4,6,26,.45);scroll-margin-top:90px}
+.stepmap .sm-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;align-items:baseline;margin-bottom:.55rem}
+.stepmap .sm-k{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.stepmap .sm-head a{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--muted);text-decoration:none}
+.stepmap .sm-head a:hover{color:#fff}
+.stepmap ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.stepmap li{margin:0}
+.stepmap .sm-s a{display:flex;align-items:center;gap:.45rem;padding:.3rem .65rem .3rem .35rem;border-radius:999px;border:1px solid var(--line);color:var(--text-2);text-decoration:none;font-size:.8rem;line-height:1.3;max-width:20rem;transition:border-color .2s,background .2s}
+.stepmap .sm-s a b{flex:none;display:grid;place-items:center;width:1.55rem;height:1.55rem;border-radius:999px;background:var(--accent);color:#08091c;font-family:var(--mono);font-size:.7rem}
+.stepmap .sm-s a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stepmap .sm-s a:hover{border-color:var(--accent);color:#fff}
+.stepmap .sm-s.demo a b,.stepmap .sm-s.stretch a b{background:transparent;color:var(--accent);border:1px dashed var(--accent)}
+.stepmap .sm-s.cur a{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:#fff}
+.stepmap .sm-ci{align-self:center;font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);padding:.25rem .5rem;border-radius:999px;border:1px dashed rgba(52,211,153,.5)}
+.stepmap .sm-note{margin:.6rem 0 0;font-size:.78rem;color:var(--muted)}
+ol.steps > li.step{scroll-margin-top:90px}
+
+/* ---------- check-in (inside a step, at the end of a group of steps) ---------- */
+.checkin{position:relative;margin:1.4rem 0 .2rem;padding:1rem 1.1rem .9rem;border-radius:14px;border:1.5px dashed rgba(52,211,153,.55);background:rgba(52,211,153,.05);color:var(--text-2);font-size:.95rem}
+.checkin .ci-k{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:600;margin-bottom:.55rem}
+.checkin .ci-k::before{content:"✋";font-size:.95rem;letter-spacing:0}
+.checkin .ci-k em{font-style:normal;color:var(--muted);font-weight:400;letter-spacing:.08em}
+.checkin .ci-bar{display:inline-flex;gap:3px;margin-left:auto}
+.checkin .ci-bar i{width:14px;height:6px;border-radius:3px;background:rgba(150,170,255,.18)}
+.checkin .ci-bar i.on{background:var(--green)}
+.checkin p{margin:.35rem 0}
+.checkin p > b:first-child{color:#fff}
+.checkin ul{margin:.3rem 0 .5rem;padding-left:1.2rem}
+.checkin li{margin:.2rem 0}
+.checkin .ci-chat{margin-top:.6rem;padding-top:.5rem;border-top:1px dashed rgba(52,211,153,.3);font-size:.8rem;color:var(--muted)}
+
+/* ---------- "you are on step N" tracker ---------- */
+.steptrack{position:fixed;left:50%;bottom:14px;z-index:70;transform:translate(-50%,140%);display:flex;align-items:center;gap:.7rem;max-width:min(620px,calc(100vw - 24px));padding:.45rem .8rem;border-radius:999px;background:rgba(7,11,36,.92);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:0 10px 30px -10px rgba(0,0,0,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--text-2);text-decoration:none;font-size:.8rem;opacity:0;transition:transform .3s,opacity .3s;pointer-events:none}
+.steptrack.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.steptrack .st-k{flex:none;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+.steptrack .st-k b{color:#fff}
+.steptrack .st-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
+.steptrack .st-seg{flex:none;display:flex;gap:3px}
+.steptrack .st-seg i{width:9px;height:5px;border-radius:3px;background:rgba(150,170,255,.22)}
+.steptrack .st-seg i.on{background:color-mix(in srgb,var(--accent) 55%,transparent)}
+.steptrack .st-seg i.cur{background:var(--accent);box-shadow:0 0 6px var(--accent)}
+@media (max-width:560px){.steptrack .st-seg{display:none}.steptrack{font-size:.74rem}}
+@media print{.steptrack,.stepmap{display:none}}
+
+/* ---------- finish-line demo (M01) ---------- */
+.finish{margin:1.2rem 0 1.8rem;padding:1.1rem 1.25rem .6rem;border-radius:16px;border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 10%,transparent),rgba(255,255,255,.015));color:var(--text-2);font-size:.97rem}
+.finish .finish-k{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:.45rem}
+.finish p{margin:.4rem 0 .7rem}
+
+/* ---------- fixes (Dec 14) ---------- */
+/* the Observer mode badge shares its class with the big observer box: keep it a small pill */
+.mode-badge.observer{margin:.1rem .25rem .1rem 0;padding:.28rem .6rem;background:none;border:1px solid currentColor;border-radius:999px}
+.lab-head .modes{align-items:center}
+/* a tile with a corner label and no icon: keep the title clear of the label */
+.tile > .lbl:first-child + h4{margin-top:1.15rem}
+.step-anchor{position:absolute;top:0;scroll-margin-top:90px}

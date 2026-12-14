@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261214d">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214e">
 </head>
 <body data-mission="2" style="--accent:#22d3ee">
 <a class="skip" href="#main">Skip to content</a>
@@ -150,10 +150,19 @@
       </div>
     </div>
     <div class="pace"><b>Time plan</b><span>Briefing and demo 10 min · lab 15 min · all 10 steps are core</span><span class="cut">skip steps 4 and 9. They are look-only, so watch them on the instructor's screen instead.</span></div>
+    <p>What you're building, part by part. Together these parts make the map's <a class="jn" href="#bigpic">Report</a> and <a class="jn" href="#bigpic">Understand</a> boxes:</p>
+    <div class="flow">
+      <div class="fstep"><span class="k">Steps 01–03 · The agent</span><h4>Mission Control</h4><p>An Agent (Standard), named and described.</p></div>
+      <div class="fstep"><span class="k">Steps 04–05 · Rules</span><h4>Instructions</h4><p>What it reads before every reply. Step 04 only looks at the model.</p></div>
+      <div class="fstep"><span class="k">Steps 06–07 · Knowledge</span><h4>Troubleshooting Playbook</h4><p>The approved file it answers from, once it says Ready.</p></div>
+      <div class="fstep"><span class="k">Step 08 · Guardrail</span><h4>Web Search: Disabled</h4><p>No answers from the public internet.</p></div>
+      <div class="fstep"><span class="k">Steps 09–10 · Check</span><h4>Test your agent</h4><p>Tour Topics and Tools, then get an answer that cites the playbook.</p></div>
+    </div>
     <!-- LAB-STEPS:m02:BEGIN -->
     <ol class="steps">
       <li class="step">
         <h4>Launch a Standard agent <span class="step-min">1 min</span></h4>
+        <p class="why"><b>Why this step</b> Every later mission adds to the agent you create here. It's the <a class="jn" href="#bigpic">Report</a> box on the map: the chat where an employee types a problem.</p>
         <p>There's no starter agent to find. You create Mission Control from scratch here, in Copilot Studio (<code>copilotstudio.microsoft.com</code>), in the sandbox environment your admin approved.</p>
         <ol class="recipe">
           <li>In the <strong>left rail</strong> (the strip down the far-left edge), select <span class="mk">1</span> <span class="ui">Agents</span>. It's just under the house-shaped <span class="ui">Home</span> icon. On Home the rail shows names; on other pages, only icons. The page title changes to <strong>Agents</strong>.</li>
@@ -170,6 +179,7 @@
       </li>
       <li class="step">
         <h4>Name it Mission Control <span class="step-min">1 min</span></h4>
+        <p class="why"><b>Why this step</b> Later labs open the agent by this name (<span class="ui">Agents</span> → <strong>Mission Control</strong>). On a real project this box matters more: two of its three settings can't be changed later.</p>
         <p>A <strong>Name your agent</strong> box asks for a name and three optional settings.</p>
         <ol class="recipe">
           <li>Click in the box under <em>Name is required to create a new agent</em> <span class="mk">1</span> and type the name:
@@ -247,6 +257,7 @@
       </li>
       <li class="step">
         <h4>Write the agent's description <span class="step-min">1 min</span></h4>
+        <p class="why"><b>Why this step</b> The description is the agent's name tag for the outside world: when another agent has to choose who handles a job, this is what it reads. In Mission 09 it also helps write your test questions.</p>
         <p>The description is a one-sentence summary of what Mission Control is for. You're on the agent's <span class="ui">Overview</span> tab (the first tab along the top, next to the agent's name). If you're somewhere else, select <span class="ui">Overview</span>.</p>
         <ol class="recipe">
           <li>The first card is <strong>Details</strong>. Select <span class="ui">Edit</span> (pencil icon) at the card's top right. The card opens into boxes: Name, Change icon, and Description.</li>
@@ -270,9 +281,20 @@
             </tbody>
           </table></div>
           Write it anyway. It matters as soon as another agent has to choose Mission Control: Microsoft says a parent agent “uses subagent descriptions to decide routing” (<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/multi-agent-patterns" target="_blank" rel="noopener">multi-agent orchestration patterns</a>). In Mission 09, the <em>Quick question set</em> also writes test questions from your description and instructions.</div>
+        <div class="checkin">
+          <p><b>Where you are:</b> Mission Control exists and says what it's for. The <a class="jn" href="#bigpic">Report</a> box has a home, but the agent doesn't know its job yet.</p>
+          <p><b>Check your screen:</b></p>
+          <ul>
+            <li>Your agent's name, <strong>Mission Control</strong> (maybe with your initials), at the top, with the <span class="ui">Overview</span> tab open.</li>
+            <li>The <strong>Details</strong> card shows your description as plain text, starting “Mission Control helps Contoso Digital Services employees…”.</li>
+          </ul>
+          <p><b>Not there?</b> Description still in an edit box? Select <span class="ui">Save</span> at the card's top right (<a href="#step-03">step 03</a>, item 3). Built the agent by clicking the words “New agent”? Select <span class="ui">Agents</span> in the left rail and redo <a href="#step-01">step 01</a> with the small arrow.</p>
+          <p><b>Next:</b> Steps 04–05 show you the model and give the agent its rulebook, the instructions it reads before every reply.</p>
+        </div>
       </li>
       <li class="step">
         <h4>Inspect the model picker <span class="step-min">1 min</span></h4>
+        <p class="why"><b>Why this step</b> The model is the brain that does the reading and writing in the <a class="jn" href="#bigpic">Understand</a> box. You only look today, so you know where to check when an admin disables a model or one retires.</p>
         <p>The <strong>model</strong> is the AI “brain” that reads messages and writes the agent's replies. This step is look-only: don't change it.</p>
         <ol class="recipe">
           <li>On <span class="ui">Overview</span>, scroll down to the card <strong>Select your agent's model</strong>, under Details.</li>
@@ -291,6 +313,7 @@
       </li>
       <li class="step">
         <h4>Upgrade the instructions <span class="step-min">3 min</span></h4>
+        <p class="why"><b>Why this step</b> This is the rulebook half of the <a class="jn" href="#bigpic">Understand</a> box. Later missions lean on its lines: Mission 03, for example, counts on its rule to ask follow-up questions when a report is incomplete.</p>
         <p><strong>Instructions</strong> are the rules the agent reads before every reply: its job, its steps, and what it must never do. The ones below follow six stages (Understand, Investigate, Decide, Act, Protect, Verify) and end with clear refusal rules. Later missions point back to lines in this text, so paste it exactly as it is.</p>
         <ol class="recipe">
           <li>On <span class="ui">Overview</span>, scroll down to the <strong>Instructions</strong> card, under the model card.</li>
@@ -320,9 +343,20 @@ Rules:
           <figcaption><span class="mk">1</span> Paste here. <span class="mk">2</span> <span class="ui">Save</span>. Later, typing <kbd>/</kbd> in this box lets you pick a tool or topic by name, once you have some (after Mission 03).</figcaption>
         </figure>
         <div class="callout intel"><strong>Notice the register line</strong> Stage 2, INVESTIGATE, tells the agent to “check the Digital Issue Register.” Mission Control has no way to do that yet: the register and the tool that reads it arrive in Mission 06. Microsoft's own guidance warns that an agent “can't act on instructions to use tools, knowledge sources, other agents, or topics it doesn't have.” We left the line in on purpose. Watch what the agent says about it in step 10.</div>
+        <div class="checkin">
+          <p><b>Where you are:</b> Mission Control now has its rulebook, the first half of the <a class="jn" href="#bigpic">Understand</a> box.</p>
+          <p><b>Check your screen:</b></p>
+          <ul>
+            <li>The <strong>Instructions</strong> card shows plain text starting “You are Mission Control…”.</li>
+            <li>The <strong>Select your agent's model</strong> card still shows the model it started with. You didn't change it.</li>
+          </ul>
+          <p><b>Not there?</b> Instructions card still empty? Select <span class="ui">Edit</span> at its top right, paste again, and select <span class="ui">Save</span> (<a href="#step-05">step 05</a>, items 2–4). <span class="ui">Edit</span> grey? Wait a few seconds for the card to load.</p>
+          <p><b>Next:</b> Steps 06–08 add the playbook it answers from and switch off the public internet. That completes <a class="jn" href="#bigpic">Understand</a>.</p>
+        </div>
       </li>
       <li class="step">
         <h4>Add the approved knowledge source <span class="step-min">2 min</span></h4>
+        <p class="why"><b>Why this step</b> This is the knowledge half of the <a class="jn" href="#bigpic">Understand</a> box. Without it, the agent would answer from memory. With it, every answer can point to the playbook passage it came from.</p>
         <p>A <strong>knowledge source</strong> is content the agent may answer from. Here it's one file: the Troubleshooting Playbook. First you save the file to your computer, then you upload it. Already saved it during pre-flight? Skip to item 4.</p>
         <ol class="recipe">
           <li>Right-click <a href="../lab-kit/contoso-digital-troubleshooting-playbook.md" download>the Troubleshooting Playbook</a> (on a Mac trackpad: two-finger click). Don't just click it: the playbook is a Markdown text file (<code>.md</code>), so a plain click opens it as a web page instead of saving it.</li>
@@ -374,6 +408,7 @@ Rules:
       </li>
       <li class="step">
         <h4>Wait for “Ready” <span class="step-min">1 min</span></h4>
+        <p class="why"><b>Why this step</b> Step 10 only proves something once the playbook is usable. Test before Ready and the answer can't cite the playbook, which looks like a problem but isn't one.</p>
         <p>The agent can't answer from the playbook until Copilot Studio has finished preparing it. Check its status on the <span class="ui">Knowledge</span> tab.</p>
         <ol class="recipe">
           <li>Select the <span class="mk">1</span> <span class="ui">Knowledge</span> tab along the top. <em>Can't see a tab, here or in any later lab?</em> On a smaller screen, the tabs that don't fit hide under a <span class="ui">+</span> number (like <span class="ui">+1</span> or <span class="ui">+5</span>) at the end of the tab row. Select it to see the rest.</li>
@@ -388,6 +423,7 @@ Rules:
       </li>
       <li class="step">
         <h4>Close the public internet (guardrail #1) <span class="step-min">1 min</span></h4>
+        <p class="why"><b>Why this step</b> It's the first piece of the <a class="jn" href="#bigpic">Shields</a> around the whole agent. From now on, every answer from <a class="jn" href="#bigpic">Understand</a> comes only from content Contoso approved.</p>
         <p>Mission Control should answer only from <em>approved</em> knowledge, not from whatever a search engine returns.</p>
         <ol class="recipe">
           <li>Select the <span class="ui">Overview</span> tab along the top.</li>
@@ -399,9 +435,20 @@ Rules:
           <figcaption>The red box is the Web Search switch. It must read <strong>Disabled</strong>. (The playbook above it still says <em>In progress</em> here; that's fine.)</figcaption>
         </figure>
         <div class="callout warn"><strong>Why it matters</strong> With web search on, a question about “QuickPay pending” could pull advice from a forum about a <em>different</em> bank's app. Grounding in approved sources is your first and cheapest safeguard. On a real project, if the agent needs a few public pages, add those exact sites as knowledge (the <em>Public websites</em> tile in step 06) instead of switching on the whole web.</div>
+        <div class="checkin">
+          <p><b>Where you are:</b> The <a class="jn" href="#bigpic">Understand</a> box is complete: rules, one approved source, and no public internet.</p>
+          <p><b>Check your screen:</b></p>
+          <ul>
+            <li>On the <span class="ui">Knowledge</span> tab, the playbook's Status is <strong>Ready</strong> with a green ✓. (Still <em>In progress</em>? Fine for now, but wait for Ready before step 10.)</li>
+            <li>On <span class="ui">Overview</span>, the <strong>Knowledge</strong> card lists the playbook, and <strong>Web Search</strong> under it reads <strong>Disabled</strong>.</li>
+          </ul>
+          <p><b>Not there?</b> No playbook in the list? Your browser probably saved a web page (<code>.html</code>) instead of the file. Go back to <a href="#step-06">step 06</a>, item 1, and use <span class="ui">Save Link As…</span>.</p>
+          <p><b>Next:</b> Step 09 shows where topics and tools live, and step 10 asks a real question to prove the answer comes from the playbook.</p>
+        </div>
       </li>
       <li class="step">
         <h4>Tour the Topics and Tools tabs <span class="step-min">1 min</span></h4>
+        <p class="why"><b>Why this step</b> These two tabs are where the rest of the map gets built: <a class="jn" href="#bigpic">Ask</a> is a topic (Mission 04), and <a class="jn" href="#bigpic">Triage</a> is a tool (Mission 03). Knowing where they live now saves hunting later.</p>
         <p>This step is look-only. You're just finding where topics and tools live. Later you'll add your own topic here (Mission 04) and your first tools (Missions 03 and 06).</p>
         <ol class="recipe">
           <li>Select the <span class="mk">1</span> <span class="ui">Topics</span> tab along the top. The list shows the <em>Custom (4)</em> topics: Greeting, Goodbye, Start Over, Thank you.</li>
@@ -429,6 +476,7 @@ Rules:
       </li>
       <li class="step">
         <h4>First test flight <span class="step-min">3 min</span></h4>
+        <p class="why"><b>Why this step</b> This is your first proof that <a class="jn" href="#bigpic">Report</a> and <a class="jn" href="#bigpic">Understand</a> work together: a question goes in, and an answer with its source comes out. It also shows what's missing: the agent can talk, but it can't check or do anything yet.</p>
         <p>Now you check that Mission Control answers from the playbook, and that you can <em>see</em> it doing so. Wait until the playbook says <strong>Ready</strong> (step 07). Then:</p>
         <ol class="recipe">
           <li>Find the <strong>Test your agent</strong> pane on the right side of the screen. Closed it in step 07? Select <span class="ui">Test</span> (flask icon) at the top right of the page.</li>
@@ -506,6 +554,6 @@ Rules:
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261214d"></script>
+<script src="../assets/js/main.js?v=20261214e"></script>
 </body>
 </html>
