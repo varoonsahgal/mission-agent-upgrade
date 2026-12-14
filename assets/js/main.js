@@ -479,6 +479,28 @@
     addEventListener("resize", upd); upd();
   })();
 
+  /* ---------- in-page jumps: land on the target even while lazy screenshots above it load ---------- */
+  (function () {
+    var root = document.documentElement, cancel = false;
+    ["wheel", "touchstart", "keydown"].forEach(function (ev) { addEventListener(ev, function () { cancel = true; }, { passive: true }); });
+    function settle(id) {
+      var el = document.getElementById(id); if (!el) return;
+      var n = 0; cancel = false;
+      (function fix() {
+        if (cancel) return;
+        var top = el.getBoundingClientRect().top;
+        if (Math.abs(top - 84) > 6) { var b = root.style.scrollBehavior; root.style.scrollBehavior = "auto"; scrollTo(0, scrollY + top - 84); root.style.scrollBehavior = b; }
+        if (++n < 7) setTimeout(fix, 320);
+      })();
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || a.classList.contains("skip")) return;
+      var id = decodeURIComponent(a.getAttribute("href").slice(1)); if (!id || !document.getElementById(id)) return;
+      e.preventDefault(); if (history.pushState) history.pushState(null, "", "#" + id); settle(id);
+    });
+    if (location.hash.length > 1) addEventListener("load", function () { settle(decodeURIComponent(location.hash.slice(1))); });
+  })();
+
   /* ---------- reading progress (mission pages) ---------- */
   (function () {
     if (!$(".prose")) return;
