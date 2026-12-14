@@ -456,7 +456,8 @@ figure.shot figcaption{font-size:.86rem;color:var(--muted);margin-top:.7rem;padd
 figure.shot.small{max-width:640px}
 /* red "click here" marks drawn on screenshots (tools/annotate.py) */
 figure.shot .mk-legend{position:absolute;top:6px;right:14px;font-family:var(--body);font-size:.62rem;font-weight:700;letter-spacing:.04em;color:#fff;background:#e61428;padding:.12rem .5rem;border-radius:999px;pointer-events:none}
-@media (max-width:560px){figure.shot .mk-legend{display:none}}
+figure.shot.marked .bezel::after{left:64px;transform:none;max-width:calc(100% - 250px)}
+@media (max-width:560px){figure.shot .mk-legend{display:none}figure.shot.marked .bezel::after{max-width:calc(100% - 80px)}}
 .mk{display:inline-flex;align-items:center;justify-content:center;min-width:1.3em;height:1.3em;padding:0 .3em;border-radius:999px;background:#e61428;color:#fff;font-family:var(--body);font-weight:700;font-size:.78em;line-height:1;vertical-align:.08em;box-shadow:0 0 0 2px #fff;margin:0 .15em}
 .shot-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin:1.3rem 0 1.5rem;align-items:start}
 .shot-pair figure.shot{margin:0}
