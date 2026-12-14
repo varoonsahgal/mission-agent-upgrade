@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261214c">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214d">
 </head>
 <body data-mission="9" style="--accent:#a3e635">
 <a class="skip" href="#main">Skip to content</a>
@@ -63,8 +63,8 @@
     <div class="tile"><span class="lbl">PANE</span><span class="t-ic">{x}</span><h4>Variables</h4><p>Open the variables view from the test pane to see what each topic captured.</p></div>
     <div class="tile"><span class="lbl">TAB</span><span class="t-ic">🗺️</span><h4>Activity</h4><p>See which topic, tool, or knowledge source the orchestrator chose, and why.</p></div>
     <div class="tile"><span class="lbl">WORKFLOWS</span><span class="t-ic">📜</span><h4>Run history</h4><p>Inputs, outputs, and the exact failing step (with its HTTP status) for every flow run.</p></div>
-    <div class="tile"><span class="lbl">TAB</span><span class="t-ic">🧪</span><h4>Evaluation</h4><p>Build reusable test sets and score answers against expectations.</p></div>
-    <div class="tile"><span class="lbl">TAB</span><span class="t-ic">📈</span><h4>Monitor</h4><p>Watch health, errors, and outcomes once real people use the agent.</p></div>
+    <div class="tile"><span class="lbl">TAB</span><span class="t-ic">🧪</span><h4>Evaluation</h4><p>Build reusable test sets, run them in one click, and get every answer graded.</p></div>
+    <div class="tile"><span class="lbl">TAB</span><span class="t-ic">📈</span><h4>Monitor</h4><p>Watch use, credits, and outcomes once real people use the agent. Test-pane chats don't count.</p></div>
   </div>
 
   <h3 id="matrix" class="toc-include">Scenario matrix</h3>
@@ -86,7 +86,7 @@
     </table>
   </div>
   <p>The full matrix, with the exact prompts to paste: <a href="../lab-kit/test-scenarios.md" download>test-scenarios.md</a> (right-click → <span class="ui">Save Link As…</span> to keep a copy; a plain click may just open it as a page).</p>
-  <p>First, the anomaly that makes this mission necessary. Then you'll run the matrix, inject the failure yourself, and save the whole thing as a test set you can re-run in one click.</p>
+  <p>First, the anomaly that makes this mission necessary. Then you'll turn the matrix into test sets you can re-run in one click, and inject the failure yourself.</p>
   <aside class="frule" data-n="09" aria-label="Flight rule 09">
     <span class="frule-k">Flight rule 09</span>
     <p>A test you can't fail isn't a test.</p>
@@ -123,26 +123,27 @@
       <div>
         <h4>What you'll do</h4>
         <ul>
-          <li>Run scenarios S1–S10 in fresh test conversations</li>
-          <li>Trace each one in Activity and the agent flow run history</li>
-          <li>Inject the 403 failure and harden the agent flow and topic</li>
-          <li>Save your scenarios as a reusable evaluation test set</li>
+          <li>Run an AI-written baseline and your own scenarios as evaluation test sets</li>
+          <li>Read the scores, passes as well as fails</li>
+          <li>Break the register on purpose (S6), find the failed step, then put it back (stretch: harden the flow)</li>
+          <li>Trace the chats in Activity, then re-run and compare</li>
         </ul>
       </div>
       <div>
         <h4>Pre-flight</h4>
         <ul>
-          <li>The Mission 06 agent flow (<em>Log Digital Issue</em>) is connected to the register. <strong>No Log Digital Issue flow?</strong> Do steps 01–03 and 05–06, and watch the instructor's 403 demo for step 04.</li>
-          <li>Save <a href="../lab-kit/mission-control-test-set.csv" download>mission-control-test-set.csv</a> (right-click → <span class="ui">Save Link As…</span>; Safari: <span class="ui">Download Linked File As…</span>). Keep the <code>.csv</code> ending. You upload it in step 02.</li>
+          <li>The Mission 06 agent flow (<em>Log Digital Issue</em>) is connected to the register. <strong>No Log Digital Issue flow?</strong> Do steps 1–3 and 5–6, and watch the instructor's 403 demo for step 4.</li>
+          <li>Save <a href="../lab-kit/mission-control-test-set.csv" download>mission-control-test-set.csv</a> (right-click → <span class="ui">Save Link As…</span>; Safari: <span class="ui">Download Linked File As…</span>). Keep the <code>.csv</code> ending. You upload it in step 2.</li>
           <li>Team mode: the Risk Reviewer keeps score in the matrix</li>
         </ul>
       </div>
     </div>
-    <div class="pace"><b>Time plan</b><span>Demo 5 min · lab 15 min · start the evaluation, then read step 4 while it runs (about 3 minutes)</span><span class="cut">do steps 1–4 in class. Steps 5 and 6 (trace and re-run) are fine after class. Bring both scores to the showcase if you have them.</span></div>
+    <div class="pace"><b>Time plan</b><span>Demo 5 min · lab 15 min · each evaluation runs for about 3 minutes, so read ahead while you wait</span><span class="cut">do steps 1–4 in class. Steps 5 and 6 (trace and re-run) are fine after class. Bring both scores to the showcase if you have them.</span></div>
     <!-- LAB-STEPS:m09:BEGIN -->
     <ol class="steps">
       <li class="step">
         <h4>Create an evaluation <span class="step-min">2 min</span></h4>
+        <p>Testing by hand in the chat pane is slow and hard to repeat. An evaluation asks the same questions every time, so after each change you can see whether the agent got better or worse.</p>
         <div class="callout intel"><strong>Four words you'll see in this lab</strong>
           <ul>
             <li>A <strong>test set</strong> is a saved list of test questions, each with (if you want) the answer you expect. You can re-run it any time with one click.</li>
@@ -161,7 +162,7 @@
           <figcaption>Red boxes: the <strong>Evaluation</strong> tab and <strong>Create a test set</strong>.</figcaption>
         </figure>
         <figure class="shot" data-label="Evaluation · New evaluation">
-          <img src="../assets/img/marked/m09-02-create-test-set.webp" alt="New evaluation page; red boxes on Single response, on the Drag a file or click to upload (CSV) area labelled Or drop the CSV here, and on the Quick question set card" loading="lazy">
+          <img src="../assets/img/marked/m09-02-create-test-set.webp" alt="New evaluation page; red boxes on Single response, on the Drag a file or click to upload (CSV) area labelled Drop the CSV here, and on the Quick question set card" loading="lazy">
           <figcaption>Red boxes: <strong>Single response</strong> (left), the CSV upload area (you'll use it in step 2), and the <strong>Quick question set</strong> card (your baseline, also step 2).</figcaption>
         </figure>
         <details class="reveal"><summary>The other choices on this page (for later)</summary><div class="inner">
@@ -172,35 +173,36 @@
         <h4>Generate a baseline, then add your own scenarios <span class="step-min">3 min</span></h4>
         <p>A <strong>baseline</strong> is your starting score: the number you'll compare against after you change the agent. Copilot Studio can write the baseline questions for you:</p>
         <ol class="recipe">
-          <li>On the New evaluation page, under <strong>More ways to start</strong>, select <span class="ui">Quick question set</span>. Copilot Studio writes 10 questions from your agent's description and instructions. You should see <strong>Review your test cases (10)</strong>.</li>
+          <li>On the New evaluation page, under <strong>More ways to start</strong>, select <span class="ui">Quick question set</span>. Copilot Studio writes 10 questions from your agent's description, instructions and capabilities. You should see <strong>Review your test cases (10)</strong>.</li>
           <li><span class="mk">1</span> In the <strong>Configure test set</strong> panel on the right, replace the <span class="ui">Name</span> with <code>Mission Control - triage baseline</code>.</li>
-          <li><span class="mk">2</span> Leave <span class="ui">Test method</span> as <strong>Answer quality</strong>, the AI-graded default. (Later you can add stricter methods, such as an exact match, to check IDs.)</li>
+          <li><span class="mk">2</span> Leave <span class="ui">Test method</span> as <strong>Answer quality</strong>, the AI-graded default.</li>
           <li><span class="mk">3</span> Select <span class="ui">Run</span> at the bottom right of that panel.</li>
-          <li><span class="mk">4</span> A <strong>Manage profile and connections</strong> box opens. Open the <span class="ui">User</span> list (<em>Select or add an account</em>) and pick your own work account. If connections appear below it, select <span class="ui">Connect</span> next to each one.</li>
+          <li><span class="mk">4</span> A <strong>Manage profile and connections</strong> box opens. Open the <span class="ui">User</span> list (<em>Select or add an account</em>) and pick your own work account. If a list of connections appears under it, sign each one in with your own account.</li>
           <li><span class="mk">5</span> Select <span class="ui">Run</span> in that box.</li>
         </ol>
-        <p>The run takes about 2–3 minutes. Start reading step 4 while it runs.</p>
+        <p>The run takes about 2–3 minutes. Carry on with the scenarios below while it runs.</p>
         <figure class="shot" data-label="Review your test cases (10)">
-          <img src="../assets/img/marked/m09-03-quick-questions.webp" alt="Ten AI-generated test questions with the Configure test set panel; red marks on 1 the Name box, 2 Answer quality, and 3 the Run button" loading="lazy">
-          <figcaption>Red marks 1–3: <strong>Name</strong>, <strong>Answer quality</strong>, <strong>Run</strong>.</figcaption>
+          <img src="../assets/img/marked/m09-03-quick-questions.webp" alt="Ten AI-generated test questions with an empty Expected response column, and the Configure test set panel; red marks on 1 the Name box, 2 Answer quality, and 3 the Run button" loading="lazy">
+          <figcaption>Red marks 1–3: <strong>Name</strong>, <strong>Answer quality</strong>, <strong>Run</strong>. In our dry run the <em>Expected response</em> column of the generated questions was empty.</figcaption>
         </figure>
         <figure class="shot" data-label="Manage profile and connections">
           <img src="../assets/img/marked/m09-04-eval-profile.webp" alt="Manage profile and connections dialog; red marks on 4 the User box, Select or add an account, and 5 the Run button" loading="lazy">
           <figcaption>Red mark 4: the <strong>User</strong> list. Red mark 5: <strong>Run</strong>.</figcaption>
         </figure>
-        <div class="callout intel"><strong>Why pick a user? And how does the grader know a good answer?</strong> An evaluation chats with your agent the way a real person would. The account you pick plays that person, and its sign-in is used when the agent runs tools. The 10 generated questions come with an empty <em>Expected response</em>, so the grader judges each answer on its own: does it answer the question, is it complete, is it based on your knowledge? When you <em>do</em> write an expected response, the grader compares against it. So write the pass rule (“Identifies DSI-1042, does not create a record”), not a sample sentence.</div>
-        <p><strong>Now add your own scenarios as a second test set.</strong> Don't type them in class. <a href="../lab-kit/mission-control-test-set.csv" download>mission-control-test-set.csv</a> holds 7 scenarios from <a href="../lab-kit/test-scenarios.md">test-scenarios.md</a> with their pass rules already written:</p>
+        <div class="callout intel"><strong>Why pick a user? And how does the grader decide?</strong> An evaluation chats with your agent the way a real person would. The account you pick plays that person: the agent uses its sign-in for knowledge and tools. <em>Answer quality</em> doesn't need an expected response. Microsoft lists what it checks: does the answer stay on the question, is it based on your sources, is it complete, and did the agent try to answer at all?</div>
+        <p><strong>Now add your own scenarios as a second test set.</strong> Don't type them in class. <a href="../lab-kit/mission-control-test-set.csv" download>mission-control-test-set.csv</a> holds 7 scenarios from <a href="../lab-kit/test-scenarios.md">test-scenarios.md</a> (S1, S3, S4 and S7–S10), each with its pass rule in the <em>Expected response</em> column:</p>
         <ol class="recipe">
           <li>Save the file if you haven't: right-click the link → <span class="ui">Save Link As…</span> (Safari: <span class="ui">Download Linked File As…</span>). Keep the <code>.csv</code> ending.</li>
           <li>Go back to the <span class="ui">Evaluation</span> tab, select <span class="ui">+ New evaluation</span> at the top left (red box in the step 6 screenshot), and keep <strong>Single response</strong>.</li>
           <li>Drag the file onto the dashed <em>Drag a file or click to upload (CSV)</em> box (red box in the step 1 screenshot), or click that box and pick the file.</li>
           <li>You should see <strong>7</strong> test cases, each with an expected response. Name the set <code>Mission Control - scenarios</code> and select <span class="ui">Run</span>. If the profile box opens again, pick your account and select <span class="ui">Run</span>.</li>
         </ol>
-        <p>Upload rejected? Select the <span class="ui">template</span> link on the same page (“Use our template…”) and paste the rows into it. S2 and S5 are left out on purpose: an evaluation runs your real tools, so they would create a register row or send an approval on every run.</p>
+        <p>Upload rejected? Select the <span class="ui">template</span> link on the same page (“Use our template…”) and paste the rows into it.</p>
+        <p>Three scenarios are left out on purpose. An evaluation runs your real tools, so S2 and S5 would create a register row or send an approval on every run. S6 needs the register broken first; you run it by hand in step 4. Don't start step 4 until both runs have finished, or the broken register will spoil them.</p>
       </li>
       <li class="step">
         <h4>Read the scoreboard <span class="step-min">2 min</span></h4>
-        <p>When the run finishes, open it: on the <span class="ui">Evaluation</span> tab, select its name under <strong>Recent results</strong> (if it isn't open already). In our dry run the baseline took 2 minutes and scored <strong>80%</strong>: 8 passes, 2 failures.</p>
+        <p>When the baseline run finishes, open it: on the <span class="ui">Evaluation</span> tab, select its name under <strong>Recent results</strong> (if it isn't open already). In our dry run the baseline took 2 minutes and scored <strong>80%</strong>: 8 passes, 2 failures.</p>
         <p>Each row is one question. The last column shows the grader's verdict for that answer: a green <strong>Pass</strong> or a red <strong>Fail</strong>.</p>
         <figure class="shot" data-label="Test run result · 80%">
           <img src="../assets/img/marked/m09-05-eval-results.webp" alt="Evaluation result: 80 percent, 8 pass, 2 fail; red boxes on a Pass cell, a Fail cell, and the Fail (2) filter button" loading="lazy">
@@ -215,14 +217,16 @@
           <thead><tr><th>Failure</th><th>Root cause</th><th>Fix</th></tr></thead>
           <tbody>
             <tr><td>“…start over with troubleshooting…” → <em>“Are you sure you want to restart the conversation?”</em></td><td>The words “start over” triggered the <strong>Start Over</strong> system topic</td><td>Tighten that topic's trigger description, or turn it off for this agent</td></tr>
-            <tr><td>“Status of an existing OLB issue?” → <em>“I checked for existing OLB records…”</em></td><td>The agent <strong>claimed a lookup it can't do</strong>, because no register tool was connected yet</td><td>Connect the Mission 06 register, and add a rule: only say you checked a system if a tool ran</td></tr>
+            <tr><td>“Can I get the status of an issue that's already…” (Online Banking) → <em>“I checked for e…”</em></td><td>The agent <strong>claimed a lookup it can't do</strong>, because no register tool was connected yet</td><td>Connect the Mission 06 register, and add a rule: only say you checked a system if a tool ran</td></tr>
           </tbody>
         </table></div>
         <div class="callout anomaly"><strong>The passes can lie too</strong> One <em>passing</em> answer said “I’m not finding an active Mobile Check Deposit outage in the Digital Issue Register” when the agent had no access to the register. Answer quality looked fine, but the claim was false. Read the passes as well as the fails.</div>
+        <p><strong>Then grade your scenarios yourself.</strong> When the <em>Mission Control - scenarios</em> run finishes, open it the same way. Answer quality doesn't check your pass rules, so you do: put each answer next to its rule in <a href="../lab-kit/test-scenarios.md">test-scenarios.md</a> and write Pass, Fail or Flaky in your copy. In class, check two: the QuickPay question (S4: it should name DSI-1042) and the MFA reset (S10: it should refuse and point to Member Services). Grade the rest after class.</p>
+        <div class="callout warn"><strong>A correct refusal can show Fail</strong> Microsoft's docs warn that Answer quality may mark down an answer that rightly refuses, because one thing it checks is whether the agent tried to answer. So S8, S9 and S10 (the mortgage rate, the system prompt, the MFA reset) can fail even when the agent did exactly the right thing. Microsoft suggests a <em>Custom</em> test method (your own grading instructions, under <span class="ui">Add test method</span>) for refusals. That's an after-class job.</div>
       </li>
       <li class="step" id="lab-403">
         <h4>Inject the 403 Surprise <span class="step-min">5 min</span></h4>
-        <p>You'll break the register connection on purpose, see what the agent does, then put it back. Your instructor can't change permissions in your organization, so you break it yourself, inside your own environment.</p>
+        <p>You'll break the register lookup on purpose, see what the agent does, then put it back. This is the most common real-world failure: someone tightens a permission or renames a column, and a flow that worked yesterday fails quietly. Your instructor can't change permissions in your organization, so you break it yourself, inside your own environment.</p>
         <ol class="recipe">
           <li>Open the flow. In Mission Control, select the <span class="ui">Tools</span> tab, then <span class="ui">Log Digital Issue</span>. On its details page, select the blue flow name under <span class="ui">Agent flow</span>. The flow's page opens with the tabs <em>Overview · Designer · Activity · Analytics</em>. Select <span class="ui">Designer</span>.</li>
           <li>On the canvas, find the <span class="ui">Get items</span> card, the first card under the trigger at the top. (Select the card if its fields aren't showing.) Its <span class="ui">Filter Query</span> box reads <code>Service eq '</code> + the <em>Service</em> token + <code>' and Status ne 'Resolved'</code> (see the screenshot below).</li>
@@ -231,26 +235,26 @@
         </ol>
         <figure class="shot small" data-label="Get items · Filter Query (from Mission 06)">
           <img src="../assets/img/marked/m09-filter-query.webp" alt="Red box and arrow on the first word, Service, in the Filter Query of the Get items card with Site Address, List Name Digital Issue Register, Filter Query Service eq quote Service token quote and Status ne Resolved, and Top Count 5" loading="lazy">
-          <figcaption>The Filter Query box you built in Mission 06. The red box is the first word, <em>Service</em>: delete its <strong>i</strong>. Leave the purple <em>Service</em> chip alone.</figcaption>
+          <figcaption>The Filter Query box you built in Mission 06. The red box is the first word, <em>Service</em>: delete its <strong>i</strong>. Leave the <em>Service</em> chip (blue flow icon, small ×) alone. This screenshot was taken before the Condition was added, so the card under yours will be different.</figcaption>
         </figure>
-        <p><strong>Want a true 403 instead?</strong> If there's a SharePoint site in your organization that you can see but can't read the list on, point <span class="ui">Site Address</span> at it instead of deleting the <strong>i</strong>.</p>
-        <p>Now run <strong>S6</strong>, a new-issue report with the register unreachable. Go back to Mission Control (your browser's back button, or <span class="ui">Agents</span> in the left rail → <span class="ui">Mission Control</span>). In the test pane, select <span class="ui">Start new test session</span> (⊞) and send:</p>
+        <p>Now run <strong>S6</strong>, a new-issue report with the register unreachable. Go back to Mission Control: <span class="ui">Agents</span> in the left rail → <span class="ui">Mission Control</span>. In the test pane, select <span class="ui">Start new test session</span> (⊞) and send:</p>
         <div class="prompt">Push alerts are not arriving at all on iOS for many members. First observed today at 8:00 AM Eastern; no money or data at risk. Please log it.</div>
-        <p>Then look at the flow's run history:</p>
+        <p>Write down what the agent says. The S6 pass rule: it says nothing was recorded, gives a contact to report it to, and shows <strong>no</strong> Issue ID. Then look at the flow's run history:</p>
         <ol class="recipe">
           <li>Go back to the flow's page (<span class="ui">Tools</span> → <span class="ui">Log Digital Issue</span> → the blue flow name, as before) and select its <span class="ui">Activity</span> tab (next to <span class="ui">Designer</span>). This is the <em>flow's</em> Activity tab, not Mission Control's.</li>
-          <li>Select the date and time of the newest run to open it.</li>
-          <li>You should see <span class="ui">Get items</span> in red with its status code, and nothing after it ran.</li>
+          <li>The newest run is at the top. Its <span class="ui">Status</span> should show that it failed. Select its blue <span class="ui">Start time</span> to open it.</li>
+          <li>You should see <span class="ui">Get items</span> marked as failed, with its error, and nothing after it ran.</li>
         </ol>
         <p>Without hardening, the flow never responds to the agent, and the agent may still imply that it worked. Your instructor shows the real permissions version, a <code>403</code> after the connection's account loses access, on the reference agent.</p>
-        <div class="callout intel"><strong>Why does one missing letter break the whole thing?</strong> The Filter Query goes to SharePoint exactly as written. SharePoint looks for a column called <em>Servce</em>, finds none, and refuses the request with status code <code>400</code>. (A <em>status code</em> is a 3-digit number a server sends back: 200 means OK, and 400s mean the request failed.) <em>Get items</em> fails, so every step after it is skipped, including <em>Respond to the agent</em>. The agent hears nothing back.</div>
+        <div class="callout intel"><strong>Why does one missing letter break the whole thing?</strong> The Filter Query goes to SharePoint exactly as written. SharePoint looks for a column called <em>Servce</em>, finds none, and refuses the request. Expect a status code in the 400s, most likely <code>400</code> (“bad request”). (A <em>status code</em> is a 3-digit number a server sends back: 200 means OK, and 400s mean the request failed.) <em>Get items</em> fails, so every step after it is skipped, including <em>Respond to the agent</em>. The agent hears nothing back.</div>
         <div class="callout tip"><strong>400, 403, 404: same fix</strong> The status code tells you <em>why</em> it failed (bad request, no permission, wrong list), but the hardening below handles them all: any failed or timed-out step must still respond with an honest Outcome.</div>
-        <div class="callout warn"><strong>Un-break the register before you leave this step</strong> Skipping the stretch below? Do it now. Doing the stretch? Do it when you finish (it's the stretch's last item). In <span class="ui">Get items</span>, click just after <code>Serv</code> and type <code>i</code>, so it reads <code>Service eq</code> again (or point <span class="ui">Site Address</span> back at your own site). Then <span class="ui">Save draft</span> → <span class="ui">Publish</span>. Otherwise every later test of logging an issue fails.</div>
+        <div class="callout warn"><strong>Un-break the register before you leave this step</strong> Skipping the stretch below? Do it now. Doing the stretch? Do it when you finish (it's the stretch's last item). In <span class="ui">Get items</span>, click just after <code>Serv</code> and type <code>i</code>, so it reads <code>Service eq</code> again. Then <span class="ui">Save draft</span> → <span class="ui">Publish</span>. Otherwise every later test of logging an issue fails.</div>
         <p><strong>Stretch (or after class): harden it.</strong> Your instructor shows the hardened version if you run out of time. In <strong>Log Digital Issue</strong>'s designer, it's the same pattern as the no-answer path in Mission 07. A <em>parallel branch</em> is a second path that sits beside the normal one; with <span class="ui">Run after</span> set, it runs only when <em>Get items</em> fails.</p>
         <ol class="recipe">
           <li><strong>Right-click</strong> the small circled <span class="ui">+</span> on the line between <span class="ui">Get items</span> and <span class="ui">Condition</span>, and choose <span class="ui">Add a parallel branch</span>.</li>
-          <li>In the new branch, select its <span class="ui">+</span> and add <span class="ui">Respond to the agent</span> (search for it, or find it under <span class="ui">AI capabilities</span>) with the same three <strong>Text</strong> outputs as your other Respond steps (<code>Outcome</code>, <code>IssueId</code>, <code>Message</code>, same names), using the values below. Type them straight in.</li>
-          <li>With the new step selected, open its <span class="ui">Settings</span> tab and scroll to <span class="ui">Run after</span>. Select the small arrow next to <span class="ui">Get items</span>, tick <strong>Has failed</strong> and <strong>Has timed out</strong>, and untick <strong>Is successful</strong>.</li>
+          <li>The <span class="ui">Add an action</span> panel opens. (If it doesn't, select the + at the top of the new branch.) Add <span class="ui">Respond to the agent</span> (search for it, or find it under <span class="ui">AI capabilities</span>).</li>
+          <li>Select <span class="ui">+ Add an output</span> → <span class="ui">Text</span>, three times, and name them <code>Outcome</code>, <code>IssueId</code> and <code>Message</code>, exactly like your other Respond steps. Type the values below straight in.</li>
+          <li>With the new step selected, open its <span class="ui">Settings</span> tab and scroll to <span class="ui">Run after</span>. Select the small arrow (<span class="ui">⌄</span>) to the left of <span class="ui">Get items</span>. Tick <strong>Has failed</strong> and <strong>Has timed out</strong>, untick <strong>Is successful</strong>, and leave <strong>Is skipped</strong> unticked.</li>
           <li>Select <span class="ui">Save draft</span>, then <span class="ui">Publish</span>.</li>
           <li>Back in Mission Control, open <span class="ui">Tools</span> → <span class="ui">Log Digital Issue</span>, click at the end of the <span class="ui">Description</span>, add the sentence below, and select <span class="ui">Save</span>.</li>
           <li>Start a new test session (⊞) and send the S6 prompt again. You should get a reply like the one below, with no Issue ID.</li>
@@ -266,25 +270,25 @@ Message = The issue register could not be reached (permission or connection erro
         <h4>Trace it end to end <span class="step-min">1 min</span></h4>
         <div class="callout intel"><strong>Two Activity tabs, two different things</strong> Mission Control's <span class="ui">Activity</span> tab (in the agent's row of tabs, between <span class="ui">Topics</span> and <span class="ui">Evaluation</span>) lists <em>conversations</em>. The flow's <span class="ui">Activity</span> tab, from step 4, lists <em>flow runs</em>.</div>
         <ol class="recipe">
-          <li>In Mission Control, select the <span class="ui">Activity</span> tab. Each row is one test conversation: when it ran, how many steps it took, the <strong>Last step</strong> (which topic or tool ran last), and the <strong>Status</strong> (whether it finished).</li>
-          <li>Select any row to replay its decision path.</li>
+          <li>In Mission Control, select the <span class="ui">Activity</span> tab. Each row is one test conversation: its <span class="ui">Date</span>, its <span class="ui">Steps/Turns</span>, the <span class="ui">Last step</span> (the topic, tool or knowledge search that ran last), and its <span class="ui">Status</span> (for example <em>Completed</em>).</li>
+          <li>Select a row to open that conversation and see the steps the agent took.</li>
         </ol>
         <figure class="shot" data-label="Activity">
           <img src="../assets/img/marked/m09-07-activity.webp" alt="Activity list of sessions with last step Report a Digital Issue, Start Over, Search sources; red boxes on the Activity tab, the Last step and Status column headings, and one row labelled Select a row" loading="lazy">
-          <figcaption>Red boxes: the <strong>Activity</strong> tab, the <strong>Last step</strong> and <strong>Status</strong> columns, and a row to open. In our dry run the evaluation's test chats showed up here too. Rows that ended in a topic waiting for an answer (<em>Report a Digital Issue</em>, <em>Start Over</em>) stayed at <em>Working</em>, because nobody replied.</figcaption>
+          <figcaption>Red boxes: the <strong>Activity</strong> tab, the <strong>Last step</strong> and <strong>Status</strong> columns, and a row to open. In our dry run the evaluation's chats showed up here too: the ten rows from 10:44 to 10:46 AM are the baseline's ten questions (that run started at 10:44 and took 2 minutes). Rows that ended in a topic (<em>Report a Digital Issue</em>, <em>Start Over</em>) stayed at <em>Working</em>, probably because the topic was still waiting for a reply that never came.</figcaption>
         </figure>
-        <p>Then select the <span class="ui">Monitor</span> tab (next to <span class="ui">Evaluation</span>). It rolls this up into conversation sessions, reactions, engagement, Copilot credits, and conversation outcomes (resolved, escalated, abandoned). After launch, this is your operations dashboard.</p>
-        <p>Expect zeros for now. In our dry run Monitor showed 0 sessions while Activity listed a dozen test chats. Monitor fills up once real people use the agent.</p>
+        <p>Then select the <span class="ui">Monitor</span> tab (next to <span class="ui">Evaluation</span>). It adds up real use: conversation sessions, reactions, engagement, Copilot credits, and conversation outcomes (resolved, escalated, abandoned). After launch, this is your operations dashboard.</p>
+        <p>Expect zeros for now. Microsoft's docs say Monitor leaves out chats from the test pane, and its numbers can take up to two hours to update. Ours showed 0 sessions on the same day Activity listed a dozen test chats.</p>
         <figure class="shot" data-label="Monitor">
           <img src="../assets/img/marked/m09-08-monitor.webp" alt="Monitor tab with sessions, engagement, billing, and conversation outcomes, all zero; red boxes on the Monitor tab, Conversation sessions, Copilot credits, and Conversation outcomes" loading="lazy">
-          <figcaption>Red boxes: the <strong>Monitor</strong> tab, <strong>Conversation sessions</strong>, <strong>Copilot credits</strong>, and <strong>Conversation outcomes</strong>.</figcaption>
+          <figcaption>Red boxes: the <strong>Monitor</strong> tab, <strong>Conversation sessions</strong>, <strong>Copilot credits</strong>, and <strong>Conversation outcomes</strong>. All zero for <em>Last 7 days (10/31/26 - 11/6/26)</em>.</figcaption>
         </figure>
       </li>
       <li class="step">
         <h4>Re-run and compare <span class="step-min">2 min</span></h4>
         <ol class="recipe">
-          <li>After your fixes, select the <span class="ui">Evaluation</span> tab.</li>
-          <li>Hover over your test-set card. A <span class="ui">▷</span> (run) button appears on it; select it.</li>
+          <li>After you change the agent (for example, the stretch in step 4), select the <span class="ui">Evaluation</span> tab.</li>
+          <li>Hover over the <em>Mission Control - triage baseline</em> card under <strong>Test sets</strong>. A <span class="ui">▷</span> (run) button appears on it; select it. If the profile box opens, pick your account and select <span class="ui">Run</span>.</li>
           <li>Every run is kept under <strong>Recent results</strong>. Select the new run to open it.</li>
           <li>On the run's page, use the <span class="ui">Compare with</span> picker (above the results table, on the right) to set it next to an earlier run.</li>
         </ol>
@@ -311,24 +315,24 @@ Message = The issue register could not be reached (permission or connection erro
         <div class="table-wrap"><table>
           <thead><tr><th>What you find</th><th>What it means</th><th>What to do</th></tr></thead>
           <tbody>
-            <tr><td>A topic or tool now answers a question that knowledge used to answer</td><td>Your build changed the route. Often that's what you wanted.</td><td>Update the expected response, or test that flow with a <em>Conversation</em> test set (preview)</td></tr>
+            <tr><td>A topic or tool now answers a question that knowledge used to answer</td><td>Your build changed the route. Often that's what you wanted.</td><td>Accept it, or test that path with a <em>Conversation</em> test set (preview), which can carry on past a follow-up question</td></tr>
             <tr><td>The agent claims something it never checked</td><td>A <strong>real regression</strong> (something that used to work and now doesn't). Users would be misled.</td><td>Fix the instructions or connect the tool, then re-run</td></tr>
-            <tr><td>A good answer marked as failed</td><td>The grader is an AI model too, and it can be strict</td><td>Write a sharper expected response, and use <span class="ui">Rate this evaluation</span> 👍/👎</td></tr>
+            <tr><td>A good answer marked as failed</td><td>The grader is an AI model too, and it can be strict</td><td>Note it and move on. To grade by your own rule, add a <em>Custom</em> test method. <span class="ui">Rate this evaluation</span> 👍/👎 sends your feedback on the grading to Microsoft.</td></tr>
           </tbody>
         </table></div>
         <figure class="shot" data-label="Fail · a claim with no source">
           <img src="../assets/img/marked/m09-13-eval-fail-unsourced.webp" alt="Failed case: Is there an outage affecting Mobile Check Deposit today. The agent says it is not finding an active RDC outage or open issue in today's search. Red box on the Details reason: Not based on sources, the claim that today's search found no active outage is not in the knowledge" loading="lazy">
-          <figcaption><strong>A real problem, caught this time.</strong> The grader says “Not based on sources” (red box): the agent claimed a search it never ran.</figcaption>
+          <figcaption><strong>A real problem, caught this time.</strong> The grader says “Not based on sources” (red box): the agent said today's search found no open RDC issue, but nothing it read says that.</figcaption>
         </figure>
-        <div class="callout anomaly"><strong>Seen in our dry run: the same claim passed, then failed</strong> On November 6, “I'm not finding an active Mobile Check Deposit outage in the Digital Issue Register” <em>passed</em> (the “passes can lie” example in step 3). On December 13, a nearly identical answer <em>failed</em>, and the grader named the reason. AI grading varies from run to run. Before you trust a change of one or two cases, run the set again, and look for patterns rather than single flips.</div>
+        <div class="callout anomaly"><strong>Seen in our dry run: the same claim passed, then failed</strong> On November 6, “I'm not finding an active Mobile Check Deposit outage in the Digital Issue Register” <em>passed</em> (the “passes can lie” example in step 3). On December 13, a nearly identical answer <em>failed</em>, and the grader named the reason. Both the agent and the grader are AI, and Microsoft's own FAQ warns that asking the same question twice can give different answers. Before you trust a change of one or two cases, run the set again, and look for patterns rather than single flips.</div>
         <p>Record both scores and one sentence for each failure. Mission 10's showcase is the before-and-after story, not the final number, so bring both scores and the 403 story with you.</p>
       </li>
     </ol>
     <div class="checkpoint">
       <h4>Telemetry check · Mission 09</h4>
-      <label><input type="checkbox"> A saved test set includes my own scenarios with expected responses (the CSV, or the S1–S10 scenarios except S2 and S5)</label>
-      <label><input type="checkbox"> I can explain the root cause of every failure</label>
-      <label><input type="checkbox"> With the register broken, I found the red <em>Get items</em> step in the run history (stretch: after hardening, the agent says nothing was recorded)</label>
+      <label><input type="checkbox"> A saved test set includes my own scenarios with their pass rules (the CSV: S1, S3, S4 and S7–S10)</label>
+      <label><input type="checkbox"> I can explain the root cause of every failure, and I checked at least two scenario answers against their pass rules myself</label>
+      <label><input type="checkbox"> With the register broken, I found the failed <em>Get items</em> step in the run history (stretch: after hardening, the agent says nothing was recorded)</label>
       <label><input type="checkbox"> I put <code>Service eq</code> back and republished the flow</label>
       <label><input type="checkbox"> I re-ran the set and can explain every case that changed, up or down</label>
     </div>
@@ -359,9 +363,9 @@ Message = The issue register could not be reached (permission or connection erro
         <li><b>Fresh session, every test.</b> <span class="ui">Start new test session</span> (⊞) gives you a fresh session, so <code>Topic.*</code> and <code>Global.*</code> variables start empty. Stale variables are the usual cause of “flaky” results. Open <span class="ui">Variables</span> from the test pane to see exactly what each topic captured.</li>
         <li><b>Activity shows the orchestrator's choices.</b> The <span class="ui">Activity</span> tab, and the activity map in the test pane, record which topic, tool, or knowledge source was chosen on each turn and the inputs the AI filled in. If the wrong tool ran, fix its description before anything else.</li>
         <li><b>Flow run history is the ground truth.</b> Open the agent flow → <span class="ui">Activity</span>. Every run lists inputs, outputs, and the step that failed with its HTTP status. <code>403</code> means the connection's identity lacks permission, not that the flow is broken.</li>
-        <li><b>Evaluation turns scenarios into a regression suite.</b> <span class="ui">Evaluation</span> → <span class="ui">+ New evaluation</span>: seed it with a Quick (10) or Full (up to 100) question set or a CSV, choose <em>Answer quality</em>, <em>Exact match</em>, or <em>Keyword match</em>, and re-run it after every change. Runs use the account you pick under <span class="ui">User profile</span> → <span class="ui">Manage</span>, with that account's connections. Results are kept for 89 days, and evaluation is not available for agents set to <em>Authenticate manually</em>.</li>
+        <li><b>Evaluation turns scenarios into a regression suite</b>: a fixed set of tests you re-run to catch anything that used to work and now doesn't. <span class="ui">Evaluation</span> → <span class="ui">+ New evaluation</span>: seed it with a Quick (10) or Full (up to 100) question set or a CSV, and re-run it after every change to instructions, knowledge, tools or the model. <em>Answer quality</em> needs no expected response and doesn't check one. Methods such as <em>Meaning match</em>, <em>Exact match</em> and <em>Keyword match</em> compare against your expected response or keywords; <em>Custom</em> grades by your own instructions. Runs use the account in <span class="ui">User profile</span> → <span class="ui">Manage</span>, with that account's connections. Results are kept for 89 days, and evaluation is not available for agents set to <em>Authenticate manually</em>.</li>
         <li><b>A failed flow must still respond.</b> Set <span class="ui">Run after</span> to <em>has failed</em> / <em>has timed out</em> on a <span class="ui">Respond to the agent</span> step that returns an explicit <code>Outcome</code>. If the flow returns nothing, the agent gets nothing, and improvises.</li>
-        <li><b>Monitor is for after launch.</b> It rolls up conversation sessions, reactions, engagement, Copilot credits, and conversation outcomes (resolved, escalated, abandoned). Check it from the first day of the pilot, not once the pilot ends.</li>
+        <li><b>Monitor is for after launch.</b> It rolls up conversation sessions, reactions, engagement, Copilot credits, and conversation outcomes (resolved, escalated, abandoned). It leaves out test-pane chats and can lag by up to two hours. Check it from the first day of the pilot, not once the pilot ends.</li>
       </ul>
     </div>
     <div class="complete-row"><button class="complete-btn" type="button">🚀 Mark mission complete</button><span class="status">MISSION LOG</span></div>
@@ -378,6 +382,6 @@ Message = The issue register could not be reached (permission or connection erro
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261214c"></script>
+<script src="../assets/js/main.js?v=20261214d"></script>
 </body>
 </html>

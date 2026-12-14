@@ -273,7 +273,7 @@
       <div class="meter reveal" style="--d:.2s">
         <div class="mrow"><span class="n">1</span><div><b>Classic answer</b><span>A message you wrote in a topic</span></div></div>
         <div class="mrow"><span class="n">2</span><div><b>Generative answer</b><span>The AI writes the reply, e.g. from knowledge</span></div></div>
-        <div class="mrow"><span class="n">5</span><div><b>Agent action</b><span>The agent takes a step, such as calling a tool</span></div></div>
+        <div class="mrow"><span class="n">5</span><div><b>Agent action</b><span>The agent takes a step, such as picking a topic or calling a tool</span></div></div>
         <div class="mrow"><span class="n">10</span><div><b>Microsoft 365 data grounding</b><span>Tenant graph search</span></div></div>
         <div class="mrow"><span class="n">13<small>/100</small></span><div><b>Workflow steps</b><span>Each agent flow action, 0.13 credits</span></div></div>
       </div>
@@ -284,7 +284,7 @@
         <div class="w reveal" style="--d:.48s;--c:var(--red)"><span class="k">Limit</span><b>125% of prepaid → agents pause</b><p>“This agent is currently unavailable. It has reached its usage limit.”</p></div>
       </div>
     </div>
-    <p class="example reveal" style="--d:.56s">Example: an employee <em>without</em> Microsoft 365 Copilot reports one issue to the published agent: 4 questions + 1 tool call + a 6-step flow + 1 summary ≈ <b>12 credits ≈ 12¢</b>. No free tenant allowance: credits come from packs or pay-as-you-go.</p>
+    <p class="example reveal" style="--d:.56s">Example: an employee <em>without</em> Microsoft 365 Copilot reports one issue to the published agent: topic pick + 4 questions + 1 tool call + a 6-step flow + 1 summary ≈ <b>17 credits ≈ 17¢</b>. Credits come from packs, pay-as-you-go, or eligible Dynamics 365 Premium licenses.</p>
     <p class="srcline reveal" style="--d:.6s">Standard harness · US list prices, Dec 2026 · Microsoft Learn: Billing rates and management; Manage Copilot Credits and capacity · Copilot Studio pricing</p>
   </div>
 </section>
@@ -302,7 +302,7 @@
         <div><span>Evaluation runs (M09)</span><i>0 for us</i></div>
         <div><span>Publish and real use (M10)</span><i class="pay">Billed</i></div>
       </div>
-      <p class="spendwarn reveal" style="--d:.34s"><b>Spend by accident:</b> starting from an option badged <em>Uses Copilot Credits</em> (bills build, test and evaluation) · AI prompt steps inside a workflow (billed even in tests). Our labs use <strong>Agent (Standard)</strong> and neither.</p>
+      <p class="spendwarn reveal" style="--d:.34s"><b>Spend by accident:</b> starting from an option badged <em>Uses Copilot Credits</em> (bills build, test and evaluation) · AI prompt steps inside a workflow (metered separately; the free test-run rule covers ordinary flow steps only). Our labs use <strong>Agent (Standard)</strong> and neither.</p>
     </div>
     <div class="stack2">
       <figure class="mon reveal-img" data-label="Our agent › Monitor › Billing · Dec 7–13" style="--pos:0 0"><img src="../assets/img/shots/credits-01-monitor-billing.webp" alt="Monitor tab for December 7 to 13: Copilot credits 0 and a Billing panel whose daily trend is 0 every day" style="--pos:100% 0"></figure>

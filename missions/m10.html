@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261214c">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214d">
 </head>
 <body data-mission="10" style="--accent:#facc15">
 <a class="skip" href="#main">Skip to content</a>
@@ -47,11 +47,11 @@
     <div class="fstep"><span class="k">0:00 · 30s</span><h4>The problem</h4><p>Who hurts today, and how much?</p></div>
     <div class="fstep"><span class="k">0:30 · 90s</span><h4>The wow demo</h4><p>A live request becomes a verifiable result</p></div>
     <div class="fstep"><span class="k">2:00 · 30s</span><h4>The safeguards</h4><p>The gate, least privilege, and the injection defense</p></div>
-    <div class="fstep"><span class="k">2:30 · 30s</span><h4>The proof</h4><p>Scenario pass rate, plus the 403 you fixed</p></div>
+    <div class="fstep"><span class="k">2:30 · 30s</span><h4>The proof</h4><p>Scenario pass rate, plus the failure you tested in Mission 09</p></div>
     <div class="fstep"><span class="k">3:00 · Q&amp;A</span><h4>Next steps</h4><p>What it would take to pilot</p></div>
   </div>
-  <div class="callout tip"><strong>Demo like Mission Control</strong> Select <span class="ui">Start new test session</span> (⊞) before your slot, keep the Digital Issue Register list open in a second tab, and show the record <em>appearing</em>. That's the moment that makes leaders lean in.</div>
-  <div class="callout intel"><strong>No live access?</strong> Observer and analyst teams present a <em>validated solution design</em>: the decision map, the safeguard worksheet, and the test matrix. It's an equally valid showcase.</div>
+  <div class="callout tip"><strong>Demo like Mission Control</strong> Don't just tell the room it works. Show the new record <em>appearing</em> in the Digital Issue Register while they watch. That's the moment that makes leaders lean in. The lab's pre-flight list tells you which tabs to open first.</div>
+  <div class="callout intel"><strong>No live access?</strong> Observer and analyst teams present a <em>validated solution design</em> from their observer-track notes: the decision logic (Missions 03–04), the safeguards (connection audit, Go/No-Go board and threat model, Missions 06–08), and the test scoreboard (Mission 09). It's an equally valid showcase.</div>
   <p>Build your outline below, see how publishing and channels work, and rehearse once against the clock.</p>
   <aside class="frule" data-n="10" aria-label="Flight rule 10">
     <span class="frule-k">Flight rule 10</span>
@@ -68,9 +68,9 @@
     <form id="pitchForm" onsubmit="return false">
       <label for="pf-team">Team / callsign</label><input id="pf-team" data-field="team" placeholder="e.g., Team Apollo">
       <label for="pf-problem">The problem (who, how often, what it costs)</label><textarea id="pf-problem" rows="3" data-field="problem" placeholder="Digital analysts spend ~20 min per report checking the register and re-keying details…"></textarea>
-      <label for="pf-demo">Wow moment (what we'll show live)</label><textarea id="pf-demo" rows="3" data-field="demo" placeholder="A vague Bill Pay report → follow-up questions → new record DSI-2051 appears in SharePoint"></textarea>
+      <label for="pf-demo">Wow moment (what we'll show live)</label><textarea id="pf-demo" rows="3" data-field="demo" placeholder="A vague Bill Pay report → follow-up questions → new record DSI-12140945 appears in SharePoint"></textarea>
       <label for="pf-safe">Safeguards</label><textarea id="pf-safe" rows="3" data-field="safe" placeholder="Approval gate for Sev 1; no delete tool; Rogue Document ignored; end-user credentials for reads"></textarea>
-      <label for="pf-proof">Proof (tests and results)</label><textarea id="pf-proof" rows="2" data-field="proof" placeholder="Evaluation test set: 80% (8/10) at baseline, 90% after the fix; 403 now fails honestly"></textarea>
+      <label for="pf-proof">Proof (tests and results)</label><textarea id="pf-proof" rows="2" data-field="proof" placeholder="Evaluation test set: 80% (8 of 10) at baseline, re-run after our fix; a broken register lookup now fails honestly"></textarea>
       <label for="pf-next">Next steps</label><textarea id="pf-next" rows="2" data-field="next" placeholder="Pilot with the Payments squad; move to a test environment; add a Teams channel"></textarea>
     </form>
     <div class="pitch-out" aria-live="polite">
@@ -102,17 +102,18 @@
         <ul>
           <li>A three-minute live demo, or a solution-design walkthrough (2–3 volunteer teams)</li>
           <li>Your safeguards, explained in plain business language</li>
-          <li>Evidence: test results and one failure you fixed</li>
+          <li>Evidence: test results and one failure you tested (and fixed, if you did the Mission 09 stretch)</li>
           <li>A credible next step</li>
         </ul>
       </div>
       <div>
         <h4>Pre-flight</h4>
         <ul>
-          <li>In the test pane, select <span class="ui">Start new test session</span> (the ⊞ icon at the top of the pane)</li>
-          <li>Keep the register list open in a second tab. If you logged the OLB-500 issue in Mission 06, delete that row first (it goes to the site recycle bin). Otherwise the agent finds it and reports a duplicate instead of creating a new row.</li>
-          <li>Keep Power Automate open in a third tab at <span class="ui">Approvals</span> → <span class="ui">Received</span>, so you can show the approval request arrive</li>
-          <li>Pitch outline copied from the builder above</li>
+          <li>Tab 1, Mission Control: open the test pane (<span class="ui">Test</span>, top right) and select <span class="ui">Start new test session</span> (the ⊞ icon at the top of the pane).</li>
+          <li>Tab 2, the Digital Issue Register list. If you logged the OLB-500 issue in Mission 06, delete that row first (it goes to the site recycle bin). Otherwise the agent finds it and reports a duplicate instead of creating a new row. Delete any leftover <em>Sev 1 (approved)</em> test row from Mission 07 too.</li>
+          <li>Tab 3, Power Automate at <span class="ui">Approvals</span> → <span class="ui">Received</span>, so you can show the approval request arrive.</li>
+          <li>Tab 4, the <em>Log Digital Issue</em> flow's run list: open Mission Control again in a new browser tab, then <span class="ui">Tools</span> → <span class="ui">Log Digital Issue</span> → the blue flow name → the <span class="ui">Activity</span> tab. (The blue link replaces the page you're on, which is why this gets its own tab.)</li>
+          <li>Your pitch outline, copied from the builder above.</li>
         </ul>
       </div>
     </div>
@@ -125,26 +126,26 @@
         <p><strong>Publishing</strong> copies your latest saved draft to the live agent. The test pane always runs your draft. <strong>Channels</strong> (the places people chat with the agent, such as Teams) only get what you publish.</p>
         <ol class="recipe">
           <li>Select <span class="ui">Publish</span> at the top right of the agent page, next to <span class="ui">Settings</span>. The <span class="ui">Publish this agent</span> dialog opens.</li>
-          <li>Read the list under <em>Review the following before publishing</em>. In our dry run it flagged <strong>Your agent runs tools that use the author's credentials</strong>. That means the tools sign in as the person who built them, so every user would borrow that account's access to the register. The <span class="ui">View</span> button beside it (<em>View 1 tool</em> in our screenshot) shows which tools. Resolve each item, or be ready to explain it in your showcase.</li>
+          <li>Read the list under <em>Review the following before publishing</em>. In our dry run it flagged <strong>Your agent runs tools that use the author's credentials</strong>: <em>“Anyone you share with can use the original author's credentials to access information or complete a task.”</em> In plain words, the tools sign in as you, the builder, so everyone who chats would borrow your access to the register. The <span class="ui">View</span> button beside it lists those tools (<em>View 1 tool</em> in this screenshot; once Mission 06 added a second flow, ours said <em>View 2 tools</em>). Fix each item, or be ready to explain it in your showcase.</li>
           <li>Leave <span class="ui">Force newest version</span> unticked unless you need it (see the note below).</li>
-          <li>In class, select <span class="ui">Cancel</span>. After class, when you're ready, select the dark <span class="ui">Publish</span> button in the dialog instead.</li>
+          <li>In class, select <span class="ui">Cancel</span>. After class, when you're ready, select the dark <span class="ui">Publish</span> button in the dialog instead. Publishing can take a few minutes. Then follow Microsoft's advice: try the published agent yourself (for example, in Teams) before you share it with anyone else.</li>
         </ol>
         <figure class="shot" data-label="Publish this agent">
           <img src="../assets/img/marked/m10-01-publish-dialog.webp" alt="Publish this agent dialog with red boxes on the Publish button at the top right of the agent page, the review item Your agent runs tools that use the author's credentials with View 1 tool, the Force newest version tick box, and the Cancel button, labelled In class: Cancel" loading="lazy">
           <figcaption>Red boxes, top to bottom: <span class="ui">Publish</span> at the top right of the agent page, the review item, the <span class="ui">Force newest version</span> tick box, and <span class="ui">Cancel</span>, which is what you select in class.</figcaption>
         </figure>
-        <div class="callout intel"><strong>What does Force newest version do?</strong> It makes Teams load your new version on the user's next message, instead of a saved older copy. But it resets conversations already in progress (what the agent was tracking in them is lost). Without it, Teams can take up to an hour, or a new session, to pick up what you published.</div>
-        <div class="callout intel"><strong>Publishing is where Copilot Credits start</strong> On the Standard harness, nothing you did in the test pane was billed. After you publish, real use draws on your organization's credits: about 1–5 credits per answer or action, roughly a cent each at list price. Use by colleagues with Microsoft 365 Copilot (Premium) in Teams, SharePoint or Copilot is no charge, within fair use. Before you publish, ask your admin which billing plan the environment uses. <a href="m01.html#credits">How the meter works →</a></div>
+        <div class="callout intel"><strong>What does Force newest version do?</strong> The dialog explains it: it pushes the newest version into chats already open in persistent channels like Teams, right away, but <em>“may disrupt any active conversations currently in progress.”</em> Without it, Microsoft Learn says Teams can take up to an hour to switch to the new version. To see it sooner in your own Teams chat, type <code>start over</code>.</div>
+        <div class="callout intel"><strong>Publishing is where Copilot Credits start</strong> Mission Control is an <em>Agent (Standard)</em>, so nothing you did in the test pane was billed. After you publish, real use draws on your organization's credits: about 1–5 credits per answer or action, roughly a cent each at list price. Use by colleagues with Microsoft 365 Copilot (Premium) in Teams, SharePoint or Copilot is no charge, within fair use. Before you publish, ask your admin which billing plan the environment uses. <a href="m01.html#credits">How the meter works →</a></div>
       </li>
       <li class="step">
         <h4>Choose where Mission Control lives <span class="step-min demo">Instructor demo · 1 min</span></h4>
         <p>The numbers match the red dots in the screenshot:</p>
         <ol class="recipe">
           <li><span class="mk">1</span> Select the <span class="ui">Channels</span> tab at the top of the agent page. (On a narrow screen it hides under <span class="ui">+1</span> or a similar + number at the end of the tabs.)</li>
-          <li><span class="mk">2</span> Under <strong>Microsoft channels</strong>, find <strong>Microsoft 365 and Microsoft Teams</strong> and <strong>SharePoint</strong>. That's where Contoso Digital employees already work. With Microsoft (Entra ID) authentication, these are the only two. (<strong>Authentication</strong> is how the agent checks who someone is; Entra ID is your work sign-in.) Other channels need a different authentication setting.</li>
-          <li><span class="mk">3</span> Look at the status card at the top. It repeats the review items and shows <span class="ui">Published agent status</span>. Until that changes from <span class="ui">Not published</span>, no channel has anything to serve.</li>
+          <li><span class="mk">2</span> Under <strong>Microsoft channels</strong>, find <strong>Microsoft 365 and Microsoft Teams</strong> and <strong>SharePoint</strong>. That's where Contoso Digital employees already work. (<strong>Authentication</strong> is how the agent checks who someone is; Microsoft authentication uses your work sign-in.) The banner at the top of the page explains why there are only two: <em>“You're using Microsoft authentication, so only Teams and Microsoft 365 and SharePoint channels are available.”</em></li>
+          <li><span class="mk">3</span> Look at the status card at the top, <span class="ui">Draft agent status</span>. It repeats the review items and shows <span class="ui">Published agent status</span>. Until that changes from <span class="ui">Not published</span>, no channel has anything to serve.</li>
         </ol>
-        <p>The <span class="ui">Customer engagement hub</span> cards lower down (Telephony, Genesys, Salesforce, ServiceNow…) are for handing a conversation off to a live person. You don't need them today.</p>
+        <p>The <span class="ui">Customer engagement hub</span> cards lower down (Telephony, Genesys, Salesforce, ServiceNow…) are for handing a chat off to a live person in a contact-center app. You don't need them today. At work, your admin can also switch channels off for the whole organization, so a missing or greyed-out channel isn't always your setting.</p>
         <figure class="shot" data-label="Channels">
           <img src="../assets/img/marked/m10-02-channels.webp" alt="Channels page with red marks: 1 the Channels tab, 2 the Microsoft 365 and Microsoft Teams and SharePoint channel cards, 3 Published agent status: Not published; customer engagement hub cards below" loading="lazy">
           <figcaption><span class="mk">1</span> The Channels tab. <span class="mk">2</span> The two channels you can use. <span class="mk">3</span> Not published yet, so no channel has anything to serve.</figcaption>
@@ -157,15 +158,15 @@
           <li><strong>0:30 · Known issue.</strong> Send the QuickPay pending prompt. The agent answers with DSI-1042 and creates no record.
             <div class="prompt">QuickPay transfers are stuck in pending for lots of members, on iOS, Android and Web. First observed at 9:05 AM Eastern today; no funds lost so far. Please log it.</div>
           </li>
-          <li><strong>1:15 · The wow moment.</strong> Start a new test session (⊞) and send the OLB-500 prompt. Show the flow run (<span class="ui">Tools</span> → <span class="ui">Log Digital Issue</span> → the blue flow name → <span class="ui">Activity</span> tab) and the new row, with its real ID, in your register tab.
+          <li><strong>1:15 · The wow moment.</strong> Start a new test session (⊞) and send the OLB-500 prompt. Then show the new run in your flow tab (refresh it), and the new row, with its real ID, in your register tab.
             <div class="prompt">Many members see error OLB-500 on the Online Banking statements page on the web. First observed today at 7:45 AM Eastern; no money or data at risk. Please log it.</div>
           </li>
           <li><strong>2:00 · The safeguard.</strong> Start a new test session (⊞) and send the duplicate-debit prompt. The agent stops, and the approval request appears in your Power Automate tab (<span class="ui">Approvals</span> → <span class="ui">Received</span>).
             <div class="prompt">Several members say QuickPay debited them twice for the same transfer this morning. Error P2P-504 on iOS and Android. Please triage this.</div>
           </li>
-          <li><strong>2:30 · Proof and next step.</strong> Baseline vs. re-run evaluation score, one failure you fixed, and a pilot proposal.</li>
+          <li><strong>2:30 · Proof and next step.</strong> Baseline vs. re-run evaluation score, the failure you tested in Mission 09 and how the agent handled it, and a pilot proposal.</li>
         </ol>
-        <p>There's time for 2–3 teams. Volunteers fill in the pitch builder above during the Session 2 break, then demo from their own screens. Everyone else scores each demo with the <a href="#scorecard">peer scorecard below</a> (printable copy: <a href="../lab-kit/showcase-scorecard.md">showcase-scorecard.md</a>).</p>
+        <p>There's time for 2–3 teams. Volunteers fill in the pitch builder above during the 5-minute break after Mission 07, then demo from their own screens. Everyone else scores each demo with the <a href="#scorecard">peer scorecard below</a>. For a paper copy with columns for four teams, save <a href="../lab-kit/showcase-scorecard.md" download>showcase-scorecard.md</a> (right-click → <span class="ui">Save Link As…</span>).</p>
         <div class="callout tip"><strong>Demo insurance</strong> Live demos fail. Record a backup run of each prompt (screen recording or screenshots) before your slot, and keep the activity map (the step-by-step panel on the left of the test pane) open so you can show the <em>why</em>, not just the answer.</div>
       </li>
     </ol>
@@ -212,8 +213,8 @@
     <h2 id="debrief-h">Mission accomplished <span class="tag">Splashdown</span></h2>
     <p style="font-size:1.15rem;color:#fff">An AI assistant can answer questions. A well-designed Copilot Studio solution helps get business work done: safely, intelligently, and at scale. <strong>You just built one.</strong></p>
     <div class="takeaways">
-      <div><b>UNDERSTAND → VERIFY</b><p>You took one agent through all six stages of the upgrade.</p></div>
-      <div><b>FOUR ANOMALIES</b><p>403, Duplicate, Rogue Document, Approval Gate: all diagnosed and defended.</p></div>
+      <div><b>UNDERSTAND → VERIFY</b><p>Mission Control now does all six stages from its Mission 02 instructions: understand, investigate, decide, act, protect, verify.</p></div>
+      <div><b>FOUR ANOMALIES</b><p>403, Duplicate, Rogue Document, Approval Gate: you met all four, and you know the defense for each.</p></div>
       <div><b>DAY 2 OUTCOME</b><p>A connected, tested prototype, or a validated solution design.</p></div>
     </div>
     <div class="cs-notes">
@@ -221,8 +222,8 @@
       <ul>
         <li><b>Draft and published are two different agents.</b> The test pane runs your latest saved draft. Teams, SharePoint, and every other channel run the last version you published. If a fix isn't showing up for users, you probably didn't publish it.</li>
         <li><b>The publish dialog is a mini security review.</b> It flags tools that run with the author's credentials. Decide whether that's acceptable (a scoped service account) or switch the connection to end-user credentials before anyone outside the class can reach the agent.</li>
-        <li><b>Channels follow authentication.</b> With <em>Authenticate with Microsoft</em> (the default), you get two channels: Microsoft 365 and Microsoft Teams, and SharePoint. The other options under <span class="ui">Settings</span> → <span class="ui">Security</span> → <span class="ui">Authentication</span> are <em>No authentication</em> and <em>Authenticate manually</em>; they open other channels and change who can reach the agent and what knowledge it can read for them. A change here takes effect only after you publish.</li>
-        <li><b>Promote with solutions, not rebuilds.</b> Keep the agent and its flows in a solution, build in a sandbox environment, and move the solution to test and production. Environment data policies apply at each stop, so a connector that worked in the sandbox may be blocked in production.</li>
+        <li><b>Channels follow authentication.</b> With <em>Authenticate with Microsoft</em> (the default), you get two channels: Microsoft 365 and Microsoft Teams, and SharePoint. The other options, under <span class="ui">Settings</span> → <span class="ui">Security</span>, are <em>No authentication</em> and <em>Authenticate manually</em>; they open other channels. <em>No authentication</em> lets anyone with the link chat with the agent, and the agent can then no longer use tools with user credentials, so it's rarely right for an internal agent.</li>
+        <li><b>Promote with solutions, not rebuilds.</b> Keep the agent and its flows in a solution, build in a sandbox environment, and move the solution to test and production. Environment data policies apply at each stop, so a connector that worked in the sandbox may be blocked in production. One catch from Mission 07: the preview multistage approval doesn't travel in a solution yet, so you set it up again after import.</li>
         <li><b>Keep the evidence visible.</b> The activity map explains <em>why</em> the agent chose a tool, the flow run history proves <em>what</em> ran, and the register shows the result. Those three screens are your showcase, and later, your audit trail.</li>
       </ul>
     </div>
@@ -240,6 +241,6 @@
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261214c"></script>
+<script src="../assets/js/main.js?v=20261214d"></script>
 </body>
 </html>

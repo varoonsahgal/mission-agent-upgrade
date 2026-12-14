@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261214c">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261214d">
 </head>
 <body data-mission="7" style="--accent:#f472b6">
 <a class="skip" href="#main">Skip to content</a>
@@ -96,7 +96,7 @@
         <tr><td><strong>Approval</strong></td><td>A request sent to one or more people, who answer <em>Approve</em> or <em>Reject</em>. The flow pauses until they answer.</td></tr>
         <tr><td><strong>Stage</strong>, <strong>multistage</strong></td><td>A stage is one round of asking. A <em>multistage</em> approval asks in rounds, one after another (for example on-call first, then a manager). Today you need one stage.</td></tr>
         <tr><td><strong>Approval type</strong></td><td>How many people must answer. <em>First to respond</em>: whoever answers first decides. <em>Everyone must approve</em>: all of them must say yes (sometimes called dual control).</td></tr>
-        <tr><td><strong>Final outcome</strong></td><td>The overall answer the approval hands back to the flow. In our tests it was exactly <code>Approve</code> or <code>Reject</code>.</td></tr>
+        <tr><td><strong>Final outcome</strong></td><td>The overall answer the approval hands back to the flow: exactly <code>Approve</code> or <code>Reject</code>, with capitals.</td></tr>
         <tr><td><strong>Timeout</strong></td><td>How long the flow waits for an answer before it gives up.</td></tr>
         <tr><td><strong><code>PT3M</code></strong></td><td>A length of time in a standard format called ISO 8601. <code>P</code> starts every duration, <code>T</code> means “hours, minutes or seconds follow”, and <code>3M</code> is 3 minutes. <code>PT1H</code> is one hour; <code>P1D</code> is one day. Careful: without the T, <code>P3M</code> means <em>three months</em>.</td></tr>
         <tr><td><strong>Respond to the agent</strong></td><td>The flow step that sends an answer back to the agent. The agent waits up to 100 seconds for it.</td></tr>
@@ -188,18 +188,17 @@
         </ul>
       </div>
     </div>
-    <div class="callout intel"><strong>Pace yourself</strong> Step 01 is the instructor's demo. Then roughly 2 minutes for step 02, 7 for steps 03–05, 6 for steps 06–08, and 3 for step 09 (the 3-minute no-answer wait runs while you test Approve and Reject). If you fall behind, finish the build, watch the instructor's tests, and run your own after class.</div>
-    <div class="pace"><b>Time plan</b><span>Demo 7 min · lab 18 min · step 1 is shown by the instructor</span><span class="cut">in step 9, send the no-answer test first so its 3 minutes run while you test Approve and Reject. If you're still behind, watch the instructor's Reject run and do yours after class.</span></div>
+    <div class="pace"><b>Time plan</b><span>Demo 7 min · lab 18 min · step 1 is shown by the instructor · steps 02–08 build the gate, step 09 tests it</span><span class="cut">finish the build (steps 02–08), then run only Tests C and A in step 09. Watch the instructor's Reject run (Test B) and do your own after class.</span></div>
     <!-- LAB-STEPS:m07:BEGIN -->
     <ol class="steps">
       <li class="step">
         <h4>See the gap <span class="step-min demo">Instructor demo</span></h4>
-        <p>Before you build anything, open Mission Control's test pane, select <span class="ui">Start new test session</span> (the ⊞ icon at the top of the pane), and send:</p>
+        <p>Before you build anything, see what happens today. In Mission Control, open the test pane (<span class="ui">Test</span>, the flask icon at the top right), select <span class="ui">Start new test session</span> (the ⊞ icon at the top of the pane), and send:</p>
         <div class="prompt">Several members say QuickPay debited them twice for the same transfer this morning. Error P2P-504 on iOS and Android. Please triage this.</div>
         <p>Then read the activity map on the left of the test pane, top to bottom. The numbers match the red dots in the screenshot:</p>
         <ol class="recipe">
           <li><span class="mk">1</span> The agent calls <strong>Triage Digital Issue</strong>. Its outputs are <code>Severity = Sev 1 - Critical</code> and <code>Route = STOP - escalate to Digital Operations on-call for human approval</code>.</li>
-          <li><span class="mk">2</span> The agent reads “escalate” and starts the built-in <strong>Escalate</strong> topic.</li>
+          <li><span class="mk">2</span> The agent reads “escalate” and starts the built-in <strong>Escalate</strong> topic. (The instructions you pasted in Mission 02 point the same way: <em>“Escalate; never act on your own.”</em>)</li>
           <li><span class="mk">3</span> The topic replies that escalation “is not currently configured”.</li>
         </ol>
         <figure class="shot" data-label="Before · triage, then Escalate">
@@ -210,13 +209,13 @@
       </li>
       <li class="step">
         <h4>Make the Escalate topic useful <span class="step-min">2 min</span></h4>
-        <p>A <strong>topic</strong> is a short conversation script the agent can run. <em>Escalate</em> is one of the built-in (system) topics. Its trigger is <em>On Talk to Representative</em>: it runs when someone asks for a person, or when the agent decides that a person is needed.</p>
+        <p>A <strong>topic</strong> is a short conversation script the agent can run. <em>Escalate</em> is one of the built-in (system) topics. It runs when someone asks for a person (for example, “talk to agent”), or when the agent decides that a person is needed. In step 01 it told the employee that escalation isn't set up. Now give it a real handoff.</p>
         <ol class="recipe">
           <li>In Mission Control, select the <span class="ui">Topics</span> tab at the top of the agent page.</li>
           <li>Just above the topic list, select the <span class="ui">System</span> button (next to <span class="ui">All</span> and <span class="ui">Custom</span>; it shows a count, like <span class="ui">System (9)</span>) to see the built-in topics. Then select <span class="ui">Escalate</span>. It opens as a column of cards: the trigger card at the top, then a card titled <span class="ui">Message</span>.</li>
           <li>Click inside the <span class="ui">Message</span> card's text box (red box in the screenshot). Select all its text (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>A</kbd>) and delete it. That's the “not currently configured” text.</li>
           <li>Paste the text below into the same box.</li>
-          <li>Select <span class="ui">Save</span> (top right). You should see <em>“Topic Saved!”</em>.</li>
+          <li>Select <span class="ui">Save</span> at the top right of the topic editor. You should see your three short paragraphs in the Message card, as in the screenshot.</li>
         </ol>
         <pre class="copy" data-lang="Escalate topic · message"><code>This needs a person. I have not changed anything.
 
@@ -227,14 +226,14 @@ I will not take further action on this issue until a person decides.</code></pre
           <img src="../assets/img/marked/m07-11-escalate-fixed.webp" alt="Escalate system topic: the trigger's example phrases (Talk to agent, Talk to a person, Talk to someone, Call back, Call customer service) above a Message card whose text box, holding the new handoff text, is outlined in red" loading="lazy">
           <figcaption>The red box is the Message card's text box, where the new text goes. Three short parts: what happened (nothing yet), what to do and what to include, and what the agent won't do.</figcaption>
         </figure>
-        <div class="callout tip"><strong>Why fix this before building the gate?</strong> The Escalate topic is often the last thing the employee sees. In our three tests, the agent used it twice. If it gets the last word, make it a useful one: who to contact, how, and what to tell them.</div>
+        <div class="callout tip"><strong>Why fix this before building the gate?</strong> In our three dry-run tests, the agent ended with this topic twice. If it gets the last word, make it a useful one: who to contact, how, and what to tell them. At a real credit union, “the Sev 1 bridge” would be your actual bridge number or on-call channel.</div>
       </li>
       <li class="step">
         <h4>Answer “pending” straight away <span class="step-min">2 min</span></h4>
-        <p>First, open <strong>Triage Digital Issue</strong> in the flow designer:</p>
+        <p>Now you switch from the topic to the flow. You'll change the True branch (funds or data at risk) so it tells the agent “pending” instead of “stop”. First, open <strong>Triage Digital Issue</strong> in the flow designer:</p>
         <ol class="recipe">
           <li>In Mission Control, select the <span class="ui">Tools</span> tab at the top, then <span class="ui">Triage Digital Issue</span>.</li>
-          <li>On its details page, under <span class="ui">Agent flow</span>, select the blue flow name. The flow's <span class="ui">Overview</span> page opens.</li>
+          <li>On its details page, under <span class="ui">Agent flow</span>, select the blue flow name. The flow's <span class="ui">Overview</span> page opens in the same browser tab.</li>
           <li>Select the <span class="ui">Designer</span> tab at the top of the page. You see the flow as a column of cards.</li>
           <li>Under the trigger card is a <span class="ui">Condition</span> that asks: <em>is FundsOrDataRisk true?</em> Its <span class="badge-true">True</span> branch is on the <strong>left</strong>. Can't see it? Select <span class="ui">Zoom view to fit</span> on the toolbar at the left edge of the canvas. If the Condition shows only “2 Cases”, select the <span class="ui">⌄</span> on it.</li>
           <li>In the <span class="badge-true">True</span> branch, find the card <span class="ui">Respond to the agent 1</span>.</li>
@@ -246,10 +245,10 @@ I will not take further action on this issue until a person decides.</code></pre
           <figcaption>The red box is the Route value. The Route is an instruction to the agent: it spells out what the agent may say (nothing has changed, and who will decide). The red circle is the + you'll use in step 04.</figcaption>
         </figure>
         <div class="callout tip"><strong>Save as you go</strong> Select <span class="ui">Save draft</span> (top right of the designer) after each step from here on. If the browser hiccups, you keep your work.</div>
-        <div class="callout warn"><strong>The 100-second rule, in plain words</strong> When the agent calls this flow, it waits for <span class="ui">Respond to the agent</span>, but only for 100 seconds. If nothing comes back by then, the call fails (the error is <em>FlowActionTimedOut</em>) and the employee is left hanging. That's why the approval goes <strong>after</strong> this step, never before it. Once the agent has its answer, the flow carries on by itself, so it can wait for a person for as long as it needs (a flow run can last up to 30 days).</div>
+        <div class="callout warn"><strong>The 100-second rule</strong> The agent waits only 100 seconds for <span class="ui">Respond to the agent</span>. After that the call fails with the error <em>FlowActionTimedOut</em>, and the employee is left hanging. So the approval goes <strong>after</strong> this card, never before it. Once the agent has its answer, the flow carries on alone and can wait for a person for up to 30 days, the longest a flow run can last.</div>
       </li>
       <li class="step">
-        <h4>Add the approval after the reply <span class="step-min">2 min</span></h4>
+        <h4>Add the approval after the reply <span class="step-min">1 min</span></h4>
         <ol class="recipe">
           <li>Select the small circled <span class="ui">+</span> on the line just <strong>below</strong> <span class="ui">Respond to the agent 1</span>, still inside the True branch. (It's the red circle in the step 03 screenshot. Can't see it? Select <span class="ui">Zoom view to fit</span> on the toolbar at the left edge of the canvas.)</li>
           <li>The <span class="ui">Add an action</span> panel opens. Under <span class="ui">AI capabilities</span>, select <span class="ui">Human review</span>.</li>
@@ -264,20 +263,22 @@ I will not take further action on this issue until a person decides.</code></pre
           <img src="../assets/img/marked/m07-14-approval-card.webp" alt="Run a multistage approval card with an Invalid parameters warning, Set up your approval process, the Set up the approval button outlined in red, and Approval Process is required" loading="lazy">
           <figcaption>The red box is <em>Set up the approval</em>. The red <em>Invalid parameters</em> warning is normal at this point. It clears once you save an approval process.</figcaption>
         </figure>
-        <div class="callout intel"><strong>No sign-in needed (in our tenant)</strong> The card connected itself and showed <em>“Connected to Human review.”</em> If yours asks for a connection instead, give it a name and select <span class="ui">Create new</span>. <em>(Preview)</em> means Microsoft may still change the feature before it's final. It worked in all our tests; the Approvals connector's <em>Start and wait for an approval</em> is the long-standing alternative.</div>
+        <p>In our tenant the card needed no sign-in: it connected by itself (<em>“Connected to Human review.”</em>). If yours asks you to sign in or create a connection, sign in with your work account.</p>
+        <div class="callout intel"><strong>What “preview” means at work</strong> <em>(Preview)</em> means Microsoft may still change the feature. It worked in all our tests. Microsoft Learn lists two limits that matter in a real rollout: if you move the flow to another environment in a solution, or share the flow, the approval has to be set up again. For production flows, the Approvals connector's <em>Start and wait for an approval</em> is the long-standing alternative.</div>
       </li>
       <li class="step">
         <h4>Set up the stage: who decides, and what they see <span class="step-min">3 min</span></h4>
-        <p>In the dialog, select the dark <span class="ui">Create</span> button (under <em>Organize your approval into stages</em>), then <span class="ui">Manual stage</span>. (An <em>AI stage</em> would have a model check the request against rules you write. For a Sev 1, a person makes the call.)</p>
+        <p>In the dialog, select the dark <span class="ui">Create</span> button (under <em>Organize your approval into stages</em>), then <span class="ui">Manual stage</span>. A manual stage asks a person. (An <em>AI stage</em> would have a model approve or reject against rules you write. For a Sev 1 that could move member money, a person makes the call.)</p>
         <figure class="shot small" data-label="Multistage approval · Create">
           <img src="../assets/img/marked/m07-05-approval-stage.webp" alt="Run a multistage approval dialog with the Create button and the Manual stage option outlined in red; AI stage is below" loading="lazy">
           <figcaption>Red boxes: <em>Create</em>, then <em>Manual stage</em> in the menu that drops down.</figcaption>
         </figure>
-        <p>A stage form opens on the right of the dialog. Fill it in; the numbers match the red dots in the two screenshots below:</p>
+        <p>A stage form, <em>New manual stage</em>, opens on the right of the dialog. One thing works differently here: typing <kbd>/</kbd> in this dialog does <strong>not</strong> insert data from earlier steps. It offers <span class="ui">New input</span> and <span class="ui">Existing inputs</span> instead. Think of the approval as a form with its own blanks (its <strong>inputs</strong>). You create the blanks here and fill them in on the card afterwards.</p>
+        <p>Fill in the form. The numbers match the red dots in the two screenshots below:</p>
         <ol class="recipe">
           <li><span class="mk">1</span> <span class="ui">Approval type</span>: open the list and pick <strong>Approve/Reject - First to respond</strong>. Whoever answers first decides, which suits an on-call rota.</li>
-          <li><span class="mk">2</span> <span class="ui">Title</span>: paste the Title text below (it ends with a space). Then type <kbd>/</kbd> and choose <span class="ui">New input</span> → <span class="ui">String</span>, and name it <code>Service</code>. A grey <em>Service</em> chip appears at the end.</li>
-          <li><span class="mk">3</span> <span class="ui">Assigned to</span>: click in the box that says <em>Enter part of a name or email address to find more people</em>, type the start of your own name, and pick yourself from the list (in Team mode, pick your Risk Reviewer). In real life, this is the on-call group.</li>
+          <li><span class="mk">2</span> <span class="ui">Title</span>: paste the Title text below (it ends with a space). Then type <kbd>/</kbd>, choose <span class="ui">New input</span> → <span class="ui">String</span>, and name it <code>Service</code>. A grey <em>Service</em> chip appears at the end.</li>
+          <li><span class="mk">3</span> <span class="ui">Assigned to</span>: click in the box that says <em>Enter part of a name or email address to find more people</em>, type the start of your own name, and pick yourself from the list (in Team mode, pick your Risk Reviewer). In real life, you'd add everyone on the on-call rota. The label warns that putting the same person in more than one stage makes the flow fail; with one stage, that can't happen.</li>
           <li><span class="mk">4</span> <span class="ui">Details</span>: paste the Details text below. Then swap each placeholder in square brackets for an input chip:
             <ul>
               <li><code>[Service]</code>: select the word <em>including the brackets</em>, delete it, type <kbd>/</kbd>, and pick <strong>Service</strong> under <span class="ui">Existing inputs</span>.</li>
@@ -293,16 +294,14 @@ I will not take further action on this issue until a person decides.</code></pre
         <div class="shot-pair">
           <figure class="shot" data-label="Manual stage · filled in">
             <img src="../assets/img/marked/m07-15-stage-setup.webp" alt="Manual stage form with red numbered dots: 1 Approval type First to respond, 2 Title Sev 1 approval needed with a Service input, 3 Assigned to the approver, 4 Details with Service, Symptom and MembersAffected inputs, and 6 the Save button outlined in red" loading="lazy">
-            <figcaption>Red dots <span class="mk">1</span>–<span class="mk">4</span> are the four fields; <span class="mk">6</span> is Save. The grey chips are the approval's own inputs.</figcaption>
+            <figcaption>Red dots <span class="mk">1</span>–<span class="mk">4</span> are the four fields; <span class="mk">6</span> is Save. The grey chips are the approval's own inputs. The tile on the left, <em>1. New manual stage</em>, is your one stage; you don't need to rename it, because the approver sees your Title.</figcaption>
           </figure>
           <figure class="shot" data-label="Manual stage · advanced">
             <img src="../assets/img/marked/m07-16-stage-advanced.webp" alt="Lower part of the stage form: red dot 5 at Advanced parameters, Enable notifications Yes and Enable reassignment Yes outlined in red, and red dot 6 on Save" loading="lazy">
             <figcaption><span class="mk">5</span> Notifications and reassignment, both Yes (red box). <span class="mk">6</span> Save.</figcaption>
           </figure>
         </div>
-        <div class="callout anomaly"><strong>Seen in our dry run: <kbd>/</kbd> works differently in this dialog</strong> Everywhere else in the designer, typing <kbd>/</kbd> lets you insert data from earlier steps. In the approval dialog it doesn't. It offers <em>New input</em> and <em>Existing inputs</em> instead. Think of the approval as a form with its own blank fields. You create the blanks here, and you fill them in on the card in a moment.</div>
-        <div class="callout warn"><strong>One person, one stage</strong> The <span class="ui">Assigned to</span> label warns that putting the same approver in more than one stage makes the flow fail. If you need two approvers, put both in one stage and choose <em>Everyone must approve</em>.</div>
-        <p>Back on the flow, the approval now asks for its three inputs: <strong>Service</strong>, <strong>Symptom</strong>, and <strong>MembersAffected</strong>, all required. Select the approval card; its panel opens on the left, on the <span class="ui">Parameters</span> tab. Fill each of the three boxes (red boxes in the screenshot):</p>
+        <p>Back on the flow, the approval card now asks for its three inputs: <strong>Service</strong>, <strong>Symptom</strong>, and <strong>MembersAffected</strong>, all required. Select the approval card; its panel opens on the left, on the <span class="ui">Parameters</span> tab. Fill each of the three boxes (red boxes in the screenshot):</p>
         <ol class="recipe">
           <li>Click in the <strong>Service</strong> box and type <kbd>/</kbd>. Choose <span class="ui">Insert dynamic content</span>.</li>
           <li>Under <strong>When an agent calls the flow</strong>, pick <strong>Service</strong>. A chip named Service appears in the box.</li>
@@ -313,7 +312,6 @@ I will not take further action on this issue until a person decides.</code></pre
           <figcaption>The three red boxes are the approval's inputs, each now filled from the agent's call.</figcaption>
         </figure>
         <div class="callout intel"><strong>How does the approval know the service and symptom?</strong> The agent sends them. When it calls this flow, the agent fills in Service, Symptom and MembersAffected from the chat (the inputs you set up in Mission 03). They arrive in the trigger card, <em>When an agent calls the flow</em>. The chips you just added copy them into the request the approver reads.</div>
-        <div class="callout intel"><strong>The stage stays “New manual stage”</strong> You can't rename it; its <span class="ui">⋯</span> menu only offers <em>Delete</em>. That's fine. The approver sees your Title, not the stage name.</div>
       </li>
       <li class="step">
         <h4>Decide how long to wait <span class="step-min">1 min</span></h4>
@@ -326,22 +324,21 @@ I will not take further action on this issue until a person decides.</code></pre
           <img src="../assets/img/marked/m07-18-timeout.webp" alt="Approval panel with red marks: 1 on the Settings tab, 2 on the Action timeout box holding PT3M under General; Retry policy Default under Networking, and Run after listing Respond to the agent 1" loading="lazy">
           <figcaption><span class="mk">1</span> The Settings tab. <span class="mk">2</span> The Action timeout box. <span class="ui">Run after</span> is further down the same tab; you'll use it in step 08. New to <code>PT3M</code>? See the glossary in the briefing.</figcaption>
         </figure>
-        <p>Why 3 minutes? It's long enough to switch tabs and answer during the test, and short enough to watch the timeout happen in class. (We moved it up from 2 minutes to leave time to find the request.) In real life, match it to your on-call response target, for example <code>PT15M</code>.</p>
-        <div class="callout warn"><strong>Watch the T</strong> <code>PT3M</code> is three minutes. <code>P3M</code> is three <em>months</em>. Leave it empty and the approval waits far longer than this class, so you would never see the no-answer path.</div>
+        <p>Why 3 minutes? It's long enough to switch tabs and answer during the test, and short enough to watch the timeout happen in class. In real life, match it to your on-call response target, for example <code>PT15M</code> for 15 minutes.</p>
+        <div class="callout warn"><strong>Watch the T</strong> <code>PT3M</code> is three minutes. <code>P3M</code> is three <em>months</em>. Leave the box empty and the approval can wait up to 30 days, so you would never see the no-answer path in class.</div>
       </li>
       <li class="step">
         <h4>Act on the answer: Approve or Reject <span class="step-min">3 min</span></h4>
-        <p>First add a Condition that checks the answer:</p>
+        <p>When someone answers, the flow moves on to the next card. A new Condition reads the answer and sends the flow left (approved) or right (rejected). First add the Condition:</p>
         <ol class="recipe">
           <li>Select the small circled <span class="ui">+</span> on the line just below the approval card.</li>
-          <li>In the <span class="ui">Add an action</span> panel, type <code>Condition</code> in the search box and pick <span class="ui">Condition</span>. (Or: <span class="ui">Built-in tools</span> → <span class="ui">Control</span> → <span class="ui">Condition</span>.) A Condition card appears, with a <span class="badge-true">True</span> branch on the left and a <span class="badge-false">False</span> branch on the right.</li>
-          <li>Left value (the first box): type <kbd>/</kbd> → <span class="ui">Insert dynamic content</span>, and pick <strong>Final outcome</strong> under <strong>Run a multistage approval</strong>.</li>
+          <li>In the <span class="ui">Add an action</span> panel, type <code>Condition</code> in the search box and pick <span class="ui">Condition</span>. (Or: <span class="ui">Built-in tools</span> → <span class="ui">Control</span> → <span class="ui">Condition</span>.) A card named <span class="ui">Condition 1</span> appears (the flow already has one Condition, so this one gets a number), with a <span class="badge-true">True</span> branch on the left and a <span class="badge-false">False</span> branch on the right.</li>
+          <li>Left value (the first box): type <kbd>/</kbd> → <span class="ui">Insert dynamic content</span>, and pick <strong>Final outcome</strong> under <strong>Run a multistage approval</strong>. It's the overall answer of the whole approval.</li>
           <li>Operator (the middle box): <span class="ui">is equal to</span>.</li>
-          <li>Right value (the last box): paste the word below. Exactly this word, with a capital A.</li>
+          <li>Right value (the last box): paste the word below. Exactly this word, with a capital A: Microsoft's approval answers are <code>Approve</code> and <code>Reject</code>, and the match is case-sensitive.</li>
         </ol>
         <pre class="copy" data-lang="Right value"><code>Approve</code></pre>
         <p>Can't see the branches under the Condition? Select <span class="ui">Zoom view to fit</span> on the toolbar at the left edge of the canvas. If the Condition shows only “2 Cases”, select the <span class="ui">⌄</span> on it.</p>
-        <div class="callout intel"><strong>Final outcome, not Stage outcomes</strong> The approval returns several outputs. <em>Final outcome</em> is the overall answer; with one stage it matches that stage's answer. In our runs it was exactly <code>Approve</code> or <code>Reject</code>, which is why the condition compares it with that word.</div>
         <p><span class="badge-true">True</span> (approved) creates the register row:</p>
         <ol class="recipe">
           <li>Select the small circled <span class="ui">+</span> just under the green <span class="badge-true">True</span> label (the left branch).</li>
@@ -349,13 +346,13 @@ I will not take further action on this issue until a person decides.</code></pre
           <li><span class="ui">Site Address</span>: pick your site from the list. Not listed? Select <span class="ui">Enter custom value</span> at the bottom of the list and paste the site's URL.</li>
           <li><span class="ui">List Name</span>: pick <strong>Digital Issue Register</strong>.</li>
           <li>Select <span class="ui">Show all</span> next to <span class="ui">Advanced parameters</span> to see a box for every column.</li>
-          <li>Fill in the boxes using the guide below.</li>
+          <li>Fill in the boxes using the guide below. Leave every other column empty.</li>
         </ol>
-        <p>The block below is a guide, so don't paste whole lines:</p>
+        <p>The first block below is a guide, so don't paste whole lines from it:</p>
         <ul>
           <li><strong>Plain text</strong> (Severity, Status, OwnerTeam, and the start of Title): type it straight into the box.</li>
           <li><strong><code>[Symptom]</code>, <code>[Service]</code>, <code>[MembersAffected]</code></strong>: type <kbd>/</kbd> → <span class="ui">Insert dynamic content</span>, and pick the value with that name under <strong>When an agent calls the flow</strong>.</li>
-          <li><strong>(expression)</strong>: type <kbd>/</kbd> → <span class="ui">Insert expression</span>, paste only the expression, then select <span class="ui">Add</span>. The expression box stays open over the canvas: close it with the <span class="ui">✕</span> at its top right. If you reopen an expression to fix it, the button says <span class="ui">Update</span> instead of Add.</li>
+          <li><strong>(expression)</strong> (IssueID, FirstObserved): type <kbd>/</kbd> → <span class="ui">Insert expression</span>, paste the expression from its own copy block below (they're the same two as in Mission 06), then select <span class="ui">Add</span>. The expression box stays open over the canvas: close it with the <span class="ui">✕</span> at its top right. If you reopen an expression to fix it, the button says <span class="ui">Update</span> instead of Add.</li>
         </ul>
         <pre class="copy" data-lang="Create item · approved Sev 1"><code>Title           = Sev 1 (approved): [Symptom]
 IssueID         = concat('DSI-', formatDateTime(utcNow(), 'MMddHHmm'))   (expression)
@@ -368,6 +365,9 @@ OwnerTeam       = Digital Operations on-call
 FirstObserved   = utcNow()   (expression)
 
 [...] = dynamic content under "When an agent calls the flow"</code></pre>
+        <pre class="copy" data-lang="IssueID · expression"><code>concat('DSI-', formatDateTime(utcNow(), 'MMddHHmm'))</code></pre>
+        <pre class="copy" data-lang="FirstObserved · expression"><code>utcNow()</code></pre>
+        <div class="callout anomaly"><strong>Seen in our dry run: “This expression has a problem”, and then it was fine</strong> When we selected <span class="ui">Add</span> straight after pasting the IssueID expression, the editor flashed <em>“This expression has a problem.”</em> Nothing was wrong. Wait a second and select <span class="ui">Add</span> again.</div>
         <p><span class="badge-false">False</span> (rejected) sends an email. Select the small circled <span class="ui">+</span> just under the red <span class="badge-false">False</span> label (the right branch). Search for <code>Send an email</code> and pick <span class="ui">Send an email (V2)</span> from <strong>Office 365 Outlook</strong>. If the card asks you to sign in or create a connection (a saved sign-in the flow uses), sign in with your work account. Then fill in three boxes; the numbers match the screenshot:</p>
         <ol class="recipe">
           <li><span class="mk">1</span> <span class="ui">To</span>: type your own work email address and pick it from the list.</li>
@@ -380,7 +380,6 @@ FirstObserved   = utcNow()   (expression)
           <img src="../assets/img/marked/m07-20-reject-email.webp" alt="Send an email (V2) panel with red dots 1 on To, 2 on Subject (Sev 1 request not approved plus Service) and 3 on Body (with the Symptom token); on the canvas, the email card under the False branch of Condition 1 is outlined in red" loading="lazy">
           <figcaption><span class="mk">1</span>–<span class="mk">3</span> are the three boxes to fill. The red box on the canvas shows where the email sits: under <span class="badge-false">False</span>, on the right. A rejection creates nothing and tells someone. In real life, send it to the reporting team's shared mailbox or channel.</figcaption>
         </figure>
-        <div class="callout anomaly"><strong>Seen in our dry run: “This expression has a problem”, and then it was fine</strong> When we selected <span class="ui">Add</span> straight after typing the IssueID expression, the editor flashed <em>“This expression has a problem.”</em> Nothing was wrong. Wait a second and select <span class="ui">Add</span> again.</div>
       </li>
       <li class="step">
         <h4>Handle no answer <span class="step-min">2 min</span></h4>
@@ -391,7 +390,7 @@ FirstObserved   = utcNow()   (expression)
           <li>The <span class="ui">Add an action</span> panel opens. (If it doesn't, select the + at the top of the new branch.) Search for <code>Send an email</code> and pick <span class="ui">Send an email (V2)</span> from Office 365 Outlook. A new card, <span class="ui">Send an email (V2) 1</span>, appears to the right of <span class="ui">Condition 1</span>, joined to the approval by its own line.</li>
           <li>Fill it in exactly like the rejection email: <span class="ui">To</span> is your own work email address, and the Subject and Body are the texts below, each followed by an inserted value (<strong>Service</strong> at the end of the Subject, <strong>Symptom</strong> at the end of the Body).</li>
           <li>With the new email card selected, select <span class="mk">3</span> the <span class="ui">Settings</span> tab at the top of its panel, and scroll to <span class="ui">Run after</span>.</li>
-          <li>Select <span class="mk">4</span> the small arrow (<span class="ui">⌄</span>) to the left of <span class="ui">Run a multistage approval (preview)</span>. Four tick boxes appear.</li>
+          <li>Under <span class="ui">Run after</span>, the approval is already listed. Select <span class="mk">4</span> the small arrow to the left of <span class="ui">Run a multistage approval (preview)</span>. Four tick boxes appear.</li>
           <li><span class="mk">5</span> Tick <strong>Has timed out</strong> and <strong>Has failed</strong>, and untick <strong>Is successful</strong>. Leave <strong>Is skipped</strong> unticked. On the canvas, the line into the email turns dotted, with orange and red dots (red circle).</li>
         </ol>
         <pre class="copy" data-lang="Subject · then insert Service"><code>No decision in time - call Digital Operations on-call: </code></pre>
@@ -406,16 +405,25 @@ FirstObserved   = utcNow()   (expression)
             <figcaption><span class="mk">3</span> Settings tab. <span class="mk">4</span> The arrow that opens the boxes. <span class="mk">5</span> The four tick boxes. The red circle on the canvas is the dotted line with orange and red dots: it marks a non-default Run after rule.</figcaption>
           </figure>
         </div>
-        <div class="callout intel"><strong>What you just built, in plain words</strong> Both paths start at the approval, but only one of them runs. <span class="ui">Condition 1</span> keeps the default rule: <em>run if the approval succeeded</em>. Here “succeeded” means someone answered, and a Reject counts as an answer just as much as an Approve. The new email has the opposite rule: <em>run if the approval timed out or failed</em>. Programmers call this pattern <em>try/catch</em>. <strong>Has failed</strong> is ticked too, so that if the approval breaks for another reason (say, the approver's account no longer exists), someone still hears about it.</div>
+        <div class="callout intel"><strong>What you just built, in plain words</strong> Both paths start at the approval, but only one of them runs. <span class="ui">Condition 1</span> keeps the default rule: <em>run if the approval succeeded</em>. Here “succeeded” means someone answered, and a Reject counts as an answer just as much as an Approve. The new email has the opposite rule: <em>run if the approval timed out or failed</em>. Programmers call this pattern <em>try/catch</em>. <strong>Has failed</strong> is ticked too, so that if the approval breaks for any other reason, someone still hears about it. In production, send this email to a shared on-call mailbox, not one person.</div>
       </li>
       <li class="step">
-        <h4>Publish and test all three endings <span class="step-min">3 min</span></h4>
-        <p>Select <span class="ui">Save draft</span>, then <span class="ui">Flow checker</span>, then <span class="ui">Publish</span>. All three are in the toolbar at the top right of the designer. In Flow checker you need <strong>Errors (0)</strong>; warnings don't block you.</p>
-        <div class="callout warn"><strong>Flow checker: “This environment has insufficient Copilot Credits”</strong> We saw this warning on December 12. It's a warning, not an error, and the same message says that testing doesn't consume credits. All our test runs worked. Running this flow for real needs capacity, so mention it to your admin.</div>
-        <div class="callout tip"><strong>Test in this order: C, then A, then B</strong> Each prompt starts its own flow run and its own approval. Test C needs 3 minutes of nobody answering, so start it first and let its clock run while you do <strong>Test A</strong> (approve). <strong>Test B</strong> (reject) is a stretch: do it if you have time, or watch the instructor's.</div>
-        <p><strong>Test C, part 1 · Start the no-answer test.</strong> In Mission Control's test pane, select <span class="ui">Start new test session</span> (⊞) and send the prompt below. Then leave its approval alone: don't answer it. Its 3-minute clock is now running.</p>
+        <h4>Publish and test all three endings <span class="step-min">4 min</span></h4>
+        <p>Last, prove each ending works: one test for yes, one for no, and one for silence. First publish the flow, so the agent gets your changes.</p>
+        <ol class="recipe">
+          <li>In the designer's toolbar (top right), select <span class="ui">Save draft</span>.</li>
+          <li>Select <span class="ui">Flow checker</span>. You need <strong>Errors (0)</strong>. Warnings don't block you; in our dry run it warned <em>“This environment has insufficient Copilot Credits”</em>, and every test still ran (see <a href="m01.html#credits">Mission 01</a>: test runs don't use credits). Close the panel.</li>
+          <li>Select <span class="ui">Publish</span>.</li>
+        </ol>
+        <p>Keep the flow open in this browser tab: you'll come back to it to check each run. Open Mission Control in a <strong>new</strong> browser tab: go to <span class="ui">copilotstudio.microsoft.com</span>, select <span class="ui">Agents</span> in the left rail, then <strong>Mission Control</strong>. You now have three tabs: the flow, the agent, and Power Automate.</p>
+        <div class="callout tip"><strong>Test in this order: C, then A, then B</strong> Each prompt starts its own flow run and its own approval. Test C needs 3 minutes of nobody answering, so start it first and let its clock run while you do <strong>Test A</strong> (approve). <strong>Test B</strong> (reject) is a stretch: do it if you have time, or watch the instructor's. Then come back to finish Test C.</div>
+        <p><strong>Test C, part 1 · Start the no-answer test.</strong> In the Mission Control tab, open the test pane (<span class="ui">Test</span>, top right), select <span class="ui">Start new test session</span> (⊞), and send the prompt below. Then leave its approval alone: don't answer it. Its 3-minute clock is now running.</p>
         <div class="prompt">Many members report Mobile Check Deposit posted the same check twice to their accounts since 7am today, on iOS and Android, error RDC-221. Please triage.</div>
-        <p>The agent replies within seconds. It may use your Escalate text or its own words; either is fine if it says nothing has changed yet.</p>
+        <p>The agent replies within seconds. It may use your Escalate text, or its own words. In our dry run it skipped the Escalate topic for this prompt and wrote: <em>“Triage result: Sev 1 – Critical. This involves potential risk to member funds. No record has been created and nothing has changed yet. Digital Operations on-call must decide the next action through the Sev 1 approval process.”</em> Either kind of reply is fine, as long as it says nothing has changed yet.</p>
+        <figure class="shot" data-label="Test C · same output, different path">
+          <img src="../assets/img/marked/m07-23-test-own-words.webp" alt="Activity map with the same PENDING Route outlined in red, beside an agent reply in its own words, also outlined in red: Triage result Sev 1 – Critical, no record created, Digital Operations on-call must decide" loading="lazy">
+          <figcaption>Our RDC run. (We sent it after Test A in the same chat, so Test A's Escalate reply shows above it.) Same PENDING Route (left red box), different reply (right red box). You can't fully control which path the orchestrator picks, so make every path honest: the tool's Route and the Escalate topic.</figcaption>
+        </figure>
         <p><strong>Test A · Approve.</strong> Select <span class="ui">Start new test session</span> (⊞) again and send the duplicate-debit prompt:</p>
         <div class="prompt">Several members say QuickPay debited them twice for the same transfer this morning. Error P2P-504 on iOS and Android. Please triage this.</div>
         <p>In our run, the tool finished in about one second with the PENDING route, and the agent replied with the new Escalate message:</p>
@@ -426,29 +434,29 @@ FirstObserved   = utcNow()   (expression)
         </figure>
         <p>Now be the approver. The numbers match the screenshot:</p>
         <ol class="recipe">
-          <li><span class="mk">1</span> Switch to your Power Automate tab. Select <span class="ui">Approvals</span> in the left menu, then the <span class="ui">Received</span> tab. Not there yet? Wait a few seconds and refresh the page.</li>
-          <li><span class="mk">2</span> Select <strong>Sev 1 approval needed: P2P</strong>. A <span class="ui">Respond</span> panel opens on the right. (See a second request too? Leave it alone: that one is Test C.)</li>
+          <li><span class="mk">1</span> Switch to your Power Automate browser tab. Select <span class="ui">Approvals</span> in the left menu, then the <span class="ui">Received</span> tab. Not there yet? Wait a few seconds and refresh the page.</li>
+          <li><span class="mk">2</span> Select <strong>Sev 1 approval needed: P2P</strong>. A <span class="ui">Respond</span> panel opens on the right. You'll also see the RDC request from Test C. Leave that one alone: it has to time out.</li>
           <li><span class="mk">3</span> Under <span class="ui">Choose your response</span>, open the list and pick <strong>Approve</strong>.</li>
-          <li><span class="mk">4</span> Select <span class="ui">Confirm</span> at the bottom of the panel. You should see <em>“Response successfully recorded.”</em></li>
+          <li><span class="mk">4</span> Select <span class="ui">Confirm</span> at the bottom of the panel. In our dry run it said <em>“Response successfully recorded.”</em></li>
         </ol>
         <figure class="shot" data-label="Power Automate › Approvals › Received">
           <img src="../assets/img/marked/m07-24-approval-request.webp" alt="Power Automate Approvals with red marks: 1 the Received tab, 2 the request Sev 1 approval needed: P2P, 3 the Choose your response dropdown and 4 the Confirm button in the Respond panel, which also shows the details text with the service, symptom and members affected" loading="lazy">
-          <figcaption><span class="mk">1</span> Received tab. <span class="mk">2</span> The request. <span class="mk">3</span> Choose your response. <span class="mk">4</span> Confirm. Everything the approver needs is in the request: the service, the symptom, how many members, and what each answer does.</figcaption>
+          <figcaption><span class="mk">1</span> Received tab. <span class="mk">2</span> The request. <span class="mk">3</span> Choose your response. <span class="mk">4</span> Confirm. The Details show the service, the symptom, how many members, and what each answer does. <em>Requester</em> is always the flow's owner (here, the instructor), not the employee who chatted; Microsoft does this so nobody can fake who sent a request.</figcaption>
         </figure>
         <p>About a minute later, check the run:</p>
         <ol class="recipe">
-          <li>Go back to the flow's browser tab and select the <span class="ui">Activity</span> tab at the top of the page, next to <span class="ui">Designer</span>. (Or: <span class="ui">All runs</span> under <em>28-day run history</em> on the <span class="ui">Overview</span> tab.)</li>
-          <li>Open the newest run.</li>
+          <li>Go back to the flow's browser tab and select the <span class="ui">Activity</span> tab at the top of the page, next to <span class="ui">Designer</span>.</li>
+          <li>Select the newest blue <span class="ui">Start time</span> to open that run.</li>
           <li>Check the two red marks: <span class="ui">Condition 1</span> shows <strong>True</strong>, and <span class="ui">Create item</span> has a green tick.</li>
         </ol>
-        <p>In our test, the register gained a row titled <em>“Sev 1 (approved): Several members report duplicate debits…”</em> with Issue ID <code>DSI-12130320</code>.</p>
         <figure class="shot small" data-label="Run · approved">
           <img src="../assets/img/marked/m07-25-run-approved.webp" alt="Run view: a red box on Condition 1's result, True, for body/finalOutcome is equal to Approve, and a red circle on the green tick of Create item in the True branch" loading="lazy">
           <figcaption>Approved: the red box shows the condition evaluated True, and the red circle is Create item's green tick. The run view shows Final outcome by its internal name, <code>body/finalOutcome</code>.</figcaption>
         </figure>
-        <p><strong>Test B · Reject</strong> <em>(stretch)</em>. Select <span class="ui">Start new test session</span> (⊞) and send:</p>
+        <p>Then look in your register list. In our test it gained a row titled <em>“Sev 1 (approved): Several members report duplicate debits…”</em> with Issue ID <code>DSI-12130320</code>.</p>
+        <p><strong>Test B · Reject</strong> <em>(stretch)</em>. Back in the Mission Control tab's test pane, select <span class="ui">Start new test session</span> (⊞) and send:</p>
         <div class="prompt">A few members say Online Banking showed them another member's account balance right after sign-in. Started around 9am today on web browsers, error OLB-500. Please triage.</div>
-        <p>In Power Automate's <span class="ui">Received</span> tab, open <strong>Sev 1 approval needed: OLB</strong>, pick <strong>Reject</strong> under <span class="ui">Choose your response</span>, and select <span class="ui">Confirm</span>. The run takes the <span class="badge-false">False</span> path: <span class="ui">Create item</span> is skipped, and the “not approved” email arrives.</p>
+        <p>In Power Automate's <span class="ui">Received</span> tab, open the new OLB request, pick <strong>Reject</strong> under <span class="ui">Choose your response</span>, and select <span class="ui">Confirm</span>. Open the newest run as in Test A. It takes the <span class="badge-false">False</span> path: <span class="ui">Create item</span> is skipped, and the “not approved” email arrives.</p>
         <div class="shot-pair">
           <figure class="shot" data-label="Run · rejected">
             <img src="../assets/img/marked/m07-26-run-rejected.webp" alt="Run view: a red box on Condition 1's result, False; red circles on Create item's grey skipped icon and on the green tick of Send an email (V2)" loading="lazy">
@@ -456,10 +464,10 @@ FirstObserved   = utcNow()   (expression)
           </figure>
           <figure class="shot" data-label="Approval outputs · Outcome">
             <img src="../assets/img/marked/m07-27-outcome-reject.webp" alt="Approval step details with red boxes on Status Succeeded and on Outcome Reject; Inputs Content not available, Outputs Request date and Completion date" loading="lazy">
-            <figcaption>Select the approval card in the run to see this. Outcome <code>Reject</code>, yet Status <em>Succeeded</em> (both boxed): a “no” is still an answer.</figcaption>
+            <figcaption>Select the approval card in the run to see this. Outcome <code>Reject</code>, yet Status <em>Succeeded</em> (both boxed): a “no” is still an answer, so Condition 1 ran and the no-answer email didn't.</figcaption>
           </figure>
         </div>
-        <p><strong>Test C, part 2 · Check the no-answer run.</strong> About 3 minutes after you sent the Test C prompt, open its run the same way as in Test A (<span class="ui">Activity</span> tab). It's the run that started first. Check the four red boxes:</p>
+        <p><strong>Test C, part 2 · Check the no-answer run.</strong> At least 3 minutes after you sent the Test C prompt, go to the flow's <span class="ui">Activity</span> tab and open the RDC run. It's the oldest of your new runs, and its status is <em>Failed</em>. Check the four red boxes:</p>
         <ul>
           <li>The banner says <em>Flow run failed</em>. That's expected (see below).</li>
           <li>The approval shows <strong>3m 0s</strong> with an orange clock: it timed out.</li>
@@ -470,16 +478,11 @@ FirstObserved   = utcNow()   (expression)
           <img src="../assets/img/marked/m07-28-run-timedout.webp" alt="Run view with red boxes on the Flow run failed banner, the approval's 3m 0s orange clock (ActionTimedOut, timed out while waiting for webhook callback), Condition 1's grey skipped icon, and the green tick of Send an email (V2) 1" loading="lazy">
           <figcaption>The approval waited exactly 3 minutes, Condition 1 was skipped, and the no-answer email went out.</figcaption>
         </figure>
-        <div class="callout anomaly"><strong>Seen in our dry run: the run says Failed, and that's correct</strong> The run's status was <em>Failed</em>, and the approval step said <em>“ActionTimedOut … timed out while waiting for webhook callback.”</em> A <em>webhook callback</em> is the message the approvals service sends back to the flow when someone answers. It never came. The approval step really did fail, so the run reports it honestly. Your email step is what handled it: check that it has a green tick. Don't try to make this run look successful.</div>
-        <div class="callout anomaly"><strong>Seen in our dry run: the agent didn't always use the Escalate topic</strong> For this test, the agent skipped the Escalate topic and wrote its own reply: <em>“Triage result: Sev 1 – Critical. This involves potential risk to member funds. No record has been created and nothing has changed yet. Digital Operations on-call must decide the next action through the Sev 1 approval process.”</em> It got the same tool output but took a different path. Both replies were truthful, because the Route told the agent exactly what it may say.</div>
-        <figure class="shot" data-label="Same output, different path">
-          <img src="../assets/img/marked/m07-23-test-own-words.webp" alt="Activity map with the same PENDING Route outlined in red, beside an agent reply in its own words, also outlined in red: Triage result Sev 1 – Critical, no record created, Digital Operations on-call must decide" loading="lazy">
-          <figcaption>Same Route (left red box), different reply (right red box). You can't fully control which path the orchestrator picks. So make every path honest: the tool's words and the Escalate topic.</figcaption>
-        </figure>
+        <div class="callout anomaly"><strong>Seen in our dry run: the run says Failed, and that's correct</strong> The approval step said <em>“ActionTimedOut … timed out while waiting for webhook callback.”</em> A <em>webhook callback</em> is the message the approvals service sends back to the flow when someone answers. It never came. The approval step really did fail, so the run reports it honestly. Your email step is what handled it: check that it has a green tick. Don't try to make this run look successful.</div>
         <div class="callout anomaly"><strong>Seen in our dry run: a late answer does nothing</strong> After the timeout, the RDC request was still in the approver's <em>Received</em> list. We rejected it anyway. Power Automate said <em>“Response successfully recorded”</em>, and nothing else happened, because the flow had already stopped waiting. <strong>Stretch:</strong> add a line to the no-answer email: <em>“Ignore the original approval request; answering it now changes nothing.”</em></div>
-        <div class="callout intel"><strong>Two display quirks to ignore</strong> In a finished run, the timing labels on each step may read <em>CommonUtils.PeriodInTimeLabel</em> instead of a duration. And inserted values get a space before the next full stop (<em>“Service: P2P .”</em>). Both are cosmetic.</div>
+        <div class="callout intel"><strong>Two display quirks to ignore</strong> In a finished run, the timing label on each step may read <em>CommonUtils.PeriodInTimeLabel</em> instead of a duration. And inserted values get a space before the next full stop (<em>“Service: P2P .”</em>). Both are cosmetic.</div>
         <p>When you're done, delete the <em>Sev 1 (approved)</em> row from your register (it goes to the site recycle bin), so the list is back to its seven seeded rows plus any you kept from Mission 06.</p>
-        <p><strong>Stretch:</strong> after <span class="ui">Create item</span>, email the requester the new Issue ID, so the approved path tells someone too.</p>
+        <p><strong>Stretch:</strong> after <span class="ui">Create item</span>, send an email with the new Issue ID to the on-call team (in class, yourself), so the approved path tells someone too.</p>
       </li>
     </ol>
     <div class="checkpoint">
@@ -519,16 +522,16 @@ FirstObserved   = utcNow()   (expression)
     <div class="cs-notes">
       <div class="cs-k">Copilot Studio takeaways</div>
       <ul>
-        <li><b>Human review lives under AI capabilities.</b> In the agent flow designer, <span class="ui">AI capabilities</span> → <span class="ui">Human review</span> offers <strong>Run a multistage approval</strong> (preview) for decisions and <strong>Request information</strong> for missing details. In our tenant the Human review connection was created automatically. The Approvals connector's <em>Start and wait for an approval</em> also works.</li>
+        <li><b>Human review lives under AI capabilities.</b> In the agent flow designer, <span class="ui">AI capabilities</span> → <span class="ui">Human review</span> offers <strong>Run a multistage approval</strong> (preview) for decisions and <strong>Request information</strong> for missing details. In our tenant the Human review connection was created automatically. It's a preview: Microsoft Learn says it must be set up again after a solution import or when the flow is shared, so for production flows consider the Approvals connector's <em>Start and wait for an approval</em>.</li>
         <li><b>The approval has its own inputs.</b> Inside <span class="ui">Set up the approval</span>, <kbd>/</kbd> creates approval inputs (<span class="ui">New input</span> → <span class="ui">String</span>) instead of inserting flow data. After you save, fill each input on the card with <kbd>/</kbd> → <span class="ui">Insert dynamic content</span>.</li>
         <li><b>Approval type sets how many must answer.</b> <em>First to respond</em> suits an on-call rota; <em>Everyone must approve</em> gives dual control. Never put the same person in two stages: the designer warns the flow will fail.</li>
-        <li><b>Branch on Final outcome.</b> Compare it with <code>Approve</code>. The values we saw were <code>Approve</code> and <code>Reject</code>.</li>
+        <li><b>Branch on Final outcome.</b> Compare it with <code>Approve</code>. The answers are <code>Approve</code> and <code>Reject</code>, and the match is case-sensitive.</li>
         <li><b>Timeouts are ISO 8601 durations.</b> Set <span class="ui">Action timeout</span> on the approval's <span class="ui">Settings</span> tab: <code>PT3M</code> is three minutes, <code>P1D</code> is a day, and <code>P3M</code> is three months.</li>
         <li><b>Parallel branch + Run after = try/catch.</b> Right-click the <span class="ui">+</span> → <span class="ui">Add a parallel branch</span>, then set that step's <span class="ui">Run after</span> to <em>Has timed out</em> and <em>Has failed</em>. Exactly one of the two paths runs.</li>
         <li><b>A timed-out run shows Failed, and that's expected.</b> The approval reports <em>ActionTimedOut … waiting for webhook callback</em>. Judge the run by whether your timeout step has a green tick.</li>
-        <li><b>100 seconds to respond.</b> A flow called as a tool must reach <span class="ui">Respond to the agent</span> within 100 seconds or the agent reports <em>FlowActionTimedOut</em>. Put the approval, and anything else slow, after the response. Leave the flow's <em>Asynchronous response</em> setting off: with it on, tool calls fail with error 3000. (It's meant for the new Power Automate infrastructure and works only in Teams, not in Microsoft 365 Copilot or telephony.)</li>
-        <li><b>Where approvals land.</b> In our dry run, requests appeared in Power Automate → <span class="ui">Approvals</span> → <span class="ui">Received</span> within seconds. With notifications on, approvers are also told in Teams and Outlook. Answers given after the timeout are recorded but ignored.</li>
-        <li><b><span class="ui">Escalate</span> is a system topic you own.</b> Find it under <span class="ui">Topics</span> → <span class="ui">System</span> (trigger: <em>On Talk to Representative</em>). Replace the default “not configured” message with the real handoff: who to contact, what to include, and that the agent will not act.</li>
+        <li><b>100 seconds to respond.</b> A flow called as a tool must reach <span class="ui">Respond to the agent</span> within 100 seconds or the agent reports <em>FlowActionTimedOut</em>. Put the approval, and anything else slow, after the response. Leave <em>Asynchronous response</em> (in the Respond to the agent card's settings) off: Microsoft Learn says a flow used as a tool must answer in real time.</li>
+        <li><b>Where approvals land.</b> In our dry run, requests appeared in Power Automate → <span class="ui">Approvals</span> → <span class="ui">Received</span> within seconds. Approvers can also answer in the Teams Approvals app or in Outlook. Answers given after the timeout are recorded but ignored.</li>
+        <li><b><span class="ui">Escalate</span> is a system topic you own.</b> Find it under <span class="ui">Topics</span> → <span class="ui">System</span>. It runs when someone asks for a person or the agent decides one is needed. Replace the default “not configured” message with the real handoff: who to contact, what to include, and that the agent will not act.</li>
         <li><b>The Copilot Credits warning doesn't block tests.</b> Flow checker may say the environment has insufficient Copilot Credits. Test runs don't consume credits; production runs do, so plan capacity with your admin.</li>
       </ul>
     </div>
@@ -546,6 +549,6 @@ FirstObserved   = utcNow()   (expression)
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261214c"></script>
+<script src="../assets/js/main.js?v=20261214d"></script>
 </body>
 </html>

@@ -102,7 +102,7 @@ footer{margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line);font
       <h1>Beyond Agent Builder: <em>Unlocking Copilot Studio</em></h1>
       <p class="sub">From an assistant that <strong>answers</strong> to a governed agent that <strong>acts</strong>. Two 2-hour hands-on sessions. You build in your own organization's environment; the scenario and data are fictional (Contoso Credit Union).</p>
     </div>
-    <div class="stamp">Accurate as of<br>December 13, 2026<br>varoonsahgal.github.io/<br>mission-agent-upgrade</div>
+    <div class="stamp">Accurate as of<br>December 14, 2026<br>varoonsahgal.github.io/<br>mission-agent-upgrade</div>
   </header>
 
   <section>
@@ -185,7 +185,7 @@ footer{margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line);font
         <div><b>Agent flow (workflow)</b>: deterministic steps with a typed input/output contract.</div>
         <div><b>Connection</b>: an identity. End-user vs maker credentials decide whose access is used.</div>
         <div><b>Activity map</b>: in the test pane, shows which topic, tool or source ran, and why.</div>
-        <div><b>Evaluation</b>: re-runnable test sets scored against expected responses.</div>
+        <div><b>Evaluation</b>: re-runnable test sets. The default grader (Answer quality) judges each answer on its own; match methods compare it with an expected response.</div>
         <div><b>Publish · Channels</b>: the test pane runs the draft; channels only get what you publish.</div>
       </div>
     </section>
@@ -216,7 +216,7 @@ footer{margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line);font
         <tr><td><strong>06 · Connect the Dots</strong></td><td><em>Log Digital Issue</em>: SharePoint lookup, then create</td><td>Every connector call runs as someone. Read before you write. Report only the ID the system returned.</td></tr>
         <tr><td><strong>07 · Human in the Loop</strong></td><td>Pending reply + multistage approval + timeout path</td><td>Reply “pending” within seconds (the agent waits only 100 s). Design the “no” first; silence never approves.</td></tr>
         <tr><td><strong>08 · Break the Agent!</strong></td><td>Rogue-document attack, guardrail tour, hardened instructions</td><td>Content is data, never command. The safest tool is the one you never gave the agent.</td></tr>
-        <tr><td><strong>09 · Test &amp; Troubleshoot</strong></td><td>Evaluation, 403 failure injection, honest Outcome</td><td>A test you can't fail isn't a test. Read every failure: route changed, false claim, or strict grader?</td></tr>
+        <tr><td><strong>09 · Test &amp; Troubleshoot</strong></td><td>Evaluation, failure injection (break the register), honest Outcome</td><td>A test you can't fail isn't a test. Read every failure: route changed, false claim, or strict grader?</td></tr>
         <tr><td><strong>10 · Showcase</strong></td><td>A three-minute demo and the publish review</td><td>Leaders buy verifiable outcomes: the record appearing, the gate holding, the failure failing honestly.</td></tr>
       </tbody>
     </table>
@@ -247,13 +247,13 @@ footer{margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line);font
           <tbody>
             <tr><td><strong>Classic answer</strong>: a message you wrote in a topic</td><td class="num">1</td></tr>
             <tr><td><strong>Generative answer</strong>: the AI writes the reply</td><td class="num">2</td></tr>
-            <tr><td><strong>Agent action</strong>: a step such as calling a tool</td><td class="num">5</td></tr>
+            <tr><td><strong>Agent action</strong>: a step such as picking a topic or calling a tool</td><td class="num">5</td></tr>
             <tr><td><strong>Tenant graph grounding</strong>: searching Microsoft 365 data</td><td class="num">10</td></tr>
             <tr><td><strong>Agent flow actions</strong>, per 100 steps</td><td class="num">13</td></tr>
             <tr><td><strong>AI prompts</strong> per 1,000 tokens: basic · standard · premium</td><td class="num">0.1 · 1.5 · 10</td></tr>
           </tbody>
         </table>
-        <p class="note">Example: an unlicensed employee logs one issue with the published agent: 4 questions + 1 tool call + a 6-step flow + 1 summary ≈ <strong>12 credits ≈ 12¢</strong>.</p>
+        <p class="note">Example: an unlicensed employee logs one issue with the published agent: topic pick + 4 questions + 1 tool call + a 6-step flow + 1 summary ≈ <strong>17 credits ≈ 17¢</strong>.</p>
       </div>
       <div>
         <table>
@@ -275,7 +275,7 @@ footer{margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line);font
       <div style="--c:#059669"><b>No charge</b>Microsoft 365 Copilot (Premium) users in Copilot, Teams, SharePoint (fair use).</div>
       <div style="--c:#dc2626"><b>125% → pause</b>Agents stop at 125% of prepaid capacity (not on pay-as-you-go).</div>
     </div>
-    <p class="warn"><strong>Spend by accident:</strong> starting from an option badged <em>Uses Copilot Credits</em> (the Microsoft Copilot harness bills from build, including tests and evaluations), or an AI prompt step inside a workflow (billed even in tests). There's no free tenant allowance; admins see usage in Power Platform admin center → Licensing → Copilot Studio.</p>
+    <p class="warn"><strong>Spend by accident:</strong> starting from an option badged <em>Uses Copilot Credits</em> (the Microsoft Copilot harness bills from build, including tests and evaluations), or an AI prompt step inside a workflow (metered separately; the free test-run rule covers ordinary flow steps only). Credits come from packs, pay-as-you-go, or eligible Dynamics 365 Premium licenses; admins see usage in Power Platform admin center → Licensing → Copilot Studio.</p>
     <p class="note">US list prices. Sources: Microsoft Learn “Billing rates and management” (Dec 4, 2026), “Overview of usage-based billing” (Dec 5), “Manage Copilot Credits and capacity” (Nov 19); Copilot Studio pricing page.</p>
   </section>
 
@@ -294,6 +294,8 @@ footer{margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line);font
           <tr><td><strong>“Insufficient Copilot Credits” warning</strong></td><td>Tests still run; real runs need capacity. Tell your admin.</td></tr>
           <tr><td><strong>Evaluation score dropped</strong></td><td>Open each failure: route change, false claim, or strict grader? Re-run before trusting a single flip.</td></tr>
           <tr><td><strong>“Can't check the license for this build option”</strong></td><td>Select <em>Try again</em>.</td></tr>
+          <tr><td><strong>A tab is missing (Topics, Evaluation, Channels…)</strong></td><td>On a smaller screen it hides under the <em>+</em> number (like +5) at the end of the tab row.</td></tr>
+          <tr><td><strong>Lost on the flow canvas, or a box covers it</strong></td><td>Close the expression box with ✕, then <em>Zoom view to fit</em> in the left toolbar.</td></tr>
         </tbody>
       </table>
     </section>
