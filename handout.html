@@ -93,7 +93,7 @@ footer{margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line);font
 </style>
 </head>
 <body>
-<div class="bar"><a href="index.html">← Back to the class site</a><span>Cheat sheet · prints on 5 pages (Letter or A4)</span><button type="button" onclick="window.print()">Print / Save as PDF</button></div>
+<div class="bar"><a href="index.html">← Back to the class site</a><span>Cheat sheet · prints on about 7 pages (Letter or A4)</span><button type="button" onclick="window.print()">Print / Save as PDF</button></div>
 
 <main class="sheet">
   <header class="top">
@@ -181,8 +181,9 @@ footer{margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line);font
         <div><b>Topic</b>: a rule-driven conversation path: Question, Condition, Message nodes.</div>
         <div><b>Solution</b>: the "shipping box" that moves an agent and its parts between environments (dev → test → prod).</div>
         <div><b>Schema name</b>: the agent's permanent internal name, prefix + name (<code>cr5c1_MissionControl</code>). It can't be edited.</div>
+        <div><b>Callsign</b>: your initials + two digits (<code>JS07</code>) on the end of every name you create, because agent names must be unique in a shared environment.</div>
         <div><b>Tool</b>: something the agent can do, such as an agent flow or a connector action.</div>
-        <div><b>Agent flow (workflow)</b>: deterministic steps with a typed input/output contract.</div>
+        <div><b>Agent flow (workflow)</b>: deterministic steps with a typed input/output contract. No conversation, no AI inside. Section 06.</div>
         <div><b>Connection</b>: an identity. End-user vs maker credentials decide whose access is used.</div>
         <div><b>Activity map</b>: in the test pane, shows which topic, tool or source ran, and why.</div>
         <div><b>Evaluation</b>: re-runnable test sets. The default grader (Answer quality) judges each answer on its own; match methods compare it with an expected response.</div>
@@ -204,14 +205,82 @@ footer{margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line);font
   </section>
 
   <section>
-    <h2><span class="n" style="--c:var(--cyan)">06</span>Key takeaways, mission by mission</h2>
+    <h2><span class="n" style="--c:var(--violet)">06</span>Who decides: the AI, or your rules</h2>
+    <p class="thumb" style="margin-top:0"><strong>The one line:</strong> the AI chooses <em>which</em> part of your agent runs and how it talks. Inside a <strong>topic</strong> or a <strong>workflow</strong>, your rules run the same way every time. Put anything that must come out identical in one of those two.</p>
+    <div class="diagram" id="fig-h06">
+    <svg viewBox="0 0 900 440" role="img" aria-labelledby="fig-h06-t" width="100%">
+      <title id="fig-h06-t">Who decides: an employee message reaches Mission Control, whose AI chooses between the playbook, the topic and the triage workflow; the topic also calls the workflow itself, and the workflow returns a severity and a route.</title>
+      <defs>
+        <marker id="fig-h06-ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker>
+        <marker id="fig-h06-rt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0891b2"/></marker>
+        <marker id="fig-h06-rw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker>
+        <marker id="fig-h06-mu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7397"/></marker>
+      </defs>
+      <rect x="330" y="14" width="240" height="40" rx="20" fill="#f6f7fd" stroke="#c9d0ea"/>
+      <text x="450" y="39" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#0f1430">An employee sends a message</text>
+      <path d="M450 54 V84" fill="none" stroke="#6b7397" stroke-width="2" marker-end="url(#fig-h06-mu)"/>
+      <rect x="290" y="88" width="320" height="92" rx="14" fill="#f6f7fd" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="450.0" y="110" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#ea580c">MISSION CONTROL · THE AI</text>
+      <text x="450.0" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f1430">Chooses what to use</text>
+      <text x="450.0" y="152" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#6b7397">Reads every description, picks the best fit</text>
+      <text x="450.0" y="168" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#6b7397">It can pick differently for the same words</text>
+      <path d="M450 180 V206 H150 V228" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#fig-h06-ai)"/>
+      <path d="M450 180 V228" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#fig-h06-ai)"/>
+      <path d="M450 180 V206 H750 V228" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#fig-h06-ai)"/>
+      <rect x="30" y="232" width="240" height="92" rx="14" fill="#f6f7fd" stroke="#7c3aed" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="150.0" y="254" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#7c3aed">LAB 02 · KNOWLEDGE</text>
+      <text x="150.0" y="276" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f1430">Read the playbook</text>
+      <text x="150.0" y="296" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#6b7397">The AI picks the passage</text>
+      <text x="150.0" y="312" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#6b7397">and words the answer</text>
+      <rect x="330" y="232" width="240" height="92" rx="14" fill="#f6f7fd" stroke="#0891b2" stroke-width="2"/>
+      <text x="450.0" y="254" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#0891b2">LAB 04 · TOPIC</text>
+      <text x="450.0" y="276" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f1430">Run the interview</text>
+      <text x="450.0" y="296" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#6b7397">Your questions, your branches,</text>
+      <text x="450.0" y="312" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#6b7397">in your order, every time</text>
+      <rect x="630" y="232" width="240" height="92" rx="14" fill="#f6f7fd" stroke="#059669" stroke-width="2"/>
+      <text x="750.0" y="254" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#059669">LAB 03 · WORKFLOW</text>
+      <text x="750.0" y="276" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f1430">Run the triage rule</text>
+      <text x="750.0" y="296" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#6b7397">Same answers in, same severity out,</text>
+      <text x="750.0" y="312" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#6b7397">every time. No AI inside</text>
+      <path d="M570 290 H628" fill="none" stroke="#0891b2" stroke-width="2.5" marker-end="url(#fig-h06-rt)"/>
+      <text x="600" y="352" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#0891b2">New issue: the topic calls the workflow itself (Lab 04 step 06). No AI choice in between.</text>
+      <path d="M830 232 V134 H612" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#fig-h06-rw)"/>
+      <text x="722" y="126" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#059669">returns severity + route</text>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12.5">
+        <line x1="60" y1="396" x2="104" y2="396" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="7 5"/>
+        <text x="114" y="400" fill="#0f1430">Dashed: <tspan font-weight="700">the AI decides</tspan>, which path to take and how to word it. Not the same every time.</text>
+        <line x1="60" y1="422" x2="104" y2="422" stroke="#0891b2" stroke-width="2.5"/>
+        <text x="114" y="426" fill="#0f1430">Solid: <tspan font-weight="700">your rules decide</tspan>. Same input, same result, every time. Put must-match steps here.</text>
+      </g>
+    </svg>
+    <div class="cap">The AI (dashed) picks between the playbook, the topic and the workflow for each message. The topic and the workflow (solid) are yours: same input, same result. In Mission 04 step 06 the topic calls the workflow itself, so a new issue always gets a severity, with no AI choice in between.</div>
+  </div>
+    <table style="margin-top:.8rem">
+      <thead><tr><th style="width:22%">Part</th><th style="width:26%">What it is</th><th style="width:16%">Who decides</th><th style="width:14%">Same every time?</th><th>Use it for</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Orchestrator</strong> (the AI)</td><td>Reads the description of every topic, tool and knowledge source, picks the best fit for the message, and words the reply</td><td>The AI</td><td><strong>No</strong></td><td>Understanding messy requests, choosing a path, phrasing answers. Steer it with descriptions and instructions, never rely on it for a fixed step</td></tr>
+        <tr><td><strong>Knowledge</strong> (M02)</td><td>Files and sites the agent may quote from</td><td>The AI picks passages and words them</td><td>No</td><td>Approved guidance, playbooks, policy text</td></tr>
+        <tr><td><strong>Topic</strong> (M04)</td><td>A scripted <em>conversation</em>: Question, Condition and Message nodes in your order. The AI only decides to <em>start</em> it (generative orchestration)</td><td>Your nodes</td><td><strong>Yes</strong>, once started</td><td>Collecting required details, branching on them, refusing or escalating in fixed words</td></tr>
+        <tr><td><strong>Workflow</strong> / agent flow (M03, M06)</td><td>A <em>job</em> with typed inputs and outputs: a Condition, a formula, a connector step. No conversation, no AI inside</td><td>Your steps</td><td><strong>Yes</strong>, like a calculator</td><td>Computing a severity, creating a record, sending an email, calling another system, anything audited</td></tr>
+        <tr><td><strong>Topic → workflow call</strong> (M04 step 06)</td><td>A Tool node inside a topic branch that runs the workflow with the topic's variables</td><td>Your nodes</td><td><strong>Yes</strong></td><td>Making a workflow run <em>every</em> time a branch is reached, instead of hoping the AI picks it</td></tr>
+      </tbody>
+    </table>
+    <div class="grid2" style="margin-top:.8rem">
+      <div class="card" style="--c:#0891b2"><b class="t">Topic or workflow?</b><p><strong>Does it need to talk?</strong> Ask questions, wait, branch on answers → <strong>topic</strong>.</p><p><strong>Does it need to do?</strong> Compute, create, send, look up → <strong>workflow</strong>. The topic can call it and show the result.</p><p><strong>Both?</strong> Topic for the interview, workflow for the job (Mission 04 step 06 is exactly this).</p></div>
+      <div class="card" style="--c:#ea580c"><b class="t">How to tell who decided, in the test pane</b><p>The <strong>activity map</strong> on the left lists what ran. A tool the <strong>AI</strong> chose appears as its own step, with the inputs it filled in (Mission 03 step 10).</p><p>A workflow a <strong>topic</strong> called shows no separate step: the topic is one block, and the result appears in the topic's own message (Mission 04 step 06).</p><p>Two topics for one message, one after another, means the AI chained them (Mission 04 Test 3).</p></div>
+    </div>
+    <p class="note">Why it matters for a credit union: a severity, a record, an approval or an email must never depend on how someone phrased a report. Keep judgement with people and fixed rules; let the AI do the understanding and the talking.</p>
+  </section>
+
+  <section>
+    <h2><span class="n" style="--c:var(--cyan)">07</span>Key takeaways, mission by mission</h2>
     <table>
       <thead><tr><th style="width:23%">Mission</th><th style="width:33%">What you build</th><th>Remember</th></tr></thead>
       <tbody>
         <tr><td><strong>01 · The Upgrade</strong></td><td>Your “which tool fits?” calls</td><td>Not either/or: start in Agent Builder, upgrade when a signal appears. Climb only when you must.</td></tr>
         <tr><td><strong>02 · Design</strong></td><td>Mission Control: instructions, playbook knowledge, Web search off</td><td>Descriptions are code: the orchestrator can only choose what you've described clearly.</td></tr>
         <tr><td><strong>03 · Workflow Power</strong></td><td><em>Triage Digital Issue</em> flow → Severity, Route</td><td>Judgment in the model, arithmetic in the flow. Clear input/output names are the contract.</td></tr>
-        <tr><td><strong>04 · Decision Junction</strong></td><td><em>Report a Digital Issue</em> topic, four branches</td><td>Validate before you act. Check what exists before creating anything. Watch the activity map: one prompt can chain two topics.</td></tr>
+        <tr><td><strong>04 · Decision Junction</strong></td><td><em>Report a Digital Issue</em> topic, four branches</td><td>Validate before you act. Check what exists before creating anything. Your topic calls your workflow itself (step 06), so every new issue gets a severity by rule, not by AI choice. Watch the activity map: one prompt can chain two topics.</td></tr>
         <tr><td><strong>05 · Checkpoint</strong></td><td>An end-to-end test flight</td><td>Parts that work separately prove nothing. Test the whole flight in a fresh session.</td></tr>
         <tr><td><strong>06 · Connect the Dots</strong></td><td><em>Log Digital Issue</em>: SharePoint lookup, then create</td><td>Every connector call runs as someone. Read before you write. Report only the ID the system returned.</td></tr>
         <tr><td><strong>07 · Human in the Loop</strong></td><td>Pending reply + multistage approval + timeout path</td><td>Reply “pending” within seconds (the agent waits only 100 s). Design the “no” first; silence never approves.</td></tr>
@@ -223,7 +292,7 @@ footer{margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line);font
   </section>
 
   <section>
-    <h2><span class="n" style="--c:var(--orange)">07</span>Ten flight rules</h2>
+    <h2><span class="n" style="--c:var(--orange)">08</span>Ten flight rules</h2>
     <ol class="rules">
       <li><span><b>Answering is not acting.</b> Upgrade when the agent must change something, follow a rule, wait for a person, or run on its own.</span></li>
       <li><span><b>Descriptions are code.</b> Write names and descriptions as carefully as logic.</span></li>
@@ -239,7 +308,7 @@ footer{margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line);font
   </section>
 
   <section>
-    <h2><span class="n" style="--c:var(--amber)">08</span>Copilot Credits: what it costs</h2>
+    <h2><span class="n" style="--c:var(--amber)">09</span>Copilot Credits: what it costs</h2>
     <div class="grid2">
       <div>
         <table>
@@ -281,7 +350,7 @@ footer{margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line);font
 
   <div class="grid2">
     <section>
-      <h2><span class="n" style="--c:var(--red)">09</span>Quick fixes</h2>
+      <h2><span class="n" style="--c:var(--red)">10</span>Quick fixes</h2>
       <table>
         <tbody>
           <tr><td><strong>The agent ignores my tool or topic</strong></td><td>Sharpen its name and description; the orchestrator chooses by description.</td></tr>
@@ -301,7 +370,7 @@ footer{margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line);font
       </table>
     </section>
     <section>
-      <h2><span class="n" style="--c:var(--green)">10</span>Before you publish</h2>
+      <h2><span class="n" style="--c:var(--green)">11</span>Before you publish</h2>
       <ul class="check">
         <li><b>Knowledge</b> is curated and owned; test or rogue files removed.</li>
         <li><b>Web search</b> is off if answers must come from approved sources.</li>
@@ -314,7 +383,7 @@ footer{margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line);font
         <li><b>Billing</b>: your admin confirmed the environment's Copilot Credits plan.</li>
         <li><b>Owner</b> named, and Monitor checked after launch.</li>
       </ul>
-      <h2 style="margin-top:1rem"><span class="n" style="--c:var(--violet)">11</span>Links</h2>
+      <h2 style="margin-top:1rem"><span class="n" style="--c:var(--violet)">12</span>Links</h2>
       <div class="links" style="grid-template-columns:1fr 1fr">
         <a href="index.html">Class site and missions</a>
         <a href="slides/">Slide deck</a>

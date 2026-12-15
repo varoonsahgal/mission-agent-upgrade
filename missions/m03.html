@@ -70,7 +70,56 @@
     <div class="cap">Fig. 03-A · The digital-service issue triage workflow. The pills show which lab step builds each part.</div>
   </div>
 
-  <p>Fig. 03-A is exactly what you'll build.</p>
+  <p>Fig. 03-A is exactly what you'll build. Fig. 03-B shows where it sits in the finished agent, and who gets to decide what.</p>
+  <div class="diagram" id="fig-03b">
+    <svg viewBox="0 0 900 440" role="img" aria-labelledby="fig-03b-t" width="100%">
+      <title id="fig-03b-t">Who decides: an employee message reaches Mission Control, whose AI chooses between the playbook, the topic and the triage workflow; the topic also calls the workflow itself, and the workflow returns a severity and a route.</title>
+      <defs>
+        <marker id="fig-03b-ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff6b2c"/></marker>
+        <marker id="fig-03b-rt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22d3ee"/></marker>
+        <marker id="fig-03b-rw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker>
+        <marker id="fig-03b-mu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8f9ac2"/></marker>
+      </defs>
+      <rect x="330" y="14" width="240" height="40" rx="20" fill="#0c1236" stroke="rgba(150,170,255,.35)"/>
+      <text x="450" y="39" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#e8ecff">An employee sends a message</text>
+      <path d="M450 54 V84" fill="none" stroke="#8f9ac2" stroke-width="2" marker-end="url(#fig-03b-mu)"/>
+      <rect x="290" y="88" width="320" height="92" rx="14" fill="#0c1236" stroke="#ff6b2c" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="450.0" y="110" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#ff6b2c">MISSION CONTROL · THE AI</text>
+      <text x="450.0" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#e8ecff">Chooses what to use</text>
+      <text x="450.0" y="152" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#8f9ac2">Reads every description, picks the best fit</text>
+      <text x="450.0" y="168" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#8f9ac2">It can pick differently for the same words</text>
+      <path d="M450 180 V206 H150 V228" fill="none" stroke="#ff6b2c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#fig-03b-ai)"/>
+      <path d="M450 180 V228" fill="none" stroke="#ff6b2c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#fig-03b-ai)"/>
+      <path d="M450 180 V206 H750 V228" fill="none" stroke="#ff6b2c" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#fig-03b-ai)"/>
+      <rect x="30" y="232" width="240" height="92" rx="14" fill="#0c1236" stroke="#a78bfa" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="150.0" y="254" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#a78bfa">LAB 02 · KNOWLEDGE</text>
+      <text x="150.0" y="276" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#e8ecff">Read the playbook</text>
+      <text x="150.0" y="296" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#8f9ac2">The AI picks the passage</text>
+      <text x="150.0" y="312" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#8f9ac2">and words the answer</text>
+      <rect x="330" y="232" width="240" height="92" rx="14" fill="#0c1236" stroke="#22d3ee" stroke-width="2"/>
+      <text x="450.0" y="254" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#22d3ee">LAB 04 · TOPIC</text>
+      <text x="450.0" y="276" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#e8ecff">Run the interview</text>
+      <text x="450.0" y="296" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#8f9ac2">Your questions, your branches,</text>
+      <text x="450.0" y="312" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#8f9ac2">in your order, every time</text>
+      <rect x="630" y="232" width="240" height="92" rx="14" fill="#0c1236" stroke="#34d399" stroke-width="2"/>
+      <text x="750.0" y="254" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#34d399">LAB 03 · WORKFLOW</text>
+      <text x="750.0" y="276" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#e8ecff">Run the triage rule</text>
+      <text x="750.0" y="296" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#8f9ac2">Same answers in, same severity out,</text>
+      <text x="750.0" y="312" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#8f9ac2">every time. No AI inside</text>
+      <path d="M570 290 H628" fill="none" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#fig-03b-rt)"/>
+      <text x="600" y="352" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#22d3ee">New issue: the topic calls the workflow itself (Lab 04 step 06). No AI choice in between.</text>
+      <path d="M830 232 V134 H612" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#fig-03b-rw)"/>
+      <text x="722" y="126" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#34d399">returns severity + route</text>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12.5">
+        <line x1="60" y1="396" x2="104" y2="396" stroke="#ff6b2c" stroke-width="2.5" stroke-dasharray="7 5"/>
+        <text x="114" y="400" fill="#e8ecff">Dashed: <tspan font-weight="700">the AI decides</tspan>, which path to take and how to word it. Not the same every time.</text>
+        <line x1="60" y1="422" x2="104" y2="422" stroke="#22d3ee" stroke-width="2.5"/>
+        <text x="114" y="426" fill="#e8ecff">Solid: <tspan font-weight="700">your rules decide</tspan>. Same input, same result, every time. Put must-match steps here.</text>
+      </g>
+    </svg>
+    <div class="cap">Fig. 03-B · Who decides. The AI (dashed) chooses <em>which</em> of your three things to run and how to talk. Inside a topic or a workflow (solid), your rules run the same way every time. The topic→workflow arrow is a call you wire yourself in Mission 04 step 06.</div>
+  </div>
+  <p>Keep one line from Fig. 03-B: <strong>the AI chooses which part to run; inside a workflow, your rules run the same way every time.</strong> A severity is a judgement call you want made identically for every report, so it belongs in a workflow, never in the AI's wording. Mission 04 adds the solid arrow: its topic calls this workflow directly.</p>
   <aside class="frule" data-n="03" aria-label="Flight rule 03">
     <span class="frule-k">Flight rule 03</span>
     <p>Judgment in the model. Arithmetic in the flow.</p>
@@ -348,7 +397,7 @@
           <li>Select <span class="ui">Save draft</span> (top right of the designer, next to Publish).</li>
           <li>Select the <span class="ui">Overview</span> tab at the top of the page <span class="mk">1</span>. You leave the canvas and see the flow's details page.</li>
           <li>On the <span class="ui">Details</span> card, select <span class="ui">Edit</span> <span class="mk">2</span>. A <span class="ui">Details</span> panel opens on the right.</li>
-          <li>In <span class="ui">Flow name</span>, replace <em>Untitled</em> with <code>Triage Digital Issue</code>. In <span class="ui">Description</span>, select all the text and paste the block below over it <span class="mk">3</span>.</li>
+          <li>In <span class="ui">Flow name</span>, replace <em>Untitled</em> with <code>Triage Digital Issue</code>, a space, and your callsign (for example <code>Triage Digital Issue JS07</code>). Flow names aren't forced to be unique, but every flow in the environment shows up in the same pickers, and twenty identical names are a trap. In <span class="ui">Description</span>, select all the text and paste the block below over it <span class="mk">3</span>.</li>
           <li>Select <span class="ui">Save</span> at the bottom of the panel <span class="mk">4</span>. <strong>You should see</strong> <em>Triage Digital Issue</em> as the page title (top left).</li>
         </ol>
         <pre class="copy" data-lang="Flow description"><code>Triages a member-facing digital service issue. Use this when an employee reports a problem with a Contoso digital service. Returns Severity and Route (the next step the agent must take). Funds or data risk always routes to a human.</code></pre>
@@ -476,6 +525,7 @@
               <tr><td>4 · Answer back</td><td>The reply showed Sev 3 – Medium</td><td>The agent writes its reply from the outputs. <code>Route</code> is effectively an instruction: what to do next.</td></tr>
             </tbody>
           </table></div>
+          <p><strong>Who decided what:</strong> stages 1, 2 and 4 were the AI's choices, so a differently worded report could skip the tool or fill an input differently. Stage 3 was yours, fixed. In Mission 04 step 06 you remove the AI from stages 1 and 2 as well: the topic calls this workflow itself, with the answers it just collected (see Fig. 03-B).</p>
         </div>
         <details class="challenge">
           <summary><span class="ch-k">Challenge</span> Two more reports from Priya</summary>
