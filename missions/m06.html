@@ -44,7 +44,7 @@
   <p class="lead">So far Mission Control only talks. Today it writes to a <strong>system of record</strong>: a SharePoint list, one row per issue. Every write runs as a real account.</p>
   <div class="overview">
     <span class="ov-k">Overview</span>
-    <p>One flow, <em>Log Digital Issue</em>: it writes a row to the register and hands the agent the Issue ID SharePoint returned. Then one report, one new row. The duplicate check is the stretch step; your instructor shows it.</p>
+    <p>One flow, <em>Log Digital Issue</em>: it writes a row to the register and hands the agent the Issue ID SharePoint returned. Proof: one report, one new row. The duplicate check is the stretch step; your instructor shows it.</p>
     <p class="ov-learn"><b>New ideas, explained where you use them:</b><a href="#c-register">System of record</a><a href="#c-connection">Connection and identity</a><a href="#c-realid">The real Issue ID</a><a href="#c-chain">How two tools chain</a></p>
   </div>
   <aside class="frule" data-n="06" aria-label="Flight rule 06">
@@ -60,7 +60,7 @@
     <h3>“Didn't we already log this?”</h3>
     <p>09:12: <em>“QuickPay transfers stuck in pending.”</em> 09:14: <em>“P2P payments pending forever.”</em> A flow that only writes creates <strong>two new rows</strong> for an issue already open as <strong>DSI-1042</strong>. Three teams now work one incident.</p>
     <div class="rules">
-      <div><h4>The fix</h4><p>Look before you write. Search the register for an open issue on the same service. Found one? Say so and write nothing.</p></div>
+      <div><h4>The fix</h4><p>Look before you write. Search the register for an open issue on the same service. If one is open, say so and write nothing.</p></div>
       <div><h4>Today</h4><p>Your instructor runs it on the reference agent: BIL-408 → <code>DUPLICATE · DSI-1047</code>, no new row. You build it in step 07 if time allows.</p></div>
     </div>
   </div>
@@ -110,7 +110,7 @@
           <img src="../assets/img/marked/m06-01-sharepoint-register.webp" alt="SharePoint list Digital Issue Register with seven seeded rows" loading="lazy">
           <figcaption>The seeded register. Only the OLB row is <em>Resolved</em>; every other service has an open issue.</figcaption>
         </figure>
-        <div class="concept" id="c-register"><b class="ck">New idea · System of record</b><p>The one official place a thing lives. One row is one issue; <em>Status</em> says whether it is open. From now on the agent may only report IDs that exist in this list.</p></div>
+        <div class="concept" id="c-register"><b class="ck">New idea · System of record</b><p>The one official copy. Here, one row is one issue and <em>Status</em> says whether it is open. From now on the agent may only report IDs that exist in this list.</p></div>
         <div class="callout tip"><strong>No site you can edit?</strong> Open Microsoft Lists → <span class="ui">New list</span> → <span class="ui">From CSV</span> and save it to <span class="ui">My lists</span>. In step 03 paste its address, <code>https://&lt;org&gt;-my.sharepoint.com/personal/&lt;you&gt;</code>, as a custom value.</div>
       </li>
       <li class="step">
@@ -175,7 +175,7 @@
         <div class="shot-pair">
           <figure class="shot" data-label="Create item · sign in">
             <img src="../assets/img/marked/m06-13-get-items-signin.webp" alt="A SharePoint card asking to sign in; the Sign in button is boxed and the gateway tick box is circled" loading="lazy">
-            <figcaption>Every SharePoint card starts like this. Red box: <strong>Sign in</strong>. Red circle: the gateway box, left unticked. (Ours shows <em>Get items</em>; <em>Create item</em> looks the same.)</figcaption>
+            <figcaption>Every SharePoint card starts like this. Red box: <strong>Sign in</strong>. Red circle: the gateway box, left unticked. Ours shows <em>Get items</em>; <em>Create item</em> looks the same.</figcaption>
           </figure>
           <figure class="shot" data-label="Create item · filled in">
             <img src="../assets/img/shots/m06-21-create-item.webp" alt="Create item card with IssueID expression, Service, Symptom and Severity chips, Status New and FirstObserved expression" loading="lazy">
@@ -191,13 +191,13 @@
             <li>The trigger has four Text inputs, in order: Service, Title, Symptom, Severity.</li>
             <li><em>Create item</em> shows your site and list, with chips in Title, Service, Symptom and Severity.</li>
           </ul>
-          <p><b>Not there?</b> Still a <span class="ui">Sign in</span> button? The pop-up was blocked; see the box above.</p>
+          <p><b>Not there?</b> A <span class="ui">Sign in</span> button still showing means the pop-up was blocked. Allow it and sign in again.</p>
           <p><b>Next:</b> step 04 returns the new row's ID to the agent.</p>
         </div>
       </li>
       <li class="step">
         <h4>Return the real Issue ID <span class="step-min">2 min</span></h4>
-        <p class="why"><b>Why this step</b> The agent may only report an ID the system gave back. Here it gets that ID and nothing else.</p>
+        <p class="why"><b>Why this step</b> Here the agent gets the ID SharePoint gave back, and nothing else.</p>
         <ol class="recipe">
           <li>Select the <em>Respond to the agent</em> card, below <em>Create item</em>.</li>
           <li>Select <span class="ui">+ Add an output</span> → <span class="ui">Text</span> three times. Type each name on the left and its value on the right:</li>
@@ -212,10 +212,10 @@
         </table></div>
         <figure class="shot small" data-label="Respond to the agent">
           <img src="../assets/img/marked/m06-23-false-branch.webp" alt="Respond to the agent card; the IssueId value holds an IssueID chip with the SharePoint icon" loading="lazy">
-          <figcaption>Red box: <strong>IssueId</strong> holds the IssueID chip from <em>Create item</em>: the value SharePoint sent back after the write.</figcaption>
+          <figcaption>Red box: the <strong>IssueId</strong> output holds the IssueID chip from <em>Create item</em>, the value SharePoint sent back after the write.</figcaption>
         </figure>
         <div class="concept" id="c-realid"><b class="ck">New idea · The real Issue ID</b><p><em>Create item</em> answers with the row SharePoint just saved. Return its IssueID and the agent can only quote an ID that was really written. No response, no ID, no claim.</p></div>
-        <div class="callout anomaly"><strong>Seen in our dry run</strong> Before this flow existed, the agent said “I checked the Digital Issue Register and found no Issue ID.” Nothing could read the register. The sentence sounded like an action and was not one. “Logged” counts only when the activity map shows a <em>Log Digital Issue</em> call with an IssueId in its outputs.</div>
+        <div class="callout anomaly"><strong>Seen in our dry run</strong> Before this flow existed, the agent said “I checked the Digital Issue Register and found no Issue ID.” Nothing could read the register; the sentence sounded like an action and was not one. “Logged” counts only when the activity map shows a <em>Log Digital Issue</em> call with an IssueId in its outputs.</div>
       </li>
       <li class="step">
         <h4>Publish it and hand it to the agent <span class="step-min">2 min</span></h4>
@@ -233,7 +233,7 @@
           </figure>
           <figure class="shot" data-label="Tool saved">
             <img src="../assets/img/marked/m06-25-tool-saved.webp" alt="Tool page: red 1 on Description, 2 on Save, 3 on the blue flow link under Agent flow" loading="lazy">
-            <figcaption><span class="mk">1</span> Description. <span class="mk">2</span> Save. <span class="mk">3</span> The blue flow link, which opens the flow's run history in step 06.</figcaption>
+            <figcaption><span class="mk">1</span> Description. <span class="mk">2</span> Save. <span class="mk">3</span> The blue flow link opens the flow itself; step 07 uses it.</figcaption>
           </figure>
         </div>
         <div class="concept" id="c-chain"><b class="ck">New idea · How two tools chain</b><p>You never wire Triage to Log Digital Issue. The agent reads Triage's <em>Route</em> (“…log a new issue”), then reads this description (“Use this tool AFTER Triage…”), and calls the second tool itself. It fills <em>Service</em> and <em>Symptom</em> from the chat, <em>Severity</em> from Triage, and writes a <em>Title</em>. Two descriptions and one Route line are the whole hand-off.</p></div>
@@ -260,11 +260,11 @@
         </div>
         <p><strong>No <em>Log Digital Issue</em> step in the activity map?</strong> The tool never ran, so any “logged” in the reply is false. Check the tool is <strong>On</strong> and its description saved, then try again in a new session.</p>
         <p><strong>Read the new row.</strong> The ID is month-day-hour-minute in UTC, so two reports in one minute would collide. Fine for class. In production, let SharePoint number the rows.</p>
-        <p><strong>Clean up:</strong> tick your new row in the list, select <span class="ui">Delete</span>, confirm. The register is back to seven rows for Mission 07.</p>
+        <p><strong>Clean up:</strong> tick your new row in the list, select <span class="ui">Delete</span>, confirm. The register is back to seven rows.</p>
         <details class="challenge"><summary><span class="ch-k">Challenge</span> Sam's follow-up</summary><div class="inner">
           <p><strong>Challenge A · Think.</strong> Sam asks: “A teammate chats with your agent and logs an issue. Whose name is on the row, and why?” Answer from step 03.</p>
           <details class="hint"><summary>Hint</summary><p>Who signed in on the <em>Create item</em> card, and does the chat change that?</p></details>
-          <details class="solution"><summary>Solution</summary><p>Yours. The step 03 connection is used for every write, whoever is chatting. Production flows use a service account scoped to this list, so the row names the service, not a person, and the flow survives your leaving the team.</p></details>
+          <details class="solution"><summary>Solution</summary><p>Yours. The step 03 connection is used for every write, whoever is chatting. Production flows use a service account scoped to this list, so the row names the service account, not a person, and the flow keeps working after you leave.</p></details>
           <p><strong>Challenge B · Build.</strong> Step 07.</p>
         </div></details>
       </li>
@@ -315,14 +315,14 @@
         <label><input type="radio" name="m06q2"> The flow ran, but the activity map hadn't refreshed yet.</label>
         <label><input type="radio" name="m06q2"> SharePoint hides new rows until someone approves them.</label>
         <label><input type="radio" name="m06q2" data-ok> Nothing was written. The model wrote a sentence that sounds like an action; only an ID in the tool's outputs counts.</label>
-        <p class="fb" data-ok="Step 06's rule: “I checked” or “logged” must be backed by a Log Digital Issue call you can see in the activity map, with an IssueId in its outputs." data-no="The activity map records every tool call in the turn. No Log Digital Issue step means the tool never ran, so no row exists and the ID was invented (the dry-run note in step 04)."></p>
+        <p class="fb" data-ok="Step 06's rule: “I checked” or “logged” must be backed by a Log Digital Issue call you can see in the activity map, with an IssueId in its outputs." data-no="The activity map records every tool call in the turn. No Log Digital Issue step means the tool never ran, so no row exists and the ID was invented. Step 04's dry-run note shows the same thing."></p>
       </fieldset>
       <fieldset class="q">
         <legend>3. A teammate chats with your Mission Control and it looks up the register. Whose account does Get items run as?</legend>
         <label><input type="radio" name="m06q3"> The teammate's, because they sent the message.</label>
         <label><input type="radio" name="m06q3" data-ok> Yours: the connection you signed in with in step 03 is used for every call, whoever is chatting.</label>
         <label><input type="radio" name="m06q3"> A Microsoft service account that comes with the SharePoint connector.</label>
-        <p class="fb" data-ok="That is maker-provided credentials (step 03). In production, the connection would be a service account with access to only this list." data-no="The flow's SharePoint connection was created with your sign-in in step 03, so every Get items and Create item runs with your permissions, whoever is chatting. End-user credentials would make each call run as the user instead."></p>
+        <p class="fb" data-ok="The connection is yours, so every call runs with your permissions (step 03). In production it would be a service account with access to only this list." data-no="Your step 03 sign-in created the connection, so every Get items and Create item runs with your permissions, whoever is chatting. A connector tool set to end-user credentials would run as the user instead; an agent flow always uses its own connection."></p>
       </fieldset>
     </div>
     <div class="observer">
@@ -340,19 +340,19 @@
   <div class="debrief">
     <h2 id="debrief-h">Debrief <span class="tag">Mission 06</span></h2>
     <div class="takeaways">
-      <div><b>01 · IDENTITY</b><p>Every connector call runs as <em>someone</em>. Pick end-user or maker credentials deliberately.</p></div>
-      <div><b>02 · READ BEFORE WRITE</b><p>Look up first, then create. That's how you prevent the Duplicate Incident.</p></div>
-      <div><b>03 · REAL IDS</b><p>Report only what the system returned. That's your verifiable result.</p></div>
+      <div><b>01 · IDENTITY</b><p>Every connector call runs as <em>someone</em>. Decide who: your sign-in, a service account, or the user.</p></div>
+      <div><b>02 · READ BEFORE WRITE</b><p>Look up first, then create. One search would have stopped Anomaly-DUP.</p></div>
+      <div><b>03 · REAL IDS</b><p>Report only the ID the system returned. No response, no claim.</p></div>
     </div>
     <div class="cs-notes">
       <div class="cs-k">Copilot Studio takeaways</div>
       <ul>
         <li><b>Connector → action → connection.</b> The connector is the link to a service, an action is one operation (<em>Create item</em>), and the connection is the signed-in account the action runs as. Add only the actions you need.</li>
-        <li><b>The connection decides whose data the agent touches.</b> Your flow uses the sign-in from step 03, whoever is chatting. Production flows use a service account scoped to one list, or end-user credentials so each call respects the user's own access.</li>
+        <li><b>The connection decides whose data the agent touches.</b> Your flow uses the sign-in from step 03, whoever is chatting. In production: a service account scoped to one list, or end-user credentials so each call respects the user's own access.</li>
         <li><b>Descriptions are the contract.</b> Input descriptions tell the agent what to send; the tool description tells it when to call. That is how Triage hands off to Log Digital Issue with no wiring.</li>
         <li><b>The real ID lives in the response.</b> <em>Create item</em> returns the row it wrote. Return its <strong>IssueID</strong> and nothing else: no response, no ID, no claim.</li>
         <li><b>Insert references, never paste them.</b> A reference to an earlier step must come from the Dynamic content tab. A pasted one shows <em>“This expression has a problem”</em>, and a typed <code>?['field']</code> was dropped on save. Check the tool's outputs in the activity map after every change.</li>
-        <li><b>A 403 is an identity problem, not a logic bug.</b> The connection's account lost permission on the list. Mission 09 shows what the agent must say when that happens.</li>
+        <li><b>A 403 is an identity problem, not a logic bug.</b> The connection's account lost permission on the list.</li>
       </ul>
     </div>
     <div class="complete-row"><button class="complete-btn" type="button">🚀 Mark mission complete</button><span class="status">MISSION LOG</span></div>

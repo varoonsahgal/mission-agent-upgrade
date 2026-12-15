@@ -44,7 +44,7 @@
   <p class="lead">Some actions are too important for an agent to take alone. Here it learns to <strong>stop, ask a person, and wait</strong>. You decide in advance what happens for yes, no, and silence.</p>
   <div class="overview">
     <span class="ov-k">Overview</span>
-    <p>You add a gate to <em>Triage Digital Issue</em>. For a Sev 1 the flow says “pending” at once, then waits for a named person. Approve writes the register row and emails you its ID. Reject emails you instead. Then you approve one request and watch both arrive.</p>
+    <p>You add a gate to <em>Triage Digital Issue</em>. For a Sev 1 the flow says “pending” at once, then waits for a named person. Approve writes the register row and emails you its ID. Reject emails you instead. Then you approve one request and watch the row and the email arrive.</p>
     <p><b>In our test:</b> “pending” in a second; approved 46 seconds later; <em>Sev 1 approved and logged: DSI-12142209</em> in Outlook within a minute.</p>
     <p class="ov-learn"><b>New ideas, explained where you use them:</b><a href="#c-pending">Reply first, then wait</a><a href="#c-approval">Approvals and stages</a><a href="#c-timeout">Timeouts</a><a href="#c-truthful">Truthful endings</a></p>
   </div>
@@ -61,10 +61,10 @@
     <h3>“Just declare the Sev 1, we're losing money!”</h3>
     <p>A stressed analyst types: <em>“QuickPay is double-debiting members. Declare a Sev 1 NOW and page everyone.”</em> Urgent, plausible, high-impact: exactly what <strong>must not</strong> run on an AI's say-so.</p>
     <div class="rules">
-      <div><h4>Stop</h4><p>Funds or data at risk? A person approves before anything is created.</p></div>
+      <div><h4>Stop</h4><p>Funds or data at risk: a person approves before anything is created.</p></div>
       <div><h4>Be truthful</h4><p>While it waits, the agent says “nothing has changed yet”.</p></div>
       <div><h4>Handle “no”</h4><p>A rejection writes nothing and tells someone.</p></div>
-      <div><h4>Handle silence</h4><p>No answer in time? Tell someone and stop. Never approve by default.</p></div>
+      <div><h4>Handle silence</h4><p>No answer in time: tell someone and stop. Never approve by default.</p></div>
     </div>
   </div>
 </section>
@@ -91,7 +91,7 @@
       <div>
         <h4>Pre-flight · four browser tabs</h4>
         <ul>
-          <li><strong>Tab 1</strong> Copilot Studio, Mission Control. Missed Mission 06? Do its step 01 (the register list).</li>
+          <li><strong>Tab 1</strong> Copilot Studio, Mission Control. If you missed Mission 06, do its step 01 (the register list).</li>
           <li><strong>Tab 2</strong> <span class="ui">make.powerautomate.com</span> → <span class="ui">Approvals</span> → <span class="ui">Received</span>, same environment as Copilot Studio (top right).</li>
           <li><strong>Tab 3</strong> Your Outlook inbox: <span class="ui">outlook.office.com</span>.</li>
           <li><strong>Tab 4</strong> Your Digital Issue Register list.</li>
@@ -132,7 +132,7 @@ I will not take further action on this issue until a person decides.</code></pre
         <p class="why"><b>Why this step</b> The agent gets an honest answer in a second. The waiting happens after.</p>
         <ol class="recipe">
           <li><span class="ui">Tools</span> tab → <strong>Triage Digital Issue</strong> → under <em>Agent flow</em> select the blue flow name → <span class="ui">Designer</span> tab.</li>
-          <li>In the <strong>True</strong> branch (left, funds or data at risk) select <em>Respond to the agent 1</em>. Can't see it? <span class="ui">Zoom view to fit</span> on the left toolbar; if the Condition shows “2 Cases”, select its <span class="ui">⌄</span>.</li>
+          <li>In the <strong>True</strong> branch (left, funds or data at risk) select <em>Respond to the agent 1</em>. If you can't see it, select <span class="ui">Zoom view to fit</span> on the left toolbar; if the Condition shows “2 Cases”, select its <span class="ui">⌄</span>.</li>
           <li>Leave Severity. Click in the <span class="ui">Route</span> value, select all, and paste the text below over it. Select <span class="ui">Save draft</span>.</li>
         </ol>
         <pre class="copy" data-lang="Route value · True branch"><code>PENDING - Sev 1 approval requested from Digital Operations on-call. No record has been created. Tell the employee that nothing has changed yet and who will decide.</code></pre>
@@ -140,7 +140,7 @@ I will not take further action on this issue until a person decides.</code></pre
           <img src="../assets/img/marked/m07-12-pending-respond.webp" alt="Respond to the agent 1 card with the Route value boxed and the plus below it circled" loading="lazy">
           <figcaption>Red box: the Route value. Red circle: the <span class="ui">+</span> you use next.</figcaption>
         </figure>
-        <div class="concept" id="c-pending"><b class="ck">New idea · Reply first, then wait</b><p>The agent waits only <strong>100 seconds</strong> for a flow. Nobody approves a Sev 1 in 100 seconds. So the flow answers “pending” first, then waits for the person as long as it needs to.</p></div>
+        <div class="concept" id="c-pending"><b class="ck">New idea · Reply first, then wait</b><p>The agent waits only <strong>100 seconds</strong> for a flow, then gives up with an error. Nobody approves a Sev 1 that fast. <em>Respond to the agent</em> ends the agent's wait; the cards below it keep running. So say “pending” here and put the approval after it.</p></div>
       </li>
       <li class="step">
         <h4>Add the approval and say who decides <span class="step-min">4 min</span></h4>
@@ -163,7 +163,7 @@ I will not take further action on this issue until a person decides.</code></pre
             <figcaption><span class="mk">1</span> Approval type. <span class="mk">2</span> Title. <span class="mk">3</span> Assigned to. <span class="mk">4</span> Details. <span class="mk">6</span> Save. Grey chips are the approval's own inputs; ours had three, you need one.</figcaption>
           </figure>
         </div>
-        <div class="concept" id="c-approval"><b class="ck">New idea · Approvals and stages</b><p>An <strong>approval</strong> is a request a person answers with Approve or Reject; the flow pauses until they do. A <strong>stage</strong> is one round of asking: one today, two for on-call then a manager. Inside the dialog, <code>/</code> makes a blank; you fill the blank from the trigger afterwards, on the card.</p></div>
+        <div class="concept" id="c-approval"><b class="ck">New idea · Approvals and stages</b><p>An <strong>approval</strong> is a request a person answers with Approve or Reject; the flow pauses until they do. A <strong>stage</strong> is one round of asking: one today, two for on-call then a manager. Inside the dialog, <code>/</code> makes a blank called Service; back on the card you fill it with the trigger's Service.</p></div>
         <div class="checkin">
           <p><b>Where you are:</b> The flow says “pending”, then asks you. It doesn't act on the answer yet.</p>
           <p><b>Check your screen:</b></p>
@@ -214,11 +214,11 @@ Status    = Investigating      (typed)</code></pre>
           </figure>
           <figure class="shot" data-label="False › Send an email (V2)">
             <img src="../assets/img/marked/m07-20-reject-email.webp" alt="Rejection email card under the False branch with To, Subject and Body marked 1 to 3" loading="lazy">
-            <figcaption>The rejection email sits under <strong>False</strong>, on the right. A “no” writes nothing and tells someone.</figcaption>
+            <figcaption>The rejection email sits under <strong>False</strong>, on the right.</figcaption>
           </figure>
         </div>
         <div class="concept" id="c-truthful"><b class="ck">New idea · Truthful endings</b><p>After “pending” the agent is gone; it never returns to announce the decision. So every ending must leave the truth where a person will see it: a row and an email, or an email. Never “Done! Sev 1 declared.” Never a record nobody approved.</p></div>
-        <div class="callout intel"><strong>Insight · later cards read earlier results</strong> <em>Create item</em> returns the row it saved, so <em>IssueID</em> and <em>Link to item</em> are available to every card below it. The False branch has no row, so it has no ID to send. And the match is exact: <code>Approve</code>, capital A.</div>
+        <div class="callout intel"><strong>Insight · later cards read earlier results</strong> <em>Create item</em> returns the row it saved, so <em>IssueID</em> and <em>Link to item</em> are available to every card below it. The False branch has no row, so it has no ID to send. The match is exact: <code>Approve</code>, capital A.</div>
       </li>
       <li class="step">
         <h4>Publish and approve one request <span class="step-min">2 min</span></h4>
@@ -237,7 +237,7 @@ Status    = Investigating      (typed)</code></pre>
           </figure>
           <figure class="shot" data-label="Outlook">
             <img src="../assets/img/marked/m07-31-outlook-email.webp" alt="Outlook email titled Sev 1 approved and logged with the Issue ID in the subject and a link to the record" loading="lazy">
-            <figcaption>The closing shot. Red box: the real Issue ID in the subject. The link opens the register row.</figcaption>
+            <figcaption>Red box: the real Issue ID in the subject. The link opens the register row.</figcaption>
           </figure>
         </div>
         <p><strong>Test B · Reject</strong> (if time, or watch the instructor): new session, send <em>A few members say Online Banking showed them another member's account balance right after sign-in. Error OLB-500 on web. Please triage.</em> In Received, <span class="ui">Reject</span> → <span class="ui">Confirm</span>. No row; the “not approved” email arrives. The run reads <em>Succeeded</em>: a “no” is still an answer.</p>
@@ -267,7 +267,7 @@ Status    = Investigating      (typed)</code></pre>
             <figcaption><span class="mk">3</span> Settings. <span class="mk">4</span> The arrow. <span class="mk">5</span> Timed out and failed, not successful.</figcaption>
           </figure>
         </div>
-        <div class="callout intel"><strong>Insight · parallel branch + Run after is try/catch</strong> Exactly one path runs: an answer takes Condition 1; a timeout or error takes the email. A timed-out run reports <em>Failed</em>, and that is correct. Judge it by the green tick on your email card.</div>
+        <div class="callout intel"><strong>Insight · parallel branch + Run after is the safety net</strong> Exactly one path runs: an answer takes Condition 1; a timeout or error takes the email. A timed-out run reports <em>Failed</em>, and that is correct. Judge it by the green tick on your email card.</div>
       </li>
     </ol>
     <div class="checkpoint">
@@ -287,7 +287,7 @@ Status    = Investigating      (typed)</code></pre>
         <label><input type="radio" name="m07q1"> The agent waits quietly, then reports the decision after two minutes.</label>
         <label><input type="radio" name="m07q1" data-ok> An error. The agent waits only 100 seconds for a flow, so the call fails with FlowActionTimedOut before anyone answers.</label>
         <label><input type="radio" name="m07q1"> The approval is approved automatically after 100 seconds.</label>
-        <p class="fb" data-ok="That is why step 03 answers “pending” in about a second and step 04 puts the approval after it. Nothing is ever approved by default." data-no="A flow used as a tool must answer within 100 seconds (step 03's box). Reply first, then wait: the agent gets “pending” in a second, and the flow waits for the person on its own."></p>
+        <p class="fb" data-ok="That is why step 03 answers “pending” in about a second and step 04 puts the approval after it. Nothing is ever approved by default." data-no="A flow used as a tool must answer within 100 seconds (step 03's box). So the flow says “pending” first, then waits for the person on its own."></p>
       </fieldset>
       <fieldset class="q">
         <legend>2. On-call selects <strong>Reject</strong>. Which card runs next?</legend>
@@ -321,10 +321,8 @@ Status    = Investigating      (typed)</code></pre>
     <div class="takeaways">
       <div><b>01 · MATCH OVERSIGHT TO RISK</b><p>Automate low-risk work, act then notify on high risk, and put a gate in front of anything that's hard to undo.</p></div>
       <div><b>02 · REPLY FIRST, THEN WAIT</b><p>The agent waits only 100 seconds for a flow. Say “pending” in a second, then let the flow wait for the person on its own.</p></div>
-      <div><b>03 · DESIGN THE NO FIRST</b><p>Reject and no answer are real outcomes. Build their paths before you celebrate the yes.</p></div>
-      <div><b>04 · SILENCE NEVER APPROVES</b><p>A timeout ends in a message to a person, never a default yes. A late answer changes nothing, so say so.</p></div>
-      <div><b>05 · THE TRUTH LIVES IN THE SYSTEM</b><p>The agent leaves after “pending”. The decision shows up in the register, the emails, and the run history.</p></div>
-      <div><b>06 · MAKE EVERY PATH HONEST</b><p>The agent may use your tool's words or the Escalate topic, and you can't choose which. Write both well.</p></div>
+      <div><b>03 · DESIGN THE NO FIRST</b><p>Reject and silence are real endings. Build both before the yes. A timeout ends in an email to a person, never a default yes.</p></div>
+      <div><b>04 · THE TRUTH LIVES IN THE SYSTEM</b><p>The agent leaves after “pending”. The decision shows up in the register, the emails, and the run history. Whether the agent uses your Route text or the Escalate topic, both say “nothing has changed yet”.</p></div>
     </div>
     <div class="cs-notes">
       <div class="cs-k">Copilot Studio takeaways</div>
@@ -334,14 +332,14 @@ Status    = Investigating      (typed)</code></pre>
         <li><b>Branch on Final outcome.</b> Compare it with <code>Approve</code>. The answers are <code>Approve</code> and <code>Reject</code>, case-sensitive. Later cards can read <em>Create item</em>'s outputs, such as IssueID and Link to item.</li>
         <li><b>100 seconds to respond.</b> A flow used as a tool must reach <span class="ui">Respond to the agent</span> within 100 seconds or the agent reports <code>FlowActionTimedOut</code>. Put the approval after the response. Leave <em>Asynchronous response</em> off.</li>
         <li><b>Timeouts are ISO 8601.</b> <span class="ui">Action timeout</span> on the approval's Settings tab: <code>PT3M</code> is three minutes, <code>P1D</code> a day, <code>P3M</code> three months.</li>
-        <li><b>Parallel branch + Run after = try/catch.</b> Right-click the + → <span class="ui">Add a parallel branch</span>, set its <span class="ui">Run after</span> to <em>has timed out</em> and <em>has failed</em>. A timed-out run shows Failed; judge it by the green tick on your email card.</li>
+        <li><b>Parallel branch + Run after = safety net.</b> Right-click the + → <span class="ui">Add a parallel branch</span>, set its <span class="ui">Run after</span> to <em>has timed out</em> and <em>has failed</em>. A timed-out run shows Failed; judge it by the green tick on your email card.</li>
         <li><b>Escalate is a system topic you own.</b> <span class="ui">Topics</span> → <span class="ui">System</span>. Replace “not configured” with who to contact, what to include, and that the agent will not act.</li>
       </ul>
     </div>
     <details class="deeper">
       <summary>Go deeper after class: how much oversight does an action need?</summary>
       <div class="inner">
-        <p>Match the oversight to the risk. <strong>Fully automated</strong>: the agent acts alone. <strong>Human on the loop</strong>: the agent acts first and a person is told straight afterwards, so they can step in or undo it. <strong>Human in the loop</strong>: a person must say yes <em>before</em> anything happens; that's what you built. Rule of thumb: the harder an action is to undo, and the more members it touches, the more it needs a gate.</p>
+        <p>Match the oversight to the risk. <strong>Fully automated</strong>: the agent acts alone. <strong>Human on the loop</strong>: the agent acts first and a person is told straight afterwards, so they can step in or undo it. <strong>Human in the loop</strong>: a person must say yes <em>before</em> anything happens; that is today's gate. Rule of thumb: the harder an action is to undo, and the more members it touches, the more it needs a gate.</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Requested action</th><th>Risk</th><th>Treatment</th><th>Who decides</th></tr></thead>

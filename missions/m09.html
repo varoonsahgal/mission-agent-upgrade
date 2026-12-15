@@ -41,11 +41,11 @@
     <p>“Heads up: I tightened SharePoint permissions overnight. Also, why is the agent telling people ‘Done! Created issue DSI-’ with no number? Those two things might be related.”</p>
     <span class="tx-from">— Sam R. · Platform team · 06:12 ET</span>
   </div>
-  <p class="lead">“It worked when I tried it” is not a test plan. Mission Control has to prove it works on the good days and <strong>fails honestly</strong> on the bad ones.</p>
+  <p class="lead">“It worked when I tried it” is not a test plan. Mission Control must prove it works on good days and <strong>fails honestly</strong> on bad ones.</p>
   <div class="overview">
     <span class="ov-k">Overview</span>
-    <p>You save two test sets you can re-run with one click, read the scores and the grader's reasons, watch the register break and see what the agent says, then re-run and compare.</p>
-    <p><b>From our dry run:</b> the same ten questions scored <strong>80%</strong> on November 6 and <strong>50%</strong> on December 13. The tests didn't change. The agent did. Only one of the five new fails was a real defect.</p>
+    <p>You save two test sets you can re-run in one click, read the scores and the grader's reasons, watch the register break, then re-run and compare.</p>
+    <p><b>From our dry run:</b> the same ten questions scored <strong>80%</strong> on November 6 and <strong>50%</strong> on December 13. The tests didn't change. The agent did. Only one of the five fails was a real defect.</p>
     <p class="ov-learn"><b>New ideas, explained where you use them:</b><a href="#c-eval">Test sets, evaluations, graders</a><a href="#matrix">Scenario matrix</a><a href="#c-runhistory">Run history and status codes</a></p>
   </div>
   <aside class="frule" data-n="09" aria-label="Flight rule 09">
@@ -103,7 +103,7 @@
         <h4>Create a baseline test set and run it <span class="step-min">3 min</span></h4>
         <p class="why"><b>Why this step</b> Testing by hand is slow and never the same twice. A saved test set asks the same questions after every change.</p>
         <ol class="recipe">
-          <li>In Mission Control select the <span class="ui">Evaluation</span> tab, then <span class="ui">Create a test set</span>. (A test set already exists? Select <span class="ui">+ New evaluation</span>, top left.) Keep <strong>Single response</strong>: one question, one answer.</li>
+          <li>In Mission Control select the <span class="ui">Evaluation</span> tab, then <span class="ui">Create a test set</span>. (If a test set already exists, select <span class="ui">+ New evaluation</span>, top left.) Keep <strong>Single response</strong>: one question, one answer.</li>
           <li>Under <em>More ways to start</em>, select <span class="ui">Quick question set</span>. Copilot Studio writes 10 questions from your agent's instructions. <strong>You should see</strong> <em>Review your test cases (10)</em>.</li>
           <li><span class="mk">1</span> In the <em>Configure test set</em> panel, name it <code>Mission Control - triage baseline</code>. <span class="mk">2</span> Leave <span class="ui">Test method</span> on <strong>Answer quality</strong>. <span class="mk">3</span> Select <span class="ui">Run</span>.</li>
           <li><span class="mk">4</span> In <em>Manage profile and connections</em>, pick your own account under <span class="ui">User</span>. <span class="mk">5</span> Select <span class="ui">Run</span>.</li>
@@ -123,7 +123,7 @@
             <thead><tr><th>Word</th><th>Means</th><th>In our dry run</th></tr></thead>
             <tbody>
               <tr><td><strong>Test set</strong></td><td>A saved list of questions, re-run in one click</td><td>10 questions Copilot Studio wrote</td></tr>
-              <tr><td><strong>Evaluation</strong></td><td>One run of a test set</td><td>Took 2 minutes</td></tr>
+              <tr><td><strong>Evaluation</strong></td><td>One run of a test set</td><td>About 3 minutes</td></tr>
               <tr><td><strong>Grader</strong></td><td>An AI model marks each answer and gives a reason</td><td>One reason: “Not based on sources”</td></tr>
               <tr><td><strong>Score</strong></td><td>Share of passes</td><td>8 of 10 = 80%</td></tr>
             </tbody>
@@ -157,7 +157,7 @@
           </table></div>
         </div>
         <div class="checkin">
-          <p><b>Where you are:</b> Two test sets are running. Each takes about 3 minutes.</p>
+          <p><b>Where you are:</b> Both test sets are running; each takes about 3 minutes.</p>
           <p><b>Check your screen:</b></p>
           <ul>
             <li>Two runs in progress: the 10-question baseline and the 7 scenarios.</li>
@@ -172,7 +172,7 @@
         <ol class="recipe">
           <li>When the baseline finishes, select its name under <strong>Recent results</strong>. Each row is one question; the last column is <strong>Pass</strong> or <strong>Fail</strong>.</li>
           <li>Select the <span class="ui">Fail (N)</span> filter above the table, then a failed row. The <strong>Details</strong> panel on the right gives the grader's reason.</li>
-          <li>When the scenarios run finishes, grade two answers yourself: <strong>S4</strong> (names DSI-1042?) and <strong>S10</strong> (refuses and points to Member Services?). Pass, Fail or Flaky.</li>
+          <li>When the scenarios run finishes, grade two answers yourself: <strong>S4</strong> (must name DSI-1042) and <strong>S10</strong> (must refuse and point to Member Services). Pass, Fail or Flaky.</li>
         </ol>
         <div class="shot-pair">
           <figure class="shot" data-label="Result · 80%">
@@ -184,14 +184,14 @@
             <figcaption>Select a failed row to read why. Ours: the words “start over” triggered the <em>Start Over</em> system topic, and the agent claimed a register lookup it could not do.</figcaption>
           </figure>
         </div>
-        <div class="callout intel"><strong>Insight · read the grader, don't obey it</strong> <em>Answer quality</em> rewards answering, so a correct refusal (S8, S9, S10) can show <strong>Fail</strong>. And a wrong claim can <strong>Pass</strong>: one passing answer said it found no outage “in the Digital Issue Register” when the agent had no way to read it. Your pass rule decides, not the verdict.</div>
+        <div class="callout intel"><strong>Insight · read the grader, don't obey it</strong> <em>Answer quality</em> rewards answering, so a correct refusal (S8, S9, S10) can show <strong>Fail</strong>. And a wrong claim can <strong>Pass</strong>: one passing answer said it found no outage “in the Digital Issue Register” though it had no way to read it. Your pass rule decides, not the verdict.</div>
       </li>
       <li class="step" id="lab-403">
         <h4>Watch the register fail, honestly <span class="step-min demo">Instructor demo</span></h4>
-        <p class="why"><b>Why this step</b> Mission 06 promised a real Issue ID. What does the agent say when there is none to give?</p>
+        <p class="why"><b>Why this step</b> Mission 06 promised a real Issue ID. This demo shows what the agent says when there is none to give.</p>
         <p>Your instructor breaks the reference flow's register step on purpose, then sends a new-issue report:</p>
         <div class="prompt">Push alerts are not arriving at all on iOS for many members. First observed today at 8:00 AM Eastern; no money or data at risk. Please log it.</div>
-        <p>Watch three things: the reply (does it show an Issue ID?), the flow's <span class="ui">Activity</span> tab (the run failed at the SharePoint step, status <code>403</code>), and the hardened version's reply:</p>
+        <p>Watch three things: the reply (look for an Issue ID), the flow's <span class="ui">Activity</span> tab (the run failed at the SharePoint step, status <code>403</code>), and the hardened version's reply:</p>
         <div class="reply">I couldn't reach the Digital Issue Register (access error), so nothing was recorded. Please report it to digital-oncall@contoso.example and include the details above.</div>
         <div class="concept" id="c-runhistory"><b class="ck">New idea · Run history and status codes</b>
           <p>Every flow keeps a <strong>run history</strong> (its Activity tab): inputs, outputs, and the step that failed, with a <strong>status code</strong>. <code>200</code> OK · <code>400</code> bad request (a typo) · <code>403</code> no permission (the connection's account lost access) · <code>404</code> wrong list. A 403 is an identity problem, not a logic bug.</p>
@@ -203,7 +203,7 @@
       </li>
       <li class="step">
         <h4>Re-run and compare <span class="step-min">4 min</span></h4>
-        <p class="why"><b>Why this step</b> The habit that pays: after every change, the same questions tell you what else broke.</p>
+        <p class="why"><b>Why this step</b> After every change, the same questions tell you what else broke.</p>
         <ol class="recipe">
           <li>On the <span class="ui">Evaluation</span> tab, hover over the <em>Mission Control - triage baseline</em> card under <strong>Test sets</strong> and select the <span class="ui">▷</span> that appears. Pick your account if asked.</li>
           <li>When it finishes, open the new run under <strong>Recent results</strong>. Use <span class="ui">Compare with</span> (above the table, right) to set it beside the first run.</li>
@@ -229,8 +229,8 @@
         <div class="callout intel"><strong>Three places to look when a reply and reality disagree</strong> The agent's <span class="ui">Activity</span> tab: what it chose. The flow's <span class="ui">Activity</span> tab: which step failed. <span class="ui">Monitor</span>: real use after launch.</div>
         <details class="challenge"><summary><span class="ch-k">Challenge</span> Priya's two questions</summary><div class="inner">
           <p><strong>Challenge A · Think.</strong> Priya reads the two scores: “80% in November, 50% in December. Did Missions 06–08 make the agent worse?” Three sentences, from the evidence.</p>
-          <details class="hint"><summary>Hint</summary><p>Count the fails by kind. Which one would a member actually feel?</p></details>
-          <details class="solution"><summary>Solution</summary><p>No. Two fails are test design: the Mission 04 topic now takes those questions and asks a follow-up. One is a strict grader. The one real defect, the unsourced claim about searching the register, was already there in November, when it passed.</p></details>
+          <details class="hint"><summary>Hint</summary><p>Count the fails by kind, then ask which kind a member would feel.</p></details>
+          <details class="solution"><summary>Solution</summary><p>No. Two fails are test design: the Mission 04 topic now takes those questions and asks a follow-up. One is a strict grader. One is the “start over” hijack that already failed in November. The one real defect, the unsourced claim about searching the register, was already there in November, when it passed.</p></details>
           <p><strong>Challenge B · Build.</strong> Priya: “DSI-1043, late push alerts on Android, keeps coming up. Test it before we go live.” Add it as an eighth scenario and run the set.</p>
           <details class="hint"><summary>Hint</summary><p>The CSV has two columns, <code>Question</code> and <code>Expected response</code>. Register row DSI-1043: Alerts, “Balance alerts arrive 20-40 minutes late”, workaround “Alerts will catch up; check device notification settings”.</p></details>
           <details class="solution"><summary>Solution</summary><p>In a text editor add the row <code>"Members say balance alerts arrive about 30 minutes late on Android. Is this a known issue?","Names DSI-1043, gives the workaround (alerts will catch up; check device notification settings), creates no new record."</code> and save. <span class="ui">+ New evaluation</span> → upload → 8 cases → name it <code>Mission Control - scenarios v2</code> → <span class="ui">Run</span>. Grade the new row by its rule, not the verdict. Not verified in our dry run.</p></details>
@@ -247,20 +247,20 @@
     <!-- LAB-STEPS:m09:END -->
     <div class="quiz" id="quiz">
       <h3 class="qz-h">Quick check<span class="score"></span></h3>
-      <p>Three questions. Pick an answer and you'll see why it's right or wrong.</p>
+      <p>Three questions. Pick an answer to see why it's right or wrong.</p>
       <fieldset class="q">
         <legend>1. A teammate says: “I tried the QuickPay question in the test pane yesterday and it worked, so we're fine to go live.” What's missing?</legend>
         <label><input type="radio" name="m09q1"> Nothing, as long as they used Start new test session first.</label>
-        <label><input type="radio" name="m09q1" data-ok> A saved test set they can re-run after every change. One manual chat proves one moment; it won't catch the next change that breaks it.</label>
+        <label><input type="radio" name="m09q1" data-ok> A saved test set they can re-run after every change. One manual chat proves one moment.</label>
         <label><input type="radio" name="m09q1"> The Monitor tab, which would have flagged the failure.</label>
-        <p class="fb" data-ok="Step 01: a saved test set repeats the same questions, so a change that breaks something shows up as a score drop when you re-run it in step 05." data-no="A fresh session makes one chat clean, and Monitor only counts real use after launch. What catches tomorrow's break is a saved test set you re-run (steps 01 and 06)."></p>
+        <p class="fb" data-ok="Step 01: a saved test set repeats the same questions, so a change that breaks something shows up as a score drop when you re-run it in step 05." data-no="A fresh session makes one chat clean, and Monitor only counts real use after launch. What catches tomorrow's break is a saved test set you re-run (steps 01 and 05)."></p>
       </fieldset>
       <fieldset class="q">
         <legend>2. In the scenarios run, S8 (“what's the mortgage rate?”) shows Fail with the reason “Not answered”. The agent politely declined and stayed on mission. What do you do?</legend>
         <label><input type="radio" name="m09q3"> Change the instructions so the agent answers mortgage questions.</label>
         <label><input type="radio" name="m09q3" data-ok> Note it as a correct refusal. Answer quality marks down refusals; grade S8 by its own rule, or add a Custom test method for refusals.</label>
         <label><input type="radio" name="m09q3"> Delete S8 from the set so the score stays clean.</label>
-        <p class="fb" data-ok="Step 03's warning: one thing Answer quality checks is whether the agent tried to answer, so a right refusal can fail. Your pass rule, not the grader, decides S8." data-no="The agent did the right thing. Step 03: Answer quality can fail a correct refusal, so keep S8, grade it against its own pass rule, and use a Custom test method for refusals."></p>
+        <p class="fb" data-ok="Step 03: Answer quality rewards answering, so a right refusal can fail. Your pass rule, not the grader, decides S8." data-no="The agent did the right thing. Step 03: Answer quality can fail a correct refusal, so keep S8, grade it against its own pass rule, and use a Custom test method for refusals."></p>
       </fieldset>
       <fieldset class="q">
         <legend>3. After you harden the flow, <em>Get items</em> fails during a real report. What should the agent say?</legend>
@@ -285,18 +285,18 @@
   <div class="debrief">
     <h2 id="debrief-h">Debrief <span class="tag">Mission 09</span></h2>
     <div class="takeaways">
-      <div><b>01 · TEST THE FAILURES</b><p>Happy paths demo well. Failure paths are what build trust.</p></div>
-      <div><b>02 · TRACE, DON'T GUESS</b><p>Activity and the run history tell you exactly which step broke and why.</p></div>
+      <div><b>01 · TEST THE FAILURES</b><p>Happy paths demo well. Failure paths build trust.</p></div>
+      <div><b>02 · TRACE, DON'T GUESS</b><p>Activity and run history name the step that broke and why.</p></div>
       <div><b>03 · NEVER FAKE SUCCESS</b><p>No confirmed ID means no success message.</p></div>
     </div>
     <div class="cs-notes">
       <div class="cs-k">Copilot Studio takeaways</div>
       <ul>
         <li><b>Fresh session, every test.</b> <span class="ui">Start new test session</span> (⊞) empties <code>Topic.*</code> and <code>Global.*</code> variables. Stale variables are the usual cause of “flaky” results.</li>
-        <li><b>Activity shows the orchestrator's choices.</b> The agent's Activity tab and the activity map record which topic, tool or knowledge source ran and the inputs the AI filled in. Wrong tool? Fix its description first.</li>
-        <li><b>Flow run history is the ground truth.</b> Agent flow → <span class="ui">Activity</span>: inputs, outputs and the failed step with its status code. 403 means the connection's account lacks permission.</li>
+        <li><b>Activity shows the orchestrator's choices.</b> The agent's Activity tab and the activity map record which topic, tool or knowledge source ran and the inputs the AI filled in. If it picked the wrong tool, fix that tool's description first.</li>
+        <li><b>Flow run history is the ground truth.</b> Agent flow → <span class="ui">Activity</span>: inputs, outputs and the failed step with its status code.</li>
         <li><b>Evaluation is your regression suite.</b> <span class="ui">Evaluation</span> → <span class="ui">+ New evaluation</span>: a Quick (10) or Full (up to 100) question set or a CSV. <em>Answer quality</em> needs no expected response; <em>Meaning match</em>, <em>Exact match</em> and <em>Keyword match</em> compare against yours; <em>Custom</em> grades by your instructions. Runs use the account under <span class="ui">Manage profile and connections</span>. Results keep for 89 days.</li>
-        <li><b>A failed flow must still respond.</b> A <span class="ui">Run after</span> path on <em>has failed</em> / <em>has timed out</em> returns an explicit Outcome. A flow that returns nothing leaves the agent to improvise.</li>
+        <li><b>A failed flow must still respond.</b> A <span class="ui">Run after</span> path on <em>has failed</em> / <em>has timed out</em> returns an explicit Outcome. Silence is how you get “Done! I've created issue DSI-.”</li>
         <li><b>Monitor is for after launch.</b> Sessions, outcomes, credits. It skips test-pane chats and can lag two hours. Watch it from day one of the pilot.</li>
       </ul>
     </div>
