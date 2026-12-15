@@ -691,4 +691,39 @@
       });
     });
   })();
+
+  /* ---------- callsign: initials + two digits, added to every name the learner creates ---------- */
+  (function () {
+    var KEY = "callsign", NAMES = ["Mission Control", "Triage Digital Issue", "Log Digital Issue", "Digital Issue Register"];
+    var wrap = $(".topbar .wrap"); if (!wrap) return;
+    var box = document.createElement("label"); box.className = "cs-box";
+    box.title = "Your callsign: initials plus two digits. Every name you create in the labs shows it.";
+    box.innerHTML = '<span>Callsign</span><input id="callsign" type="text" maxlength="6" autocomplete="off" spellcheck="false" placeholder="JS07" aria-label="Your callsign: initials plus two digits">';
+    var inp = $("input", box); inp.value = store.get(KEY, "") || "";
+    var menu = $(".menu-btn", wrap); wrap.insertBefore(box, menu || null);
+    var targets = [];
+    if (document.body.hasAttribute("data-mission")) {
+      $$("#main code, #main strong, #main em, #main b, #main .ui").forEach(function (el) {
+        if (el.children.length || el.closest("[data-nocs]")) return;
+        if (NAMES.indexOf(el.textContent.trim()) >= 0) targets.push(el);
+      });
+    }
+    function apply() {
+      var v = inp.value;
+      document.body.classList.toggle("has-cs", !!v);
+      targets.forEach(function (el) {
+        var s = $(".cs-sfx", el);
+        if (!v) { if (s) s.remove(); return; }
+        if (!s) { s = document.createElement("span"); s.className = "cs-sfx"; el.appendChild(s); }
+        s.textContent = " " + v;
+      });
+      $$("[data-cs]").forEach(function (el) { el.textContent = v || el.getAttribute("data-cs"); });
+    }
+    inp.addEventListener("input", function () {
+      var v = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+      if (v !== inp.value) inp.value = v;
+      store.set(KEY, v); apply();
+    });
+    apply();
+  })();
 })();

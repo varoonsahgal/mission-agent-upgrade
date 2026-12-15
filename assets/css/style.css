@@ -100,6 +100,13 @@ kbd{font-size:.82em;background:linear-gradient(#1a2150,#11163a);border:1px solid
 .telemetry .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 2s infinite}
 .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line-2);color:#fff;border-radius:10px;padding:.4rem .7rem;font:inherit;cursor:pointer}
 @media (max-width:1080px){.telemetry{display:none}}
+.cs-box{display:flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;cursor:text}
+.cs-box input{width:5.4em;background:rgba(255,255,255,.05);border:1px solid var(--line-2);border-radius:8px;color:var(--amber);font:600 .82rem var(--mono);letter-spacing:.12em;padding:.3rem .5rem;text-transform:uppercase}
+.cs-box input::placeholder{color:rgba(251,191,36,.35);font-weight:500}
+.cs-box input:focus{outline:2px solid var(--amber);outline-offset:1px}
+.cs-sfx{color:var(--amber)}
+@media (max-width:1080px){.cs-box{margin-left:auto}.menu-btn{margin-left:0}}
+@media (max-width:560px){.cs-box>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.cs-box input{width:4.6em}.brand>span{display:none}}
 @media (max-width:1180px){
   .menu-btn{display:block}
   .nav{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(4,6,26,.97);border-bottom:1px solid var(--line);padding:1rem}
