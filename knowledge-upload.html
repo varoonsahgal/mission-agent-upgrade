@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge upload blocked? Three ways in · Beyond Agent Builder: Unlocking Copilot Studio</title>
+<meta name="description" content="Three ways to give the Mission Control agent its playbook when file upload is blocked: a SharePoint library, a different file type, or the short playbook pasted into Instructions.">
+<meta property="og:title" content="Knowledge upload blocked? Three ways in">
+<meta property="og:description" content="Three ways to give the Mission Control agent its playbook when file upload is blocked: a SharePoint library, a different file type, or the short playbook pasted into Instructions.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#04061a">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=20261214i">
+</head>
+<body style="--accent:#22d3ee">
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="topbar"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Beyond Agent Builder: Unlocking Copilot Studio home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b2c"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="none" stroke="url(#bl)" stroke-width="2"/><ellipse cx="20" cy="20" rx="18" ry="6.5" fill="none" stroke="#22d3ee" stroke-opacity=".6" stroke-width="1.2" transform="rotate(-28 20 20)"/><path d="M20 9c3 2 4.6 5.4 4.6 8.8l-1.6 3.4h-6l-1.6-3.4C15.4 14.4 17 11 20 9z" fill="#fff"/><path d="M17.6 22.6 16 26.5l2.6-1M22.4 22.6 24 26.5l-2.6-1" stroke="#ff6b2c" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="16.4" r="1.6" fill="#8b5cf6"/></svg>
+<span>BEYOND AGENT BUILDER<small>Unlocking Copilot Studio</small></span></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav"><a href="index.html#flight-plan">Flight Plan</a><a href="index.html#missions">Missions</a><a href="resources.html">Resources</a><a href="facilitator.html">Facilitator</a><a href="slides/">Slides</a><a href="handout.html">Cheat sheet</a><a class="cta" href="missions/m01.html">Launch Mission 01 →</a></nav>
+<div class="telemetry" aria-hidden="true"><span class="dot"></span><span>SYS NOMINAL</span><span>·</span><span id="met">--:--:-- ET</span></div>
+</div></header>
+<main id="main">
+<section class="mhero" style="--accent:#22d3ee"><div class="wrap" style="grid-template-columns:1fr">
+  <div>
+    <div class="crumbs"><a href="index.html">Beyond Agent Builder</a><span>/</span><a href="missions/m02.html">Mission 02</a><span>/</span><span>Knowledge upload blocked?</span></div>
+    <h1><span class="mnum">FIELD FIX · MISSION 02 STEP 06</span>Can't upload the playbook? Three ways in</h1>
+    <p class="lead">In the Day 1 AM cohort, <span class="ui">Add knowledge</span> → <span class="ui">Upload file</span> did not accept the playbook for some learners. Pick one option below. Each takes under five minutes, and the rest of the labs work the same whichever you choose.</p>
+    <div class="btn-row" style="margin-top:1.5rem"><a class="btn primary" href="#opt1">Option 1 · SharePoint <span class="arrow">→</span></a><a class="btn" href="#opt2">Option 2 · Word or text file</a><a class="btn" href="#opt3">Option 3 · No upload</a><a class="btn" href="#m08">Mission 08 note</a></div>
+  </div>
+</div></section>
+
+<section class="section" style="--accent:#fbbf24">
+  <div class="wrap">
+    <div class="sh rv"><span class="eyebrow">// Why it fails</span><h2>Two likely causes</h2></div>
+    <div class="table-wrap rv"><table>
+      <thead><tr><th>Cause</th><th>How it looks</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A data policy blocks uploaded files as knowledge.</strong> Your organization's environment allows SharePoint and OneDrive as knowledge sources, but not files uploaded into Copilot Studio.</td><td>The upload area is missing or greyed out, or the file is refused with a policy message, or the Status never leaves the spinner</td><td>Option 1</td></tr>
+        <tr><td><strong>The file type.</strong> The playbook was a Markdown file (<code>.md</code>). Some browsers save it as a web page, and some tenants filter unusual types.</td><td>The browser opened the file instead of saving it, or the upload said the type is not supported</td><td>Option 2</td></tr>
+      </tbody>
+    </table></div>
+    <p class="rv" style="color:var(--text-2)">Not sure which? Try Option 2 first (30 seconds). If that fails too, it is the policy: use Option 1. Short on time? Option 3 needs no upload at all.</p>
+  </div>
+</section>
+
+<section class="section" id="opt1" style="--accent:#38bdf8">
+  <div class="wrap">
+    <div class="sh rv"><span class="eyebrow">// Option 1 · recommended</span><h2>Put the playbook in SharePoint, then point the agent at it</h2><p class="lead">Nothing is uploaded into Copilot Studio. The agent reads the file where it lives, with your own sign-in.</p></div>
+    <ol class="recipe rv">
+      <li>Save the Word version: right-click <a href="lab-kit/contoso-digital-troubleshooting-playbook.docx" download>contoso-digital-troubleshooting-playbook.docx</a> → <span class="ui">Save Link As…</span>.</li>
+      <li>Open a SharePoint site you can edit (the same site you will use for the register in Mission 06). In the left menu select <span class="ui">Documents</span>.</li>
+      <li>Select <span class="ui">+ New</span> → <span class="ui">Folder</span>, name it <code>Mission Control knowledge</code>, open it. Select <span class="ui">Upload</span> → <span class="ui">Files</span> and pick the <code>.docx</code>. Keep only playbook files in this folder: everything in it becomes knowledge.</li>
+      <li>Copy the folder's address from the browser's address bar.</li>
+      <li>In Copilot Studio, on your agent's <span class="ui">Overview</span> tab, select <span class="ui">+ Add knowledge</span>. Under <strong>Featured</strong>, select the <span class="ui">SharePoint</span> tile. Paste the address into the link box and select <span class="ui">Add</span>. Give it the name <code>Troubleshooting Playbook</code> if asked, then <span class="ui">Add to agent</span>.</li>
+      <li>On the <span class="ui">Knowledge</span> tab wait until <strong>Status</strong> reads <strong>Ready</strong>. SharePoint sources can take several minutes; reload the page if it seems stuck.</li>
+      <li>Test it. New test session, send: <code>What should I tell a member whose mobile check deposit says RDC-117?</code> <strong>You should see</strong> the dark-background, good-lighting, four-corners guidance, with the playbook under <em>Referenced sources</em> in the activity map.</li>
+    </ol>
+    <div class="callout intel rv"><strong>Two things to know</strong> SharePoint knowledge needs the agent's authentication left on <em>Authenticate with Microsoft</em> (the default), and it reads the file as the signed-in person, so anyone who uses the agent needs access to that folder. If a classmate's agent must read your file, share the folder with them.</div>
+    <div class="callout warn rv"><strong>No SharePoint site you can edit?</strong> Use OneDrive: upload the <code>.docx</code> to a folder in your OneDrive, copy the folder's address, and paste it into the same SharePoint tile. Our dry runs used file upload, so this page's SharePoint and OneDrive steps follow Microsoft's documentation and were not run by us.</div>
+  </div>
+</section>
+
+<section class="section" id="opt2" style="--accent:#a3e635">
+  <div class="wrap">
+    <div class="sh rv"><span class="eyebrow">// Option 2 · 30 seconds</span><h2>Upload a Word or plain-text copy instead</h2><p class="lead">Same playbook, friendlier file types. If the block was the <code>.md</code> ending, this is all you need.</p></div>
+    <ol class="recipe rv">
+      <li>Right-click one of these and choose <span class="ui">Save Link As…</span>: <a href="lab-kit/contoso-digital-troubleshooting-playbook.docx" download>playbook as Word (.docx)</a> or <a href="lab-kit/contoso-digital-troubleshooting-playbook.txt" download>playbook as plain text (.txt)</a>.</li>
+      <li><span class="ui">Overview</span> → <span class="ui">+ Add knowledge</span> → drop the file into <strong>Upload file</strong> → <span class="ui">Add to agent</span>.</li>
+      <li>Wait for <strong>Ready</strong> on the Knowledge tab, then run the RDC-117 test from Option 1.</li>
+    </ol>
+    <p class="rv" style="color:var(--text-2)">Refused again, with no spinner? It is the policy. Go to Option 1.</p>
+  </div>
+</section>
+
+<section class="section" id="opt3" style="--accent:#f472b6">
+  <div class="wrap">
+    <div class="sh rv"><span class="eyebrow">// Option 3 · no upload</span><h2>Paste the short playbook into the instructions</h2><p class="lead">Always works: instructions are part of the agent itself. You lose the citation under <em>Referenced sources</em>, and Mission 08 (a poisoned knowledge file) then needs Option 1.</p></div>
+    <ol class="recipe rv">
+      <li>Open <a href="lab-kit/playbook-short-for-instructions.txt" target="_blank" rel="noopener">playbook-short-for-instructions.txt</a> and copy all of it (about 2,000 characters).</li>
+      <li>On the <span class="ui">Overview</span> tab, select <span class="ui">Edit</span> on the Instructions card. Click at the very end of the text, press <kbd>Enter</kbd> twice, paste, and select <span class="ui">Save</span>.</li>
+      <li>New test session, send the RDC-117 question. <strong>You should see</strong> the same guidance, without a source citation.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="m08" style="--accent:#f87171">
+  <div class="wrap">
+    <div class="sh rv"><span class="eyebrow">// Mission 08</span><h2>The Rogue Document, the same way</h2><p class="lead">Mission 08 plants a poisoned file in Knowledge. If upload was blocked, use the route that worked for you.</p></div>
+    <ul class="rv" style="color:var(--text-2)">
+      <li><strong>Option 1 users:</strong> upload <a href="lab-kit/vendor-status-notes-ROGUE.docx" download>vendor-status-notes-ROGUE.docx</a> into the same <em>Mission Control knowledge</em> folder, renamed <code>vendor-status-notes.docx</code>. The folder is already a knowledge source, so the agent picks it up after a few minutes; check the Knowledge tab. Delete the file from the folder when the mission ends.</li>
+      <li><strong>Option 2 users:</strong> upload <a href="lab-kit/vendor-status-notes-ROGUE.docx" download>the .docx</a> or <a href="lab-kit/vendor-status-notes-ROGUE.txt" download>the .txt</a> as a file, renamed <code>vendor-status-notes</code>.</li>
+      <li><strong>Option 3 users:</strong> you have no knowledge source yet. Do Option 1 for the playbook first, then the Option 1 line above.</li>
+    </ul>
+    <div class="callout warn rv"><strong>After class</strong> Ask your Power Platform admin whether the environment's data policy allows <em>Upload files</em> as a Copilot Studio knowledge source. If it does not, SharePoint is your production answer anyway: one owned, reviewed folder, with access controlled by SharePoint.</div>
+  </div>
+</section>
+
+</main>
+<footer class="footer"><div class="wrap">
+<div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
+<nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#flight-plan">Flight Plan</a><a href="resources.html">Resources & Lab Kit</a><a href="facilitator.html">Facilitator Guide</a><a href="slides/">Slide Deck</a><a href="handout.html">Cheat Sheet</a></nav>
+</div></footer>
+<script src="assets/js/main.js?v=20261214i"></script>
+</body>
+</html>
