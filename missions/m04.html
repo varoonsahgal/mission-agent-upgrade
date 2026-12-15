@@ -320,7 +320,7 @@ beginDialog:
           </table></div>
           <p>The AI chooses <em>which</em> part runs and how to word the reply. Inside a topic or workflow, your rules run the same way every time. Put must-match steps there.</p>
         </div>
-        <div class="callout intel"><strong>Insight · the description is the trigger</strong> The AI reads the YAML's <code>modelDescription</code> line to pick your topic; the <code>triggerQueries</code> lines are ignored. A vague description gets the wrong pick.</div>
+        <div class="callout intel"><strong>Insight · the description is the trigger</strong> The AI reads the YAML's <code>modelDescription</code> line to pick your topic; the <code>triggerQueries</code> lines are ignored. A strong description gets the right pick; a vague one gets the wrong one.</div>
         <p><strong>If time:</strong> send <code>Something's wrong with deposits.</code>, answer <span class="ui">Mobile Check Deposit (RDC)</span> → <span class="ui">No</span> → <code>Deposits fail</code>. 13 characters, under 25, so the topic asks for more before doing anything. Branch C.</p>
         <details class="challenge"><summary><span class="ch-k">Challenge</span> Priya's rewording</summary><div class="inner">
           <p><strong>Challenge A · Think.</strong> A member writes “QuickPay transfers never complete, they just sit there.” Which branch does junction 4 send that to, and is it right?</p>
@@ -385,7 +385,7 @@ beginDialog:
       <fieldset class="q">
         <legend>1. A teammate sends: “Please triage this: QuickPay is debiting members twice, error P2P-504 on iOS, many members affected.” Your topic or the Triage tool: which runs, and what decides?</legend>
         <label><input type="radio" name="m04q1"> The topic, because topics always run before tools.</label>
-        <label><input type="radio" name="m04q1" data-ok> The tool. The orchestrator compares the message with every topic and tool description; this one asks to triage and already has every detail, so the tool fits best.</label>
+        <label><input type="radio" name="m04q1" data-ok> The tool. The orchestrator compares the message with every topic and tool description; this one asks to triage and already has every detail, so the tool is the stronger fit.</label>
         <label><input type="radio" name="m04q1"> Whichever one you created first.</label>
         <p class="fb" data-ok="Nothing you wrote routes the message. The orchestrator reads the descriptions and picks, as step 04's Topic or tool table shows with the same QuickPay report." data-no="There is no fixed order. The orchestrator reads every topic and tool description and picks the best fit for the message; a complete “please triage” message fits the tool."></p>
       </fieldset>
