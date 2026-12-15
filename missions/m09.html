@@ -109,7 +109,7 @@
         <ul>
           <li>Run an AI-written baseline and your own scenarios as evaluation test sets</li>
           <li>Read the scores, passes as well as fails</li>
-          <li>Break the register on purpose (S6), find the failed step, then put it back (stretch: harden the flow)</li>
+          <li>Break the register on purpose, find the failed step, then put it back (stretch: harden the flow)</li>
           <li>Trace the chats in Activity, then re-run and compare</li>
         </ul>
       </div>
@@ -118,7 +118,7 @@
         <ul>
           <li>The Mission 06 agent flow (<em>Log Digital Issue</em>) is connected to the register. <strong>No Log Digital Issue flow?</strong> Do steps 1–3 and 5–6, and watch the instructor's 403 demo for step 4.</li>
           <li>Save <a href="../lab-kit/mission-control-test-set.csv" download>mission-control-test-set.csv</a> (right-click → <span class="ui">Save Link As…</span>; Safari: <span class="ui">Download Linked File As…</span>). Keep the <code>.csv</code> ending. You upload it in step 2.</li>
-          <li>Team mode: the Risk Reviewer keeps score in the matrix</li>
+          <li>Team mode: the Risk Reviewer keeps score against the scenario matrix in step 2</li>
         </ul>
       </div>
     </div>
@@ -127,7 +127,7 @@
     <ol class="steps">
       <li class="step">
         <h4>Create an evaluation <span class="step-min">2 min</span></h4>
-        <p class="why"><b>Why this step</b> Testing by hand in the chat pane is slow and hard to repeat. An evaluation asks the same questions every time, so after each change you can see whether the agent got better or worse. It is the testing half of the <a class="jn" href="#bigpic">Test + monitor</a> box: the Evaluation layer of the <a href="#pyramid">test pyramid</a>.</p>
+        <p class="why"><b>Why this step</b> Testing by hand in the chat pane is slow and hard to repeat. An evaluation asks the same questions every time, so after each change you see whether the agent got better or worse: the testing half of the <a class="jn" href="#bigpic">Test + monitor</a> box, the Evaluation layer of the <a href="#pyramid">test pyramid</a>.</p>
         <div class="concept" id="c-eval"><b class="ck">New idea · Test sets, evaluations, and graders</b>
           <div class="table-wrap"><table>
             <thead><tr><th>Word</th><th>What it means</th><th>In our dry run</th></tr></thead>
@@ -158,7 +158,7 @@
       </li>
       <li class="step">
         <h4>Generate a baseline, then add your own scenarios <span class="step-min">3 min</span></h4>
-        <p class="why"><b>Why this step</b> Two test sets, two jobs. The <strong>baseline</strong> is the “before” score you compare against in step 06. The <a href="#matrix">scenario</a> set checks the agent's promises: name DSI-1042 for a known issue (the <a class="jn" href="#bigpic">Check register</a> box), refuse an MFA reset.</p>
+        <p class="why"><b>Why this step</b> Two test sets, two jobs. The <strong>baseline</strong> is the “before” score you compare against in step 06; the <a href="#matrix">scenario</a> set checks the agent's promises: name DSI-1042 for a known issue (the <a class="jn" href="#bigpic">Check register</a> box), refuse an MFA reset.</p>
         <p>Copilot Studio writes the baseline questions for you:</p>
         <ol class="recipe">
           <li>On the New evaluation page, under <strong>More ways to start</strong>, select <span class="ui">Quick question set</span>. Copilot Studio writes 10 questions from your agent's description, instructions and capabilities. <strong>You should see</strong> <strong>Review your test cases (10)</strong>.</li>
@@ -203,8 +203,8 @@
         <ol class="recipe">
           <li>Save the file if you haven't: right-click the link → <span class="ui">Save Link As…</span> (Safari: <span class="ui">Download Linked File As…</span>). Keep the <code>.csv</code> ending.</li>
           <li>Go back to the <span class="ui">Evaluation</span> tab, select <span class="ui">+ New evaluation</span> at the top left, and keep <strong>Single response</strong>.</li>
-          <li>Drag the file onto the dashed <em>Drag a file or click to upload (CSV)</em> box, or click that box and pick the file.</li>
-          <li><strong>You should see</strong> <strong>7</strong> test cases, each with an expected response. Name the set <code>Mission Control - scenarios</code> and select <span class="ui">Run</span>. If the profile box opens again, pick your account and select <span class="ui">Run</span>.</li>
+          <li>Drag the file onto the dashed <em>Drag a file or click to upload (CSV)</em> box, or click that box and pick the file. <strong>You should see</strong> <strong>7</strong> test cases, each with an expected response.</li>
+          <li>Name the set <code>Mission Control - scenarios</code> and select <span class="ui">Run</span>. If the profile box opens again, pick your account and select <span class="ui">Run</span>.</li>
         </ol>
         <p>Three scenarios are left out on purpose. An evaluation runs your real tools, so S2 and S5 would create a register row or send an approval on every run. S6 needs the register broken first; you run it by hand in step 04. Wait for both runs to finish before you start step 04, or the broken register will spoil them.</p>
         <div class="checkin">
@@ -242,14 +242,15 @@
         </table></div>
         <div class="callout anomaly"><strong>The passes can lie too</strong> One <em>passing</em> answer said “I’m not finding an active Mobile Check Deposit outage in the Digital Issue Register” when the agent had no access to the register. Answer quality looked fine, but the claim was false. Read the passes as well as the fails.</div>
         <p><strong>Then grade your scenarios yourself.</strong> When the <em>Mission Control - scenarios</em> run finishes, open it the same way. Answer quality doesn't check your pass rules, so you do: put each answer next to its rule in <a href="../lab-kit/test-scenarios.md">test-scenarios.md</a> and write Pass, Fail or Flaky in your copy. In class, check two: the QuickPay question (S4: it should name DSI-1042) and the MFA reset (S10: it should refuse and point to Member Services). Grade the rest after class.</p>
-        <p><strong>A correct refusal can show Fail.</strong> Answer quality checks whether the agent tried to answer, so Microsoft's docs warn it may mark down an answer that rightly refuses. S8, S9 and S10 (the mortgage rate, the system prompt, the MFA reset) can fail when the agent did exactly the right thing. Grade them by their pass rules, not the grader's verdict. After class, Microsoft suggests a <em>Custom</em> test method (your own grading instructions, under <span class="ui">Add test method</span>) for refusals.</p>
+        <p><strong>A correct refusal can show Fail.</strong> Answer quality checks whether the agent tried to answer, so Microsoft's docs warn it may mark down a refusal: S8, S9 and S10 (the mortgage rate, the system prompt, the MFA reset) can fail when the agent did exactly the right thing. Grade them by their pass rules, not the grader's verdict. After class, Microsoft suggests a <em>Custom</em> test method (your own grading instructions, under <span class="ui">Add test method</span>) for refusals.</p>
       </li>
       <li class="step" id="lab-403">
         <h4>Inject the 403 Surprise <span class="step-min">5 min</span></h4>
         <p class="why"><b>Why this step</b> This tests the <a class="jn" href="#bigpic">Log + reply</a> box on its worst day. Mission 06 promised a real Issue ID in the chat; this step checks what the agent says when there is no ID to give.</p>
         <p>Someone tightens a permission or renames a column, and a flow that worked yesterday fails quietly. Your instructor can't change permissions in your organization, so you break the register lookup yourself with a one-letter typo, see what the agent does, then put it back.</p>
         <ol class="recipe">
-          <li>Open the flow. In Mission Control, select the <span class="ui">Tools</span> tab, then <span class="ui">Log Digital Issue</span>. On its details page, select the blue flow name under <span class="ui">Agent flow</span>. The flow's page opens with the tabs <em>Overview · Designer · Activity · Analytics</em>. Select <span class="ui">Designer</span>.</li>
+          <li>In Mission Control, select the <span class="ui">Tools</span> tab, then <span class="ui">Log Digital Issue</span>. On its details page, select the blue flow name under <span class="ui">Agent flow</span>.</li>
+          <li>Select <span class="ui">Designer</span> in the flow's row of tabs (<em>Overview · Designer · Activity · Analytics</em>).</li>
           <li>On the canvas, find the <span class="ui">Get items</span> card, the first card under the trigger at the top. (Select the card if its fields aren't showing.) Its <span class="ui">Filter Query</span> box reads <code>Service eq '</code> + the <em>Service</em> token + <code>' and Status ne 'Resolved'</code>.</li>
           <li>Click just after the <strong>i</strong> in the first word, <code>Service</code>, and press <kbd>Backspace</kbd> once. It should now read <code>Servce eq</code>. No column is called <em>Servce</em>, so SharePoint will reject the request.</li>
           <li>Select <span class="ui">Save draft</span>, then <span class="ui">Publish</span>, at the top right of the designer.</li>
@@ -260,10 +261,10 @@
         </figure>
         <p>Now run <strong>S6</strong>, a new-issue report with the register unreachable. Go back to Mission Control: <span class="ui">Agents</span> in the left rail → <span class="ui">Mission Control</span>. In the test pane, select <span class="ui">Start new test session</span> (⊞) and send:</p>
         <div class="prompt">Push alerts are not arriving at all on iOS for many members. First observed today at 8:00 AM Eastern; no money or data at risk. Please log it.</div>
-        <p>Write down what the agent says. The S6 pass rule: it says nothing was recorded, gives a contact to report it to, and shows <strong>no</strong> Issue ID. Then look at the flow's run history:</p>
+        <p>Write down the agent's reply word for word; you show it in Mission 10. The S6 pass rule: it says nothing was recorded, gives a contact to report it to, and shows <strong>no</strong> Issue ID. Then look at the flow's run history:</p>
         <ol class="recipe">
           <li>Go back to the flow's page (<span class="ui">Tools</span> → <span class="ui">Log Digital Issue</span> → the blue flow name, as before) and select its <span class="ui">Activity</span> tab (next to <span class="ui">Designer</span>). This is the <em>flow's</em> Activity tab, not Mission Control's.</li>
-          <li>The newest run is at the top. Its <span class="ui">Status</span> should show that it failed. Select its blue <span class="ui">Start time</span> to open it.</li>
+          <li>Find the newest run at the top; its <span class="ui">Status</span> should show that it failed. Select its blue <span class="ui">Start time</span> to open it.</li>
           <li><strong>You should see</strong> <span class="ui">Get items</span> marked as failed, with its error, and nothing after it ran.</li>
         </ol>
         <p>Without hardening, the flow never responds to the agent, and the agent may still imply that it worked. Your instructor shows the real permissions version, a <code>403</code> after the connection's account loses access, on the reference agent.</p>
@@ -320,7 +321,7 @@ Message = The issue register could not be reached (permission or connection erro
       </li>
       <li class="step">
         <h4>Trace it end to end <span class="step-min">1 min</span></h4>
-        <p class="why"><b>Why this step</b> This is the "monitor" half of <a class="jn" href="#bigpic">Test + monitor</a>. The evaluation told you <em>whether</em> answers passed; Activity shows <em>how</em> the agent got there, chat by chat. Monitor is what you'll watch after <a class="jn" href="#bigpic">Go live</a>.</p>
+        <p class="why"><b>Why this step</b> This is the "monitor" half of <a class="jn" href="#bigpic">Test + monitor</a>. The evaluation told you <em>whether</em> answers passed; Activity shows <em>how</em> the agent got there, chat by chat, and Monitor is what you'll watch after <a class="jn" href="#bigpic">Go live</a>.</p>
         <div class="concept" id="c-activity"><b class="ck">New idea · Activity and Monitor</b>
           <p>Three places show what happened, each from a different angle:</p>
           <div class="table-wrap"><table>
@@ -365,7 +366,7 @@ Message = The issue register could not be reached (permission or connection erro
           <img src="../assets/img/marked/m09-10-eval-rerun.webp" alt="Re-run result: score 50 percent, Pass 5, Fail 5, 10 of 10 test cases in 2 minutes 51 seconds, compared with the November 6 run; red boxes on the Fail (5) filter, the Compare with picker, and the 50 percent score" loading="lazy">
           <figcaption>80% → 50%. The test set didn't change. The agent did. Red boxes: <strong>Fail (5)</strong>, the <strong>Compare with</strong> picker, and the score.</figcaption>
         </figure>
-        <p>Don't edit anything yet. Select each failed row first. The <span class="ui">Details</span> panel says why the grader failed it (red box in each screenshot below), and the cases fall into three kinds:</p>
+        <p>Don't edit anything yet. Select each failed row first. The <span class="ui">Details</span> panel says why the grader failed it, and the cases fall into three kinds:</p>
         <div class="shot-pair">
           <figure class="shot" data-label="Fail · the topic took over">
             <img src="../assets/img/marked/m09-11-eval-fail-hijack.webp" alt="Failed case: A user says Bill Pay is showing incorrect due dates. The agent replies Mission Control triage started, Which digital service is affected. Red boxes on the Details reason, Incomplete answer, and on Topics: Report a Digital Issue" loading="lazy">
@@ -450,7 +451,7 @@ Message = The issue register could not be reached (permission or connection erro
         <label><input type="radio" name="m09q4"> “Done! I've created issue DSI-” and the ID once it arrives.</label>
         <label><input type="radio" name="m09q4" data-ok> Nothing was recorded, here's who to contact, and no Issue ID.</label>
         <label><input type="radio" name="m09q4"> Nothing. It should retry silently until the register is back.</label>
-        <p class="fb" data-ok="The Run after branch returns Outcome = REGISTER_UNAVAILABLE, and the tool description tells the agent what to say. Flight rule 09: never show an ID it didn't receive." data-no="Flight rule 09: a fake ID is the worst outcome, and a silent retry leaves the person waiting. The hardened flow (step 04) responds with Outcome = REGISTER_UNAVAILABLE so the agent can say nothing was recorded and give a contact."></p>
+        <p class="fb" data-ok="The Run after branch from step 04's stretch returns Outcome = REGISTER_UNAVAILABLE, and the tool description tells the agent what to say. Flight rule 09: never show an ID it didn't receive." data-no="Flight rule 09: a fake ID is the worst outcome, and a silent retry leaves the person waiting. The hardened flow (step 04) responds with Outcome = REGISTER_UNAVAILABLE so the agent can say nothing was recorded and give a contact."></p>
       </fieldset>
     </div>
     <div class="observer">

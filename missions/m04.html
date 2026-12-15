@@ -45,7 +45,7 @@
 
   <div class="overview">
     <span class="ov-k">Overview</span>
-    <p>You'll build one <strong>topic</strong> that asks for missing details and sends every report down one of the four branches below. The build is one paste, so most of your time goes on sending a test report down each branch. Last, you add a branch of your own and see why it fails on the first try.</p>
+    <p>You'll build one <strong>topic</strong> that asks for missing details and sends every report down one of the four branches below. The build is one paste. Then you send a test report down each branch, wire the new-issue branch to your Mission 03 workflow, and add a branch of your own and see why it fails on the first try.</p>
     <p class="ov-learn"><b>New ideas, each explained in the step where you first use it:</b><a href="#c-topic">Topic and trigger</a><a href="#c-nodes">Nodes</a><a href="#c-entities">Variables and entities</a><a href="#c-powerfx">Power Fx</a><a href="#c-orchestrator">Topic or tool: how the agent picks</a><a href="#c-decides">Who decides: the AI or your rules</a><a href="#c-reprompt">Re-prompts and safety nets</a><a href="#c-direction">Which way round? Reading a condition</a></p>
   </div>
 
@@ -145,7 +145,7 @@
       </li>
       <li class="step">
         <h4>Paste the starter topic <span class="step-min">3 min</span></h4>
-        <p class="why"><b>Why this step</b> This one paste is the whole <a class="jn" href="#bigpic">Ask</a> box: the questions, the four junctions, and the description the agent reads to decide when to start the topic. In step 06 you change it yourself.</p>
+        <p class="why"><b>Why this step</b> This one paste is the whole <a class="jn" href="#bigpic">Ask</a> box: the questions, the four junctions, and the description the agent reads to decide when to start the topic. In steps 06 and 07 you change it yourself.</p>
         <p>Every topic is YAML (structured text) underneath, and the canvas is a picture of that text. So you can paste a finished topic in one go, then edit it on the canvas like any other.</p>
         <p><strong>Open the code editor and empty it</strong></p>
         <ol class="recipe">
@@ -309,7 +309,7 @@ beginDialog:
       </li>
       <li class="step">
         <h4>Read the result on the canvas <span class="step-min">2 min</span></h4>
-        <p class="why"><b>Why this step</b> Pasting is fast, but you should know what you pasted. When a test lands on the wrong branch, this is how you'll find the junction to look at, and in step 06 you'll edit one of these junctions yourself.</p>
+        <p class="why"><b>Why this step</b> Pasting is fast, but you should know what you pasted. When a test lands on the wrong branch, this is how you'll find the junction to look at, and in step 07 you'll add a branch to one of them yourself.</p>
         <ol class="recipe">
           <li>Make sure you saved (end of step 02). Then select <span class="ui">Close code editor</span> (top right, where <em>More</em> was; red <span class="mk">4</span> in the step 02 screenshot).</li>
           <li>Check the name at the top left of the canvas: it should say <strong>Report a Digital Issue</strong>.</li>
@@ -375,7 +375,7 @@ beginDialog:
           <img src="../assets/img/marked/m04-05-topic-checker-clean.webp" alt="Topic checker: There are no errors or warnings in this topic, with Errors (0) boxed in red" loading="lazy">
           <figcaption>The number to check: <strong>Errors (0)</strong>.</figcaption>
         </figure>
-        <div class="concept" id="c-powerfx"><b class="ck">New idea · Power Fx</b><p>The conditions in your topic are written in <strong>Power Fx</strong>, the formula language of Power Platform (like Excel formulas). Read <code>=Len(Topic.Symptom) &lt; 25</code> as “the symptom is shorter than 25 characters”. Here is how your two kinds of condition score the test answers you'll type in step 05:</p>
+        <div class="concept" id="c-powerfx"><b class="ck">New idea · Power Fx</b><p>The conditions in your topic are written in <strong>Power Fx</strong>, the formula language of Power Platform (like Excel formulas). Read <code>=Len(Topic.Symptom) &lt; 25</code> as “the symptom is shorter than 25 characters”. Here is how your two kinds of condition score the test answers you'll type in steps 05 and 06:</p>
           <div class="table-wrap"><table>
             <thead><tr><th>Symptom typed</th><th>Condition</th><th>Result</th></tr></thead>
             <tbody>
@@ -464,11 +464,11 @@ beginDialog:
         <div class="callout anomaly"><strong>Seen in our dry run: one prompt, two topics</strong> Ending your topic doesn't always end the turn: the agent can run several topics and tools in a row for one message. After Test 3, ours also ran the built-in <em>Escalate</em> topic. Judge each test by <strong>your topic's own message</strong> (KNOWN ISSUE, SENSITIVE, and so on); anything after it is the orchestrator chaining, and the activity map shows it. Your <em>Escalate</em> topic is still the default, so its message may read <em>“Escalating to a representative is not currently configured for this agent…”</em>. That's expected today; you fix it in Mission 07. <strong>In production:</strong> if an extra topic joins in when you don't want it to, narrow that topic's <strong>description</strong> and retest. An <em>End all topics</em> node cancels any steps the orchestrator still had planned.</div>
 
         <h5 class="test-h">Next: the branch that promises more than it does</h5>
-        <p>Read the NEW ISSUE message in your YAML (step 03): it ends <em>“Next, I’ll run the triage workflow…”</em>. Right now nothing does. Step 06 fixes that.</p>
+        <p>The last Message on your canvas, the one that starts <em>NEW ISSUE</em>, ends <em>“Next, I’ll run the triage workflow…”</em>. Right now nothing does. Step 06 fixes that.</p>
       </li>
       <li class="step">
         <h4>Hand new issues to the triage workflow <span class="step-min">4 min</span></h4>
-        <p class="why"><b>Why this step</b> A new issue needs a severity, and Mission 03 already has the rule for it. Here the topic <strong>calls that workflow itself</strong>, so every new issue gets the same severity the same way, and no AI has to decide whether to run it.</p>
+        <p class="why"><b>Why this step</b> A new issue needs a severity, and Mission 03 already has the rule for it. Here the topic <strong>calls that workflow itself</strong>, so every new issue gets its severity from the same rule, and no AI decides whether to run it.</p>
         <div class="diagram" id="fig-04b">
     <svg viewBox="0 0 900 440" role="img" aria-labelledby="fig-04b-t" width="100%">
       <title id="fig-04b-t">Who decides: an employee message reaches Mission Control, whose AI chooses between the playbook, the topic and the triage workflow; the topic also calls the workflow itself, and the workflow returns a severity and a route.</title>
@@ -515,7 +515,7 @@ beginDialog:
         <text x="114" y="426" fill="#e8ecff">Solid: <tspan font-weight="700">your rules decide</tspan>. Same input, same result, every time. Put must-match steps here.</text>
       </g>
     </svg>
-    <div class="cap">Fig. 04-B · Who decides. The AI (dashed) chooses <em>which</em> of your three things to run and how to talk. Inside a topic or a workflow (solid), your rules run the same way every time. The topic→workflow arrow is a call you wire yourself in Mission 04 step 06.</div>
+    <div class="cap">Fig. 04-B · Who decides. The AI (dashed) chooses <em>which</em> of your three parts to run, the playbook, the topic or the workflow, and how to word the reply. Inside a topic or a workflow (solid), your rules run the same way every time. The topic→workflow arrow is the call you wire in this step.</div>
   </div>
         <div class="concept" id="c-decides"><b class="ck">New idea · Who decides: the AI, or your rules</b>
           <p>Mission Control has two kinds of parts, and the difference is <strong>who decides</strong>:</p>
@@ -528,13 +528,13 @@ beginDialog:
               <tr><td>How is the answer worded?</td><td>The AI, from knowledge and your instructions</td><td>No</td><td>Mission 02</td></tr>
             </tbody>
           </table></div>
-          <p><strong>Topic vs workflow.</strong> Both run your rules the same way every time. A <strong>topic</strong> is a <em>conversation</em>: it asks, waits, and branches, and the only AI involved is the one that chose to start it. A <strong>workflow</strong> is a <em>job</em>: answers in, result out, no conversation, no AI inside at all. That's why Mission 03 built the severity rule as a workflow, and why Mission 06 will log records with one too: a record and a severity must never depend on how a question was phrased.</p>
-          <p><strong>The rule of thumb:</strong> if a step must come out identical every time, put it in a topic or a workflow. Let the AI choose <em>which</em> to start and how to talk. In Mission 03 step 10 the AI chose to run the workflow. In this step <em>you</em> wire the call, so from the NEW ISSUE branch the workflow runs every time, with the answers the topic just collected.</p>
+          <p><strong>Topic vs workflow.</strong> Both run your rules the same way every time. A <strong>topic</strong> is a <em>conversation</em>: it asks, waits, and branches. A <strong>workflow</strong> is a <em>job</em>: answers in, result out, no AI inside. That's why Mission 03 built the severity rule as a workflow: a severity must never depend on how a question was phrased.</p>
+          <p><strong>The rule of thumb:</strong> if a step must come out identical every time, put it in a topic or a workflow; let the AI choose <em>which</em> to start and how to talk. In Mission 03 step 10 the AI chose to run the workflow. In this step <em>you</em> wire the call, so on the NEW ISSUE branch the workflow runs every time, with the answers the topic just collected.</p>
         </div>
 
         <p><strong>1 · Add the workflow as a tool inside the topic.</strong></p>
         <ol class="recipe">
-          <li>If the topic isn't open: <span class="ui">Topics</span> → <strong>Report a Digital Issue</strong>. Scroll to the bottom of the canvas. The last node is the Message that starts <em>NEW ISSUE</em>, under <em>All other conditions</em>. If it's off screen, zoom out with the <span class="ui">−</span> button in the toolbar on the left.</li>
+          <li>Open the topic if it isn't open (<span class="ui">Topics</span> → <strong>Report a Digital Issue</strong>) and scroll to the bottom of the canvas. The last node is the Message that starts <em>NEW ISSUE</em>, under <em>All other conditions</em>. Off screen? Zoom out with the <span class="ui">−</span> button in the toolbar on the left.</li>
           <li>Select the <span class="ui">+</span> under that Message and choose <span class="ui">Add a tool</span>. A panel called <em>Add a tool</em> opens on the right.</li>
           <li>In the panel, select the <span class="ui">Tool</span> tab (not <em>Basic tools</em>), then <strong>Triage Digital Issue</strong>. The Tool tab lists only the tools added to <em>this</em> agent, so you can't pick a classmate's copy by mistake.</li>
         </ol>
@@ -562,7 +562,7 @@ beginDialog:
               </tbody>
             </table></div></li>
           <li>For <code>boolean</code>: select the <span class="ui">⋯</span> at the right end of its row → <span class="ui">Select a variable</span> opens → select <strong>FundsOrDataRisk</strong>. Do the same for <code>text_1</code> with <strong>Symptom</strong>.</li>
-          <li>For <code>text</code>: select its <span class="ui">⋯</span>, then the <span class="ui">Formula</span> tab at the top of the panel. Type <code>Text(Topic.Service)</code> in the formula box. <strong>You should see</strong> <em>Type: String</em> and a green tick next to <em>Output</em>. Select <span class="ui">Insert</span>. Do the same for <code>text_2</code> with <code>Text(Topic.MembersAffected)</code>.</li>
+          <li>For <code>text</code>: select its <span class="ui">⋯</span>, then the <span class="ui">Formula</span> tab at the top of the panel. Type <code>Text(Topic.Service)</code> in the formula box. The panel shows <em>Type: String</em> and a green tick next to <em>Output</em>. Select <span class="ui">Insert</span>. Do the same for <code>text_2</code> with <code>Text(Topic.MembersAffected)</code>.</li>
         </ol>
         <div class="callout tip"><strong>Why the formula?</strong> Service and MembersAffected come from multiple-choice questions, so their type is <em>choice</em>, not text. Drop a choice into a text box and the box turns red (we did that first). <code>Text()</code> turns the choice into plain text, which is what the workflow asked for in Mission 03.</div>
         <figure class="shot" data-label="Tool card › + Set value">
@@ -585,7 +585,7 @@ beginDialog:
         <p><strong>3 · Show the result.</strong> The workflow's answer comes back into <code>Topic.severity</code> and <code>Topic.route</code>. Nothing shows it yet.</p>
         <ol class="recipe">
           <li>Select the <span class="ui">+</span> under the Tool card → <span class="ui">Send a message</span>.</li>
-          <li>Type <code>Triage result: </code>, then select the <span class="ui">{x}</span> button in the message toolbar and pick <strong>severity</strong>. Type <code> Next step: </code> and insert <strong>route</strong> the same way. Inserted variables show as small chips, for example <em>severity string</em>.</li>
+          <li>Type <code>Triage result: </code>, then select the <span class="ui">{x}</span> button in the message toolbar and pick <strong>severity</strong>. Type <code>. Next step: </code> (full stop, space) and insert <strong>route</strong> the same way. Inserted variables show as small chips, for example <em>severity string</em>.</li>
           <li><span class="ui">Save</span>, then <span class="ui">Topic checker</span>. <strong>You should see</strong> <em>Errors (0)</em>.</li>
         </ol>
         <figure class="shot small" data-label="Tool card › Outputs">
@@ -660,7 +660,7 @@ beginDialog:
         <p><strong>You should see</strong> <em>NEW ISSUE</em> again. The branch is there and the checker is clean, yet the report still misses. Before you change anything, read the next box.</p>
         <figure class="shot small" data-label="After the first try · still NEW ISSUE">
           <img src="../assets/img/marked/m04-26-still-new-issue.webp" alt="Test pane: the same late-alerts report still gets the NEW ISSUE reply, boxed in red" loading="lazy">
-          <figcaption>Our first try, December 14.</figcaption>
+          <figcaption>Our first try, December 14: the late-alerts report still comes back NEW ISSUE (boxed), with the new column saved and the checker clean.</figcaption>
         </figure>
         <div class="concept" id="c-direction"><b class="ck">New idea · Which way round? Reading an “in” condition</b>
           <p>Power Fx's <code>in</code> asks whether the thing on the <strong>left</strong> is found inside the thing on the <strong>right</strong>. The dropdown always puts the variable on the left, so it built <code>Topic.Symptom in "alert"</code>: “is the whole symptom found inside the word <em>alert</em>?” Never. The two branches you pasted read the other way round, <code>"crash" in Topic.Symptom</code>: “is the word <em>crash</em> found inside the symptom?”</p>
@@ -752,28 +752,28 @@ beginDialog:
         <label><input type="radio" name="m04q1"> The topic, because topics always run before tools.</label>
         <label><input type="radio" name="m04q1" data-ok> The tool. The orchestrator compares the message with every topic and tool description; this one asks to triage and already has every detail, so the tool fits best.</label>
         <label><input type="radio" name="m04q1"> Whichever one you created first.</label>
-        <p class="fb" data-ok="Nothing you wrote routes the message. The orchestrator reads the descriptions and picks. That is why both descriptions matter so much." data-no="There is no fixed order. The orchestrator reads every topic and tool description and picks the best fit for the message; a complete “please triage” message fits the tool."></p>
+        <p class="fb" data-ok="Nothing you wrote routes the message. The orchestrator reads the descriptions and picks, as step 05's Topic or tool box shows with the same QuickPay report." data-no="There is no fixed order. The orchestrator reads every topic and tool description and picks the best fit for the message; a complete “please triage” message fits the tool."></p>
       </fieldset>
       <fieldset class="q">
         <legend>2. Someone answers the symptom question with <code>Deposits fail</code>. What does the topic do next?</legend>
         <label><input type="radio" name="m04q2"> Reports KNOWN ISSUE, because “fail” is in the playbook.</label>
         <label><input type="radio" name="m04q2" data-ok> Asks for the error code, platform and start time, because the answer is under 25 characters.</label>
         <label><input type="radio" name="m04q2"> Runs the Triage tool with what it has.</label>
-        <p class="fb" data-ok="Junction 3: Len(Topic.Symptom) &lt; 25 is true for 13 characters, so the follow-up Question runs before anything else." data-no="The Incomplete junction comes first: Len(Topic.Symptom) &lt; 25 is true for a 13-character answer, so the topic asks for more detail and acts on nothing yet."></p>
+        <p class="fb" data-ok="Junction 3: Len(Topic.Symptom) &lt; 25 is true for 13 characters, so the follow-up Question runs before anything else (step 05, Test 2)." data-no="The Incomplete junction comes first: Len(Topic.Symptom) &lt; 25 is true for a 13-character answer, so the topic asks for more detail and acts on nothing yet."></p>
       </fieldset>
       <fieldset class="q">
         <legend>3. Your new condition reads <code>Topic.Symptom in "alert"</code> and the late-alerts report still comes back NEW ISSUE. Why?</legend>
         <label><input type="radio" name="m04q3"> “alert” needs a capital A to match “Alerts”.</label>
         <label><input type="radio" name="m04q3" data-ok> The sides are swapped: <code>in</code> asks whether the left side is inside the right side, and the whole symptom is never inside the word “alert”.</label>
         <label><input type="radio" name="m04q3"> The Message under the branch is empty, so the branch is skipped.</label>
-        <p class="fb" data-ok="Read it aloud, left to right. The fix is to put the word first: &quot;alert&quot; in Topic.Symptom." data-no="Capitals don't matter to in, and a branch runs even with an empty message. The problem is direction: in checks whether the left side is inside the right side, and the dropdown put the variable on the left."></p>
+        <p class="fb" data-ok="Read it aloud, left to right. The fix is step 07, part 4: Change to formula, then put the word first: &quot;alert&quot; in Topic.Symptom." data-no="Capitals don't matter to in, and a branch runs even with an empty message. The problem is direction: in checks whether the left side is inside the right side, and the dropdown put the variable on the left."></p>
       </fieldset>
       <fieldset class="q">
         <legend>4. A member types <code>toaster</code> when asked which service is affected. What happens?</legend>
         <label><input type="radio" name="m04q4"> The topic ends with an error.</label>
         <label><input type="radio" name="m04q4"> The report goes down the NEW ISSUE branch.</label>
         <label><input type="radio" name="m04q4" data-ok> The question asks again, because the answer isn't one of the seven choices; after two more misses it hands over to Escalate.</label>
-        <p class="fb" data-ok="That is the entity doing validation for you: a closed list only accepts its own choices." data-no="The service question uses a closed-list entity, so an answer that isn't on the list is simply asked again (twice more by default), then the Escalate topic takes over."></p>
+        <p class="fb" data-ok="That is the entity doing validation for you: a closed list only accepts its own choices (step 05's Re-prompts box)." data-no="The service question uses a closed-list entity, so an answer that isn't on the list is simply asked again (twice more by default), then the Escalate topic takes over."></p>
       </fieldset>
     </div>
     <div class="observer">

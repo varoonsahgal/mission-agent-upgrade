@@ -117,9 +117,9 @@
         <text x="114" y="426" fill="#e8ecff">Solid: <tspan font-weight="700">your rules decide</tspan>. Same input, same result, every time. Put must-match steps here.</text>
       </g>
     </svg>
-    <div class="cap">Fig. 03-B · Who decides. The AI (dashed) chooses <em>which</em> of your three things to run and how to talk. Inside a topic or a workflow (solid), your rules run the same way every time. The topic→workflow arrow is a call you wire yourself in Mission 04 step 06.</div>
+    <div class="cap">Fig. 03-B · Who decides. The AI (dashed) chooses <em>which</em> of your three parts to run, the playbook, the topic or the workflow, and how to word the reply. Inside a topic or a workflow (solid), your rules run the same way every time. The topic→workflow arrow is a call you wire yourself in Mission 04 step 06.</div>
   </div>
-  <p>Keep one line from Fig. 03-B: <strong>the AI chooses which part to run; inside a workflow, your rules run the same way every time.</strong> A severity is a judgement call you want made identically for every report, so it belongs in a workflow, never in the AI's wording. Mission 04 adds the solid arrow: its topic calls this workflow directly.</p>
+  <p>The line to keep from Fig. 03-B: <strong>the AI chooses which part to run; inside a workflow, your rules run the same way every time.</strong> A severity must come out the same for every report, so it belongs in a workflow, never in the AI's wording. Mission 04 adds the solid arrow: its topic calls this workflow directly.</p>
   <aside class="frule" data-n="03" aria-label="Flight rule 03">
     <span class="frule-k">Flight rule 03</span>
     <p>Judgment in the model. Arithmetic in the flow.</p>
@@ -397,8 +397,8 @@
           <li>Select <span class="ui">Save draft</span> (top right of the designer, next to Publish).</li>
           <li>Select the <span class="ui">Overview</span> tab at the top of the page <span class="mk">1</span>. You leave the canvas and see the flow's details page.</li>
           <li>On the <span class="ui">Details</span> card, select <span class="ui">Edit</span> <span class="mk">2</span>. A <span class="ui">Details</span> panel opens on the right.</li>
-          <li>In <span class="ui">Flow name</span>, replace <em>Untitled</em> with <code>Triage Digital Issue</code>, a space, and your callsign (for example <code>Triage Digital Issue JS07</code>). Flow names aren't forced to be unique, but every flow in the environment shows up in the same pickers, and twenty identical names are a trap. In <span class="ui">Description</span>, select all the text and paste the block below over it <span class="mk">3</span>.</li>
-          <li>Select <span class="ui">Save</span> at the bottom of the panel <span class="mk">4</span>. <strong>You should see</strong> <em>Triage Digital Issue</em> as the page title (top left).</li>
+          <li>In <span class="ui">Flow name</span>, replace <em>Untitled</em> with <code>Triage Digital Issue</code>, a space, and your callsign (for example <code>Triage Digital Issue JS07</code>). Flow names aren't forced to be unique, but every flow in the environment shows up in the same pickers, and in step 09 you need to find yours among twenty. In <span class="ui">Description</span>, select all the text and paste the block below over it <span class="mk">3</span>.</li>
+          <li>Select <span class="ui">Save</span> at the bottom of the panel <span class="mk">4</span>. <strong>You should see</strong> your new flow name as the page title (top left).</li>
         </ol>
         <pre class="copy" data-lang="Flow description"><code>Triages a member-facing digital service issue. Use this when an employee reports a problem with a Contoso digital service. Returns Severity and Route (the next step the agent must take). Funds or data risk always routes to a human.</code></pre>
         <figure class="shot" data-label="Flow details">
@@ -522,10 +522,10 @@
               <tr><td>1 · Pick the tool</td><td>The agent called <em>Triage Digital Issue</em></td><td>Its description, “Use this tool to triage a problem…” (step 09), fit the message. There's no keyword trigger: the AI makes the call.</td></tr>
               <tr><td>2 · Fill the inputs</td><td>Service = <code>BIL</code>, MembersAffected = <code>Some</code>, FundsOrDataRisk = <code>false</code></td><td>The input descriptions (step 02) told it the format</td></tr>
               <tr><td>3 · Run the flow</td><td>The Condition went False, and the formula turned <code>Some</code> into <code>Sev 3 - Medium</code></td><td>Fixed rules: the same result as your step 08 test</td></tr>
-              <tr><td>4 · Answer back</td><td>The reply showed Sev 3 – Medium</td><td>The agent writes its reply from the outputs. <code>Route</code> is effectively an instruction: what to do next.</td></tr>
+              <tr><td>4 · Answer back</td><td>The reply showed Sev 3 – Medium</td><td>The agent writes its reply from the outputs. <code>Route</code> is an instruction: what to do next.</td></tr>
             </tbody>
           </table></div>
-          <p><strong>Who decided what:</strong> stages 1, 2 and 4 were the AI's choices, so a differently worded report could skip the tool or fill an input differently. Stage 3 was yours, fixed. In Mission 04 step 06 you remove the AI from stages 1 and 2 as well: the topic calls this workflow itself, with the answers it just collected (see Fig. 03-B).</p>
+          <p><strong>Who decided what:</strong> stages 1, 2 and 4 were the AI's choices, so a differently worded report could skip the tool or fill an input differently. Stage 3 was yours, fixed. In Mission 04 step 06 you take the AI out of stages 1 and 2 too: the topic calls this workflow itself, with the answers it just collected.</p>
         </div>
         <details class="challenge">
           <summary><span class="ch-k">Challenge</span> Two more reports from Priya</summary>

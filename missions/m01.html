@@ -69,7 +69,7 @@
   <h3 id="front-doors" class="toc-include">Two front doors</h3>
   <ul>
     <li><strong>Agent Builder</strong> lives inside the Microsoft 365 Copilot app. In the app's left menu, select <span class="ui">Agents</span>.</li>
-    <li><strong>Copilot Studio</strong> is its own website, <code>copilotstudio.microsoft.com</code>. Open it in a new tab and sign in with your work account. You need a license from your admin (a Microsoft 365 Copilot license is one option) and an <em>environment</em> to build in: a separate workspace for agents, flows and data. Ask your admin which environment to use before Mission 02, where you build in it.</li>
+    <li><strong>Copilot Studio</strong> is its own website, <code>copilotstudio.microsoft.com</code>. Open it in a new tab and sign in with your work account. You need two things from your admin: a license (a Microsoft 365 Copilot license is one option) and an <em>environment</em> to build in, a separate workspace for agents, flows and data. Ask which environment to use before Mission 02, where you build in it.</li>
   </ul>
   <div class="shot-pair">
     <figure class="shot" data-label="Microsoft 365 Copilot app">
@@ -162,7 +162,8 @@
   <div class="callout anomaly"><strong>Seen in our dry run: “Can't check the license for this build option”</strong> On December 13 the Standard options first appeared greyed out with that message. <span class="ui">Try again</span> fixed it within seconds.</div>
 
   <h3 id="credits" class="toc-include">What does it cost? Copilot Credits</h3>
-  <p>Copilot Studio measures usage in <strong>Copilot Credits</strong>: each billable thing an agent does takes a few credits from <strong>one pool shared by your whole organization</strong>. At list price, one credit is about one US cent. A fixed message from a topic costs 1, a generated answer 2, and each tool call or topic the agent picks for itself 5. Our reference tenant has no credits at all, and every lab still ran, because of the rules in this table:</p>
+  <p>Copilot Studio measures usage in <strong>Copilot Credits</strong>: each billable thing an agent does takes a few credits from <strong>one pool shared by your whole organization</strong>. At list price, one credit is about one US cent.</p>
+  <p>A fixed message from a topic costs 1 credit, a generated answer 2, and each tool call or topic the agent picks for itself 5. Our reference tenant has no credits at all, and every lab still ran, because of the rules in this table:</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th>In class you…</th><th>Credits?</th><th>Why</th></tr></thead>
@@ -210,7 +211,7 @@
         <label><input type="radio" name="m01q1"> Copilot Studio, because 2,000 users is too many for Agent Builder.</label>
         <label><input type="radio" name="m01q1" data-ok> Agent Builder. It only answers from knowledge, and an Agent Builder agent can be shared with the whole organization.</label>
         <label><input type="radio" name="m01q1"> Copilot Studio, because SharePoint is an external system.</label>
-        <p class="fb" data-ok="No upgrade signal: it reads, it doesn't act. Microsoft's rule is capabilities and operating model, not audience size." data-no="Audience size is not a signal, and SharePoint is Microsoft 365 content, which Agent Builder reads natively. Check the eight signals: this request hits none of them."></p>
+        <p class="fb" data-ok="No upgrade signal: it reads, it doesn't act. Microsoft's rule, quoted in The tools side by side, is capabilities and operating model, not audience size." data-no="Audience size is not a signal, and SharePoint is Microsoft 365 content, which Agent Builder reads natively. Check the eight signals: this request hits none of them."></p>
       </fieldset>
       <fieldset class="q">
         <legend>2. A request: “When someone reports a duplicate QuickPay debit, log it in the register and page the on-call lead for approval before anything else happens.” Which signals does it hit?</legend>
@@ -224,14 +225,14 @@
         <label><input type="radio" name="m01q3"> It has the same instructions and knowledge as the original, kept in sync.</label>
         <label><input type="radio" name="m01q3" data-ok> It has the instructions and SharePoint knowledge from the day it was copied, and none of the later edits or uploaded files.</label>
         <label><input type="radio" name="m01q3"> It replaced the original, which no longer exists.</label>
-        <p class="fb" data-ok="Copying creates a separate snapshot. Uploaded files, emails and Teams chats never come across, and later edits to the original stay there." data-no="Microsoft Learn: “Copying creates a separate snapshot, not a synchronized upgrade.” The original stays; the copy freezes at the moment of copying, minus files, emails and Teams content."></p>
+        <p class="fb" data-ok="Copying creates a separate snapshot (Inside Agent Builder). Uploaded files, emails and Teams chats never come across, and later edits to the original stay there." data-no="Microsoft Learn: “Copying creates a separate snapshot, not a synchronized upgrade.” The original stays; the copy freezes at the moment of copying, minus files, emails and Teams content."></p>
       </fieldset>
       <fieldset class="q">
         <legend>4. You open Copilot Studio to build Mission Control for the labs and want to be sure testing costs nothing. Which starting point do you pick?</legend>
         <label><input type="radio" name="m01q4"> The words “New agent”: the quickest way in.</label>
         <label><input type="radio" name="m01q4"> Customer conversation agent, because it hands off to a human.</label>
         <label><input type="radio" name="m01q4" data-ok> The small arrow next to New agent, then Agent (Standard): the only option without the Uses Copilot Credits badge.</label>
-        <p class="fb" data-ok="Standard-harness agents start billing only after you publish. The other two bill from the first test, previews included." data-no="The words “New agent” and the Customer conversation option both create credit-billed agents that are charged from the moment you start building. Agent (Standard), under the small arrow, is free to build and test."></p>
+        <p class="fb" data-ok="Standard-harness agents start billing only after you publish (Copilot Studio today: what you'll see). The other two bill from the first test, previews included." data-no="The words “New agent” and the Customer conversation option both create credit-billed agents that are charged from the moment you start building. Agent (Standard), under the small arrow, is free to build and test."></p>
       </fieldset>
     </div>
     <details class="challenge">
@@ -257,9 +258,9 @@
             <li>In the Microsoft 365 Copilot app, select <span class="ui">Agents</span> → <span class="ui">Create an agent</span>. Select <span class="ui">Configure</span>.</li>
             <li>Name it <code>Playbook Q&amp;A (test)</code>. In <em>Instructions</em>, type <code>Answer questions about Contoso digital services from the playbook only.</code></li>
             <li>Under <em>Knowledge</em>, add any SharePoint site or page you can read. Select <span class="ui">Create</span>.</li>
-            <li>Select the <span class="ui">⋯</span> at the top right. You should see <span class="ui">Copy to Copilot Studio</span> in the menu, as in the screenshot in the briefing. Close the menu. Delete the test agent from the same menu when you're done.</li>
+            <li>Select the <span class="ui">⋯</span> at the top right. <strong>You should see</strong> <span class="ui">Copy to Copilot Studio</span> in the menu, as in the screenshot in the briefing. Close the menu. Delete the test agent from the same menu when you're done.</li>
           </ol>
-          <p>What you learned: the bridge exists, and everything on that Configure screen (name, instructions, knowledge) is what Mission 02 recreates in Copilot Studio, with tools and topics added around it. Steps 1–3 were not verified in our dry run; the menu in step 4 was, on December 13.</p>
+          <p>What you learned: the bridge exists, and everything on that Configure screen (name, instructions, knowledge) is what Mission 02 recreates in Copilot Studio, with tools and topics added around it. Items 1–3 were not verified in our dry run; the menu in item 4 was, on December 13.</p>
         </details>
       </div>
     </details>

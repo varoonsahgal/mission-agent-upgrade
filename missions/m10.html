@@ -106,7 +106,7 @@
       <div>
         <h4>What you'll deliver</h4>
         <ul>
-          <li>A three-minute live demo, or a solution-design walkthrough (2–3 volunteer teams)</li>
+          <li>A three-minute live demo, or a solution-design walkthrough (two volunteer teams)</li>
           <li>Your safeguards, explained in plain business language</li>
           <li>Evidence: test results and one failure you tested (and fixed, if you did the Mission 09 stretch)</li>
           <li>A credible next step</li>
@@ -140,7 +140,7 @@
               <tr><td>A channel (Teams, SharePoint)</td><td>Only what you published</td><td>After you publish. Open Teams chats can take up to an hour.</td></tr>
             </tbody>
           </table></div>
-          <p><b>Example:</b> our reference agent's <span class="ui">Published agent status</span> read <span class="ui">Not published</span>, so no channel had anything to serve. That's fine for today: the showcase demos run in a test session, on your draft.</p>
+          <p><b>Example:</b> our reference agent's <span class="ui">Published agent status</span> read <span class="ui">Not published</span>, so no channel had anything to serve. That is fine for today: the showcase demos run in a test session, on your draft.</p>
         </div>
         <ol class="recipe">
           <li>Select <span class="ui">Publish</span> at the top right of the agent page, next to <span class="ui">Settings</span>. The <span class="ui">Publish this agent</span> dialog opens.</li>
@@ -189,7 +189,7 @@
           <li><strong>0:30 · Known issue.</strong> Send the QuickPay pending prompt. The agent answers with DSI-1042 and creates no record.
             <div class="prompt">QuickPay transfers are stuck in pending for lots of members, on iOS, Android and Web. First observed at 9:05 AM Eastern today; no funds lost so far. Please log it.</div>
           </li>
-          <li><strong>1:15 · The wow moment.</strong> Start a new test session (⊞) and send the OLB-500 prompt. Then show the new run in your flow tab (refresh it), and the new row, with its real ID, in your register tab.
+          <li><strong>1:15 · The wow moment.</strong> Start a new test session (⊞) and send the OLB-500 prompt. Then show the new run in your flow tab (refresh it), and the new row, with its real ID, in your register tab (refresh that too).
             <div class="prompt">Many members see error OLB-500 on the Online Banking statements page on the web. First observed today at 7:45 AM Eastern; no money or data at risk. Please log it.</div>
           </li>
           <li><strong>2:00 · The safeguard.</strong> Start a new test session (⊞) and send the duplicate-debit prompt. The agent stops, and the approval request appears in your Power Automate tab (<span class="ui">Approvals</span> → <span class="ui">Received</span>). Approve it there; you'll show the result at the end.
@@ -238,7 +238,7 @@
                 <li>Open the <strong>Microsoft 365 and Microsoft Teams</strong> card and use its option to open the agent in Teams (your tenant may require an admin to approve the app first).</li>
                 <li>In Teams, send <code>I need to log a new issue report from a member.</code> and answer <span class="ui">Alerts &amp; Notifications (NTF)</span> → <span class="ui">No</span> → <code>Balance alerts arrive about 30 minutes late on Android</code> → <span class="ui">Some</span>. You should see your Mission 04 step 07 message, KNOWN ISSUE DSI-1043. If you see NEW ISSUE, type <code>start over</code> and try again.</li>
               </ol>
-              <p>Not verified in our dry run: our reference agent was never published, so steps 2–4 follow Microsoft's documentation. Remember the cost rule from step 1: from this point real use is billed, except for Microsoft 365 Copilot (Premium) users in Teams.</p>
+              <p>Not verified in our dry run: our reference agent was never published, so steps 2–4 follow Microsoft's documentation. The cost rule from step 1 applies: from this point real use is billed, except for Microsoft 365 Copilot (Premium) users in Teams.</p>
             </details>
           </div>
         </details>
@@ -253,28 +253,28 @@
         <label><input type="radio" name="m10q1"> Teams caches replies for a day.</label>
         <label><input type="radio" name="m10q1" data-ok> The test pane runs your saved draft; Teams runs the last published version. You haven't published.</label>
         <label><input type="radio" name="m10q1"> Topics don't work in Teams, only in the test pane.</label>
-        <p class="fb" data-ok="Draft and published are two different agents. Publish, then allow up to an hour for open Teams chats, or type start over." data-no="Topics work in every channel. The difference is version: the test pane always runs your latest saved draft, while channels run only what you published (step 1)."></p>
+        <p class="fb" data-ok="Draft and published are two different agents (step 1's table). Publish, then allow up to an hour for open Teams chats, or type start over." data-no="Topics work in every channel. The difference is version: the test pane always runs your latest saved draft, while channels run only what you published (step 1)."></p>
       </fieldset>
       <fieldset class="q">
         <legend>2. The publish dialog says “Your agent runs tools that use the author's credentials.” What does that mean for a colleague who uses the published agent?</legend>
         <label><input type="radio" name="m10q2"> They must sign in to SharePoint before each chat.</label>
         <label><input type="radio" name="m10q2" data-ok> The register flows run as you, so the colleague can reach whatever you can reach through them, whether or not they have access to the list.</label>
         <label><input type="radio" name="m10q2"> Nothing; it is a warning about the test pane only.</label>
-        <p class="fb" data-ok="That is why the dialog flags it. For a pilot, switch the connection to end-user credentials or use a scoped service account (Mission 08)." data-no="Author's credentials means the flow's connection is yours. Every user borrows your access to the register through the tool, which is a security decision to make before you share the agent (step 1, Mission 08)."></p>
+        <p class="fb" data-ok="That is why the dialog flags it (step 1, item 2). For a pilot, switch the connection to end-user credentials or use a scoped service account (Mission 08)." data-no="Author's credentials means the flow's connection is yours. Every user borrows your access to the register through the tool, which is a security decision to make before you share the agent (step 1, Mission 08)."></p>
       </fieldset>
       <fieldset class="q">
         <legend>3. Priya asks what Mission Control will cost once 300 Digital employees use it in Teams. Most have Microsoft 365 Copilot (Premium); a few have the Basic license.</legend>
         <label><input type="radio" name="m10q3"> Nothing, because it is an Agent (Standard).</label>
         <label><input type="radio" name="m10q3" data-ok> Nothing for the Premium users within fair use; the Basic users' chats draw Copilot Credits from the organization's pool, about a cent a credit.</label>
         <label><input type="radio" name="m10q3"> 25,000 credits a month, whoever uses it.</label>
-        <p class="fb" data-ok="Standard is free to build and test; after publishing, who chats and with which license decides the bill. Ask your admin which billing plan the environment has before you publish." data-no="Agent (Standard) means free building and testing, not free use. After publishing, Premium users in Teams are covered; everyone else's use is billed in credits (step 1's table, Mission 01 for the rates)."></p>
+        <p class="fb" data-ok="Standard is free to build and test; after publishing, who chats and with which license decides the bill (step 1's credits table). Ask your admin which billing plan the environment has before you publish." data-no="Agent (Standard) means free building and testing, not free use. After publishing, Premium users in Teams are covered; everyone else's use is billed in credits (step 1's table, Mission 01 for the rates)."></p>
       </fieldset>
       <fieldset class="q">
         <legend>4. You have 90 seconds of demo left and must pick one thing to show leadership. Which?</legend>
         <label><input type="radio" name="m10q4"> The topic canvas, so they see how it was built.</label>
         <label><input type="radio" name="m10q4" data-ok> A report going in, the approval request arriving, and the new register row with its real ID, then the confirmation email.</label>
         <label><input type="radio" name="m10q4"> The evaluation scores table.</label>
-        <p class="fb" data-ok="Flight rule 10: leaders buy verifiable outcomes. A record appearing while they watch, with a person in the loop, is the proof." data-no="The canvas and the score table are evidence for builders. Leaders need to see the outcome: the request becomes a record and an email, and a person approved the risky step (step 3)."></p>
+        <p class="fb" data-ok="Flight rule 10: leaders buy verifiable outcomes. A record appearing while they watch, with a person in the loop, is the proof (step 3's script, 1:15 and 2:00)." data-no="The canvas and the score table are evidence for builders. Leaders need to see the outcome: the request becomes a record and an email, and a person approved the risky step (step 3)."></p>
       </fieldset>
     </div>
     <h3 id="scorecard" class="toc-include">Peer scorecard</h3>

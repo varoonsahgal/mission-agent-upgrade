@@ -41,7 +41,7 @@
     <p>“Yesterday the same QuickPay outage got logged three times by three people. Three teams worked one incident. Whatever the agent writes to, it checks first. And I need to know whose account it's using.”</p>
     <span class="tx-from">— Sam R. · Platform team · Day 2 · 07:55 ET</span>
   </div>
-  <p class="lead">Yesterday Mission Control learned to act. Today it reads and writes a <strong>system of record</strong>, the one official list of issues, open and closed, and every read and write runs as a real account with real permissions.</p>
+  <p class="lead">Yesterday Mission Control learned to act. Today it reads and writes a <strong>system of record</strong>: the one official list of issues, open and closed. Every read and write runs as a real account with real permissions.</p>
   <div class="overview">
     <span class="ov-k">Overview</span>
     <p>You'll connect Mission Control to the <strong>Digital Issue Register</strong>, a SharePoint list, through one agent flow, <em>Log Digital Issue</em>. It looks before it writes: an open issue gets its existing Issue ID back, and a new one becomes a new row with the ID SharePoint returns. Then you prove both paths from the chat.</p>
@@ -107,7 +107,7 @@
         </ul>
       </div>
     </div>
-    <div class="pace"><b>Time plan</b><span>Story and demo 8 min · lab 22 min · all 8 steps are core</span><span class="cut">create the register list before Session 2 starts (about 3 minutes, any time after Session 1), so step 1 is done when the lab begins. In step 08, skip the stretch QuickPay prompts and watch the instructor's run instead.</span></div>
+    <div class="pace"><b>Time plan</b><span>Story and demo 8 min · lab 22 min · all 8 steps are core</span><span class="cut">create the register list before Session 2 starts (about 3 minutes, any time after Session 1), so step 01 is done when the lab begins. In step 08, skip the stretch QuickPay prompts and watch the instructor's run instead.</span></div>
     <!-- LAB-STEPS:m06:BEGIN -->
     <ol class="steps">
       <li class="step">
@@ -124,7 +124,7 @@
         </ol>
         <figure class="shot" data-label="SharePoint · Digital Issue Register">
           <img src="../assets/img/marked/m06-01-sharepoint-register.webp" alt="SharePoint list with the name Digital Issue Register boxed in red and the IssueID column, DSI-1041 downwards, boxed in red" loading="lazy">
-          <figcaption>The list name reads exactly <em>Digital Issue Register</em>, and <em>IssueID</em> starts at DSI-1041 (DSI-1047 is further down). Only the OLB row is <em>Resolved</em>; every other service has an open record to test duplicates against.</figcaption>
+          <figcaption>Our reference list, <em>Digital Issue Register</em> (yours ends with your callsign). <em>IssueID</em> starts at DSI-1041 (DSI-1047 is further down). Only the OLB row is <em>Resolved</em>; every other service has an open record to test duplicates against.</figcaption>
         </figure>
         <div class="concept" id="c-register"><b class="ck">New idea · System of record</b>
           <p>This list is Mission Control's <strong>system of record</strong> for issues: the one official place they live. One row is one issue, and <em>Status</em> says whether it's still open. Three of your seven rows:</p>
@@ -179,7 +179,7 @@
           <li>In <span class="ui">Flow name</span>, type <code>Log Digital Issue</code>, a space, and your callsign (for example <code>Log Digital Issue JS07</code>). In <span class="ui">Description</span>, select all the text and paste the description below over it.</li>
           <li>Select <span class="ui">Save</span> at the bottom of the panel. Then select the <span class="ui">Designer</span> tab to get back to your cards.</li>
         </ol>
-        <pre class="copy" data-lang="Flow name"><code>Log Digital Issue</code></pre>
+        <pre class="copy" data-lang="Flow name · then a space and your callsign"><code>Log Digital Issue</code></pre>
         <pre class="copy" data-lang="Flow description"><code>Checks the Digital Issue Register for an open issue for the same service. Links the existing Issue ID or creates a new record. Returns Outcome, IssueId and Message.</code></pre>
         <p>Back on the Designer tab, the trigger card now says <strong>manual</strong>. That's its internal name; select the card and your four inputs are still there.</p>
         <p>Now add the lookup step. <strong>Get items</strong> is a SharePoint action that reads rows from a list.</p>
@@ -223,7 +223,7 @@
             <li>Choose the option that always allows pop-ups from copilotstudio.microsoft.com.</li>
             <li>Select <span class="ui">Sign in</span> again.</li>
           </ol>
-          Allowing pop-ups for copilotstudio.microsoft.com before class avoids this; it's on the pre-flight list.</div>
+          Allowing pop-ups for copilotstudio.microsoft.com before class avoids this; it's on the class pre-flight list.</div>
         <div class="concept" id="c-connection"><b class="ck">New idea · Connection and identity</b>
           <p>A <strong>connection</strong> is one signed-in use of a connector, made with one identity. Yours decides whose permissions every Get items and Create item call uses:</p>
           <div class="table-wrap"><table>
@@ -264,7 +264,7 @@
         </div>
         <ol class="recipe">
           <li>Open <span class="ui">Site Address</span> <span class="mk">1</span> and pick your site. Not in the list? Scroll to the bottom, choose <span class="ui">Enter custom value</span>, and paste the address you copied in step 01 (nothing after the site name).</li>
-          <li>Open <span class="ui">List Name</span> <span class="mk">2</span> and pick <strong>Digital Issue Register</strong>.</li>
+          <li>Open <span class="ui">List Name</span> <span class="mk">2</span> and pick your <strong>Digital Issue Register</strong>.</li>
           <li>Open the <span class="ui">Advanced parameters</span> drop-down <span class="mk">3</span> (it reads <em>Showing 0 of 6</em>) and tick <span class="ui">Filter Query</span> and <span class="ui">Top Count</span>. Two new boxes appear under it.</li>
           <li>Click in the <span class="ui">Filter Query</span> box <span class="mk">4</span> and type <code>Service eq '</code> (include the opening single quote).</li>
           <li>Type <kbd>/</kbd> and choose <span class="ui">Insert dynamic content</span> (or select the lightning-bolt button at the right end of the box). Under <strong>When an agent calls the flow</strong>, pick <strong>Service</strong> <span class="mk">5</span> (it shows the description you wrote). A <em>Service</em> chip appears in the box.</li>
@@ -486,7 +486,7 @@
         <p>Now attach the flow to the agent as a tool:</p>
         <ol class="recipe">
           <li>Go back to the agent: <span class="ui">Agents</span> in the left rail → <strong>Mission Control</strong>. Select the <span class="ui">Tools</span> tab → <span class="ui">+ Add a tool</span>.</li>
-          <li>In the <span class="ui">Add tool</span> window, select the <span class="ui">Workflows</span> filter (in the row of filters under the <em>Add new</em> tiles). Pick <strong>Log Digital Issue</strong> and select <span class="ui">Add and configure</span>.</li>
+          <li>In the <span class="ui">Add tool</span> window, select the <span class="ui">Workflows</span> filter (in the row of filters under the <em>Add new</em> tiles). Pick your <strong>Log Digital Issue</strong> and select <span class="ui">Add and configure</span>.</li>
           <li>On the tool's page, click in the <span class="ui">Description</span> box <span class="mk">1</span>, select all the text (<kbd>Ctrl</kbd>+<kbd>A</kbd>, or <kbd>Cmd</kbd>+<kbd>A</kbd> on a Mac), and paste the text below over it.</li>
           <li>Select <span class="ui">Save</span> <span class="mk">2</span> at the top of the page. <strong>You should see</strong> “The tool was saved.” in a green bar across the top.</li>
           <li>Scroll down to <em>Inputs</em> and <em>Completion</em> and leave them as they are: inputs on <em>Dynamically fill with AI</em>, Completion on <em>Don't respond (default)</em>.</li>
@@ -612,7 +612,7 @@
           <img src="../assets/img/marked/m06-31-flow-activity.webp" alt="Flow Activity tab listing five runs on December 12, 2026, all Succeeded; the newest start time and its Succeeded status are boxed in red" loading="lazy">
           <figcaption>One row per tool call. The red boxes show the newest run's start time (select it to open the run) and its status, <em>Succeeded</em>.</figcaption>
         </figure>
-        <p>When you're done, delete your test rows from the list (they go to the site recycle bin) so the register is back to seven.</p>
+        <p>When you're done, delete your test rows: in the list, tick your new row, select <span class="ui">Delete</span> at the top, and confirm. The row goes to the site recycle bin and the register is back to seven.</p>
         <details class="challenge">
           <summary><span class="ch-k">Challenge</span> Sam's follow-up questions</summary>
           <div class="inner">
