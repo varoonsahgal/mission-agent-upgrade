@@ -318,7 +318,7 @@ beginDialog:
               <tr><td>“Several members say QuickPay debited them twice… Error P2P-504 on iOS and Android. Please triage this.”</td><td>The triage tool, no questions</td><td>It asks to triage and already names service, symptom and error code</td></tr>
             </tbody>
           </table></div>
-          <p>The AI chooses <em>which</em> part runs and how to word the reply. Inside a topic or workflow, your rules run the same way every time. Put must-match steps there.</p>
+          <p>The AI chooses <em>which</em> part runs and how to word the reply. Inside a topic or workflow, your rules run the same way every time. Put must-match steps there, where the guarantee is strongest.</p>
         </div>
         <div class="callout intel"><strong>Insight · the description is the trigger</strong> The AI reads the YAML's <code>modelDescription</code> line to pick your topic; the <code>triggerQueries</code> lines are ignored. A strong description gets the right pick; a vague one gets the wrong one.</div>
         <p><strong>If time:</strong> send <code>Something's wrong with deposits.</code>, answer <span class="ui">Mobile Check Deposit (RDC)</span> → <span class="ui">No</span> → <code>Deposits fail</code>. 13 characters, under 25, so the topic asks for more before doing anything. Branch C.</p>
@@ -419,7 +419,7 @@ beginDialog:
   <div class="debrief">
     <h2 id="debrief-h">Debrief <span class="tag">Mission 04</span></h2>
     <div class="takeaways">
-      <div><b>01 · VALIDATE FIRST</b><p>Never act on an incomplete report. The seven service buttons and the 25-character check are the gate.</p></div>
+      <div><b>01 · VALIDATE FIRST</b><p>Never act on an incomplete report. The seven service buttons and the 25-character check are a strong gate.</p></div>
       <div><b>02 · THE AI PICKS, YOUR RULES RUN</b><p>Descriptions decide which topic or tool runs. Inside it, your conditions run the same way every time.</p></div>
       <div><b>03 · KNOW WHEN TO STOP</b><p>Sensitive branches should stop and escalate, not improvise.</p></div>
     </div>

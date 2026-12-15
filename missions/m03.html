@@ -119,7 +119,7 @@
     </svg>
     <div class="cap">Fig. 03-B · Who decides. The AI (dashed) chooses <em>which</em> of your three parts to run, the playbook, the topic or the workflow, and how to word the reply. Inside a topic or a workflow (solid), your rules run the same way every time. The topic→workflow arrow is a call you wire yourself in Mission 04 step 05 (stretch).</div>
   </div>
-  <p>The line to keep from Fig. 03-B: <strong>the AI chooses which part to run; inside a workflow, your rules run the same way every time.</strong> A severity must come out the same for every report, so it belongs in a workflow, never in the AI's wording. Mission 04 adds the solid arrow: its topic calls this workflow directly.</p>
+  <p>The line to keep from Fig. 03-B: <strong>the AI chooses which part to run; inside a workflow, your rules run the same way every time.</strong> A severity must come out the same for every report, a strong reason to put it in a workflow, never in the AI's wording. Mission 04 adds the solid arrow: its topic calls this workflow directly.</p>
   <aside class="frule" data-n="03" aria-label="Flight rule 03">
     <span class="frule-k">Flight rule 03</span>
     <p>Judgment in the model. Arithmetic in the flow.</p>
@@ -187,7 +187,7 @@
               <tr><td><strong>Outputs</strong>: what it returns</td><td>Severity, such as <code>Sev 3 - Medium</code>, and Route, the next step (steps 04–05)</td></tr>
             </tbody>
           </table></div>
-          <p><strong>Same input, same answer.</strong> In our dry run, the Bill Pay report with MembersAffected = <code>Some</code> came back <code>Sev 3 - Medium</code> both when we typed the values ourselves (step 08) and when the agent filled them in (step 10). The agent reasons and decides; the workflow never improvises.</p>
+          <p><strong>Same input, same answer: strong evidence the rules decided, not the model.</strong> In our dry run, the Bill Pay report with MembersAffected = <code>Some</code> came back <code>Sev 3 - Medium</code> both when we typed the values ourselves (step 08) and when the agent filled them in (step 10). The agent reasons and decides; the workflow never improvises.</p>
           <p>Once you add the workflow to the agent (step 09), the agent sees it as a <strong>tool</strong>: one of the things it can use.</p>
         </div>
       </li>

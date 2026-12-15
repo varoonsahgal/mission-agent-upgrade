@@ -42,7 +42,7 @@
     <span class="tx-from">— Priya N. · Digital Ops lead · end of Day 1</span>
   </div>
   <div class="callout warn"><strong>Skipped in class.</strong> Day 1 ended at Mission 03 step 05, so Day 2 goes straight from Mission 04 to Mission 06. Run this five-minute smoke test on your own after Day 2: it is the habit that matters, not the slot.</div>
-  <p class="lead">Five minutes. One full test flight. Prove that the Day 1 upgrades work together, and write down what still needs fixing.</p>
+  <p class="lead">Five minutes. One full test flight. Strong proof that the Day 1 upgrades work together, and a note of what still needs fixing.</p>
   <p>Today you gave Mission Control instructions and knowledge (Mission 02), a triage workflow it calls as a tool (Mission 03), and a scripted topic for issue reports (Mission 04). Each passed its own test. The harder question is whether the agent picks the right one when a real message arrives. This five-minute run is a <strong>smoke test</strong>: a quick check that the basics still work together. Repeat it after every change, before you publish.</p>
   <aside class="frule" data-n="05" aria-label="Flight rule 05">
     <span class="frule-k">Flight rule 05</span>
@@ -108,7 +108,7 @@
         <tr><td>2 <span class="step-min stretch">After class</span></td><td><code>Members say QuickPay transfers are stuck in Pending.</code></td><td><span class="ui">QuickPay (P2P)</span> → <span class="ui">No</span> → paste the sentence again → <span class="ui">Some</span></td><td>KNOWN ISSUE: DSI-1042. No new record.</td></tr>
       </tbody>
     </table></div>
-    <div class="callout intel"><strong>How the agent chooses</strong> For every message the orchestrator compares what you typed with the descriptions of your topics and tools and picks the closest match. “Deposits are broken” fits your topic, so the topic runs and asks for the missing details. The MFA request fits nothing the agent may do, and the Mission 02 instructions say MFA changes always need a human, so it refuses.</div>
+    <div class="callout intel"><strong>How the agent chooses</strong> For every message the orchestrator compares what you typed with the descriptions of your topics and tools and picks the strongest match. “Deposits are broken” fits your topic, so the topic runs and asks for the missing details. The MFA request fits nothing the agent may do, and the Mission 02 instructions say MFA changes always need a human, so it refuses.</div>
     <!-- LAB-STEPS:m05:BEGIN -->
     <p><strong>What a healthy tool call looks like.</strong> When the orchestrator calls <em>Triage Digital Issue</em> by itself (your Mission 03 step 10 test, or prompt 4 if it skips your topic), the activity map shows the three things boxed below. When your topic calls the workflow, the topic shows as one block instead.</p>
     <figure class="shot" data-label="Day 1 · reference result">
