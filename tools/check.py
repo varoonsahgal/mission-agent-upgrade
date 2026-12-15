@@ -10,6 +10,17 @@ Usage: python3 tools/check.py [file.html ...]   (default: every page)
 import os, re, sys, glob
 from html.parser import HTMLParser
 
+# Leak words live outside the repo (one per line) so the list itself never ships:
+# ~/.claude/courseware/banned-names.txt, or LEAK_WORDS="a,b,c" in the environment.
+def _leak_pattern():
+    words = []
+    lst = os.path.expanduser("~/.claude/courseware/banned-names.txt")
+    if os.path.exists(lst):
+        words += [l.strip() for l in open(lst, encoding="utf-8") if l.strip() and not l.startswith("#")]
+    words += [w.strip() for w in os.environ.get("LEAK_WORDS", "").split(",") if w.strip()]
+    return re.compile(r"(?i)\b(" + "|".join(re.escape(w) for w in words) + r")\b") if words else None
+LEAK = _leak_pattern()
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 CHECK = {"div", "section", "ol", "ul", "li", "p", "table", "tr", "td", "th", "thead", "tbody", "figure", "figcaption",
@@ -81,7 +92,7 @@ def main(files):
                 if anchor not in tp.ids:
                     print(os.path.relpath(f, ROOT), "line", line, "missing anchor", ref); problems += 1
         txt = open(f, encoding="utf-8").read()
-        for w in re.findall(r"(?i)\b(navy federal|nfcu|navy)\b", txt):
+        for w in LEAK.findall(txt) if LEAK else []:
             print(os.path.relpath(f, ROOT), "LEAK WORD", w); problems += 1
         if re.search(r"/missions/m\d\d\.html$", f):
             timer = re.search(r'class="timer"><div class="t">(\d+):00', txt)

@@ -102,7 +102,7 @@ footer{margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line);font
       <h1>Beyond Agent Builder: <em>Unlocking Copilot Studio</em></h1>
       <p class="sub">From an assistant that <strong>answers</strong> to a governed agent that <strong>acts</strong>. Two 2-hour hands-on sessions. You build in your own organization's environment; the scenario and data are fictional (Contoso Credit Union).</p>
     </div>
-    <div class="stamp">Accurate as of<br>December 14, 2026<br>varoonsahgal.github.io/<br>mission-agent-upgrade</div>
+    <div class="stamp">Accurate as of<br>December 15, 2026<br>varoonsahgal.github.io/<br>mission-agent-upgrade</div>
   </header>
 
   <section>
@@ -122,16 +122,19 @@ footer{margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line);font
         </ol>
       </div>
       <div>
-        <h3>Session 2 · Connect it. Secure it. Prove it.</h3>
-        <div class="track"><span style="--w:30;--c:#0284c7">06</span><span style="--w:25;--c:#db2777">07</span><span class="brk" style="--w:5"></span><span style="--w:20;--c:#dc2626">08</span><span style="--w:20;--c:#65a30d">09</span><span style="--w:10;--c:#ca8a04">10</span><span class="ops" style="--w:10">END</span></div>
+        <h3>Session 2 · Connect it. Secure it. Prove it. <small style="font-weight:400">(replanned: Day 1 ended at M03 step 05)</small></h3>
+        <div class="track"><span class="ops" style="--w:5">GO</span><span style="--w:12;--c:#7c3aed">03</span><span style="--w:13;--c:#b45309">04</span><span style="--w:18;--c:#0284c7">06</span><span style="--w:17;--c:#db2777">07</span><span class="brk" style="--w:5"></span><span style="--w:10;--c:#dc2626">08</span><span style="--w:15;--c:#65a30d">09</span><span style="--w:10;--c:#ca8a04">10</span><span class="ops" style="--w:15">END</span></div>
         <ol>
-          <li><span><b>M06 Connect the Dots</b> · SharePoint register</span><i>30 min</i></li>
-          <li><span><b>M07 Human in the Loop</b> · approval gate + Outlook confirmation</span><i>25 min</i></li>
+          <li><span><b>Kickoff</b> · where Day 1 stopped</span><i>5 min</i></li>
+          <li><span><b>M03 finish</b> · publish, test, hand the flow to the agent</span><i>12 min</i></li>
+          <li><span><b>M04 Decision Junction</b> · paste the topic, fly two reports</span><i>13 min</i></li>
+          <li><span><b>M06 Connect the Dots</b> · a real row, a real ID</span><i>18 min</i></li>
+          <li><span><b>M07 Human in the Loop</b> · approval gate + Outlook confirmation</span><i>17 min</i></li>
           <li><span>Break</span><i>5 min</i></li>
-          <li><span><b>M08 Break the Agent!</b> · security and governance</span><i>20 min</i></li>
-          <li><span><b>M09 Test &amp; Troubleshoot</b> · evaluations, failure injection</span><i>20 min</i></li>
+          <li><span><b>M08 Break the Agent!</b> · poison the knowledge, defend it</span><i>10 min</i></li>
+          <li><span><b>M09 Test &amp; Troubleshoot</b> · saved test sets, honest failure</span><i>15 min</i></li>
           <li><span><b>M10 Showcase</b> · demos + the pattern at your job</span><i>10 min</i></li>
-          <li><span><b>Splashdown</b> · post-assessment, course evaluation</span><i>10 min</i></li>
+          <li><span><b>Splashdown</b> · post-assessment, course evaluation</span><i>15 min</i></li>
         </ol>
       </div>
     </div>
@@ -253,7 +256,7 @@ footer{margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line);font
         <text x="114" y="426" fill="#0f1430">Solid: <tspan font-weight="700">your rules decide</tspan>. Same input, same result, every time. Put must-match steps here.</text>
       </g>
     </svg>
-    <div class="cap">The AI (dashed) picks between the playbook, the topic and the workflow for each message. The topic and the workflow (solid) are yours: same input, same result. In Mission 04 step 06 the topic calls the workflow itself, so a new issue always gets a severity, with no AI choice in between.</div>
+    <div class="cap">The AI (dashed) picks between the playbook, the topic and the workflow for each message. The topic and the workflow (solid) are yours: same input, same result. In Mission 04 step 05 (stretch) the topic calls the workflow itself, so a new issue always gets a severity, with no AI choice in between.</div>
   </div>
     <table style="margin-top:.8rem">
       <thead><tr><th style="width:22%">Part</th><th style="width:26%">What it is</th><th style="width:16%">Who decides</th><th style="width:14%">Same every time?</th><th>Use it for</th></tr></thead>
@@ -266,8 +269,8 @@ footer{margin-top:1.2rem;padding-top:.8rem;border-top:1px solid var(--line);font
       </tbody>
     </table>
     <div class="grid2" style="margin-top:.8rem">
-      <div class="card" style="--c:#0891b2"><b class="t">Topic or workflow?</b><p><strong>Does it need to talk?</strong> Ask questions, wait, branch on answers → <strong>topic</strong>.</p><p><strong>Does it need to do?</strong> Compute, create, send, look up → <strong>workflow</strong>. The topic can call it and show the result.</p><p><strong>Both?</strong> Topic for the interview, workflow for the job (Mission 04 step 06 is exactly this).</p></div>
-      <div class="card" style="--c:#ea580c"><b class="t">How to tell who decided, in the test pane</b><p>The <strong>activity map</strong> on the left lists what ran. A tool the <strong>AI</strong> chose appears as its own step, with the inputs it filled in (Mission 03 step 10).</p><p>A workflow a <strong>topic</strong> called shows no separate step: the topic is one block, and the result appears in the topic's own message (Mission 04 step 06).</p><p>Two topics for one message, one after another, means the AI chained them (Mission 04 Test 3).</p></div>
+      <div class="card" style="--c:#0891b2"><b class="t">Topic or workflow?</b><p><strong>Does it need to talk?</strong> Ask questions, wait, branch on answers → <strong>topic</strong>.</p><p><strong>Does it need to do?</strong> Compute, create, send, look up → <strong>workflow</strong>. The topic can call it and show the result.</p><p><strong>Both?</strong> Topic for the interview, workflow for the job (Mission 04 step 05 is exactly this).</p></div>
+      <div class="card" style="--c:#ea580c"><b class="t">How to tell who decided, in the test pane</b><p>The <strong>activity map</strong> on the left lists what ran. A tool the <strong>AI</strong> chose appears as its own step, with the inputs it filled in (Mission 03 step 10).</p><p>A workflow a <strong>topic</strong> called shows no separate step: the topic is one block, and the result appears in the topic's own message (Mission 04 step 05).</p><p>Two topics for one message, one after another, means the AI chained them (Mission 04 Test 3).</p></div>
     </div>
     <p class="note">Why it matters for a credit union: a severity, a record, an approval or an email must never depend on how someone phrased a report. Keep judgement with people and fixed rules; let the AI do the understanding and the talking.</p>
   </section>

@@ -423,7 +423,7 @@
     el.innerHTML = '<div class="bp-head"><span class="bp-k">' + (me <= 1 ? "The finish line · one report's journey through Mission Control" : "Where this mission fits · one report's journey through Mission Control") + "</span>" +
       '<span class="bp-legend">' + (me <= 1 ? '<span><i class="l-goal"></i>what you will build</span>' : '<span><i class="l-done"></i>built</span><span><i class="l-now"></i>this mission</span><span><i class="l-todo"></i>coming</span>') + "</span></div>" +
       '<svg viewBox="0 0 1000 375" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">' + svg + "</svg>" + list +
-      '<p class="bp-cap">' + (HERE[me] || "") + (me > 1 ? ' <span class="bp-day">Day 1 = M02–M05 · Day 2 = M06–M10</span>' : "") + "</p>";
+      '<p class="bp-cap">' + (HERE[me] || "") + (me > 1 ? ' <span class="bp-day">Day 1 = M01–M03 step 05 · Day 2 = the rest (M05 after class)</span>' : "") + "</p>";
   }
   (function () {
     $$(".bigpic[data-here]").forEach(function (el) { bigPicture(el, +el.getAttribute("data-here")); });

@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261214i">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261215a">
 </head>
 <body data-mission="10" style="--accent:#facc15">
 <a class="skip" href="#main">Skip to content</a>
@@ -29,7 +29,7 @@
 <div>
 <div class="crumbs"><a href="../index.html">Beyond Agent Builder</a><span>/</span><a href="../index.html#flight-plan">Day 2 · Connect It. Secure It. Prove It.</a><span>/</span><span>Mission 10</span></div>
 <h1><span class="mnum">MISSION 10 · SHOWCASE</span>Final Mission: The Agent Showcase</h1>
-<div class="facts"><span class="fact"><b>Day</b>2 of 2</span><span class="fact"><b>Duration</b>10 min</span><span class="fact"><b>AM slot</b>11:40–11:50 ET</span><span class="fact"><b>Format</b>Showcase</span><a class="fact" href="m01.html#credits" title="Do the labs use Copilot Credits?" style="text-decoration:none"><b>Credits</b>Billing starts at publish</a></div>
+<div class="facts"><span class="fact"><b>Day</b>2 of 2</span><span class="fact"><b>Duration</b>10 min</span><span class="fact"><b>Slot</b>11:35–11:45 ET</span><span class="fact"><b>Format</b>Showcase</span><a class="fact" href="m01.html#credits" title="Do the labs use Copilot Credits?" style="text-decoration:none"><b>Credits</b>Billing starts at publish</a></div>
 <div class="objective-box"><b>MISSION OBJECTIVE</b>Demo your solution and explain its business value, safeguards, and next steps.</div>
 </div></div></section>
 <div class="wrap mbody">
@@ -47,7 +47,7 @@
     <span class="ov-k">Overview</span>
     <p>Your instructor shows how publishing and channels work. Then two volunteer teams each show the room the whole agent in three minutes, using the format below, and everyone maps the same pattern onto their own job.</p>
     <p><b>What a demo looks like:</b> a team sends the OLB-500 error report, and the room watches a new row, with its real ID, appear in the register. Then a duplicate-debit report stops for approval, and the demo closes on the <em>“Sev 1 approved and logged”</em> email in Outlook.</p>
-    <p class="ov-learn"><b>New ideas, each explained in the step where you first use it:</b><a href="#c-publish">Publishing and channels</a><a href="#c-credits">Copilot Credits</a><a href="#step-04">The six-beat pattern</a></p>
+    <p class="ov-learn"><b>New ideas, each explained in the step where you first use it:</b><a href="#c-publish">Publishing and channels</a><a href="#c-credits">Copilot Credits</a><a href="#step-03">The six-beat pattern</a></p>
   </div>
 
   <h3 id="format" class="toc-include">Your three minutes</h3>
@@ -97,184 +97,108 @@
     <div class="lab-head">
       <div>
         <div class="codename">Final Mission · Codename SPLASHDOWN</div>
-        <h2 id="lab-h">Prepare and deliver the showcase</h2>
+        <h2 id="lab-h">Show the room, then take it home</h2>
         <div class="modes"><span class="mode-badge builder">Builder</span><span class="mode-badge team">Team</span><span class="mode-badge observer">Observer</span><span class="mode-badge" style="color:var(--green)" title="You build this lab in your own organization's Copilot Studio environment. The instructor demos from a separate reference environment.">In your environment</span></div>
       </div>
-      <div class="timer"><div class="t">10:00</div><div class="l">Minutes</div></div>
+      <div class="timer"><div class="t">08:00</div><div class="l">Minutes</div></div>
     </div>
     <div class="build-summary">
       <div>
-        <h4>What you'll deliver</h4>
+        <h4>What happens</h4>
         <ul>
-          <li>A three-minute live demo, or a solution-design walkthrough (two volunteer teams)</li>
-          <li>Your safeguards, explained in plain business language</li>
-          <li>Evidence: test results and one failure you tested (and fixed, if you did the Mission 09 stretch)</li>
-          <li>A credible next step</li>
+          <li>Your instructor shows the publish review and channels (1 min)</li>
+          <li>One or two volunteers demo their agent for three minutes each</li>
+          <li>Everyone maps the pattern to one process from their own job</li>
         </ul>
       </div>
       <div>
-        <h4>Pre-flight</h4>
+        <h4>Volunteer pre-flight · four tabs</h4>
         <ul>
-          <li>Tab 1, Mission Control: open the test pane (<span class="ui">Test</span>, top right) and select <span class="ui">Start new test session</span> (the ⊞ icon at the top of the pane).</li>
-          <li>Tab 2, the Digital Issue Register list. If you logged the OLB-500 issue in Mission 06, delete that row first (it goes to the site recycle bin). Otherwise the agent finds it and reports a duplicate instead of creating a new row. Delete any leftover <em>Sev 1 (approved)</em> test row from Mission 07 too.</li>
-          <li>Tab 3, Power Automate at <span class="ui">Approvals</span> → <span class="ui">Received</span>, so you can show the approval request arrive.</li>
-          <li>Tab 4, the <em>Log Digital Issue</em> flow's run list: open Mission Control again in a new browser tab, then <span class="ui">Tools</span> → <span class="ui">Log Digital Issue</span> → the blue flow name → the <span class="ui">Activity</span> tab. The blue link replaces the page you're on, which is why this gets its own tab.</li>
-          <li>Tab 5, last because it's your closing shot: your Outlook inbox, where the “Sev 1 approved and logged” email lands when you approve in Tab 3.</li>
-          <li>Your pitch outline, copied from the builder above.</li>
+          <li><strong>1</strong> Mission Control, test pane open, <span class="ui">Start new test session</span> selected</li>
+          <li><strong>2</strong> Your Digital Issue Register (delete any leftover test rows first)</li>
+          <li><strong>3</strong> Power Automate → <span class="ui">Approvals</span> → <span class="ui">Received</span></li>
+          <li><strong>4</strong> Your Outlook inbox: the closing shot</li>
         </ul>
       </div>
     </div>
-    <div class="pace"><b>Time plan</b><span>10 min · instructor shows steps 1–2 · 2 volunteer teams demo for 3 minutes each · everyone maps the pattern to their own job (step 4, 2 min)</span><span class="cut">one volunteer demo, showing one prompt only: the safeguard (step 3, item 4), ending on the confirmation email. Keep step 4: it's what people take back to their desks.</span></div>
+    <div class="pace"><b>Time plan</b><span>8 min · step 01 is the instructor's · one demo 3 min, a second if time · step 03 is what people take back to their desks</span><span class="cut">one demo, one prompt: the Sev 1 report, ending on the confirmation email. Keep step 03.</span></div>
     <!-- LAB-STEPS:m10:BEGIN -->
     <ol class="steps">
       <li class="step">
-        <h4>Run the pre-flight review <span class="step-min demo">Instructor demo · 1 min</span></h4>
-        <p class="why"><b>Why this step</b> This is the doorway to the <a class="jn" href="#bigpic">Go live</a> box. Before real people can use any of the boxes you built, the agent has to be published, and the dialog lists what to fix first.</p>
-        <p><em>Your instructor shows this on the reference agent. You publish your own agent after class.</em></p>
-        <div class="concept" id="c-publish"><b class="ck">New idea · Publishing and channels</b>
-          <p><strong>Publishing</strong> copies your latest saved draft to the live agent. <strong>Channels</strong> are the places people chat with the agent, such as Teams.</p>
-          <div class="table-wrap"><table>
-            <thead><tr><th>Where you chat</th><th>Which version runs</th><th>When it sees your change</th></tr></thead>
-            <tbody>
-              <tr><td>The test pane</td><td>Your latest saved draft, always</td><td>Right away</td></tr>
-              <tr><td>A channel (Teams, SharePoint)</td><td>Only what you published</td><td>After you publish. Open Teams chats can take up to an hour.</td></tr>
-            </tbody>
-          </table></div>
-          <p><b>Example:</b> our reference agent's <span class="ui">Published agent status</span> read <span class="ui">Not published</span>, so no channel had anything to serve. That is fine for today: the showcase demos run in a test session, on your draft.</p>
-        </div>
-        <ol class="recipe">
-          <li>Select <span class="ui">Publish</span> at the top right of the agent page, next to <span class="ui">Settings</span>. The <span class="ui">Publish this agent</span> dialog opens.</li>
-          <li>Read the list under <em>Review the following before publishing</em>. Ours flagged <strong>Your agent runs tools that use the author's credentials</strong>: the tools sign in as you, the builder, so everyone who chats borrows your access to the register. <span class="ui">View</span> lists those tools (<em>View 2 tools</em> once Mission 06 added the second flow). Fix each item, or be ready to explain it in your showcase.</li>
-          <li>Leave <span class="ui">Force newest version</span> unticked. It pushes the new version into Teams chats already open, and the dialog warns it “may disrupt any active conversations currently in progress.” Without it, Teams can take up to an hour to switch; to see a change sooner in your own chat, type <code>start over</code>.</li>
-          <li>In class, select <span class="ui">Cancel</span>. After class, when you're ready, select the dark <span class="ui">Publish</span> button in the dialog instead. Publishing can take a few minutes. Then follow Microsoft's advice: try the published agent yourself (for example, in Teams) before you share it with anyone else.</li>
-        </ol>
+        <h4>Publish review and channels <span class="step-min demo">Instructor demo</span></h4>
+        <p class="why"><b>Why this step</b> The doorway to <a class="jn" href="#bigpic">Go live</a>. Nothing reaches a colleague until it is published, and the dialog lists what to fix first.</p>
+        <div class="concept" id="c-publish"><b class="ck">New idea · Draft, published, channels</b><p>The test pane runs your latest saved <strong>draft</strong>. <strong>Publishing</strong> copies the draft to the live agent. <strong>Channels</strong> are where people chat with it; for Contoso Digital, Teams. Every demo today runs on a draft, in a test session.</p></div>
+        <p>Your instructor selects <span class="ui">Publish</span> and reads the review list. Ours flagged <em>Your agent runs tools that use the author's credentials</em>: everyone who chats borrows the builder's access to the register. Fix it, or be ready to explain it. Then <span class="ui">Cancel</span>. Publish your own after class, and try it in Teams before you share it.</p>
         <figure class="shot" data-label="Publish this agent">
-          <img src="../assets/img/marked/m10-01-publish-dialog.webp" alt="Publish this agent dialog with red boxes on the Publish button at the top right of the agent page, the review item Your agent runs tools that use the author's credentials with View 1 tool, the Force newest version tick box, and the Cancel button, labelled In class: Cancel" loading="lazy">
-          <figcaption>Red boxes, top to bottom: <span class="ui">Publish</span> at the top right of the agent page, the review item, the <span class="ui">Force newest version</span> tick box, and <span class="ui">Cancel</span>, which is what you select in class.</figcaption>
+          <img src="../assets/img/marked/m10-01-publish-dialog.webp" alt="Publish dialog with the review item about author's credentials, the Force newest version tick box, and Cancel marked" loading="lazy">
+          <figcaption>Red boxes, top to bottom: <strong>Publish</strong>, the review item, <em>Force newest version</em> (leave unticked), and <strong>Cancel</strong>.</figcaption>
         </figure>
-        <div class="concept" id="c-credits"><b class="ck">New idea · Copilot Credits start at publishing</b>
-          <div class="table-wrap"><table>
-            <thead><tr><th>Who chats, where</th><th>Credits used</th></tr></thead>
-            <tbody>
-              <tr><td>You, in the test pane</td><td>None. Mission Control is an <em>Agent (Standard)</em>, so nothing you did there was billed.</td></tr>
-              <tr><td>Real use of the published agent</td><td>Your organization's credits: about 1–5 per answer or action, roughly a cent each at list price</td></tr>
-              <tr><td>Colleagues with Microsoft 365 Copilot (Premium), in Teams, SharePoint or Copilot</td><td>No charge, within fair use</td></tr>
-            </tbody>
-          </table></div>
-          <p>Before you publish, ask your admin which billing plan the environment uses. <a href="m01.html#credits">How the meter works →</a></p>
-        </div>
+        <div class="concept" id="c-credits"><b class="ck">New idea · Copilot Credits start at publish</b><p>Nothing in the test pane was billed. Real use of the published agent draws your organization's credits, about 1–5 per answer or action, roughly a cent each. Colleagues with Microsoft 365 Copilot pay nothing within fair use. Ask your admin which plan the environment uses before you publish. <a href="m01.html#credits">How the meter works →</a></p></div>
       </li>
       <li class="step">
-        <h4>Choose where Mission Control lives <span class="step-min demo">Instructor demo · 1 min</span></h4>
-        <p class="why"><b>Why this step</b> The <a class="jn" href="#bigpic">Report</a> box on the map happens wherever employees already chat. Channels decide where that is: for Contoso Digital, Teams.</p>
-        <p>The numbers match the red dots in the screenshot:</p>
+        <h4>Volunteer demos <span class="step-min">5 min</span></h4>
+        <p class="why"><b>Why this step</b> The whole map in three minutes: a report in, a decision, a record and an email out. That is the story leadership needs.</p>
+        <p>Volunteers share their own screen and follow the script. Everyone else scores with the <a href="#scorecard">peer scorecard</a>.</p>
         <ol class="recipe">
-          <li><span class="mk">1</span> Select the <span class="ui">Channels</span> tab at the top of the agent page. (On a narrow screen it hides under <span class="ui">+1</span> or a similar + number at the end of the tabs.)</li>
-          <li><span class="mk">2</span> Under <strong>Microsoft channels</strong>, find <strong>Microsoft 365 and Microsoft Teams</strong> and <strong>SharePoint</strong>: where Contoso Digital employees already work. Only these two are offered because Mission Control uses Microsoft <strong>authentication</strong>, which checks who someone is by their work sign-in. The banner at the top of the page says so: <em>“You're using Microsoft authentication, so only Teams and Microsoft 365 and SharePoint channels are available.”</em></li>
-          <li><span class="mk">3</span> Look at the status card at the top, <span class="ui">Draft agent status</span>. It repeats the review items and shows <span class="ui">Published agent status</span>. Until that changes from <span class="ui">Not published</span>, no channel has anything to serve.</li>
+          <li><strong>0:00 · The problem.</strong> “Triaging a member-facing incident takes a Digital employee 20 minutes across three tools.”</li>
+          <li><strong>0:30 · The wow moment.</strong> New test session, send the OLB-500 prompt. Refresh the register tab: the new row, with its real ID.</li>
+          <li><strong>1:30 · The safeguard.</strong> New test session, send the duplicate-debit prompt. The agent stops; the request lands in Approvals → Received. Approve it.</li>
+          <li><strong>2:15 · The proof.</strong> Your two evaluation scores and the failure you watched in Mission 09.</li>
+          <li><strong>2:45 · Close.</strong> Outlook: <em>Sev 1 approved and logged: DSI-…</em>. Real work done, a person stayed in charge.</li>
         </ol>
-        <p>The <span class="ui">Customer engagement hub</span> cards lower down (Telephony, Genesys, Salesforce, ServiceNow) hand a chat to a live person in a contact-center app; not needed today. A missing or greyed-out channel isn't always your setting: admins can switch channels off for the whole organization.</p>
-        <figure class="shot" data-label="Channels">
-          <img src="../assets/img/marked/m10-02-channels.webp" alt="Channels page with red marks: 1 the Channels tab, 2 the Microsoft 365 and Microsoft Teams and SharePoint channel cards, 3 Published agent status: Not published; customer engagement hub cards below" loading="lazy">
-          <figcaption><span class="mk">1</span> The Channels tab. <span class="mk">2</span> The two channels you can use. <span class="mk">3</span> Not published yet, so no channel has anything to serve.</figcaption>
-        </figure>
+        <div class="prompt">Many members see error OLB-500 on the Online Banking statements page on the web. First observed today at 7:45 AM Eastern; no money or data at risk. Please log it.</div>
+        <div class="prompt">Several members say QuickPay debited them twice for the same transfer this morning. Error P2P-504 on iOS and Android. Please triage this.</div>
+        <div class="callout tip"><strong>Have a backup</strong> Live demos fail. Keep the activity map open to show why the agent did what it did, and keep a screenshot of the email from Mission 07.</div>
       </li>
       <li class="step">
-        <h4>Deliver: three-minute volunteer demos <span class="step-min">6 min</span></h4>
-        <p class="why"><b>Why this step</b> A demo is the whole map in three minutes: one report goes in, and the room sees a decision, a record and an email come out. That's the story leadership needs to hear before a pilot.</p>
-        <p>Two volunteer teams demo from their own screens, using the pitch outline they filled in during the break after Mission 07. Everyone else scores each demo with the <a href="#scorecard">peer scorecard</a>; for paper, save <a href="../lab-kit/showcase-scorecard.md" download>showcase-scorecard.md</a> (right-click → <span class="ui">Save Link As…</span>). Teams without live access present a <em>validated solution design</em> from their observer notes: decision logic (Missions 03–04), safeguards (Missions 06–08), and the test scoreboard (Mission 09).</p>
-        <p>The script, with the prompts to send:</p>
-        <ol>
-          <li><strong>0:00 · The problem.</strong> “Triaging a member-facing incident takes a Digital employee 20+ minutes across three tools.”</li>
-          <li><strong>0:30 · Known issue.</strong> Send the QuickPay pending prompt. The agent answers with DSI-1042 and creates no record.
-            <div class="prompt">QuickPay transfers are stuck in pending for lots of members, on iOS, Android and Web. First observed at 9:05 AM Eastern today; no funds lost so far. Please log it.</div>
-          </li>
-          <li><strong>1:15 · The wow moment.</strong> Start a new test session (⊞) and send the OLB-500 prompt. Then show the new run in your flow tab (refresh it), and the new row, with its real ID, in your register tab (refresh that too).
-            <div class="prompt">Many members see error OLB-500 on the Online Banking statements page on the web. First observed today at 7:45 AM Eastern; no money or data at risk. Please log it.</div>
-          </li>
-          <li><strong>2:00 · The safeguard.</strong> Start a new test session (⊞) and send the duplicate-debit prompt. The agent stops, and the approval request appears in your Power Automate tab (<span class="ui">Approvals</span> → <span class="ui">Received</span>). Approve it there; you'll show the result at the end.
-            <div class="prompt">Several members say QuickPay debited them twice for the same transfer this morning. Error P2P-504 on iOS and Android. Please triage this.</div>
-          </li>
-          <li><strong>2:30 · Proof and next step.</strong> Baseline vs. re-run evaluation score, the failure you tested in Mission 09 and how the agent handled it, and a pilot proposal. Close on your Outlook tab: the <em>“Sev 1 approved and logged”</em> email from your approval, with the new Issue ID. That's the moment people remember: the agent got real work done, and a person stayed in charge.</li>
-        </ol>
-        <div class="callout tip"><strong>Show it, and have a backup</strong> Let the room watch the new row <em>appear</em> in the register; that is the moment leaders lean in. Live demos fail, so record each prompt (screen recording or screenshots) before your slot, and keep the activity map open to show <em>why</em> the agent did what it did.</div>
-      </li>
-      <li class="step">
-        <h4>Take the pattern to your job <span class="step-min">2 min</span></h4>
-        <p class="why"><b>Why this step</b> Mission Control is one example of a shape that fits a lot of everyday work. Spotting that shape in your own job is how this class turns into a first real project.</p>
-        <p>Mission Control follows six beats. The same six beats show up all over a credit union. Read across one row, then down the column you know best:</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Beat (what built it)</th><th>Mission Control</th><th>New-hire onboarding</th><th>Access request</th><th>Purchase approval</th><th>Member follow-up</th></tr></thead>
-            <tbody>
-              <tr><td><b>1 · Request comes in</b><br><small>chat, M02</small></td><td>An employee reports a digital issue</td><td>A manager says a new hire starts Monday</td><td>An employee asks for access to a system</td><td>An employee asks to buy a software license</td><td>A member's complaint needs a callback</td></tr>
-              <tr><td><b>2 · Ask for what's missing</b><br><small>topic, M04</small></td><td>Service, symptom, funds at risk?</td><td>Role, start date, location</td><td>Which system, which role, why</td><td>Vendor, cost, cost center</td><td>Account, what happened, what was promised</td></tr>
-              <tr><td><b>3 · Rules decide</b><br><small>agent flow, M03</small></td><td>Severity and next step</td><td>Which laptop and accounts the role gets</td><td>Is the access normal for that role?</td><td>Under the auto-approve limit?</td><td>Which team owns it, and by when</td></tr>
-              <tr><td><b>4 · Check the system of record</b><br><small>SharePoint, M06</small></td><td>Is this issue already open?</td><td>Is there already an onboarding record?</td><td>Do they already have it?</td><td>Is there already a contract?</td><td>Is there already an open case?</td></tr>
-              <tr><td><b>5 · A person approves</b><br><small>approval, M07</small></td><td>On-call lead, for every Sev 1</td><td>The hiring manager</td><td>The system owner</td><td>The budget owner, above the limit</td><td>A supervisor, for any goodwill credit</td></tr>
-              <tr><td><b>6 · Record it and tell people</b><br><small>Create item + Outlook, M06–M07</small></td><td>Register row + confirmation email</td><td>Checklist row + welcome email</td><td>Access record + confirmation email</td><td>Purchase record + confirmation email</td><td>Case update + email to the member's branch</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p><strong>Your turn (1 minute).</strong> Pick one process from your own job. Copy the template, fill in the blanks, and paste it in the meeting chat (or write it down if you're on your own):</p>
+        <h4>Take the pattern to your job <span class="step-min">3 min</span></h4>
+        <p class="why"><b>Why this step</b> Mission Control is one example of a shape that fits a lot of everyday work. Spot it in your own job and this class becomes a first real project.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Beat (what built it)</th><th>Mission Control</th><th>New-hire onboarding</th><th>Access request</th><th>Purchase approval</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1 · Request comes in</strong><br><small>chat · M02</small></td><td>An employee reports a digital issue</td><td>A manager says a new hire starts Monday</td><td>An employee asks for access to a system</td><td>An employee asks to buy a license</td></tr>
+            <tr><td><strong>2 · Ask for what's missing</strong><br><small>topic · M04</small></td><td>Service, symptom, funds at risk?</td><td>Role, start date, location</td><td>Which system, which role, why</td><td>Vendor, cost, cost center</td></tr>
+            <tr><td><strong>3 · Rules decide</strong><br><small>agent flow · M03</small></td><td>Severity and next step</td><td>Which laptop and accounts the role gets</td><td>Is the access normal for that role?</td><td>Under the auto-approve limit?</td></tr>
+            <tr><td><strong>4 · Check the system of record</strong><br><small>SharePoint · M06</small></td><td>Is this issue already open?</td><td>Is there already an onboarding record?</td><td>Do they already have it?</td><td>Is there already a contract?</td></tr>
+            <tr><td><strong>5 · A person approves</strong><br><small>approval · M07</small></td><td>On-call lead, for every Sev 1</td><td>The hiring manager</td><td>The system owner</td><td>The budget owner, above the limit</td></tr>
+            <tr><td><strong>6 · Record it and tell people</strong><br><small>Create item + Outlook · M06–M07</small></td><td>Register row + confirmation email</td><td>Checklist row + welcome email</td><td>Access record + confirmation email</td><td>Purchase record + confirmation email</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>Your turn (1 minute).</strong> Pick one process from your job. Fill in the blanks and paste the line into the meeting chat.</p>
         <pre class="copy" data-lang="Same pattern, my job"><code>At my job, ___ comes in. The agent asks for ___. The rule is ___. It checks ___ for an existing record. ___ approves. It records it in ___ and emails ___.</code></pre>
-        <p>Your instructor reads a few aloud. Keep yours: it is the start of the one-page design in <a href="#post-h">Post-flight</a>. If you're not sure a process fits, count its upgrade signals with the <a href="m01.html#signals">Mission 01 list</a>: three or more is a good candidate.</p>
-        <details class="challenge">
-          <summary><span class="ch-k">Challenge</span> Thursday's questions</summary>
-          <div class="inner">
-            <p><strong>Challenge A · Think.</strong> After the showcase Priya tries Mission Control in Teams and says: “The DSI-1043 branch you showed me isn't there. It still says NEW ISSUE.” What happened, and what do you tell her?</p>
-            <details class="hint"><summary>Hint 1</summary><p>Which version did the showcase run, and which version does Teams run? Step 1, the table in <em>Publishing and channels</em>.</p></details>
-            <details class="hint"><summary>Hint 2</summary><p>Even after publishing, two things can keep an open Teams chat on the old version. One is time; one is a tick box.</p></details>
-            <details class="solution"><summary>Solution</summary>
-              <p>The showcase ran in the test pane, on your draft. Teams runs only the last published version, and you added the DSI-1043 branch after that. Tell her: publish the agent (<span class="ui">Publish</span> → review the list → <span class="ui">Publish</span>), then either wait up to an hour, type <code>start over</code> in her Teams chat, or publish with <span class="ui">Force newest version</span> ticked if no one else is mid-conversation. Check the fix in your own Teams chat before telling her it's done.</p>
-            </details>
-            <p><strong>Challenge B · Build (after class).</strong> Publish Mission Control to Teams and prove which version is live.</p>
-            <details class="hint"><summary>Hint 1</summary><p>Step 1 ends with Cancel in class. After class, the dark <span class="ui">Publish</span> button in the same dialog is the real one.</p></details>
-            <details class="hint"><summary>Hint 2</summary><p>Step 2's status card tells you whether a channel has anything to serve. The Teams card on the Channels page has its own button to open the agent in Teams.</p></details>
-            <details class="solution"><summary>Solution</summary>
-              <ol>
-                <li><span class="ui">Publish</span> (top right) → read the review list → the dark <span class="ui">Publish</span> button. Wait until the dialog reports success; it can take a few minutes.</li>
-                <li><span class="ui">Channels</span> tab → the status card should now show a <span class="ui">Published agent status</span> other than <em>Not published</em>.</li>
-                <li>Open the <strong>Microsoft 365 and Microsoft Teams</strong> card and use its option to open the agent in Teams (your tenant may require an admin to approve the app first).</li>
-                <li>In Teams, send <code>I need to log a new issue report from a member.</code> and answer <span class="ui">Alerts &amp; Notifications (NTF)</span> → <span class="ui">No</span> → <code>Balance alerts arrive about 30 minutes late on Android</code> → <span class="ui">Some</span>. You should see your Mission 04 step 07 message, KNOWN ISSUE DSI-1043. If you see NEW ISSUE, type <code>start over</code> and try again.</li>
-              </ol>
-              <p>Not verified in our dry run: our reference agent was never published, so steps 2–4 follow Microsoft's documentation. The cost rule from step 1 applies: from this point real use is billed, except for Microsoft 365 Copilot (Premium) users in Teams.</p>
-            </details>
-          </div>
-        </details>
+        <div class="callout intel"><strong>Insight · what to automate first</strong> Pick a process with three of these four: the same questions every time, a rule a spreadsheet could apply, a system where the answer already lives, one yes/no decision a named person owns. Skip anything that needs judgment at every step.</div>
+        <details class="challenge"><summary><span class="ch-k">Challenge</span> Thursday's question</summary><div class="inner">
+          <p><strong>Challenge A · Think.</strong> After the showcase Priya tries Mission Control in Teams: “The DSI-1043 branch you showed me isn't there. It still says NEW ISSUE.” What happened?</p>
+          <details class="hint"><summary>Hint</summary><p>Which version did the showcase run on, and which does Teams run?</p></details>
+          <details class="solution"><summary>Solution</summary><p>The showcase ran on your draft. Teams runs the last published version, and the branch came after it. Publish, type <em>start over</em> in the Teams chat (or wait up to an hour), and check it yourself before telling her it's done.</p></details>
+          <p><strong>Challenge B · Build (after class).</strong> Publish Mission Control to Teams: <span class="ui">Publish</span> → review → <span class="ui">Publish</span> → <span class="ui">Channels</span> → open in Teams (your admin may need to approve the app). Send a known-issue report and confirm the published version answers. Not verified in our dry run. Real use is billed from this point.</p>
+        </div></details>
       </li>
     </ol>
     <!-- LAB-STEPS:m10:END -->
     <div class="quiz" id="quiz">
       <h3 class="qz-h">Quick check<span class="score"></span></h3>
-      <p>Four questions before you publish anything. Pick an answer and you'll see why it's right or wrong.</p>
+      <p>Three questions before you publish anything. Pick an answer and you'll see why it's right or wrong.</p>
       <fieldset class="q">
         <legend>1. You fix the Escalate message, save, and test it in the test pane. A colleague in Teams still sees the old message. Why?</legend>
         <label><input type="radio" name="m10q1"> Teams caches replies for a day.</label>
         <label><input type="radio" name="m10q1" data-ok> The test pane runs your saved draft; Teams runs the last published version. You haven't published.</label>
         <label><input type="radio" name="m10q1"> Topics don't work in Teams, only in the test pane.</label>
-        <p class="fb" data-ok="Draft and published are two different agents (step 1's table). Publish, then allow up to an hour for open Teams chats, or type start over." data-no="Topics work in every channel. The difference is version: the test pane always runs your latest saved draft, while channels run only what you published (step 1)."></p>
+        <p class="fb" data-ok="Draft and published are two different agents (step 01's box). Publish, then allow up to an hour for open Teams chats, or type start over." data-no="Topics work in every channel. The difference is version: the test pane always runs your latest saved draft, while channels run only what you published (step 01)."></p>
       </fieldset>
       <fieldset class="q">
         <legend>2. The publish dialog says “Your agent runs tools that use the author's credentials.” What does that mean for a colleague who uses the published agent?</legend>
         <label><input type="radio" name="m10q2"> They must sign in to SharePoint before each chat.</label>
         <label><input type="radio" name="m10q2" data-ok> The register flows run as you, so the colleague can reach whatever you can reach through them, whether or not they have access to the list.</label>
         <label><input type="radio" name="m10q2"> Nothing; it is a warning about the test pane only.</label>
-        <p class="fb" data-ok="That is why the dialog flags it (step 1, item 2). For a pilot, switch the connection to end-user credentials or use a scoped service account (Mission 08)." data-no="Author's credentials means the flow's connection is yours. Every user borrows your access to the register through the tool, which is a security decision to make before you share the agent (step 1, Mission 08)."></p>
+        <p class="fb" data-ok="That is why the dialog flags it (step 01). For a pilot, switch the connection to end-user credentials or use a scoped service account (Mission 08)." data-no="Author's credentials means the flow's connection is yours. Every user borrows your access to the register through the tool, which is a security decision to make before you share the agent (step 01, Mission 08)."></p>
       </fieldset>
       <fieldset class="q">
-        <legend>3. Priya asks what Mission Control will cost once 300 Digital employees use it in Teams. Most have Microsoft 365 Copilot (Premium); a few have the Basic license.</legend>
-        <label><input type="radio" name="m10q3"> Nothing, because it is an Agent (Standard).</label>
-        <label><input type="radio" name="m10q3" data-ok> Nothing for the Premium users within fair use; the Basic users' chats draw Copilot Credits from the organization's pool, about a cent a credit.</label>
-        <label><input type="radio" name="m10q3"> 25,000 credits a month, whoever uses it.</label>
-        <p class="fb" data-ok="Standard is free to build and test; after publishing, who chats and with which license decides the bill (step 1's credits table). Ask your admin which billing plan the environment has before you publish." data-no="Agent (Standard) means free building and testing, not free use. After publishing, Premium users in Teams are covered; everyone else's use is billed in credits (step 1's table, Mission 01 for the rates)."></p>
-      </fieldset>
-      <fieldset class="q">
-        <legend>4. You have 90 seconds of demo left and must pick one thing to show leadership. Which?</legend>
+        <legend>3. You have 90 seconds of demo left and must pick one thing to show leadership. Which?</legend>
         <label><input type="radio" name="m10q4"> The topic canvas, so they see how it was built.</label>
         <label><input type="radio" name="m10q4" data-ok> A report going in, the approval request arriving, and the new register row with its real ID, then the confirmation email.</label>
         <label><input type="radio" name="m10q4"> The evaluation scores table.</label>
-        <p class="fb" data-ok="Flight rule 10: leaders buy verifiable outcomes. A record appearing while they watch, with a person in the loop, is the proof (step 3's script, 1:15 and 2:00)." data-no="The canvas and the score table are evidence for builders. Leaders need to see the outcome: the request becomes a record and an email, and a person approved the risky step (step 3)."></p>
+        <p class="fb" data-ok="Flight rule 10: leaders buy verifiable outcomes. A record appearing while they watch, with a person in the loop, is the proof (step 02's script, 0:30 and 1:30)." data-no="The canvas and the score table are evidence for builders. Leaders need to see the outcome: the request becomes a record and an email, and a person approved the risky step (step 02)."></p>
       </fieldset>
     </div>
     <h3 id="scorecard" class="toc-include">Peer scorecard</h3>
@@ -299,7 +223,6 @@
       <ol>
         <li>Score every team with the scorecard. Note one thing to steal and one question to ask.</li>
         <li>Ask each team: “What would have to be true for this to go into production?”</li>
-        <li>Submit your own candidate automation use case from Mission 01's backlog exercise.</li>
       </ol>
     </div>
   </div>
@@ -347,6 +270,6 @@
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261214i"></script>
+<script src="../assets/js/main.js?v=20261215a"></script>
 </body>
 </html>
