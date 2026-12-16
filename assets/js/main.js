@@ -183,6 +183,25 @@
     mp.appendChild(g);
   })();
 
+  /* ---------- mission switcher: numbered strip under the top bar ---------- */
+  (function () {
+    var me = +document.body.getAttribute("data-mission"), tb = $(".topbar"); if (!me || !tb || $(".mswitch")) return;
+    function nn(n) { return (n < 10 ? "0" : "") + n; }
+    var prev = me > 1 ? me - 1 : 0, next = me < 10 ? me + 1 : 0;
+    var el = document.createElement("nav"); el.className = "mswitch"; el.setAttribute("aria-label", "Jump to a mission");
+    el.innerHTML = '<div class="wrap">' +
+      (prev ? '<a class="arrow" href="m' + nn(prev) + '.html" title="Mission ' + nn(prev) + '" aria-label="Previous mission">&#8249;</a>' : '<span class="arrow off" aria-hidden="true">&#8249;</span>') +
+      '<span class="lbl">Missions</span>' +
+      MISSIONS.map(function (m) {
+        var cur = m.n === me;
+        return '<a class="ms' + (cur ? " cur" : "") + '" data-mission-link="' + m.n + '" href="m' + nn(m.n) + '.html" style="--mc:' + m.c + '" title="Mission ' + nn(m.n) + " \u00b7 " + m.t + '"' + (cur ? ' aria-current="page"' : "") + '><b>' + nn(m.n) + "</b><span class=\"s\">" + m.s + "</span></a>";
+      }).join("") +
+      (next ? '<a class="arrow" href="m' + nn(next) + '.html" title="Mission ' + nn(next) + '" aria-label="Next mission">&#8250;</a>' : '<span class="arrow off" aria-hidden="true">&#8250;</span>') +
+      "</div>";
+    tb.insertAdjacentElement("afterend", el);
+    var c = $(".ms.cur", el); if (c && c.scrollIntoView) { try { c.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) { } }
+  })();
+
   /* ---------- progress ---------- */
   var PKEY = "mau.progress.v1";
   function getP() { return store.get(PKEY, []); }
