@@ -307,7 +307,7 @@
         <h4>True branch: STOP and route to a human <span class="step-min">3 min</span></h4>
         <p class="why"><b>Why this step</b> This branch is the map's YES path, which leads to <a class="jn" href="#bigpic">Approve</a>. Today it tells the agent to stop and get a human; Mission 07 adds the person who says yes or no.</p>
         <p>The True branch runs when there <em>is</em> funds or data risk. It calculates nothing. It hands back a fixed answer, made of two <strong>outputs</strong>: values the flow returns to the agent.</p>
-        <div class="callout intel"><strong>Why a fixed answer</strong> Contoso's playbook says any risk to member funds or data is Sev 1, and Sev 1 needs a person on call. Because the flow sets that answer, nothing said in the chat can talk it down to Sev 3. Every run is recorded under the flow's <span class="ui">Activity</span> tab, so an auditor can see why a Sev 1 was raised.</div>
+        <div class="callout intel"><strong>Why a fixed answer</strong> Contoso's playbook says any risk to member funds or data is Sev 1, and Sev 1 needs a person on call. Because the flow sets that answer, nothing said in the chat can talk it down to Sev 3: a strong guarantee no instruction line can match. Every run is recorded under the flow's <span class="ui">Activity</span> tab, so an auditor can see why a Sev 1 was raised.</div>
         <p><strong>Find the branches first.</strong> Under the Condition there are two boxes: <span class="badge-true">True</span> (green label, on the left) and <span class="badge-false">False</span> (red label, on the right). Can't see them? Close any open panel or expression box, then select <span class="ui">Zoom view to fit</span> on the small toolbar at the left edge of the canvas (or <span class="ui">Zoom out</span>, the <span class="ui">−</span>). If the Condition shows only <em>“2 Cases”</em>, select the <span class="ui">⌄</span> on it to open the branches.</p>
         <ol class="recipe">
           <li>Select the circled <span class="ui">+</span> just below the green <span class="badge-true">True</span> label.</li>
@@ -425,7 +425,7 @@
       </li>
       <li class="step">
         <h4>Test the workflow on its own <span class="step-min">3 min</span></h4>
-        <p class="why"><b>Why this step</b> Prove <a class="jn" href="#bigpic">Triage</a> works before the agent touches it. Then if step 10 fails, the fault is in the hand-off, not the logic.</p>
+        <p class="why"><b>Why this step</b> Strong proof that <a class="jn" href="#bigpic">Triage</a> works before the agent touches it. Then if step 10 fails, the fault is in the hand-off, not the logic.</p>
         <p>You play the agent: type the inputs yourself and watch which branch runs.</p>
         <ol class="recipe">
           <li>On the <span class="ui">Designer</span> tab, select <span class="ui">Test</span> in the toolbar (between Flow checker and Save draft). Greyed out? Select <span class="ui">Save draft</span> first.</li>
@@ -480,7 +480,7 @@
         <p><strong>No Triage Digital Issue card?</strong> The flow isn't published yet. Go back to step 07, Part B.</p>
         <p><strong>Part B · Configure the tool</strong></p>
         <ol class="recipe">
-          <li><strong>Description</strong> <span class="mk">1</span>: click in the box, select all the text (<kbd>Ctrl</kbd>+<kbd>A</kbd>, or <kbd>Cmd</kbd>+<kbd>A</kbd> on a Mac), and paste the block below over it. The agent reads this when deciding whether to call the tool.</li>
+          <li><strong>Description</strong> <span class="mk">1</span>: click in the box, select all the text (<kbd>Ctrl</kbd>+<kbd>A</kbd>, or <kbd>Cmd</kbd>+<kbd>A</kbd> on a Mac), and paste the block below over it. The agent reads this when deciding whether to call the tool, so a strong description earns the call.</li>
           <li><strong>Inputs</strong> <span class="mk">2</span>: leave every input's <span class="ui">Fill using</span> on <span class="ui">Dynamically fill with AI</span>.</li>
           <li><strong>Completion</strong> <span class="mk">3</span>: select <span class="ui">Completion</span> in the list on the left to jump down to it. Leave <span class="ui">After running</span> on <strong>Don't respond (default)</strong>.</li>
           <li>Select <span class="ui">Save</span> (top, blue) <span class="mk">4</span>.</li>
@@ -523,7 +523,7 @@
               <tr><td>4 · Answer back</td><td>The reply showed Sev 3 – Medium</td><td>The agent wrote the reply from the outputs. <code>Route</code> tells it what to do next.</td></tr>
             </tbody>
           </table></div>
-          <p><strong>Who decided what:</strong> stages 1, 2 and 4 were the AI's calls; a differently worded report might skip the tool. Stage 3 ran your fixed rules. That is the design rule: the AI understands, your rules decide.</p>
+          <p><strong>Who decided what:</strong> stages 1, 2 and 4 were the AI's calls; a differently worded report might skip the tool. Stage 3 ran your fixed rules, the strongest link in the chain. That is the design rule: the AI understands, your rules decide.</p>
         </div>
         <details class="challenge">
           <summary><span class="ch-k">Challenge</span> Two more reports from Priya</summary>
@@ -583,7 +583,7 @@
       <fieldset class="q">
         <legend>2. In the activity map, the agent sent <code>Service = Bill Pay</code> instead of <code>BIL</code>. What is the most direct fix?</legend>
         <label><input type="radio" name="m03q2"> Add a Condition to the flow that converts “Bill Pay” to BIL.</label>
-        <label><input type="radio" name="m03q2" data-ok> Sharpen the Service input's description so it names the exact codes the flow expects.</label>
+        <label><input type="radio" name="m03q2" data-ok> Make the Service input's description stronger so it names the exact codes the flow expects.</label>
         <label><input type="radio" name="m03q2"> Turn off Dynamically fill with AI and ask the user to type the code.</label>
         <p class="fb" data-ok="The orchestrator fills each input from its description (step 02's contract box). “Service code: MOB, OLB, P2P, RDC, BIL, MFA or NTF” is what made ours send BIL." data-no="The agent fills inputs from their descriptions, so the description is the lever (step 02). Converting inside the flow or making the user type codes adds work the description already does."></p>
       </fieldset>
@@ -631,7 +631,7 @@
         <li><b>Typed <code>true</code> is a string.</b> In a Condition, use <kbd>/</kbd> → <span class="ui">Insert expression</span> to get a real Boolean. Fixed business rules belong in expressions such as <code>if()</code>, <code>equals()</code> and <code>triggerBody()</code>.</li>
         <li><b>Publish before the agent can call it.</b> <span class="ui">Save draft</span> → name it in <span class="ui">Overview</span> → <span class="ui">Edit</span> → <span class="ui">Flow checker</span> → <span class="ui">Publish</span>. Warnings don't block publishing; errors do.</li>
         <li><b>Test the flow alone first.</b> <span class="ui">Test</span> → <span class="ui">Manually</span> runs are free for flow actions (prompts and other AI tools inside the flow still spend Copilot Credits). Every run sits under the flow's <span class="ui">Activity</span> tab with the branch that ran.</li>
-        <li><b>Tool descriptions drive the call.</b> The tool's <strong>Description</strong> is what the agent reads to decide whether to call it. Inputs set to <span class="ui">Dynamically fill with AI</span> come from the conversation, and the activity map shows exactly what went in and came back.</li>
+        <li><b>Strong tool descriptions drive the call.</b> The tool's <strong>Description</strong> is what the agent reads to decide whether to call it. Inputs set to <span class="ui">Dynamically fill with AI</span> come from the conversation, and the activity map shows exactly what went in and came back.</li>
       </ul>
     </div>
     <details class="deeper">
