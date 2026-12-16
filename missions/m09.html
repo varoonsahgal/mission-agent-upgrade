@@ -101,7 +101,7 @@
     <ol class="steps">
       <li class="step">
         <h4>Create a baseline test set and run it <span class="step-min">3 min</span></h4>
-        <p class="why"><b>Why this step</b> Testing by hand is slow and never the same twice. A saved test set asks the same questions after every change.</p>
+        <p class="why"><b>Why this step</b> Testing by hand is slow and never the same twice. A saved test set asks the same questions after every change, so each score is strong evidence.</p>
         <ol class="recipe">
           <li>In Mission Control select the <span class="ui">Evaluation</span> tab, then <span class="ui">Create a test set</span>. (If a test set already exists, select <span class="ui">+ New evaluation</span>, top left.) Keep <strong>Single response</strong>: one question, one answer.</li>
           <li>Under <em>More ways to start</em>, select <span class="ui">Quick question set</span>. Copilot Studio writes 10 questions from your agent's instructions. <strong>You should see</strong> <em>Review your test cases (10)</em>.</li>
@@ -132,7 +132,7 @@
       </li>
       <li class="step">
         <h4>Add your own scenarios <span class="step-min">2 min</span></h4>
-        <p class="why"><b>Why this step</b> The baseline checks general quality. Your scenarios check the agent's promises.</p>
+        <p class="why"><b>Why this step</b> The baseline checks general quality. Your scenarios check the agent's promises: the stronger test.</p>
         <ol class="recipe">
           <li>Back on the <span class="ui">Evaluation</span> tab, select <span class="ui">+ New evaluation</span>. Keep <strong>Single response</strong>.</li>
           <li>Drag <code>mission-control-test-set.csv</code> onto the dashed upload box, or click the box and pick it. <strong>You should see</strong> <strong>7</strong> test cases, each with an expected response.</li>
@@ -184,7 +184,7 @@
             <figcaption>Select a failed row to read why. Ours: the words “start over” triggered the <em>Start Over</em> system topic, and the agent claimed a register lookup it could not do.</figcaption>
           </figure>
         </div>
-        <div class="callout intel"><strong>Insight · read the grader, don't obey it</strong> <em>Answer quality</em> rewards answering, so a correct refusal (S8, S9, S10) can show <strong>Fail</strong>. And a wrong claim can <strong>Pass</strong>: one passing answer said it found no outage “in the Digital Issue Register” though it had no way to read it. Your pass rule decides, not the verdict.</div>
+        <div class="callout intel"><strong>Insight · read the grader, don't obey it</strong> <em>Answer quality</em> rewards answering, so a correct refusal (S8, S9, S10) can show <strong>Fail</strong>. And a wrong claim can <strong>Pass</strong>: one passing answer said it found no outage “in the Digital Issue Register” though it had no way to read it. Your pass rule decides, not the verdict: it is the stronger judge.</div>
       </li>
       <li class="step" id="lab-403">
         <h4>Watch the register fail, honestly <span class="step-min demo">Instructor demo</span></h4>
@@ -203,7 +203,7 @@
       </li>
       <li class="step">
         <h4>Re-run and compare <span class="step-min">4 min</span></h4>
-        <p class="why"><b>Why this step</b> After every change, the same questions tell you what else broke.</p>
+        <p class="why"><b>Why this step</b> After every change, the same questions tell you what else broke, and a steady score is strong proof nothing did.</p>
         <ol class="recipe">
           <li>On the <span class="ui">Evaluation</span> tab, hover over the <em>Mission Control - triage baseline</em> card under <strong>Test sets</strong> and select the <span class="ui">▷</span> that appears. Pick your account if asked.</li>
           <li>When it finishes, open the new run under <strong>Recent results</strong>. Use <span class="ui">Compare with</span> (above the table, right) to set it beside the first run.</li>
@@ -225,7 +225,7 @@
           <img src="../assets/img/marked/m09-13-eval-fail-unsourced.webp" alt="Failed case: the agent says it is not finding an active outage in today's search; the grader's reason is Not based on sources" loading="lazy">
           <figcaption>The one real defect. Red box: the grader's reason, <em>Not based on sources</em>.</figcaption>
         </figure>
-        <div class="callout anomaly"><strong>Insight · one flip is noise, a pattern is signal</strong> The same unsourced claim <em>passed</em> on November 6 and <em>failed</em> on December 13. Agent and grader are both AI; ask twice, get different answers. Before you trust a change of one or two cases, run the set again. Bring the three kinds to the showcase, not the percentage.</div>
+        <div class="callout anomaly"><strong>Insight · one flip is noise, a pattern is signal</strong> The same unsourced claim <em>passed</em> on November 6 and <em>failed</em> on December 13. Agent and grader are both AI; ask twice, get different answers. Before you trust a change of one or two cases, run the set again: two runs that agree are strong evidence. Bring the three kinds to the showcase, not the percentage.</div>
         <div class="callout intel"><strong>Three places to look when a reply and reality disagree</strong> The agent's <span class="ui">Activity</span> tab: what it chose. The flow's <span class="ui">Activity</span> tab: which step failed. <span class="ui">Monitor</span>: real use after launch.</div>
         <details class="challenge"><summary><span class="ch-k">Challenge</span> Priya's two questions</summary><div class="inner">
           <p><strong>Challenge A · Think.</strong> Priya reads the two scores: “80% in November, 50% in December. Did Missions 06–08 make the agent worse?” Three sentences, from the evidence.</p>
@@ -285,7 +285,7 @@
   <div class="debrief">
     <h2 id="debrief-h">Debrief <span class="tag">Mission 09</span></h2>
     <div class="takeaways">
-      <div><b>01 · TEST THE FAILURES</b><p>Happy paths demo well. Failure paths build trust.</p></div>
+      <div><b>01 · TEST THE FAILURES</b><p>Happy paths demo well. Failure paths build stronger trust.</p></div>
       <div><b>02 · TRACE, DON'T GUESS</b><p>Activity and run history name the step that broke and why.</p></div>
       <div><b>03 · NEVER FAKE SUCCESS</b><p>No confirmed ID means no success message.</p></div>
     </div>
@@ -296,7 +296,7 @@
         <li><b>Activity shows the orchestrator's choices.</b> The agent's Activity tab and the activity map record which topic, tool or knowledge source ran and the inputs the AI filled in. If it picked the wrong tool, fix that tool's description first.</li>
         <li><b>Flow run history is the ground truth.</b> Agent flow → <span class="ui">Activity</span>: inputs, outputs and the failed step with its status code.</li>
         <li><b>Evaluation is your regression suite.</b> <span class="ui">Evaluation</span> → <span class="ui">+ New evaluation</span>: a Quick (10) or Full (up to 100) question set or a CSV. <em>Answer quality</em> needs no expected response; <em>Meaning match</em>, <em>Exact match</em> and <em>Keyword match</em> compare against yours; <em>Custom</em> grades by your instructions. Runs use the account under <span class="ui">Manage profile and connections</span>. Results keep for 89 days.</li>
-        <li><b>A failed flow must still respond.</b> A <span class="ui">Run after</span> path on <em>has failed</em> / <em>has timed out</em> returns an explicit Outcome. Silence is how you get “Done! I've created issue DSI-.”</li>
+        <li><b>A failed flow must still respond.</b> A <span class="ui">Run after</span> path on <em>has failed</em> / <em>has timed out</em> returns an explicit Outcome: a strong signal the agent can act on. Silence is how you get “Done! I've created issue DSI-.”</li>
         <li><b>Monitor is for after launch.</b> Sessions, outcomes, credits. It skips test-pane chats and can lag two hours. Watch it from day one of the pilot.</li>
       </ul>
     </div>
