@@ -403,5 +403,76 @@
     "anchor": "lm"
    }
   ]
+ },
+ "m09-14-write-menu.webp": [
+  {
+   "box": [
+    52,
+    48,
+    222,
+    84
+   ]
+  },
+  {
+   "badge": [
+    240,
+    66,
+    "1"
+   ]
+  },
+  {
+   "box": [
+    10,
+    118,
+    222,
+    150
+   ]
+  },
+  {
+   "badge": [
+    240,
+    134,
+    "2"
+   ]
+  }
+ ],
+ "m09-15-written-cases.webp": [
+  {
+   "box": [
+    46,
+    148,
+    1072,
+    254
+   ]
+  },
+  {
+   "label": [
+    560,
+    276,
+    "New rows appear at the top"
+   ],
+   "anchor": "mm"
+  }
+ ],
+ "m09-16-write-link.webp": {
+  "src": "m09-02-create-test-set.webp",
+  "marks": [
+   {
+    "box": [
+     845,
+     920,
+     1225,
+     980
+    ]
+   },
+   {
+    "label": [
+     1260,
+     950,
+     "No file needed"
+    ],
+    "anchor": "lm"
+   }
+  ]
  }
 }

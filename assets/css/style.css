@@ -491,6 +491,9 @@ figure.shot.marked .bezel::after{left:64px;transform:none;max-width:calc(100% - 
 .mk{display:inline-flex;align-items:center;justify-content:center;min-width:1.3em;height:1.3em;padding:0 .3em;border-radius:999px;background:#e61428;color:#fff;font-family:var(--body);font-weight:700;font-size:.78em;line-height:1;vertical-align:.08em;box-shadow:0 0 0 2px #fff;margin:0 .15em}
 .shot-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin:1.3rem 0 1.5rem;align-items:start}
 .shot-pair figure.shot{margin:0}
+.scen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:.55rem .8rem;margin:1rem 0 1.2rem}
+.scen pre.copy{margin:0;font-size:.84rem}
+@media (max-width:760px){.scen{grid-template-columns:1fr}}
 @media (max-width:760px){.shot-pair{grid-template-columns:1fr}}
 .recipe{counter-reset:r;list-style:none;padding-left:0 !important;margin:.8rem 0 1rem}
 .recipe li{counter-increment:r;position:relative;padding:.45rem 0 .45rem 2.4rem;border-bottom:1px dashed var(--line)}
