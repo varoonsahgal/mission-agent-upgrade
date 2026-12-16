@@ -309,6 +309,7 @@ beginDialog:
             <figcaption>Boxed: the Sev 1 message. The agent then ran the built-in <em>Escalate</em> topic on its own; ignore that extra line today.</figcaption>
           </figure>
         </div>
+        <div class="callout tip"><b>No questions, and a Sev 1 - Critical / STOP reply instead?</b> The AI called your Mission 03 tool, <strong>Triage Digital Issue</strong>, instead of the topic: the sentence already names the service and the risk, so the tool fit. The result is the same decision, stop and hand to a person, so the test passes. To see the topic run, start a new session and send <code>I want to report a digital issue.</code> first, then answer the questions as listed.</div>
         <div class="concept" id="c-orchestrator"><b class="ck">New idea · Topic or tool: who decides</b>
           <p>Mission Control now has two ways to handle a report. A <strong>topic</strong> is a conversation: ask, wait, branch. A <strong>tool</strong> (your Mission 03 workflow) is a job: answers in, result out. Nothing you write picks between them. For every message the AI reads each <em>description</em> and picks the best fit:</p>
           <div class="table-wrap"><table>
@@ -375,7 +376,7 @@ beginDialog:
       <h4>Telemetry check · Mission 04</h4>
       <label><input type="checkbox"> Report a Digital Issue is saved, Topic checker at Errors (0)</label>
       <label><input type="checkbox"> Test 1 ends on KNOWN ISSUE DSI-1041 and suggests no record</label>
-      <label><input type="checkbox"> Test 2 ends on the SENSITIVE Sev 1 message</label>
+      <label><input type="checkbox"> Test 2 ends on the SENSITIVE Sev 1 message (or the Triage tool’s Sev 1 - Critical and STOP route)</label>
       <label><input type="checkbox"> I can say in one sentence what the agent's AI decides and what my topic decides</label>
     </div>
     <!-- LAB-STEPS:m04:END -->
