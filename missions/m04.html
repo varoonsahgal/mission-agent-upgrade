@@ -52,7 +52,7 @@
     <div class="tile" style="border-color:rgba(52,211,153,.4)"><span class="lbl" style="color:#34d399">BRANCH A</span><span class="t-ic">✅</span><h4>Known issue</h4><p>Matches a known symptom. Share the guidance and the existing ID. No new record.</p></div>
     <div class="tile" style="border-color:rgba(34,211,238,.4)"><span class="lbl" style="color:#22d3ee">BRANCH B</span><span class="t-ic">🆕</span><h4>Unknown issue</h4><p>No match, details complete. Say it's new and hand it to triage.</p></div>
     <div class="tile" style="border-color:rgba(251,191,36,.4)"><span class="lbl" style="color:#fbbf24">BRANCH C</span><span class="t-ic">❓</span><h4>Incomplete report</h4><p>A detail is missing. Ask before doing anything.</p></div>
-    <div class="tile" style="border-color:rgba(244,114,182,.4)"><span class="lbl" style="color:#f472b6">BRANCH D</span><span class="t-ic">🛑</span><h4>Sensitive / Sev 1</h4><p>Funds or data at risk. Stop and hand to a person.</p></div>
+    <div class="tile" style="border-color:rgba(244,114,182,.4)"><span class="lbl" style="color:#f472b6">BRANCH D</span><span class="t-ic">🛑</span><h4>Sensitive / Sev 1</h4><p>Funds or data at risk. Stop and hand to a person: the strongest branch of the four.</p></div>
   </div>
   <aside class="frule" data-n="04" aria-label="Flight rule 04">
     <span class="frule-k">Flight rule 04</span>
@@ -262,7 +262,7 @@ beginDialog:
       </li>
       <li class="step">
         <h4>Check it and read the canvas <span class="step-min">2 min</span></h4>
-        <p class="why"><b>Why this step</b> A topic with errors won't run. The canvas is where you'll fix a misfiring branch in step 06.</p>
+        <p class="why"><b>Why this step</b> A topic with errors won't run, and Errors (0) is the strongest sign your paste landed. The canvas is where you'll fix a misfiring branch in step 06.</p>
         <ol class="recipe">
           <li>Select <span class="ui">Close code editor</span> (top right, where More was). The YAML is now boxes on the canvas.</li>
           <li>Select <span class="ui">Topic checker</span> in the toolbar (stethoscope icon; in a narrow window it's under More). <strong>You should see</strong> <strong>Errors (0)</strong>. Close the panel.</li>
@@ -351,7 +351,7 @@ beginDialog:
       </li>
       <li class="step">
         <h4>Teach it a new known issue, DSI-1043 <span class="step-min stretch">Stretch</span></h4>
-        <p class="why"><b>Why this step</b> Known issues change weekly. Add a branch yourself, and meet the usual reason a right-looking condition never fires.</p>
+        <p class="why"><b>Why this step</b> Known issues change weekly, so a strong agent is one you can teach. Add a branch yourself, and meet the usual reason a right-looking condition never fires.</p>
         <ol class="recipe">
           <li>On the “crash” Condition (middle column of the last junction) select ⋯ → <span class="ui">Insert new condition</span>. In the new column: <span class="ui">Select a variable</span> → <strong>Symptom</strong>; operator <span class="ui">in</span>; value <code>alert</code>.</li>
           <li><span class="ui">+</span> under it → <span class="ui">Send a message</span> → paste: <code>KNOWN ISSUE: this matches DSI-1043 (balance alerts arrive 20-40 minutes late on Android). Approved guidance: alerts will catch up on their own; ask the member to check their device's notification settings. No new record is needed.</code> Save; Topic checker Errors (0).</li>
@@ -419,7 +419,7 @@ beginDialog:
   <div class="debrief">
     <h2 id="debrief-h">Debrief <span class="tag">Mission 04</span></h2>
     <div class="takeaways">
-      <div><b>01 · VALIDATE FIRST</b><p>Never act on an incomplete report. The seven service buttons and the 25-character check are a strong gate.</p></div>
+      <div><b>01 · VALIDATE FIRST</b><p>Never act on an incomplete report. A strong triage asks first. The seven service buttons and the 25-character check are a strong gate.</p></div>
       <div><b>02 · THE AI PICKS, YOUR RULES RUN</b><p>Descriptions decide which topic or tool runs. Inside it, your conditions run the same way every time.</p></div>
       <div><b>03 · KNOW WHEN TO STOP</b><p>Sensitive branches should stop and escalate, not improvise. The strongest branch is the one that acts on nothing by itself.</p></div>
     </div>
@@ -427,7 +427,7 @@ beginDialog:
       <div class="cs-k">Copilot Studio takeaways</div>
       <ul>
         <li><b>The description is the trigger.</b> A topic fires when a message fits its <code>modelDescription</code>, not its trigger phrases. Write it for the AI that reads it.</li>
-        <li><b>Closed lists validate at the door.</b> The service question accepts only its seven buttons and asks again otherwise, so no condition ever checks the service.</li>
+        <li><b>Closed lists are the strongest validation: they check at the door.</b> The service question accepts only its seven buttons and asks again otherwise, so no condition ever checks the service.</li>
         <li><b>Power Fx has rules.</b> Formulas start with <code>=</code>, text sits in double quotes, and a multiple-choice answer needs <code>Text()</code> before it is plain text. The <span class="ui">Topic checker</span> catches these before the test pane does.</li>
         <li><b>Write “contains a word” checks as formulas.</b> The Condition dropdown puts the variable on the left, which reverses <code>in</code>. Use <span class="ui">Change to formula</span> and write <code>"alert" in Topic.Symptom</code>.</li>
         <li><b>Topics are YAML.</b> <span class="ui">More</span> → <span class="ui">Open code editor</span> shows the topic as text you can paste, compare and share. Canvas and code are one topic.</li>
