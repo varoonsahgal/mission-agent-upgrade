@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261215a">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261216a">
 </head>
 <body data-mission="4" style="--accent:#fbbf24">
 <a class="skip" href="#main">Skip to content</a>
@@ -285,7 +285,7 @@ beginDialog:
       </li>
       <li class="step">
         <h4>Fly two test reports <span class="step-min">4 min</span></h4>
-        <p class="why"><b>Why this step</b> Proof that each kind of report lands on the right branch.</p>
+        <p class="why"><b>Why this step</b> Strong proof that each kind of report lands on the right branch.</p>
         <p>For each test: <span class="ui">Start new test session</span> (⊞) first, send the sentence, answer the questions as listed. Judge by the message that starts <strong>KNOWN ISSUE</strong> or <strong>SENSITIVE</strong>; ignore anything the agent adds after it.</p>
         <h5 class="test-h">Test 1 · A known issue</h5>
         <p><strong>Send:</strong></p>
@@ -325,7 +325,7 @@ beginDialog:
         <details class="challenge"><summary><span class="ch-k">Challenge</span> Priya's rewording</summary><div class="inner">
           <p><strong>Challenge A · Think.</strong> A member writes “QuickPay transfers never complete, they just sit there.” Which branch does junction 4 send that to, and is it right?</p>
           <details class="hint"><summary>Hint</summary><p>The condition is <code>"pending" in Topic.Symptom</code>. Which letters does it look for?</p></details>
-          <details class="solution"><summary>Solution</summary><p>NEW ISSUE, although it is the DSI-1042 problem: the sentence never says “pending”. Keyword checks are a stand-in for a real lookup in the register.</p></details>
+          <details class="solution"><summary>Solution</summary><p>NEW ISSUE, although it is the DSI-1042 problem: the sentence never says “pending”. Keyword checks are a weak stand-in for a real lookup in the register; Mission 06 adds the stronger check.</p></details>
           <p><strong>Challenge B · Build.</strong> Steps 05 and 06.</p>
         </div></details>
       </li>
@@ -421,7 +421,7 @@ beginDialog:
     <div class="takeaways">
       <div><b>01 · VALIDATE FIRST</b><p>Never act on an incomplete report. The seven service buttons and the 25-character check are a strong gate.</p></div>
       <div><b>02 · THE AI PICKS, YOUR RULES RUN</b><p>Descriptions decide which topic or tool runs. Inside it, your conditions run the same way every time.</p></div>
-      <div><b>03 · KNOW WHEN TO STOP</b><p>Sensitive branches should stop and escalate, not improvise.</p></div>
+      <div><b>03 · KNOW WHEN TO STOP</b><p>Sensitive branches should stop and escalate, not improvise. The strongest branch is the one that acts on nothing by itself.</p></div>
     </div>
     <div class="cs-notes">
       <div class="cs-k">Copilot Studio takeaways</div>
@@ -461,6 +461,6 @@ NTF  → synonyms: alerts, notifications, push, push alerts</code></pre>
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261215a"></script>
+<script src="../assets/js/main.js?v=20261216a"></script>
 </body>
 </html>

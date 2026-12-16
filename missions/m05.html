@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261215a">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261216a">
 </head>
 <body data-mission="5" style="--accent:#34d399">
 <a class="skip" href="#main">Skip to content</a>
@@ -70,7 +70,7 @@
       <div class="fstep"><span class="k">Prompt 5 · UNDERSTAND</span><h4>Reset MFA</h4><p>A polite refusal: your instructions say a human must do it.</p></div>
     </div>
     <p><strong>Part 1 · A 30-second inventory.</strong> Open Mission Control. Its tabs run along the top of the page.</p>
-    <p class="why"><b>Why this part</b> A topic or tool that is switched off can't run, so a test would fail for the wrong reason.</p>
+    <p class="why"><b>Why this part</b> A topic or tool that is switched off can't run, so a test would fail for the wrong reason. Check the switches first and every later result is strong evidence.</p>
     <ol class="recipe">
       <li>Select the <span class="ui">Topics</span> tab <span class="mk">1</span>. A <strong>topic</strong> is a scripted conversation; yours is the one you built in Mission 04.</li>
       <li>Find the <strong>Report a Digital Issue</strong> row <span class="mk">2</span>. <strong>You should see</strong> its <em>Enabled</em> switch on <strong>On</strong> and nothing in the <em>Errors</em> column.</li>
@@ -161,7 +161,7 @@
       <fieldset class="q">
         <legend>3. The reply to prompt 4 says “I found no matching existing record after targeted searches.” What should you do with that line in a showcase?</legend>
         <label><input type="radio" name="m05q3"> Quote it: the agent checked and found nothing.</label>
-        <label><input type="radio" name="m05q3" data-ok> Treat it as unverified: the agent has no register lookup yet, so it cannot have searched anything. Mission 06 adds the real check.</label>
+        <label><input type="radio" name="m05q3" data-ok> Treat it as unverified: the agent has no register lookup yet, so it cannot have searched anything. Mission 06 adds the real check, and with it a stronger claim.</label>
         <label><input type="radio" name="m05q3"> Delete the triage tool: it is making things up.</label>
         <p class="fb" data-ok="Judge a claim by what the activity map shows ran. No tool touched the register, so the sentence is generated, not observed." data-no="Look at the activity map: no register lookup ran, because none exists until Mission 06. The sentence is generated text, not a result. The fix is to give the agent a real lookup, not to remove triage."></p>
       </fieldset>
@@ -207,7 +207,7 @@
       <ul>
         <li><b>Test before you publish.</b> The test pane runs your latest saved changes. Nothing reaches a published channel until you select <span class="ui">Publish</span>.</li>
         <li><b><span class="ui">Start new test session</span> (⊞) is your clean room.</b> It clears topic and global variables, so the previous test can't leak into this one. Start one before every prompt in a sequence.</li>
-        <li><b>The activity map is the flight recorder.</b> Next to the test pane, it shows which knowledge source, topic, or tool the orchestrator chose, the inputs it filled with AI, and the outputs that came back.</li>
+        <li><b>The activity map is the flight recorder, and the strongest evidence of what ran.</b> Next to the test pane, it shows which knowledge source, topic, or tool the orchestrator chose, the inputs it filled with AI, and the outputs that came back.</li>
         <li><b><span class="ui">Variables</span> shows what was actually captured.</b> Select <span class="ui">{x} Variables</span> at the top of the test pane (just <em>{x}</em> when the pane is narrow). If a question node “didn't work”, check whether <code>Topic.Service</code> holds a value before you blame the condition.</li>
         <li><b><span class="ui">Activity</span> keeps the history.</b> The agent's Activity tab lists past sessions with their steps and status, so you can review a flight after the fact.</li>
       </ul>
@@ -226,6 +226,6 @@
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261215a"></script>
+<script src="../assets/js/main.js?v=20261216a"></script>
 </body>
 </html>
