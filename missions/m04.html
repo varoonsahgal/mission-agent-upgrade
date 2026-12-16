@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#04061a">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=20261216b">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261216c">
 </head>
 <body data-mission="4" style="--accent:#fbbf24">
 <a class="skip" href="#main">Skip to content</a>
@@ -334,21 +334,51 @@ beginDialog:
         <h4>Hand new issues to the triage workflow <span class="step-min stretch">Stretch</span></h4>
         <p class="why"><b>Why this step</b> The topic calls your Mission 03 workflow itself, so every new issue gets its severity from the same rule, with no AI choice in between.</p>
         <ol class="recipe">
-          <li>Open the topic and scroll to the bottom: the Message that starts <em>NEW ISSUE</em>, under <em>All other conditions</em>. Select the <span class="ui">+</span> under it → <span class="ui">Add a tool</span> → the <span class="ui">Tool</span> tab → <strong>Triage Digital Issue</strong>.</li>
-          <li>On the new Tool card select <span class="ui">+ Set value</span> four times, once for each hidden key: <code>boolean</code>, <code>text</code>, <code>text_1</code>, <code>text_2</code>. Fill them: <code>boolean</code> → ⋯ → <strong>FundsOrDataRisk</strong>; <code>text_1</code> → ⋯ → <strong>Symptom</strong>; <code>text</code> → ⋯ → <span class="ui">Formula</span> tab → <code>Text(Topic.Service)</code> → <span class="ui">Insert</span>; <code>text_2</code> → Formula → <code>Text(Topic.MembersAffected)</code> → Insert.</li>
-          <li><span class="ui">+</span> under the Tool card → <span class="ui">Send a message</span>. Type <code>Triage result: </code>, select <span class="ui">{x}</span> → <strong>severity</strong>, type <code>. Next step: </code>, <span class="ui">{x}</span> → <strong>route</strong>. <span class="ui">Save</span> → Topic checker <strong>Errors (0)</strong>.</li>
+          <li>Open the topic and scroll to the bottom: the Message that starts <em>NEW ISSUE</em>, under <em>All other conditions</em>. Select the <span class="ui">+</span> under it → <span class="ui">Add a tool</span> → the <span class="ui">Tool</span> tab → type <code>Triage</code> in the search box → select <strong>Triage Digital Issue</strong>. <strong>You should see</strong> a new <em>Tool</em> card with <em>Inputs (0)</em> at the top and <em>Outputs (2)</em>, <code>severity</code> and <code>route</code>, at the bottom.</li>
+          <li>The card does not show your four input names. It shows the workflow's hidden keys, named by type and order from Mission 03: the first Text input is <code>text</code>, the second <code>text_1</code>, the third <code>text_2</code>, and the Yes/No input is <code>boolean</code>. Use this table for the next four sub-steps:</li>
+        </ol>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Key on the card</th><th>Your Mission 03 input</th><th>What to put in it</th><th>How</th></tr></thead>
+          <tbody>
+            <tr><td><code>boolean</code></td><td>FundsOrDataRisk</td><td>the topic's <strong>FundsOrDataRisk</strong> variable</td><td>pick it from the list</td></tr>
+            <tr><td><code>text</code></td><td>Service</td><td><code>Text(Topic.Service)</code></td><td>type it on the Formula tab</td></tr>
+            <tr><td><code>text_1</code></td><td>Symptom</td><td>the topic's <strong>Symptom</strong> variable</td><td>pick it from the list</td></tr>
+            <tr><td><code>text_2</code></td><td>MembersAffected</td><td><code>Text(Topic.MembersAffected)</code></td><td>type it on the Formula tab</td></tr>
+          </tbody>
+        </table></div>
+        <ol class="recipe" start="3">
+          <li><strong>boolean.</strong> On the Tool card select <span class="ui">+ Set value</span> (top right, next to <em>Inputs</em>) → <strong>boolean</strong>. A row appears: <code>boolean =</code> above a box that reads <em>Enter or select a value</em>. Select the <span class="ui">⋯</span> at the right end of that box → <span class="ui">Custom</span> tab → <strong>FundsOrDataRisk</strong>. <strong>You should see</strong> the box now reads <em>FundsOrDataRisk</em> with a <em>boolean</em> tag.</li>
+          <li><strong>text_1.</strong> <span class="ui">+ Set value</span> → <strong>text_1</strong> → <span class="ui">⋯</span> on its box → <span class="ui">Custom</span> → <strong>Symptom</strong>. Same move as the last one.</li>
+          <li><strong>text.</strong> <span class="ui">+ Set value</span> → <strong>text</strong> → <span class="ui">⋯</span> on its box → the <span class="ui">Formula</span> tab (last tab on the right). In the <em>fx</em> box type <code>Text(Topic.Service)</code> exactly, capital T, then <span class="ui">Insert</span>. <strong>You should see</strong> the box reads <em>Text(Topic.Service)</em> with an <em>fx</em> tag.
+            <p class="why"><b>Why a formula</b> Service was a button question, so the topic stores it as a <em>choice</em>, and the workflow wants plain text. <code>Text()</code> turns the choice into text. Pick <em>Service</em> straight from the Custom list instead and the row gets a red border: the types don't match. Fix it before you save.</p></li>
+          <li><strong>text_2.</strong> <span class="ui">+ Set value</span> → <strong>text_2</strong> → <span class="ui">⋯</span> → <span class="ui">Formula</span> → type <code>Text(Topic.MembersAffected)</code> → <span class="ui">Insert</span>. <strong>You should see</strong> <em>Inputs (4)</em> and four filled rows, none with a red border.</li>
+          <li><span class="ui">+</span> under the Tool card → <span class="ui">Send a message</span>. Type <code>Triage result: </code>, select <span class="ui">{x}</span> (Insert variable, in the message toolbar) → <strong>severity</strong>, type <code>. Next step: </code>, <span class="ui">{x}</span> → <strong>route</strong>. <span class="ui">Save</span> → Topic checker <strong>Errors (0)</strong>.</li>
           <li>Test: new session, send <em>Bill Pay shows BIL-512 when members add a new payee on Android, a few members so far.</em> Answer <span class="ui">Bill Pay (BIL)</span> → <span class="ui">No</span> → <code>BIL-512 when members add a new payee on Android</code> → <span class="ui">Some</span>. <strong>You should see</strong> NEW ISSUE, then <em>Triage result: Sev 3 - Medium. Next step: Check the Digital Issue Register…</em></li>
         </ol>
         <div class="shot-pair">
-          <figure class="shot" data-label="Tool card · inputs">
-            <img src="../assets/img/marked/m04-37-inputs-done.webp" alt="Tool card with four input rows filled: two variables and two Text() formulas, no red borders" loading="lazy">
-            <figcaption>Four rows, no red borders. Service and MembersAffected are multiple-choice answers, so they need <code>Text()</code> to become plain text.</figcaption>
+          <figure class="shot" data-label="+ Set value · the four keys">
+            <img src="../assets/img/marked/m04-34-override-list.webp" alt="Tool card with Inputs (0); the Set value button is ringed and the list shows boolean, text, text_1, text_2" loading="lazy">
+            <figcaption><em>+ Set value</em> lists the four hidden keys, not your input names. Pick one at a time.</figcaption>
           </figure>
-          <figure class="shot" data-label="Test · topic calls the workflow">
-            <img src="../assets/img/marked/m04-41-topic-result.webp" alt="Test pane: NEW ISSUE message followed by Triage result Sev 3 Medium; the topic shows as one block in the activity map" loading="lazy">
-            <figcaption>The topic is one block in the activity map: the workflow ran inside it. In Mission 03 the AI chose the tool; here your topic called it.</figcaption>
+          <figure class="shot" data-label="⋯ · pick a topic variable">
+            <img src="../assets/img/marked/m04-35-pick-variable.webp" alt="The three-dot button on a value box is ringed; the Custom tab lists FundsOrDataRisk, MembersAffected, MoreDetail and Service" loading="lazy">
+            <figcaption>The <em>⋯</em> at the right of each box opens the variable list. <em>boolean</em> and <em>text_1</em> take a variable straight from the Custom tab.</figcaption>
           </figure>
         </div>
+        <div class="shot-pair">
+          <figure class="shot" data-label="Formula tab · Text()">
+            <img src="../assets/img/marked/m04-36-formula.webp" alt="Formula tab with Text(Topic.Service) typed in the fx box and the Insert button ringed" loading="lazy">
+            <figcaption><em>text</em> and <em>text_2</em> need the Formula tab: type the <code>Text()</code> formula, then <em>Insert</em>.</figcaption>
+          </figure>
+          <figure class="shot" data-label="Tool card · inputs done">
+            <img src="../assets/img/marked/m04-37-inputs-done.webp" alt="Tool card with four input rows filled: two variables and two Text() formulas, no red borders" loading="lazy">
+            <figcaption>Done: two variables, two formulas, no red borders. A red border means the type doesn't match.</figcaption>
+          </figure>
+        </div>
+        <figure class="shot small" data-label="Test · topic calls the workflow">
+          <img src="../assets/img/marked/m04-41-topic-result.webp" alt="Test pane: NEW ISSUE message followed by Triage result Sev 3 Medium; the topic shows as one block in the activity map" loading="lazy">
+          <figcaption>The topic is one block in the activity map: the workflow ran inside it. In Mission 03 the AI chose the tool; here your topic called it.</figcaption>
+        </figure>
       </li>
       <li class="step">
         <h4>Teach it a new known issue, DSI-1043 <span class="step-min stretch">Stretch</span></h4>
@@ -462,6 +492,6 @@ NTF  → synonyms: alerts, notifications, push, push alerts</code></pre>
 <div><div class="sig">Beyond Agent Builder: Unlocking Copilot Studio 🚀</div><p>A live, instructor-led Microsoft Copilot Studio class in two 2-hour sessions, built around the Mission: Agent Upgrade labs. Learners build in their own organization's environment; the instructor demos from a separate reference environment. All scenarios, people, and data are fictional (Contoso Credit Union) and for classroom use only. Microsoft, Copilot, and Copilot Studio are trademarks of Microsoft Corporation.</p></div>
 <nav aria-label="Footer"><a href="../index.html">Home</a><a href="../index.html#flight-plan">Flight Plan</a><a href="../resources.html">Resources & Lab Kit</a><a href="../facilitator.html">Facilitator Guide</a><a href="../slides/">Slide Deck</a><a href="../handout.html">Cheat Sheet</a></nav>
 </div></footer>
-<script src="../assets/js/main.js?v=20261216b"></script>
+<script src="../assets/js/main.js?v=20261216c"></script>
 </body>
 </html>

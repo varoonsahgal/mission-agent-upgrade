@@ -495,6 +495,7 @@ figure.shot.marked .bezel::after{left:64px;transform:none;max-width:calc(100% - 
 .recipe{counter-reset:r;list-style:none;padding-left:0 !important;margin:.8rem 0 1rem}
 .recipe li{counter-increment:r;position:relative;padding:.45rem 0 .45rem 2.4rem;border-bottom:1px dashed var(--line)}
 .recipe li:last-child{border-bottom:0}
+.recipe[start="3"]{counter-reset:r 2}
 .recipe li ul{padding-left:1.2rem;margin:.4rem 0 0;list-style:disc}
 .recipe li li{counter-increment:none;padding:.2rem 0;border-bottom:0}
 .recipe li li::before{content:none}
